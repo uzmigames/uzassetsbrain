@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "uzpainter": { "command": "python", "args": ["setup/mcp.py", "uzpainter"] },
+    "uztoolbox": { "command": "python", "args": ["setup/mcp.py", "uztoolbox"] },
+    "blender": { "command": "python", "args": ["setup/mcp.py", "blender"] },
+    "unreal": { "type": "http", "url": "http://localhost:8000/mcp" },
+    "rulebook": { "command": "npx", "args": ["-y", "--package=@hivehub/rulebook@7.7.0", "rulebook-mcp"] }
+  }
+}

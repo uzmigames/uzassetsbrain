@@ -1,0 +1,53 @@
+{
+ "tolerance": 0.05,
+ "comment": "Wet, dark, saturated creature flesh: the starting stack for a new creature. Layers from bottom to top. Reached values: albedo value median 0.18-0.29, high saturation, gloss p90 0.61-0.84 in patches, a violet shift in the recesses, veins. The swatches muscle, carapace, bone and core are the creature's own (<name>_tile.png, _rough.png, _height.png); the ids are names of its legend. The glow is only for a creature with a burning core.",
+ "regions": [
+  {"name": "Skin", "id": "skin", "reference_piece": "wet skin over striated flesh", "layers": [
+   {"type": "swatch", "label": "Striated flesh base", "swatch": "muscle", "tile_cm": 16, "height_op": 0.3, "base_darken": [86, 36, 40]},
+   {"type": "fill", "label": "Wet base roughness", "channels": ["Roughness"], "rough": 0.34},
+   {"type": "fill", "label": "Deep red mottling", "color": [112, 26, 30], "rough": 0.28, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tiling": 3}},
+   {"type": "fill", "label": "Violet occlusion shift", "color": [44, 16, 38], "rough": 0.42, "op": 0.75, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+   {"type": "fill", "label": "Veins", "color": [58, 14, 46], "rough": 0.22, "op": 0.55, "mask": {"type": "grunge", "name": "veiny", "tiling": 6}},
+   {"type": "fill", "label": "Grime cavities", "color": [24, 10, 12], "rough": 0.55, "op": 0.6, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+   {"type": "fill", "label": "Pale stretched ridges", "color": [168, 104, 98], "rough": 0.26, "op": 0.35, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+   {"type": "fill", "label": "Wet sheen", "channels": ["Roughness"], "rough": 0.08, "op": 0.7, "mask": {"type": "grunge", "name": "grunge_humidity", "tiling": 3}},
+   {"type": "fill", "label": "Mucus drips", "color": [96, 30, 34], "rough": 0.05, "op": 0.45, "mask": {"type": "smart_mask", "name": "Water Drips"}}
+  ]},
+  {"name": "Muscle", "id": "muscle", "reference_piece": "open wet muscle", "layers": [
+   {"type": "swatch", "label": "Muscle base", "swatch": "muscle", "tile_cm": 12, "height_op": 0.4},
+   {"type": "fill", "label": "Deep tone", "channels": ["BaseColor"], "color": [70, 10, 16], "op": 0.45},
+   {"type": "fill", "label": "Wet base roughness", "channels": ["Roughness"], "rough": 0.26},
+   {"type": "fill", "label": "Clotted dark broad", "color": [52, 6, 12], "rough": 0.3, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tiling": 3}},
+   {"type": "fill", "label": "Violet occlusion shift", "color": [40, 10, 34], "rough": 0.35, "op": 0.6, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+   {"type": "fill", "label": "Blood in the grooves", "color": [36, 3, 8], "rough": 0.1, "op": 0.7, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+   {"type": "fill", "label": "Veins", "color": [70, 14, 54], "rough": 0.2, "op": 0.45, "mask": {"type": "grunge", "name": "veins", "tiling": 5}},
+   {"type": "fill", "label": "Pale tendon ridges", "color": [190, 110, 100], "rough": 0.25, "op": 0.35, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+   {"type": "fill", "label": "Wet sheen", "channels": ["Roughness"], "rough": 0.06, "op": 0.8, "mask": {"type": "grunge", "name": "grunge_leaks", "tiling": 3}}
+  ]},
+  {"name": "Carapace", "id": "carapace", "reference_piece": "dark chitin: value 0.08-0.21, gloss 0.25-0.48", "layers": [
+   {"type": "swatch", "label": "Carapace base", "swatch": "carapace", "tile_cm": 20, "height_op": 0.45},
+   {"type": "fill", "label": "Chitin roughness", "channels": ["Roughness"], "rough": 0.42},
+   {"type": "fill", "label": "Burnt brown broad", "color": [36, 28, 28], "rough": 0.6, "op": 0.4, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tiling": 3}},
+   {"type": "fill", "label": "Blood-red undertone", "color": [56, 16, 16], "rough": 0.45, "op": 0.35, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+   {"type": "fill", "label": "Soot recess", "color": [10, 9, 10], "rough": 0.85, "op": 0.65, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+   {"type": "fill", "label": "Polished worn edges", "color": [96, 86, 84], "rough": 0.22, "op": 0.45, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+   {"type": "fill", "label": "Oily sheen", "channels": ["Roughness"], "rough": 0.18, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_humidity", "tiling": 4}}
+  ]},
+  {"name": "Bone", "id": "bone", "reference_piece": "bone, horn, teeth and claws", "layers": [
+   {"type": "swatch", "label": "Bone base (flat ivory, swatch relief only)", "swatch": "bone", "tile_cm": 4, "height_op": 0.08, "base_darken": [150, 128, 98]},
+   {"type": "fill", "label": "Tone down", "channels": ["BaseColor"], "color": [112, 92, 70], "op": 0.25},
+   {"type": "fill", "label": "Dark gum roots", "color": [46, 18, 16], "rough": 0.3, "op": 0.7, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+   {"type": "fill", "label": "Old stain broad", "color": [64, 48, 36], "rough": 0.7, "op": 0.45, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tiling": 4}},
+   {"type": "fill", "label": "Dried blood recess", "color": [52, 14, 12], "rough": 0.5, "op": 0.4, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+   {"type": "fill", "label": "Fresh blood leaks", "color": [70, 6, 10], "rough": 0.1, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_leaks", "tiling": 4}},
+   {"type": "fill", "label": "Polished ridges", "color": [196, 178, 150], "rough": 0.3, "op": 0.25, "mask": {"type": "smart_mask", "name": "Edges Uber"}}
+  ]},
+  {"name": "Core", "id": "core", "reference_piece": "a glowing core; leave it out when there is none", "layers": [
+   {"type": "swatch", "label": "Core base", "swatch": "core", "tile_cm": 25, "height_op": 0.3, "emissive": true, "base_darken": [60, 18, 10]},
+   {"type": "fill", "label": "Charred recess", "color": [26, 10, 8], "rough": 0.8, "op": 0.5, "emissive": [20, 4, 0], "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+  ]}
+ ],
+ "glow": [
+  {"name": "Core glow falloff", "emissive": [255, 92, 18], "mask": "M_glow.png", "op": 0.75}
+ ]
+}

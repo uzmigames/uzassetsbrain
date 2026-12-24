@@ -1,0 +1,5 @@
+# Tools/uv-relax-lib, a folder that scripts put into PYTHONPATH: the same numpy and scipy as in requirements.txt
+numba==0.62.1
+libigl==2.6.3
+numpy==2.3.5
+scipy==1.16.3

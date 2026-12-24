@@ -1,0 +1,7 @@
+# Tools/mesh-venv, Python 3.13: what needs pymeshlab, scikit-image or xatlas
+pymeshlab==2025.7.post1
+scikit-image==0.26.0
+xatlas==0.0.11
+numpy==2.5.4
+scipy==1.18.1
+pillow==13.0.0

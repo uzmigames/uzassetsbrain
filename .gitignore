@@ -1,0 +1,75 @@
+# This repository holds text and code. Models, textures, pictures and projects stay on the disk of who makes them: keep your own copy of Creatures/ and Environments/.
+
+# --- keys and machine
+.env
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- installed by setup/install.ps1
+Toolbox/
+Tools/
+.agents/
+
+# --- scratch and state
+_tmp/
+.collab/
+.uztoolbox/
+Creatures/*/*/Temp/
+Creatures/**/Final/
+Environments/**/Final/
+__pycache__/
+*.pyc
+*.log
+*.lock
+
+# --- models and projects
+*.blend
+*.blend[0-9]
+*.uzp
+*.spp
+*.obj
+*.mtl
+*.fbx
+*.glb
+*.gltf
+*.bin
+*.usd
+*.usd[acz]
+*.stl
+*.abc
+*.uzmesh
+*.uzskeleton
+*.uztexture
+*.uasset
+*.umap
+
+# --- pictures, sound, numbers
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.exr
+*.hdr
+*.tga
+*.tif
+*.tiff
+*.psd
+*.dds
+*.mp4
+*.wav
+*.mp3
+*.ogg
+*.npy
+*.npz
+!Pipeline/screenshots/agx-high-contrast.npz
+
+# --- Unreal
+Unreal/Binaries/
+Unreal/Build/
+Unreal/DerivedDataCache/
+Unreal/Intermediate/
+Unreal/Saved/
+Unreal/Content/
+
+# --- the generated book
+Docs/Manual/Manual-Pipeline-Criaturas-3D.*

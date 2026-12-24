@@ -1,0 +1,8 @@
+# Python of the system (3.12 or 3.13). numpy stays below 2.4 because numba 0.62.1 refuses a newer one.
+numpy==2.3.5
+scipy==1.16.3
+pillow==12.2.0
+opencv-python-headless==5.0.0.93
+numba==0.62.1
+matplotlib==3.10.7
+soundfile==0.13.1

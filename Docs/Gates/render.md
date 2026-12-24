@@ -1,0 +1,20 @@
+# Checks: render and pictures
+
+Every comparison uses `Pipeline/render/Render-Comparison-Standard.json`.
+
+What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
+
+| Cost | How | What to look at | Card |
+|---|---|---|---|
+| cheap | measure | the device recorded by the tool (render_device in rom-report.json, device in the AO bake report): OPTIX or CUDA when --gpu is given | [blender-gpu-factory-startup](../Lessons/blender-gpu-factory-startup.md) |
+| cheap | measure | the same script on the reference pictures and on every photo of a room: median, darkest and brightest twentieth, rings from the centre | [level-light-is-measured-islands](../Lessons/level-light-is-measured-islands.md) |
+| cheap | by eye | contact sheet of all rooms from the game camera | [level-light-is-measured-islands](../Lessons/level-light-is-measured-islands.md) |
+| cheap | measure | the same view under ref_match with Specular IOR Level 0 (diagnostic only): RGB median, L p10/p50/p90 and saturation per region against the normal render and the reference; if the albedo matches without specular, the veil is the cause | [painting-felt-specular-veil](../Lessons/painting-felt-specular-veil.md) |
+| cheap | by eye | reference beside render: the felt reads as saturated and matte, with no grey film on the areas facing the light | [painting-felt-specular-veil](../Lessons/painting-felt-specular-veil.md) |
+| cheap | measure | every frame against the one before, in blocks; mean brightness against its neighbours; three frames of the mp4 against the PNGs | [video-measure-every-frame-for-jumps](../Lessons/video-measure-every-frame-for-jumps.md) |
+| medium | by eye | the normal input of the material traced back to its maps and round; clay with and without the fine relief under a fixed light | [painting-height-in-normal-only-once](../Lessons/painting-height-in-normal-only-once.md) |
+| medium | by eye | display, HDRI and BaseColor first, then normal, roughness and specular, in equal close-ups under a fixed light | [painting-washed-out-colour-diagnosis](../Lessons/painting-washed-out-colour-diagnosis.md) |
+| medium | by eye | the real camera, floor, background, environment and light read back from the scene and compared with the saved snapshot | [render-actual-preset-snapshot](../Lessons/render-actual-preset-snapshot.md) |
+| medium | by eye | BaseColor and PBR of the pieces under the same version of the common standard, with camera and display recorded | [render-common-conditions](../Lessons/render-common-conditions.md) |
+| medium | by eye | share of the frame, aspect, camera distance and physical scale; equal crops without warping or different adjustments | [render-comparable-framing](../Lessons/render-comparable-framing.md) |
+| medium | by eye | a diffuse card and a mirror sphere in both programs after converting the whole camera and the orientation of the environment | [render-orientation-between-engines](../Lessons/render-orientation-between-engines.md) |

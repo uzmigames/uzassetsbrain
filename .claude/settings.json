@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [
+        { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/setup/check.py\" --hook", "timeout": 10 },
+        { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/Pipeline/production/occurrences.py\" hook", "timeout": 10 }
+      ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash|PowerShell|Write|Edit|NotebookEdit|mcp__blender__execute_blender_code",
+        "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/Pipeline/production/guard_hook.py\"", "timeout": 10 } ] }
+    ]
+  },
+  "enabledMcpjsonServers": ["uzpainter", "uztoolbox", "blender", "unreal", "rulebook"],
+  "permissions": {
+    "allow": [
+      "Read", "Glob", "Grep",
+      "Bash(python setup/*)", "Bash(python Pipeline/*)", "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)",
+      "PowerShell(python setup/*)", "PowerShell(python Pipeline/*)"
+    ],
+    "deny": ["Read(./.env)"]
+  },
+  "env": { "OPENBLAS_NUM_THREADS": "1", "PYTHONUTF8": "1" }
+}

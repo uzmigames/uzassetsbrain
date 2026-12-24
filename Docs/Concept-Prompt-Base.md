@@ -1,0 +1,93 @@
+# Concept prompt base
+
+The text for the first concept picture of a creature or character. Replace every `[FIELD]`, delete the blocks that do not apply, and send the result as one prompt. The art direction behind it: [References-3D-Normalizer.md](References-3D-Normalizer.md). What comes after the concept: skill [reference-package](../.claude/skills/reference-package/SKILL.md).
+
+The fields `[GAME]`, `[SETTING]`, `[TONE]` and `[CAMERA]` belong to your project: write them once and keep them the same for every asset. Example: "a fantasy role-playing game", "a grounded medieval world of stone, wood and iron", "mature and restrained", "a high isometric camera".
+
+## 1. The prompt
+
+```text
+Use case: realistic 3D [character / creature] asset reference (design concept) for [GAME], seen from [CAMERA].
+Create one design reference image of an ORIGINAL [character / monster] for [SETTING]. Tone: [TONE]. Sharply resolved realistic 3D game-character render, the quality of a sculpted and hand-painted AAA model; not an illustration, painting, cartoon, anime, miniature or cinematic scene. Do not reproduce any character of an existing game, film or book, and no real person's likeness.
+
+ATTACHED IMAGE: [what the reference is]. Take from it ONLY [face / palette / wing colour / render finish / background and light]. Do NOT copy [body / pose / clothing / head].
+
+SUBJECT: [NAME], [one sentence: what it is, its role, how it threatens or helps]. [For a person: an adult, about NN years old.] Height [NNN] cm[, wingspan NNN cm].
+
+SILHOUETTE (most important, it must read from far away as a black shape): [posture and mass]. Recognised at first glance by [two to four signs].
+
+HEAD AND FACE: [skull or face shape, eyes, mouth, ears, expression].
+HORNS: [count, where they start, curve, surface].
+HAIR: [length, colour, how it falls].
+FIGURE: [build and proportions]. Hands with exactly [five] fingers each, [nails or claws].
+WINGS: [count, bones, membrane, edges, how open], clearly separate from the arms and the head.
+TAIL: [count, length, tip shape, side of the frame], clearly separate from the body and the clothing.
+
+CLOTHING: a real outfit that a costume maker could cut and sew, every piece recognisable, with visible seams, hems, buckles and lacing. Materials: [cloth, leather, metal].
+- [Piece 1: type, cut, material, colour, how it closes]
+- [Piece 2]
+- [Footwear]
+- [One accent: brooch, belt, buckle]
+
+HAND ITEM: [item, material], held in the [right / left] hand, on the [LEFT / RIGHT] side of the frame, fully visible from end to end and never crossing the body.
+GLOW: [the one place that glows, and its colour]. Nowhere else glows.
+POSE: standing, [attitude], weight on [feet], looking [where].
+
+VALUE GROUPS: [lightest area, where the eye goes first]; [middle group]; [dark group]; [one small accent]. Large quiet forms, few details, clear silhouette from far away.
+
+VIEW: three-quarter front view from the subject's left side, [face turned to the camera / head toward the LEFT of the frame]. Level camera at chest height, long-lens orthographic-like look with minimal perspective.
+
+PRESENTATION: ONE subject, ONE view, ONE image. The complete subject with every tip (horns, wings, tail, feet, hand item) inside the frame with comfortable margins, every limb readable against the background. [Square / Landscape 3:2] frame. Plain uniform light-grey studio background and floor, soft broad neutral studio lighting with gentle fill, evenly exposed readable volumes, minimal soft contact shadow, uniform sharp focus. No flames, smoke, sparks, bloom, fog, particles or blood on the floor. No scenery, pedestal, text, labels, logo, watermark, border, collage, depth of field or motion blur.
+```
+
+## 2. A block for a family
+
+When several creatures belong together, write one block for all of them and put it after `HEAD AND FACE` every time. It fixes the common look in **three clear groups of value** and one accent; the bodies stay different.
+
+```text
+FAMILY LOOK, in three clear value groups: (1) DARK: [material, surface, matte or wet]; (2) PALE: [material, what is seen in it]; (3) COLOUR: [the one strong hue, and on which parts]. Desaturated palette; [one accent and its place] is the single saturated accent, never spread over the body.
+```
+
+Attach the picture of an approved member of the family for the finish and the palette only, and say so.
+
+## 3. What made a prompt fail or work
+
+- **Say what to take from an attached picture and what not to copy.** Otherwise the body, the pose or the clothing comes along.
+- **Name garments by their real type and cut.** "A gown grown from wing membrane" was refused: clothes that do not exist.
+- **Give one shape** to the tip of a tail and to the edge of a wing ("flat spade-shaped tip", "clean scallops, not torn").
+- **State counts in words** ("EXACTLY SIX, in three pairs") and count them in the result: six tentacles were asked for, five came.
+- **One glow only,** with its place named.
+- **The hand item stays apart from the body:** it becomes a separate piece in 3D.
+- **Long hair is fine in the concept.** It leaves the views of the 3D generation and is made afterwards as cards or groom.
+- **Vary the body, not the skin.** The same humanoid with other clothes, colours or effects is not a new creature.
+
+## 4. Generate and save
+
+```bash
+python Pipeline/generation/generators_3d.py gpt-image --ref "<reference.png>" --prompt-file "<prompt.txt>" \
+  --out "Creatures/<Family>/<Name>/Temp/concept/<run>" --aspect 1:1
+```
+
+GPT through the local 9Router, on the owner's own ChatGPT account; never a 3D service for a picture. `--ref` may be repeated or left out; `--aspect` is 1:1, 2:3 or 3:2.
+
+- Picture: `Creatures/<Family>/<Name>/Concept/<Name>-01-ThreeQuarter-v1.png`, saved as it came. Never overwrite a version.
+- Record beside it, `<same name>.prompt.md`:
+
+```text
+# <file>.png: record of the generation
+Status: proposal, waits for the owner's choice.
+What the owner asked for: <in one or two sentences>
+What changed from the version before: <...>
+Tool, model, settings; input pictures; size of the output
+## Exact prompt
+<the full prompt>
+```
+
+## 5. Check before showing
+
+- [ ] Counts: fingers, horns, wings, tail, straps
+- [ ] Every tip inside the frame; one subject, one view
+- [ ] Silhouette recognisable when the picture is as small as a thumbnail
+- [ ] Every garment can be named and could be sewn
+- [ ] Hand item whole and apart from the body
+- [ ] Plain background, no effects, one glow at most

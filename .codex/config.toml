@@ -1,0 +1,24 @@
+# Read by Codex when this folder is trusted. The same servers as .mcp.json; what each one is for: Docs/MCP.md
+[mcp_servers.uzpainter]
+command = "python"
+args = ["setup/mcp.py", "uzpainter"]
+startup_timeout_sec = 60
+tool_timeout_sec = 1800
+
+[mcp_servers.uztoolbox]
+command = "python"
+args = ["setup/mcp.py", "uztoolbox"]
+tool_timeout_sec = 1800
+
+[mcp_servers.blender]
+command = "python"
+args = ["setup/mcp.py", "blender"]
+tool_timeout_sec = 600
+
+[mcp_servers.unreal]
+url = "http://localhost:8000/mcp"
+
+[mcp_servers.rulebook]
+command = "npx"
+args = ["-y", "--package=@hivehub/rulebook@7.7.0", "rulebook-mcp"]
+startup_timeout_sec = 60

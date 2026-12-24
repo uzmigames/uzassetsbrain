@@ -1,0 +1,17 @@
+# Checks: tooling
+
+For those who change the scripts: run the tests that lie beside them.
+
+What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
+
+| Cost | How | What to look at | Card |
+|---|---|---|---|
+| cheap | measure | a pair of copies must count twice the parts of one copy | [bmesh-merged-objects-need-index-update](../Lessons/bmesh-merged-objects-need-index-update.md) |
+| cheap | measure | the recording ends by itself and its file exists; the report runs in the system Python | [engine-python-has-no-numpy](../Lessons/engine-python-has-no-numpy.md) |
+| cheap | measure | a marker printed and flushed after export, after import and after the check, so that a later render is not mistaken for a stuck importer | [fbx-geometry-probe-disable-texture-search](../Lessons/fbx-geometry-probe-disable-texture-search.md) |
+| cheap | measure | non-manifold edges and components of the simplified mesh against the source (geometry.simplify report) | [low-simplify-thin-layer-glue](../Lessons/low-simplify-thin-layer-glue.md) |
+| cheap | measure | after patching a file from a heredoc, search it for control bytes (python: any(ord(c) < 32 and c not in '\n\t' for c in text)) and run its tests | [process-shell-heredoc-mangles-backslashes](../Lessons/process-shell-heredoc-mangles-backslashes.md) |
+| cheap | measure | the test asserts that no window is visible and that the foreground window is not its own | [toolbox-headless-tests](../Lessons/toolbox-headless-tests.md) |
+| cheap | measure | time of one job on a grid of 32,768 triangles, through the service and direct | [tooling-json-depth-bound-linear-scan](../Lessons/tooling-json-depth-bound-linear-scan.md) |
+| medium | measure | the full test suite on the main branch after every merge; git status --ignored in the worker's folder before it hands back | [process-parallel-worker-integration](../Lessons/process-parallel-worker-integration.md) |
+| medium | measure | the test suite run in parallel with other builds | [test-deadline-races-under-load](../Lessons/test-deadline-races-under-load.md) |
