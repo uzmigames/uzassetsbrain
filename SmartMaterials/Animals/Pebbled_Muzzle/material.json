@@ -1,0 +1,46 @@
+{
+ "name": "Pebbled_Muzzle",
+ "title": "Bare pebbled muzzle",
+ "group": "Skin and hide",
+ "use": "Nose and lips of cattle, goats, sheep, deer: small pebbles, wet in the middle, dark nostrils.",
+ "not_for": "Hairy skin.",
+ "status": "not judged",
+ "note": "Only the front of the nose is wet (roughness 0.15, broken by noise); the rest stays at 0.42 to 0.50. The hair of the lips grows over the border by a mask of the coat. On the ball the cells of veins stand in for the pebbles: they are uneven cells, not round pebbles of one size. The masks pebble and pebblerelief of the creature give them, and the masks nostril and lip the openings.",
+ "region": "Muzzle",
+ "extent_cm": 274.7,
+ "slots": {
+  "occ": "baked AO with strands in the transition",
+  "nostril": "AO inside the bare skin",
+  "lip": "round the corner of the mouth"
+ },
+ "own_masks": {
+  "pebblerelief": "height of the pebbles of 5 mm",
+  "mottle": "noise of 13 cm asked at the root of the hair",
+  "mottle_cold": "noise of 17 cm asked at the root",
+  "pale": "noise of 9 cm asked at the root",
+  "pebble": "lines between them",
+  "hairlight": "strands of a lighter tone",
+  "groove": "furrows of the high at 5, 14 and 35 mm",
+  "ridge": "crests of the high",
+  "grime": "hollows of the baked curvature, broken by noise",
+  "crevice": "the darkest baked AO",
+  "wetnose": "the front of the nose, broken by noise"
+ },
+ "layers": [
+  {"type": "fill", "label": "Bare skin base", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [158, 124, 107], "rough": 0.46},
+  {"type": "relief", "label": "Pebbled skin", "op": 0.024, "mask": {"type": "grunge", "name": "veins", "tile_cm": 5, "levels": [0.45, 0.02], "own": "pebblerelief"}},
+  {"type": "fill", "label": "Warm mottling", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [164, 116, 97], "rough": 0.44, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 30, "levels": [0.48, 0.66], "own": "mottle"}},
+  {"type": "fill", "label": "Cold mottling", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [134, 102, 88], "rough": 0.46, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 40, "levels": [0.5, 0.68], "own": "mottle_cold"}},
+  {"type": "fill", "label": "Pale rubbed skin", "op": 0.36, "channels": ["BaseColor", "Roughness"], "color": [190, 163, 147], "rough": 0.42, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 26, "levels": [0.55, 0.85], "own": "pale"}},
+  {"type": "fill", "label": "Lines between the pebbles", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [90, 63, 53], "rough": 0.5, "mask": {"type": "grunge", "name": "veins", "tile_cm": 5, "levels": [0.12, 0.42], "own": "pebble"}},
+  {"type": "fill", "label": "Sparse light hairs", "op": 0.22, "channels": ["BaseColor"], "color": [190, 163, 147], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 30, "levels": [0.3, 0.52], "own": "hairlight"}},
+  {"type": "fill", "label": "Shadow", "op": 0.48, "channels": ["BaseColor"], "color": [86, 59, 49], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Furrows", "op": 0.68, "channels": ["BaseColor", "Roughness"], "color": [66, 44, 36], "rough": 0.46, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Lit edges", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [190, 163, 147], "rough": 0.38, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "ridge"}},
+  {"type": "fill", "label": "Dark nostril", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [35, 23, 19], "rough": 0.34, "mask": {"type": "slot", "name": "nostril"}},
+  {"type": "fill", "label": "Corner of the mouth", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [54, 36, 30], "rough": 0.15, "mask": {"type": "slot", "name": "lip"}},
+  {"type": "fill", "label": "Grime in the cavities", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [62, 41, 34], "rough": 0.6, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "grime"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [18, 12, 10], "rough": 0.5, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}},
+  {"type": "fill", "label": "Wet nose", "op": 0.88, "channels": ["Roughness"], "rough": 0.15, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 40, "levels": [0.42, 0.56], "own": "wetnose"}}
+ ]
+}

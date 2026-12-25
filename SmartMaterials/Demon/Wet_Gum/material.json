@@ -1,0 +1,31 @@
+{
+ "name": "Wet_Gum",
+ "title": "Wet gum collar",
+ "group": "Flesh and mouth",
+ "use": "Gums around large teeth: wet dark red with a black-red line at the tooth.",
+ "status": "passed the gate",
+ "region": "Gum",
+ "extent_cm": 156.3,
+ "slots": {
+  "root": "the first millimetres around teeth and claws: dark flesh",
+  "gumline": "a thin line where the tooth leaves the gum",
+  "throat": "the depth of the throat, towards black",
+  "inner": "the gum towards the back of the mouth: less mirror, so it does not reflect the sky; the front gum stays wet"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Gum base", "swatch": "muscle", "tile_cm": 5, "height_op": 0.1},
+  {"type": "fill", "label": "Wet gum tone", "op": 0.9, "channels": ["BaseColor"], "color": [84, 22, 30]},
+  {"type": "fill", "label": "Wet base roughness", "op": 1.0, "channels": ["Roughness"], "rough": 0.12},
+  {"type": "fill", "label": "Bruise", "op": 0.28, "channels": ["BaseColor", "Roughness"], "color": [74, 20, 34], "rough": 0.18, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 8.7}},
+  {"type": "fill", "label": "Pale collar ridges", "op": 0.32, "channels": ["BaseColor", "Roughness"], "color": [126, 50, 52], "rough": 0.14, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "ridge"}},
+  {"type": "fill", "label": "Furrows", "op": 0.75, "channels": ["BaseColor", "Roughness"], "color": [46, 7, 12], "rough": 0.16, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.45, 0.8], "own": "groove"}},
+  {"type": "fill", "label": "Violet occlusion shift", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [42, 8, 18], "rough": 0.24, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.88, "channels": ["BaseColor", "Roughness"], "color": [18, 3, 6], "rough": 0.24, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Dark flesh round the teeth", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [52, 8, 13], "rough": 0.12, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Black-red line at the tooth", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [22, 3, 6], "rough": 0.1, "mask": {"type": "slot", "name": "gumline"}},
+  {"type": "fill", "label": "Dark throat", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [20, 4, 6], "rough": 0.28, "mask": {"type": "slot", "name": "throat"}},
+  {"type": "fill", "label": "Lit edges", "op": 0.07, "channels": ["BaseColor", "Roughness"], "color": [214, 126, 116], "rough": 0.1, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Saliva", "op": 0.85, "channels": ["Roughness"], "rough": 0.05, "mask": {"type": "grunge", "name": "grunge_leaks", "tile_cm": 11.2}},
+  {"type": "fill", "label": "Inner gum, no mirror of the sky", "op": 0.6, "channels": ["Roughness"], "rough": 0.62, "mask": {"type": "slot", "name": "inner"}}
+ ]
+}

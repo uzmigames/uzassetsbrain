@@ -1,0 +1,249 @@
+{
+  "schema": "prepaint-spec-v1",
+  "piece": "Example multi-set garment",
+  "mesh": "garment-low.npz",
+  "high_mesh": "garment-high.npz",
+  "output": "review/multi-set-garment",
+  "geometry_gate": "pending",
+  "visual_gate": "pending",
+  "texture_sets": [
+    {
+      "name": "outer_upper",
+      "material_slots": [
+        0
+      ],
+      "udim_tile": 1001,
+      "authoring_resolution": 4096,
+      "delivery_resolution": 2048,
+      "bake": {
+        "normal": {
+          "path": "maps/outer_upper-normal.png",
+          "row_origin": "top"
+        },
+        "hits": {
+          "path": "maps/outer_upper-hits.png",
+          "row_origin": "top"
+        },
+        "ao": {
+          "path": "maps/outer_upper-ao.png",
+          "row_origin": "top"
+        },
+        "raw": {
+          "path": "maps/outer_upper-raw.png",
+          "row_origin": "top"
+        },
+        "stages": {
+          "path": "maps/outer_upper-stages.png",
+          "row_origin": "top"
+        },
+        "receipt": "receipts/outer_upper.json"
+      }
+    },
+    {
+      "name": "outer_lower",
+      "material_slots": [
+        0
+      ],
+      "udim_tile": 1002,
+      "authoring_resolution": 4096,
+      "delivery_resolution": 2048,
+      "bake": {
+        "normal": {
+          "path": "maps/outer_lower-normal.png",
+          "row_origin": "top"
+        },
+        "hits": {
+          "path": "maps/outer_lower-hits.png",
+          "row_origin": "top"
+        },
+        "ao": {
+          "path": "maps/outer_lower-ao.png",
+          "row_origin": "top"
+        },
+        "raw": {
+          "path": "maps/outer_lower-raw.png",
+          "row_origin": "top"
+        },
+        "stages": {
+          "path": "maps/outer_lower-stages.png",
+          "row_origin": "top"
+        },
+        "receipt": "receipts/outer_lower.json"
+      }
+    },
+    {
+      "name": "lining_upper",
+      "material_slots": [
+        1
+      ],
+      "udim_tile": 1001,
+      "authoring_resolution": 4096,
+      "delivery_resolution": 2048,
+      "bake": {
+        "normal": {
+          "path": "maps/lining_upper-normal.png",
+          "row_origin": "top"
+        },
+        "hits": {
+          "path": "maps/lining_upper-hits.png",
+          "row_origin": "top"
+        },
+        "ao": {
+          "path": "maps/lining_upper-ao.png",
+          "row_origin": "top"
+        },
+        "raw": {
+          "path": "maps/lining_upper-raw.png",
+          "row_origin": "top"
+        },
+        "stages": {
+          "path": "maps/lining_upper-stages.png",
+          "row_origin": "top"
+        },
+        "receipt": "receipts/lining_upper.json"
+      }
+    },
+    {
+      "name": "lining_lower",
+      "material_slots": [
+        1
+      ],
+      "udim_tile": 1002,
+      "authoring_resolution": 4096,
+      "delivery_resolution": 2048,
+      "bake": {
+        "normal": {
+          "path": "maps/lining_lower-normal.png",
+          "row_origin": "top"
+        },
+        "hits": {
+          "path": "maps/lining_lower-hits.png",
+          "row_origin": "top"
+        },
+        "ao": {
+          "path": "maps/lining_lower-ao.png",
+          "row_origin": "top"
+        },
+        "raw": {
+          "path": "maps/lining_lower-raw.png",
+          "row_origin": "top"
+        },
+        "stages": {
+          "path": "maps/lining_lower-stages.png",
+          "row_origin": "top"
+        },
+        "receipt": "receipts/lining_lower.json"
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "outer cloth",
+      "attribute": "material_region",
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "lining",
+      "attribute": "material_region",
+      "values": [
+        1
+      ]
+    }
+  ],
+  "covered_regions": [
+    {
+      "id": "under_belt",
+      "covering_piece": "belt",
+      "reason": "Equipped low omits fully covered inner garment faces",
+      "surface_tolerance_m": 1e-06,
+      "region": {
+        "label": {
+          "attribute": "coverage_region",
+          "values": [
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "preservation": {
+    "distance_mm": {
+      "p50_mm": 0.8,
+      "p95_mm": 2,
+      "p99_mm": 3,
+      "max_mm": 5
+    },
+    "barycentric": [
+      [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    ],
+    "ray_epsilon_mm": 1e-05,
+    "features": {
+      "openings": [],
+      "layers": [],
+      "thin_parts": [],
+      "landmarks": []
+    }
+  },
+  "uv": {
+    "min_density_px_cm": 30,
+    "target_occupancy": 0.75,
+    "max_surface_fraction_below_density": 0,
+    "anisotropy_p90_max": 1.3,
+    "anisotropy_over_2_fraction_max": 0.04,
+    "min_occupancy": 0.6,
+    "max_overlap_pairs": 0,
+    "max_flips": 0,
+    "max_zero_area": 0,
+    "delivery_mips": [
+      {
+        "level": 0,
+        "min_padding_per_side_px": 8
+      },
+      {
+        "level": 1,
+        "min_padding_per_side_px": 4
+      },
+      {
+        "level": 2,
+        "min_padding_per_side_px": 2
+      }
+    ]
+  },
+  "bake": {
+    "normal": {
+      "basis": "MikkTSpace",
+      "green": "+Y"
+    },
+    "hits": {
+      "channel": 0,
+      "min_hit_value": 0.999,
+      "provenance": "REPLACE with the actual per-set bake job and hit-map source",
+      "cage": {
+        "extrusion_m": 0.002
+      },
+      "ray": {
+        "max_distance_m": 0.004
+      }
+    },
+    "ao": {
+      "same_projection_as_normal": true
+    },
+    "normal_length_tolerance": 0.03,
+    "max_invalid_normal_texels": 0,
+    "max_miss_texels": 0,
+    "ao_low_threshold": 0.02,
+    "seams": {
+      "smooth_edge_degrees": 1,
+      "max_samples_per_edge": 128,
+      "max_degrees": 20,
+      "max_bad_fraction": 0.02,
+      "max_missing_samples": 0
+    }
+  }
+}

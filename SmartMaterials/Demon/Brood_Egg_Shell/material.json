@@ -1,0 +1,25 @@
+{
+ "name": "Brood_Egg_Shell",
+ "title": "Veined shell of a brood egg",
+ "group": "Membranes and wings",
+ "use": "Eggs of 15 to 80 cm, alone or in a web.",
+ "not_for": "Dry bird eggs.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "egg",
+ "extent_cm": 339.42781904632824,
+ "slots": {
+  "vein": "raised veins of the high and the dark blood along them",
+  "inner": "light from inside; it writes Emissive, weak: about a fiftieth of the coal of the braziers in the level"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed egg", "swatch": "egg", "tile_cm": 16, "height_op": 0.06},
+  {"type": "fill", "label": "Dull shell", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [118, 74, 56], "rough": 0.3},
+  {"type": "fill", "label": "Full shell", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [172, 126, 98], "rough": 0.34, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 55, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "Dark patches", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [74, 34, 27], "rough": 0.32, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 80, "levels": [0.55, 0.8]}},
+  {"type": "fill", "label": "Fine veins", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [104, 28, 24], "rough": 0.3, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.35, 0.8]}},
+  {"type": "fill", "label": "Blood along the veins", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [104, 28, 24], "rough": 0.3, "mask": {"type": "slot", "name": "vein"}},
+  {"type": "fill", "label": "Depths", "op": 0.68, "channels": ["BaseColor", "Roughness"], "color": [50, 24, 20], "rough": 0.4, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Light from inside", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [172, 126, 98], "rough": 0.32, "mask": {"type": "slot", "name": "inner"}, "emissive": [255, 139, 63]}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "Giant_Split_Bone",
+ "title": "Giant bone split along its length by the weather",
+ "group": "Teeth, horn and claws",
+ "use": "Ribs, tusks and long bones from 3 m on that lay in the open for centuries.",
+ "not_for": "Bones of human size: Old_Dry_Bone. Fresh teeth: Blood_Ivory, Bloody_Fangs.",
+ "status": "not judged",
+ "note": "On the rib the cracks, the dark bands and the rust run along its bent axis; here they are slots, because only a piece has an axis. The sizes are given for a rib of 8 m.",
+ "region": "bone",
+ "extent_cm": 800,
+ "slots": {
+  "crack": "narrow dark cracks along the length, about 11 cm apart and 3.5 m long on the rib",
+  "band": "broad darker bands along the length, 40 cm wide",
+  "under": "the lowest quarter, darker from the ground"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed bone", "swatch": "bone", "tile_cm": 14, "height_op": 0.07},
+  {"type": "fill", "label": "Grey brown bone", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [92, 80, 72], "rough": 0.76},
+  {"type": "fill", "label": "Pale bone", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [176, 163, 150], "rough": 0.74, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 260, "levels": [0.2, 0.85]}},
+  {"type": "fill", "label": "Warm stain", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [146, 108, 74], "rough": 0.78, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 160, "levels": [0.6, 0.9]}},
+  {"type": "fill", "label": "Dark bands", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [84, 71, 60], "rough": 0.78, "mask": {"type": "slot", "name": "band"}},
+  {"type": "fill", "label": "Rust from the ground", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [152, 98, 60], "rough": 0.8, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 120, "levels": [0.72, 0.92]}},
+  {"type": "fill", "label": "Cracks along the length", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [44, 35, 29], "rough": 0.84, "mask": {"type": "slot", "name": "crack"}},
+  {"type": "fill", "label": "Pale ridges", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [200, 186, 170], "rough": 0.68, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dark in the furrows", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [47, 38, 31], "rough": 0.82, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Dark foot", "op": 0.51, "channels": ["BaseColor", "Roughness"], "color": [66, 57, 51], "rough": 0.8, "mask": {"type": "slot", "name": "under"}}
+ ]
+}

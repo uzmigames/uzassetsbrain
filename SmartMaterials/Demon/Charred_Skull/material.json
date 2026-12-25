@@ -1,0 +1,33 @@
+{
+ "name": "Charred_Skull",
+ "title": "Charred bone plates",
+ "group": "Plates, shell and crust",
+ "use": "Overlapping plates of burnt bone: cold charcoal, cracked cells, copper dried on the plate edges only.",
+ "not_for": "Glowing or loose crust (Burnt_Crust), shiny chitin (Dark_Chitin).",
+ "status": "passed the gate",
+ "note": "Copper stays on the edges: spread over the plates it reads as rust.",
+ "region": "Carapace",
+ "extent_cm": 156.3,
+ "slots": {
+  "rim": "the edges of the plates",
+  "root": "the first millimetres around teeth and claws: dark flesh"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Charred plate base", "swatch": "carapace", "tile_cm": 16, "height_op": 0.13},
+  {"type": "swatch", "label": "Layered crust relief", "swatch": "crust2", "tile_cm": 26, "height_op": 0.13, "channels": ["Height"]},
+  {"type": "fill", "label": "Cold charcoal tone", "op": 0.8, "channels": ["BaseColor"], "color": [56, 51, 52]},
+  {"type": "fill", "label": "Chitin roughness", "op": 0.7, "channels": ["Roughness"], "rough": 0.44},
+  {"type": "fill", "label": "Soot broad", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [30, 27, 28], "rough": 0.62, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 22.3}},
+  {"type": "fill", "label": "Warm undertone", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [54, 26, 18], "rough": 0.46, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Furrows between the plates", "op": 0.88, "channels": ["BaseColor", "Roughness"], "color": [9, 7, 8], "rough": 0.7, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.45, 0.8], "own": "groove"}},
+  {"type": "fill", "label": "Cracks between the cells", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [15, 12, 12], "rough": 0.72, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 18, "levels": [0.45, 0.8], "own": "cells"}},
+  {"type": "relief", "label": "Leathery cells", "op": 0.17, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 18, "levels": [0.2, 0.9], "own": "cell_relief"}},
+  {"type": "fill", "label": "Copper in the cracks", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [104, 62, 44], "rough": 0.4, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 18, "levels": [0.45, 0.8], "own": "cells"}},
+  {"type": "fill", "label": "Soot recess", "op": 0.68, "channels": ["BaseColor", "Roughness"], "color": [9, 8, 8], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [6, 5, 6], "rough": 0.75, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Dried copper on the plate edges", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [126, 82, 58], "rough": 0.3, "mask": {"type": "slot", "name": "rim"}},
+  {"type": "fill", "label": "Polished edges", "op": 0.14, "channels": ["BaseColor", "Roughness"], "color": [150, 140, 138], "rough": 0.2, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Raw flesh at the gum", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [60, 12, 14], "rough": 0.24, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Oily sheen", "op": 0.55, "channels": ["Roughness"], "rough": 0.2, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 15.6}}
+ ]
+}

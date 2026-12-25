@@ -1,0 +1,23 @@
+{
+ "name": "Dripped_Tallow",
+ "title": "Dripped tallow of candles",
+ "group": "Glow",
+ "use": "Candles and the wax that ran from them. The flame side writes Emissive through the slot.",
+ "not_for": "Clean church wax.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "wax",
+ "extent_cm": 149.95301574118258,
+ "slots": {
+  "flame": "the top of a burning candle, where the light comes through"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed wax", "swatch": "wax", "tile_cm": 9, "height_op": 0.05},
+  {"type": "fill", "label": "Brown tallow", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [118, 88, 62], "rough": 0.46},
+  {"type": "fill", "label": "Pale tallow", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [176, 148, 116], "rough": 0.46, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 20, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "Lit pale wax", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [222, 198, 162], "rough": 0.46},
+  {"type": "fill", "label": "Dirt between the drips", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [74, 50, 35], "rough": 0.52, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Soot", "op": 0.26, "channels": ["BaseColor", "Roughness"], "color": [70, 52, 42], "rough": 0.5, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 30, "levels": [0.55, 0.8]}},
+  {"type": "fill", "label": "Light through the wax", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [222, 198, 162], "rough": 0.46, "mask": {"type": "slot", "name": "flame"}, "emissive": [255, 174, 97]}
+ ]
+}

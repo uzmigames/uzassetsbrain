@@ -1,0 +1,20 @@
+{
+ "name": "Sawn_Sulphur_Block",
+ "title": "Sawn block of raw sulphur",
+ "group": "Stone",
+ "use": "Blocks, bricks and lumps of sulphur as the miners stack them, from 20 cm to 1 m.",
+ "not_for": "The living rims and chimneys: Sulphur_Curtain_Crust.",
+ "status": "not judged",
+ "note": "The yellow is ochre, not lemon: under a red sky a clean yellow glows.",
+ "region": "crust",
+ "extent_cm": 200,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Photographed sulphur", "swatch": "crust_block", "tile_cm": 45, "height_op": 0.06},
+  {"type": "fill", "label": "Ochre ground", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [158, 124, 54], "rough": 0.84},
+  {"type": "fill", "label": "Pale bloom", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [204, 184, 134], "rough": 0.82, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 70, "levels": [0.25, 0.85]}},
+  {"type": "fill", "label": "Yellow clouds", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [190, 154, 62], "rough": 0.8, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 40, "levels": [0.4, 0.85]}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.38, "channels": ["BaseColor", "Roughness"], "color": [226, 212, 184], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Brown in the depths", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [74, 55, 33], "rough": 0.84, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

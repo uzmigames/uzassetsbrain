@@ -1,0 +1,19 @@
+{
+ "name": "Fen_Ash_Clods",
+ "title": "Damp charcoal ash in clods",
+ "group": "Stone",
+ "use": "Mounds, banks and the ground round what stands in the ash, from 1 to 10 m.",
+ "not_for": "Solid black rock: Black_Fluted_Rock.",
+ "status": "not judged",
+ "note": "Colours measured on the plate; the first version was lighter and turned mauve in the light.",
+ "region": "stone",
+ "extent_cm": 400,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Photographed black rock", "swatch": "stone_black", "tile_cm": 60, "height_op": 0.06},
+  {"type": "fill", "label": "Charcoal", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [25, 23, 21], "rough": 0.88},
+  {"type": "fill", "label": "Grey clods", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [72, 65, 59], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 90, "levels": [0.25, 0.85]}},
+  {"type": "fill", "label": "Pale crumbs", "op": 0.43, "channels": ["BaseColor", "Roughness"], "color": [104, 95, 86], "rough": 0.92, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dark between the clods", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [28, 22, 20], "rough": 0.88, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

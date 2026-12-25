@@ -1,0 +1,41 @@
+{
+ "name": "Amber_Level_Eye",
+ "title": "Amber eye with a level bar and lids on the ball",
+ "group": "Flesh and mouth",
+ "use": "Eyes of goats and sheep on a separate ball that stands free, without lids in the mesh.",
+ "not_for": "Dark eyes (Dark_Animal_Eye), pale milky eyes (Small_Pale_Eye).",
+ "status": "not judged",
+ "note": "The ball outside an almond opening is painted as lid, so a bare dome does not read as a bead; the rest of the lids is on the skin. Turn such an eye at most about 10 degrees. On the ball it is one plain colour: iris, pupil and lid need a real mask of the creature, no generic one can stand in for them.",
+ "region": "Eye",
+ "extent_cm": 160.3,
+ "slots": {
+  "eyewhite": "outside the iris",
+  "eyered": "the outer end of it",
+  "eyeiris": "disc of 80 degrees round the axis on which the eye looks",
+  "eyestreak": "streaks from the pupil outwards",
+  "eyedarkstreak": "dark streaks",
+  "eyering": "dark ring round the iris",
+  "eyepupilrim": "shade round the pupil",
+  "eyepupil": "level bar, 46 by 16 degrees",
+  "lidshade": "shadow under the upper lid",
+  "lidballrelief": "height: the lid stands over the ball",
+  "lidball": "the ball outside an almond opening (27 degrees over the axis, 31 to 40 under it), which becomes lid",
+  "lidwet": "the moist edge of the opening"
+ },
+ "layers": [
+  {"type": "fill", "label": "Eyeball", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [26, 18, 14], "rough": 0.05},
+  {"type": "fill", "label": "Brown white of the eye", "op": 0.62, "channels": ["BaseColor"], "color": [92, 78, 66], "mask": {"type": "slot", "name": "eyewhite"}},
+  {"type": "fill", "label": "Red towards the lids", "op": 0.5, "channels": ["BaseColor"], "color": [92, 42, 34], "mask": {"type": "slot", "name": "eyered"}},
+  {"type": "fill", "label": "Iris", "op": 1, "channels": ["BaseColor"], "color": [200, 142, 54], "mask": {"type": "slot", "name": "eyeiris"}},
+  {"type": "fill", "label": "Light streaks", "op": 0.66, "channels": ["BaseColor"], "color": [238, 192, 102], "mask": {"type": "slot", "name": "eyestreak"}},
+  {"type": "fill", "label": "Dark streaks", "op": 0.52, "channels": ["BaseColor"], "color": [108, 66, 24], "mask": {"type": "slot", "name": "eyedarkstreak"}},
+  {"type": "fill", "label": "Dark rim of the iris", "op": 0.92, "channels": ["BaseColor"], "color": [34, 21, 12], "mask": {"type": "slot", "name": "eyering"}},
+  {"type": "fill", "label": "Shade round the pupil", "op": 0.5, "channels": ["BaseColor"], "color": [108, 66, 24], "mask": {"type": "slot", "name": "eyepupilrim"}},
+  {"type": "fill", "label": "Level bar of the pupil", "op": 1, "channels": ["BaseColor"], "color": [7, 6, 7], "mask": {"type": "slot", "name": "eyepupil"}},
+  {"type": "fill", "label": "Shadow of the lid", "op": 0.62, "channels": ["BaseColor"], "color": [24, 16, 11], "mask": {"type": "slot", "name": "lidshade"}},
+  {"type": "fill", "label": "Wet eyeball", "op": 1, "channels": ["Roughness"], "rough": 0.045},
+  {"type": "relief", "label": "Edge of the lids", "op": 0.07, "mask": {"type": "slot", "name": "lidballrelief"}},
+  {"type": "fill", "label": "Lids over the ball", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [17, 13, 12], "rough": 0.22, "mask": {"type": "slot", "name": "lidball"}},
+  {"type": "fill", "label": "Wet edge of the lids", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [44, 33, 31], "rough": 0.08, "mask": {"type": "slot", "name": "lidwet"}}
+ ]
+}

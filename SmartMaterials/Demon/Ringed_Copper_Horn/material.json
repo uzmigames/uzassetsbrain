@@ -1,0 +1,53 @@
+{
+ "name": "Ringed_Copper_Horn",
+ "title": "Ringed horn with copper lips, burnt at the root",
+ "group": "Teeth, horn and claws",
+ "use": "Long bent horns with sculpted rings.",
+ "not_for": "Smooth horns (Dark_Horn).",
+ "status": "not judged",
+ "starts_from": "Dark_Horn with the copper lips of Charred_Skull",
+ "note": "On the ball fibres stand in for the grain: there are no rings, no burnt root and no polished point. The masks ringgap, ringlip, hornroot and horntip of the creature give them.",
+ "region": "Horn",
+ "extent_cm": 533.57,
+ "slots": {
+  "hornroot": "burnt third at the root, soft",
+  "horntip": "paler, polished half at the point, soft",
+  "ringgap": "gaps between the rings",
+  "occ": "soft shadow of the folds, with grain",
+  "ringlip": "worn lips of the rings",
+  "hornfoot": "dark foot at the brow",
+  "edge": "worn edges"
+ },
+ "own_masks": {
+  "hornline": "grain along the bent horn",
+  "hornwarm": "brown patches",
+  "groove": "furrows of the sculpture",
+  "hornchip": "chips on the lips",
+  "horncrack": "splits",
+  "grime": "dirt in the cavities",
+  "crevice": "contact shadow"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Horn base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 26.4, "height_op": 0.02, "base_darken": [84, 69, 63]},
+  {"type": "fill", "label": "Horn roughness", "op": 0.92, "channels": ["Roughness"], "rough": 0.42},
+  {"type": "relief", "label": "Lengthwise relief", "op": 0.04, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 70, "levels": [0, 0.5], "own": "hornline"}},
+  {"type": "fill", "label": "Dark lengthwise grain", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [40, 31, 29], "rough": 0.48, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 70, "levels": [0, 0.5], "own": "hornline"}},
+  {"type": "fill", "label": "Warm brown horn", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [98, 70, 56], "rough": 0.4, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 72, "levels": [0.5, 0.68], "own": "hornwarm"}},
+  {"type": "fill", "label": "Burnt towards the root", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [38, 31, 30], "rough": 0.54, "mask": {"type": "slot", "name": "hornroot"}},
+  {"type": "fill", "label": "Paler towards the tip", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [136, 114, 104], "rough": 0.24, "mask": {"type": "slot", "name": "horntip"}},
+  {"type": "fill", "label": "Grain through the pale tip", "op": 0.3, "channels": ["BaseColor"], "color": [60, 46, 41], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 70, "levels": [0, 0.5], "own": "hornline"}},
+  {"type": "fill", "label": "Old stain broad", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [46, 36, 34], "rough": 0.5, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 33.0}},
+  {"type": "fill", "label": "Dark gaps of the rings", "op": 0.78, "channels": ["BaseColor", "Roughness"], "color": [24, 18, 17], "rough": 0.6, "mask": {"type": "slot", "name": "ringgap"}},
+  {"type": "fill", "label": "Furrows", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [20, 15, 14], "rough": 0.58, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Shadow", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [32, 19, 17], "rough": 0.5, "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Worn copper lips of the rings", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [136, 110, 94], "rough": 0.28, "mask": {"type": "slot", "name": "ringlip"}},
+  {"type": "fill", "label": "Chips", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [54, 40, 35], "rough": 0.6, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 30, "levels": [0.5, 0.85], "own": "hornchip"}},
+  {"type": "fill", "label": "Splits and grain", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [16, 12, 11], "rough": 0.6, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 70, "levels": [0.36, 0.72], "own": "horncrack"}},
+  {"type": "fill", "label": "Grime in the cavities", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [16, 12, 11], "rough": 0.66, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "grime"}},
+  {"type": "fill", "label": "Dark foot at the brow", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [20, 15, 15], "rough": 0.62, "mask": {"type": "slot", "name": "hornfoot"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.85, "channels": ["BaseColor", "Roughness"], "color": [10, 7, 7], "rough": 0.55, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}},
+  {"type": "fill", "label": "Polished edges", "op": 0.22, "channels": ["BaseColor", "Roughness"], "color": [192, 162, 140], "rough": 0.18, "mask": {"type": "slot", "name": "edge"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.42, "channels": ["Roughness"], "rough": 0.14, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 29.7}},
+  {"type": "fill", "label": "Polished tip", "op": 0.6, "channels": ["Roughness"], "rough": 0.12, "mask": {"type": "slot", "name": "horntip"}}
+ ]
+}

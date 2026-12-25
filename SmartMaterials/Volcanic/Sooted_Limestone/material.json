@@ -1,0 +1,26 @@
+{
+ "name": "Sooted_Limestone",
+ "title": "Pale limestone under old soot",
+ "group": "Stone",
+ "use": "Walls, plinths, milestones and gate stones of pale limestone near fire, from 1 to 8 m.",
+ "not_for": "Small stones in the hand: the clouds are 45 to 150 cm wide.",
+ "status": "not judged",
+ "note": "On a piece the masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Every piece shifts all the tones together to those of its plate; the ones here are those of one piece.",
+ "region": "stone",
+ "extent_cm": 149.9527481600498,
+ "slots": {
+  "sootrun": "soot that ran down, on upright faces only, streaks up to six times as long as wide",
+  "thinrun": "thin dark runs a few centimetres wide, on upright faces only"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed limestone", "swatch": "stone_lime", "tile_cm": 60, "height_op": 0.06},
+  {"type": "fill", "label": "Dark tone", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [122, 112, 103], "rough": 0.88},
+  {"type": "fill", "label": "Pale clouds", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [208, 197, 183], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 150, "levels": [0.2, 0.85]}},
+  {"type": "fill", "label": "Soot in broad patches", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [71, 65, 63], "rough": 0.88, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 130, "levels": [0.5, 0.85]}},
+  {"type": "fill", "label": "Ochre flecks", "op": 0.24, "channels": ["BaseColor", "Roughness"], "color": [152, 124, 98], "rough": 0.88, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 45, "levels": [0.55, 0.85]}},
+  {"type": "fill", "label": "Soot runs", "op": 0.76, "channels": ["BaseColor", "Roughness"], "color": [38, 35, 36], "rough": 0.88, "mask": {"type": "slot", "name": "sootrun"}},
+  {"type": "fill", "label": "Thin dark runs", "op": 0.51, "channels": ["BaseColor", "Roughness"], "color": [36, 30, 31], "rough": 0.88, "mask": {"type": "slot", "name": "thinrun"}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.43, "channels": ["BaseColor", "Roughness"], "color": [229, 222, 211], "rough": 0.93, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [22, 16, 15], "rough": 0.88, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

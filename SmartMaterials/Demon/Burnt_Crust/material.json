@@ -1,0 +1,24 @@
+{
+ "name": "Burnt_Crust",
+ "title": "Burnt basalt crust",
+ "group": "Plates, shell and crust",
+ "use": "Burnt plates, scorched shell, charcoal and basalt rock on a creature.",
+ "not_for": "Shiny chitin (Dark_Chitin).",
+ "status": "approved",
+ "variants": {
+  "Burnt wood carapace": "the same crust at 34 cm with height_op 0.3, plus a Height-only fill of the carapace swatch at 14 cm, op 0.16, that breaks the grain; worn edges 150,108,78 at 0.14. Too close to this one for a material of its own."
+ },
+ "region": "Carapace",
+ "extent_cm": 83.7,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Crust base", "swatch": "crust2", "tile_cm": 26, "height_op": 0.5},
+  {"type": "fill", "label": "Crust roughness", "rough": 0.5, "op": 0.5, "channels": ["Roughness"]},
+  {"type": "fill", "label": "Soot broad", "color": [24, 20, 20], "rough": 0.72, "op": 0.5, "channels": ["BaseColor", "Roughness"], "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 27.9}},
+  {"type": "fill", "label": "Ember-red undertone", "color": [58, 20, 14], "rough": 0.5, "op": 0.4, "channels": ["BaseColor", "Roughness"], "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Soot recess", "color": [9, 8, 8], "rough": 0.85, "op": 0.7, "channels": ["BaseColor", "Roughness"], "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Contact shadow", "color": [7, 5, 6], "rough": 0.8, "op": 0.86, "channels": ["BaseColor", "Roughness"], "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Worn coppery edges", "color": [118, 80, 58], "rough": 0.34, "op": 0.12, "channels": ["BaseColor", "Roughness"], "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Oily sheen", "rough": 0.2, "op": 0.5, "channels": ["Roughness"], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 20.9}}
+ ]
+}

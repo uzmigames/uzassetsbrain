@@ -1,0 +1,726 @@
+{
+ "schema": "production-recipe-v1",
+ "archetype": "winged_biped",
+ "reviews": "lean",
+ "description": "A flying body on two legs whose arms are the wings. One whole-character generation, one skinned mesh from the high to the engine.",
+ "slice_kind": "body",
+ "piece_order": [
+  "body"
+ ],
+ "owner_checkpoint_after": "engine_check",
+ "slice_visible_deadline_h": 24,
+ "required_pieces": {},
+ "lanes": {
+  "after_checkpoint": true,
+  "note": "One piece, the body. Hand items, saddles and hair are pieces of their own beside it, so the body never waits for them.",
+  "requires": {}
+ },
+ "required_refs": [
+  "canonical",
+  "front",
+  "back",
+  "left",
+  "right",
+  "parts_plan",
+  "contract"
+ ],
+ "reference_details": [],
+ "reference_whole_character": true,
+ "reference_reviewers": [
+  "claude-fable-5-2"
+ ],
+ "reference_checklist": "You are the reference reviewer of a game asset pipeline. The package is the canonical concept and the rest-pose views (front, back, left, right) of ONE closed creature: a flying body on two legs whose arms are the wings. PASS when it is the same creature in every view, in the rest pose (standing, wings straight and fully open, neck and tail straight; the skin of the wing without holes and without a torn edge), with the counts of the contract (wings, struts of each wing, toes, horns, eyes, tail), on a plain light background. Hair and fur made as cards, and hand items, are left out on purpose. Colours come from the concept only. Only two reasons fail: it cannot be built, or it is not the creature of the concept.",
+ "reviewers_default": [
+  "claude-fable-5-2",
+  "claude-opus-5-6"
+ ],
+ "kinds": {
+  "body": {
+   "note": "The whole creature: one generation, one mesh, one texture set.",
+   "stages": [
+    {
+     "id": "source",
+     "mode": "auto",
+     "time_box_h": 4,
+     "attempts": 2,
+     "timeout_min": 45,
+     "expected_min": 20,
+     "argv": [
+      "{python}",
+      "Pipeline/generation/part_high_stage.py",
+      "--out",
+      "{out}",
+      "--piece",
+      "{piece}",
+      "--manifest",
+      "{ref:parts_plan}",
+      "--generate"
+     ],
+     "build": "part_high_stage.py imports the high that the generator made and draws its board. The high is made before init: Direct3D-V3 1.1 from the four approved clay views (Pipeline/generation/local3d/README.md), TRELLIS.2 when that is not enough, a paid service last. The registered parts plan names it for the piece with method authored_glb, its path, glb_sha256 and height_m; with method meshy the stage makes the paid generation itself, once.",
+     "outputs": {
+      "high": "high/*.blend",
+      "report": "high/report.json",
+      "board": "review/source-board*.png"
+     },
+     "gates": [
+      {
+       "id": "import",
+       "verdict": "{out}/high/report.json",
+       "pass": [
+        {
+         "key": "status",
+         "equals": "pass"
+        }
+       ]
+      }
+     ],
+     "review": {
+      "images": [
+       "ref:canonical",
+       "ref:front",
+       "ref:back",
+       "ref:left",
+       "ref:right",
+       "output:board"
+      ],
+      "reviewers": [
+       "claude-fable-5-2"
+      ],
+      "checklist": [
+       "Full view against the concept and the rest views: the same creature, silhouette, proportions, rest pose; no missing, doubled or melted main part",
+       "Counts of the contract: wings, struts of each wing, toes, horns, eyes, tail",
+       "Hair, fur and feathers are left out on purpose; the eyes of the high may be sockets only: two spheres are placed on them and come with the low"
+      ]
+     }
+    },
+    {
+     "id": "regions",
+     "mode": "interactive",
+     "time_box_h": 3,
+     "attempts": 2,
+     "expected_min": 20,
+     "tools": [
+      "Pipeline/creature/eyes_blender.py",
+      "Pipeline/creature/regions.sh",
+      "Pipeline/creature/map_labels.py",
+      "Pipeline/creature/label_views.py",
+      "Pipeline/creature/thickness_blender.py"
+     ],
+     "instructions": [
+      "Commands: Pipeline/creature/README.md. Method: .claude/skills/pbr-painting/SKILL.md, Procedure 1. The ID is made of regions on the high; a view decides which material a region gets, never where a border lies",
+      "First the eyes: look at both up close and set one sphere in each socket (Pipeline/creature/eyes_blender.py), the body untouched",
+      "Creases, relief, thickness and the pieces of the mesh own the borders; thin parts (teeth, nails, eyes, buckles, rivets) come from explicit face lists; no colour vote. One material per region",
+      "Write {out}/regions: legend.json, spec.json, views/ and cameras.json, id-views/, labels.npy, regions.npy, labels-report.json and labels-<view>.png with map_labels.py and label_views.py, every path relative to the repository",
+      "Look at the lit ID: every material where the references show it, borders in the creases, the counts right. A wrong region is cured in the label data and the labels run again; the geometry of {in:source.high} is never changed"
+     ],
+     "outputs": {
+      "spec": "regions/spec.json",
+      "legend": "regions/legend.json",
+      "labels": "regions/labels.npy",
+      "regions": "regions/regions.npy",
+      "labels_report": "regions/labels-report.json",
+      "renders": "regions/labels-*.png",
+      "views": "regions/views/*.png",
+      "id_views": "regions/id-views/*.png"
+     },
+     "gates": [
+      {
+       "id": "regions",
+       "verdict": "{out}/regions/labels-report.json",
+       "pass": [
+        {
+         "key": "regions.count",
+         "min": 1
+        },
+        {
+         "key": "faces",
+         "min": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "low_uv",
+     "mode": "interactive",
+     "time_box_h": 4,
+     "attempts": 2,
+     "expected_min": 120,
+     "params": {
+      "target_tris": 100000,
+      "gap_px": 40,
+      "border_px": 20
+     },
+     "build": "The low by simplify.py from the accepted high, divided into named physical parts; the UV by UzPainter (uv unwrap): one island per connected part, seams in grooves and on the least visible side, one mesh {character_name}_Low with the one texture set. Pipeline/uv/validate_uv_mesh.py judges the result. At least 5.5 px/cm on one 4096 set.",
+     "outputs": {
+      "low": "low/low.blend",
+      "uv_report": "low/report.json",
+      "id_map": "low/id-map.png",
+      "layout": "review/layout-id.png",
+      "id_lit": "review/id-lit-*.png",
+      "regions_board": "review/regions-*.png"
+     },
+     "gates": [
+      {
+       "id": "uv",
+       "verdict": "{out}/low/report.json",
+       "pass": [
+        {
+         "key": "uv_validation.exact_overlap_pairs",
+         "max": 0
+        },
+        {
+         "key": "uv_validation.uv_zero_area_triangles",
+         "max": 0
+        },
+        {
+         "key": "uv_validation.uv_flipped_triangles",
+         "max": 0
+        },
+        {
+         "key": "uv_validation.uv_outside_unit_square_triangles",
+         "max": 0
+        },
+        {
+         "key": "uv_validation.island_gap_min_px",
+         "min": 40
+        },
+        {
+         "key": "uv_validation.tile_border_min_px",
+         "min": 20
+        },
+        {
+         "key": "uv_validation.texel_density_global_px_cm",
+         "min": 5.5
+        },
+        {
+         "key": "uv_validation.anisotropy_area_weighted_p50_p90_p95_p99.1",
+         "max": 2.0
+        },
+        {
+         "key": "texture_set_count",
+         "equals": 1
+        },
+        {
+         "key": "region_uv.islands_mixing_ids",
+         "max": 0
+        }
+       ]
+      },
+      {
+       "id": "preservation",
+       "verdict": "{out}/low/report.json",
+       "pass": [
+        {
+         "key": "distance_low_to_high.p95_mm",
+         "max": 5
+        },
+        {
+         "key": "distance_high_to_low.p95_mm",
+         "max": 5
+        }
+       ]
+      },
+      {
+       "id": "counts",
+       "verdict": "{out}/low/report.json",
+       "pass": [
+        {
+         "key": "construction_counts.slices_with_fewer_sections",
+         "max": 0
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "Pipeline/creature/simplify.py",
+      "Pipeline/creature/slivers.py",
+      "Pipeline/creature/check_low.py",
+      "Pipeline/creature/uz_uv.py",
+      "Pipeline/creature/finalize_blender.py",
+      "Pipeline/creature/low_from_packed_blender.py",
+      "Pipeline/uv/validate_uv_mesh.py",
+      "Pipeline/qa/construction_counts_blender.py"
+     ],
+     "instructions": [
+      "Read .claude/skills/professional-uv/SKILL.md, the commands in Pipeline/creature/README.md and the open occurrences of the piece",
+      "Low: simplify {in:source.high} itself with its part ids carried on the faces, about {param:target_tris} triangles (budgets: AGENTS.override.md section 3); no voxel step. Where a section is lost, protect the vertices of the high round it and simplify again. The eye spheres are added after the reduction as the parts Eye_R and Eye_L, 288 triangles each, welded to nothing, with their own islands. Faces closed by hand are listed with their area and stay out of the distances and of hit_fraction",
+      "Counts (wings, struts of each wing, toes, horns, eyes, tail) are named parts of the low, seen in close views and cut in slices: at each height min(low) >= min(high) and max(low) >= max(high). A creature adds its own to the gate counts: copy this recipe as recipes/winged_biped.<creature>.json and add one line per part, {\"key\": \"region_uv.density.<part>\", \"min\": 0.01}, and for two eye spheres {\"key\": \"materials.Eye\", \"equals\": 576}; nothing else changes",
+      "Divide the low into named physical parts inside their region material, left and right apart, borders refitted to smooth closed lines along the construction. No position boxes, no split by face, no Smart UV, no xatlas. Where one connected skin carries two materials without an edge, they stay one part and the border comes from the baked ID",
+      "UV: write the parts file (part of every face, density factor, up direction, view, extra cuts) and run Pipeline/creature/uz_uv.py at 4096, gap {param:gap_px} px, border {param:border_px} px. No other tool touches the UV. A part is never cut into more charts to win a distortion number: coherent islands first; anisotropy p90 at most 2.0 for the whole model",
+      "Look at the layout: every island upright along its part, no fragments, left and right apart. Then validate_uv_mesh.py on the saved mesh; positions, face order and part ids did not change",
+      "Write {out}/low/low.blend (exactly one mesh, {character_name}_Low, material {texture_sets}), low/report.json with every field of the gates computed on the saved low, low/id-map.png, review/layout-id.png, review/checker-*.png, review/id-lit-*.png and review/regions-*.png, and look at them before submit"
+     ]
+    },
+    {
+     "id": "bake",
+     "mode": "interactive",
+     "time_box_h": 3,
+     "attempts": 2,
+     "expected_min": 60,
+     "params": {
+      "resolution": 4096,
+      "front_m": 0.03,
+      "rear_m": 0.03,
+      "min_hit_fraction": 0.995
+     },
+     "build": "UzPainter bakes every map of the set from the accepted high (one material per region, colour = the legend of the regions) on the low: Normal (OpenGL, MikkTSpace, 16 bit), AO, World Space Normal, Position, Curvature, Thickness, ID.",
+     "outputs": {
+      "fbx": "export/*_Low.fbx",
+      "report": "maps/bake-report.json",
+      "normal": "maps/*_Normal.png",
+      "ao": "maps/*_AO.png",
+      "world_normal": "maps/*_WorldNormal.png",
+      "position": "maps/*_Position.png",
+      "curvature": "maps/*_Curvature.png",
+      "thickness": "maps/*_Thickness.png",
+      "id": "maps/*_ID.png",
+      "high_regions_fbx": "work/high-regions.fbx",
+      "board": "review/bake-*.png"
+     },
+     "gates": [
+      {
+       "id": "bake",
+       "verdict": "{out}/maps/bake-report.json",
+       "pass": [
+        {
+         "key": "status",
+         "equals": "pass"
+        },
+        {
+         "key": "hit_fraction",
+         "min": 0.995
+        },
+        {
+         "key": "maps_check.count",
+         "min": 7
+        },
+        {
+         "key": "maps_check.empty",
+         "max": 0
+        },
+        {
+         "key": "id_map.missing_count",
+         "max": 0
+        },
+        {
+         "key": "review_pairs_count",
+         "min": 8
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "Pipeline/creature/bake_stage.py",
+      "UzPainter.exe run SCRIPT.py --evaluator-profile uzp-production-1",
+      "Pipeline/retopology/part_low_export_fbx_blender.py",
+      "Pipeline/painting/bake_review_blender.py"
+     ],
+     "instructions": [
+      "Pipeline/creature/bake_stage.py does the steps of this stage from one BAKE.json (Pipeline/creature/README.md): it exports export/{character_name}_Low.fbx and work/high-regions.fbx, writes the UzPainter script and publishes the maps in {out}/maps",
+      "Distances {param:front_m} m front and {param:rear_m} m rear, averaged cage normals. A first pass of 8 mm serves almost every texel; the 3 cm pass counts only where it meets the same physical part of the high with a normal less than 90 degrees from that of the low face; a rejected texel is a miss. Parts that touch (fingers, teeth, plates, straps) have their own bake label. The eyes of the low are baked against the smooth spheres alone",
+      "Faces closed by hand have no surface on the high: they take the ID of their own part and a flat normal, are listed in the report and stay out of hit_fraction (at least {param:min_hit_fraction})",
+      "Look at review/bake-*.png, high beside low in eight views, and a close of the face, each eye, the mouth, a hand or foot and every hard part, before submit"
+     ]
+    },
+    {
+     "id": "paint",
+     "mode": "interactive",
+     "time_box_h": 4,
+     "attempts": 2,
+     "expected_min": 120,
+     "tools": [
+      "Pipeline/creature/uz_paint.py",
+      "Pipeline/creature/paint_look.py",
+      "Pipeline/creature/paint_record.py",
+      "UzPainter.exe run SCRIPT.py --evaluator-profile uzp-production-1",
+      "Pipeline/render/render_pbr_asset.py",
+      "Pipeline/render/render_ref_view_crops.py"
+     ],
+     "instructions": [
+      "Read .claude/skills/pbr-painting/SKILL.md first. {out}/paint-record.json names, per material, the recipe or library material it starts from (SmartMaterials/README.md) and every layer UzPainter refused, with what replaced it",
+      "Pipeline/creature/uz_paint.py runs UzPainter without a window: it creates the project from {in:bake.fbx} (OpenGL normals, 4096), binds the seven maps of the bake stage, builds the layers, saves {out}/{character_name}.uzp and exports",
+      "Masks only by colour selection on {in:bake.id}, checked first against the lit ID beside {in:low_uv.layout}. A wrong region is cured in the stage regions and baked again, never painted over",
+      "One material at a time, finished before the next: relief at three scales, variation in the roughness, edge wear, AO in the colour, dirt in its hierarchy. Colour values come from the approved concept only. Never flat fills, never projected reference colours",
+      "Export BaseColor, Normal (OpenGL), ORM (R AO, G roughness, B metallic), AO and Emissive into {out}/maps at 4096. The emissive map is the glow at intensity 1, black outside it, by colour selection on the ID and a falloff on the surfaces beside it; a piece without a glow exports it black. Its brightness is a parameter of the engine material, never part of the BaseColor. A torn edge or holes of a wing are an opacity map, maps/*Opacity*.png",
+      "Render at game framing under the common standard (Pipeline/render/Render-Comparison.md): unlit BaseColor into review/basecolor-*.png, lit PBR into review/board-*.png, one close per hard part and per eye into review/close-*.png. Look, then one review of one round"
+     ],
+     "outputs": {
+      "spp": "*.uzp",
+      "record": "paint-record.json",
+      "basecolor": "maps/*BaseColor*.png",
+      "normal": "maps/*Normal*.png",
+      "orm": "maps/*ORM*.png",
+      "ao": "maps/*AO*.png",
+      "emissive": "maps/*Emissive*.png",
+      "board": "review/board-*.png",
+      "basecolor_board": "review/basecolor-*.png",
+      "closes": "review/close-*.png",
+      "opacity": "maps/*Opacity*.png"
+     }
+    },
+    {
+     "id": "rig",
+     "mode": "interactive",
+     "time_box_h": 2,
+     "attempts": 2,
+     "expected_min": 20,
+     "params": {
+      "influences": 8
+     },
+     "build": "The rig is built beside the paint on the low of the stage low_uv, in {creature}/Temp/rig, and registered here when its turn comes; the clips written on it stay valid because the file is the same byte for byte. Weights along the bones, at most 8 per vertex.",
+     "outputs": {
+      "rigged": "rig/*.blend",
+      "report": "rig/rig-report.json",
+      "rom": "rig/rom/*.png",
+      "board": "review/rom-*.png"
+     },
+     "gates": [
+      {
+       "id": "rig",
+       "verdict": "{out}/rig/rig-report.json",
+       "pass": [
+        {
+         "key": "status",
+         "equals": "pass"
+        },
+        {
+         "key": "weights.unweighted_vertices",
+         "max": 0
+        },
+        {
+         "key": "weights.influence_limit",
+         "equals": 8
+        },
+        {
+         "key": "weights.max_influences",
+         "max": 8
+        },
+        {
+         "key": "rom_status",
+         "equals": "pass"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "Pipeline/rig/winged_biped_rig_stage.py",
+      "Pipeline/rig/winged_biped_skeleton.py",
+      "Pipeline/rig/winged_biped_rig_blender.py",
+      "Pipeline/rig/winged_biped_pose.py",
+      "Pipeline/rig/mesh_crossings.py"
+     ],
+     "instructions": [
+      "{python} Pipeline/rig/winged_biped_rig_stage.py --out \"{out}\" --low \"{in:low_uv.low}\" --contract \"{ref:contract}\" --influences {param:influences} . Our own skeleton measured on the low: root, pelvis, spine, chest, neck, head, jaw; two legs with three toes; two wings of clavicle, upper arm, forearm, hand and four struts of three bones, with the skin bones that fold it; one tail chain; mount and mouth sockets",
+      "Each eye turns on a bone of its own. Tails, wings and chains are straight in the rest pose. Our own bones and names, never those of another game",
+      "It writes rig/rig.blend, rig/rig-report.json, rig/rom/*.png and review/rom-*.png and must exit 0. Look at every board of the range of motion at full view before submit: the folded wing first (skin gathered between the struts, no strut through the body), then shoulders, hips, neck and jaw. No collapse, no candy-wrapper twist, no hole, no intersection at game framing"
+     ]
+    },
+    {
+     "id": "engine_check",
+     "mode": "interactive",
+     "time_box_h": 1.5,
+     "attempts": 2,
+     "expected_min": 40,
+     "params": {
+      "object": "Mesh_0",
+      "split_parts": "",
+      "height_tolerance": 0.05,
+      "delivery_px": 4096,
+      "lod_ratios": "0.5,0.25,0.125",
+      "lod_error_fractions": "0.01,0.02,0.04",
+      "lod_route": "collapse,collapse,collapse",
+      "emissive_intensity": 1.0
+     },
+     "tools": [
+      "Pipeline/engine/engine_export_stage.py",
+      "Pipeline/engine/engine_check.py",
+      "Pipeline/engine/engine_check_editor.py",
+      "Pipeline/engine/export_rom_blender.py",
+      "Pipeline/engine/engine_rom_editor.py",
+      "Pipeline/engine/rom_contract.py",
+      "Pipeline/engine/ue_preview_run.py",
+      "Pipeline/engine/clip_contract.py",
+      "Pipeline/engine/export_clips_blender.py",
+      "Pipeline/engine/engine_clips_editor.py",
+      "Pipeline/engine/lod_collapse.py",
+      "Pipeline/rig/winged_biped_anim_stage.py",
+      "Pipeline/rig/winged_biped_clips.py",
+      "Pipeline/rig/winged_biped_falls.py",
+      "Pipeline/rig/winged_biped_pose.py",
+      "Pipeline/rig/winged_biped_passages.py",
+      "Pipeline/rig/winged_biped_changes.py",
+      "Pipeline/rig/limp_body.py",
+      "Pipeline/rig/motion_continuity.py"
+     ],
+     "instructions": [
+      "The clips, on the registered rig (headless): {python} Pipeline/rig/winged_biped_anim_stage.py --out \"{out}/anim\" --rig \"{in:rig.rigged}\" --name <Name> --basecolor \"{in:paint.basecolor}\" --changes . <Name> is {character_name} with only its letters and digits. It must exit 0. It writes anim/clips.json, anim-report.json, animations.blend, fbx/A_<Name>_<clip>.fbx and review/anim-<clip>.png, and with --changes the sheets clips-<n>.png (every clip in twelve frames), changes-<n>.png (every cut between two clips, eight frames before and after it) and blends-<n>.png (the changes the Animation Blueprint makes itself, with the formulas of the engine)",
+      "The set is the one of Docs/Production-Spec.md step 9. A planted foot never slides, a loop closes, no limb goes through the body, every start, stop and change of gait is a clip of its own; a clip that begins or ends on another meets it within 4 mm and 1.0 m/s. The clips are made while the paint is still being made and published in UzCatalog group by group",
+      "The export (headless): {python} Pipeline/engine/engine_export_stage.py --out \"{out}\" --rig \"{in:rig.rigged}\" --basecolor \"{in:paint.basecolor}\" --normal \"{in:paint.normal}\" --orm \"{in:paint.orm}\" --emissive \"{in:paint.emissive}\" --opacity \"{in:paint.opacity}\" --animations \"{out}/anim\" --high \"{in:source.high}\" --high-object {param:object} --spp \"{in:paint.spp}\" --name \"{character_name}\" --set {texture_sets} --contract \"{ref:contract}\" --parts {param:split_parts} --height-tolerance {param:height_tolerance} --delivery-px {param:delivery_px} --lod-ratios {param:lod_ratios} --lod-error-fractions {param:lod_error_fractions} --lod-route {param:lod_route} . It writes one combined skinned mesh, the levels of detail and the whole delivery set into deliver/. The UzEngine set is added only when the environment variable UZ_ENGINE names that engine",
+      "Unreal, headless: {python} Pipeline/engine/engine_check.py --delivered-fbx \"{out}/deliver/SKM_<Name>.fbx\" --rest \"{out}/deliver/skm_rest.json\" --rom-rig \"{in:rig.rigged}\" --rom-pose-set winged_biped --require-rom --name <Name> --sets {texture_sets} --masked-sets {texture_sets} --texture-manifest \"{out}/deliver/unreal-textures.json\" --clips \"{out}/anim\" --emissive-intensity {param:emissive_intensity} --out \"{out}/unreal\" --timeout-min 40 . It takes the lock on Unreal, imports the delivered FBX byte for byte, plays the poses of the rig stage on the imported mesh, compares the bones and renders them. Then the board: {python} Pipeline/engine/engine_export_stage.py --rom-board \"{out}/unreal\"",
+      "Look once at the sheets of the clips and at unreal/review; this stage has no reviewer. Then run.py submit and run.py accept",
+      "The game package in /Game/<Name>/ is made from deliver/ by Pipeline/engine/ue_creature_live.py (sockets, physics asset, Control Rig, Animation Blueprint); it has no gate here. Final/ is the next stage and is never copied by hand"
+     ],
+     "outputs": {
+      "fbx": "export/*.fbx",
+      "glb": "export/*.glb",
+      "receipt": "export/engine-receipt.json",
+      "export_report": "export/split-report.json",
+      "render": "unreal/review/unreal-*.png",
+      "deliver": "deliver/*",
+      "deliver_manifest": "deliver/deliver-manifest.json",
+      "blender_render": "review/engine-*.png",
+      "unreal_receipt": "unreal/export/engine-receipt.json",
+      "deliver_masters": "deliver/master/*.png",
+      "lods": "deliver/SKM_*_LOD*.fbx",
+      "lod_reports": "export/lod*/split-report.json",
+      "rest": "deliver/skm_rest.json",
+      "unreal_source_receipt": "unreal/export/source-receipt.json",
+      "unreal_fbx": "unreal/export/SKM_*.fbx",
+      "rom_payload": "unreal/export/rom-payload.json",
+      "unreal_import_report": "unreal/export/engine-observed.json",
+      "unreal_render_report": "unreal/review/render-receipt.json",
+      "rom_board": "unreal/review/board.png",
+      "clips": "anim/clips.json",
+      "anim_report": "anim/anim-report.json",
+      "animations_blend": "anim/animations.blend",
+      "animations": "deliver/animations/*",
+      "clip_boards": "unreal/review/clips/*.png",
+      "clip_sheets": "anim/review/anim-*.png",
+      "clip_rows": "anim/review/clips-*.png",
+      "change_sheets": "anim/review/changes-*.png",
+      "blend_sheets": "anim/review/blends-*.png"
+     },
+     "gates": [
+      {
+       "id": "animation",
+       "verdict": "{out}/anim/anim-report.json",
+       "pass": [
+        {
+         "key": "status",
+         "equals": "pass"
+        },
+        {
+         "key": "clip_count",
+         "min": 1
+        },
+        {
+         "key": "changes.unmeasured",
+         "max": 0
+        },
+        {
+         "key": "changes.worst_gap_m",
+         "max": 0.004
+        },
+        {
+         "key": "changes.worst_jump_of_speed_m_s",
+         "max": 1.0
+        }
+       ]
+      },
+      {
+       "id": "engine",
+       "verdict": "{out}/export/engine-receipt.json",
+       "pass": [
+        {
+         "key": "status",
+         "equals": "pass"
+        },
+        {
+         "key": "delivery_files_missing",
+         "max": 0
+        },
+        {
+         "key": "faces_missing",
+         "max": 0
+        },
+        {
+         "key": "files_missing",
+         "max": 0
+        },
+        {
+         "key": "materials_without_texture_count",
+         "max": 0
+        },
+        {
+         "key": "height_error_fraction",
+         "max": 0.05
+        },
+        {
+         "key": "lods.count",
+         "min": 3
+        },
+        {
+         "key": "lods.failed",
+         "max": 0
+        },
+        {
+         "key": "glb_textures.pass",
+         "equals": true
+        },
+        {
+         "key": "source_rig.unchanged",
+         "equals": true
+        },
+        {
+         "key": "animations.status",
+         "equals": "pass"
+        }
+       ]
+      },
+      {
+       "id": "unreal",
+       "verdict": "{out}/unreal/export/engine-receipt.json",
+       "pass": [
+        {
+         "key": "status",
+         "equals": "pass"
+        },
+        {
+         "key": "lineage.byte_identical",
+         "equals": true
+        },
+        {
+         "key": "rom.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.fresh_process",
+         "equals": true
+        },
+        {
+         "key": "rom.actor_samples.rest.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.rest.frame",
+         "equals": 15
+        },
+        {
+         "key": "rom.actor_samples.wings_up.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.wings_up.frame",
+         "equals": 45
+        },
+        {
+         "key": "rom.actor_samples.wings_down.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.wings_down.frame",
+         "equals": 75
+        },
+        {
+         "key": "rom.actor_samples.wings_folded.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.wings_folded.frame",
+         "equals": 105
+        },
+        {
+         "key": "rom.actor_samples.step.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.step.frame",
+         "equals": 135
+        },
+        {
+         "key": "rom.actor_samples.crouch.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.crouch.frame",
+         "equals": 165
+        },
+        {
+         "key": "rom.actor_samples.bite.status",
+         "equals": "pass"
+        },
+        {
+         "key": "rom.actor_samples.bite.frame",
+         "equals": 195
+        },
+        {
+         "key": "visual_review",
+         "equals": "pending"
+        },
+        {
+         "key": "rom.skinning_visual_review",
+         "equals": "pending"
+        },
+        {
+         "key": "clips.status",
+         "equals": "pass"
+        },
+        {
+         "key": "clips.count",
+         "min": 1
+        },
+        {
+         "key": "clips.failed",
+         "max": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "final",
+     "mode": "auto",
+     "time_box_h": 0.5,
+     "attempts": 2,
+     "timeout_min": 20,
+     "expected_min": 5,
+     "argv": [
+      "{python}",
+      "Pipeline/engine/final_delivery_stage.py",
+      "--deliver",
+      "{in:engine_check.deliver_manifest}",
+      "--creature",
+      "{creature}",
+      "--engine-receipt",
+      "{in:engine_check.receipt}",
+      "--unreal-receipt",
+      "{in:engine_check.unreal_receipt}",
+      "--require-unreal",
+      "--final",
+      "--record",
+      "{out}/final-manifest.json"
+     ],
+     "build": "Pipeline/engine/final_delivery_stage.py on the accepted attempt of engine_check: it checks receipts, hashes, levels of detail and maps, then writes <creature>/Final/ with final-manifest.json. An existing Final/ is refused; replacing it (--replace) is an order of the owner.",
+     "outputs": {
+      "manifest": "final-manifest.json"
+     },
+     "gates": [
+      {
+       "id": "final",
+       "verdict": "{out}/final-manifest.json",
+       "pass": [
+        {
+         "key": "schema",
+         "equals": "final-delivery-v2"
+        },
+        {
+         "key": "receipts.engine.status",
+         "equals": "pass"
+        },
+        {
+         "key": "receipts.unreal.status",
+         "equals": "pass"
+        },
+        {
+         "key": "glb_textures.pass",
+         "equals": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

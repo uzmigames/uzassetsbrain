@@ -1,0 +1,33 @@
+{
+ "name": "Rusty_Forged_Iron",
+ "title": "Forged iron with rust and worn bright edges",
+ "group": "Metal",
+ "use": "Buckles, hooks, staples, rivets and chains: small thick pieces of old iron.",
+ "not_for": "Blades and large plates: the rust and pits are sized for pieces of a few centimetres.",
+ "status": "passed the gate",
+ "note": "Metallic 1 on the iron, 0 on rust, grime and blood. In BaseColor alone it looks too pale; judge it lit.",
+ "region": "Buckle",
+ "extent_cm": 345.6,
+ "slots": {
+  "rust": "rust patches from the recesses outwards",
+  "pit": "small pits",
+  "groove": "recesses of the baked normal",
+  "crevice": "contact with leather or skin",
+  "ironedge": "edges rubbed bright",
+  "ironblood": "fresh blood"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Hammered iron base", "swatch": "iron", "tile_cm": 15, "height_op": 0.03},
+  {"type": "fill", "label": "Iron tone, metal", "op": 0.72, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [142, 130, 120], "rough": 0.42, "metal": 1.0},
+  {"type": "fill", "label": "Metal everywhere", "op": 1, "channels": ["Metallic"], "metal": 1.0},
+  {"type": "fill", "label": "Dark forge skin", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [74, 64, 58], "rough": 0.55, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 13.3}},
+  {"type": "fill", "label": "Rust", "op": 0.8, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [88, 46, 30], "rough": 0.78, "metal": 0.1, "mask": {"type": "slot", "name": "rust"}},
+  {"type": "fill", "label": "Pits", "op": 0.8, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [34, 22, 18], "rough": 0.85, "metal": 0.0, "mask": {"type": "slot", "name": "pit"}},
+  {"type": "fill", "label": "Grime in the recesses", "op": 0.85, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [28, 20, 17], "rough": 0.75, "metal": 0.0, "mask": {"type": "slot", "name": "groove"}},
+  {"type": "fill", "label": "Soot recess", "op": 0.55, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [24, 17, 15], "rough": 0.75, "metal": 0.1, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.9, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [12, 7, 7], "rough": 0.7, "metal": 0.0, "mask": {"type": "slot", "name": "crevice"}},
+  {"type": "fill", "label": "Worn bright edges", "op": 0.72, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [204, 194, 184], "rough": 0.26, "metal": 1.0, "mask": {"type": "slot", "name": "ironedge"}},
+  {"type": "fill", "label": "Polished edges", "op": 0.22, "channels": ["BaseColor", "Roughness"], "color": [210, 200, 190], "rough": 0.24, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Blood on the iron", "op": 0.88, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [78, 12, 12], "rough": 0.16, "metal": 0.0, "mask": {"type": "slot", "name": "ironblood"}}
+ ]
+}

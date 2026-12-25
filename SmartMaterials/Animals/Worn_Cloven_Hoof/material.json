@@ -1,0 +1,52 @@
+{
+ "name": "Worn_Cloven_Hoof",
+ "title": "Worn hoof with dried mud",
+ "group": "Teeth, horn and claws",
+ "use": "Hooves and dewclaws: growth rings parallel to the hair, chipped rim, dried mud.",
+ "not_for": "Claws (Dark_Horn).",
+ "status": "not judged",
+ "note": "Lighter, cooler and glossier than the hair over it (roughness 0.32 to 0.46), with a dark line of half a centimetre at the coronet: with the tone and the mud of the leg it read as a part of the leg. The rings lie at a constant distance from the hair line. Mud stays thin, or the horn is lost. On the ball the fibres of grunge_humidity stand in for the grain: there are no growth rings, no dark line at the coronet and no caked mud. The masks hoofrelief, hoofring, coronetline and mud of the creature give them.",
+ "region": "Hoof",
+ "extent_cm": 274.7,
+ "slots": {
+  "hoofring": "rings at a constant distance from the hair",
+  "coronet": "the rim under the hair",
+  "occ": "baked AO with strands in the transition",
+  "sole": "what looks down",
+  "hoofcrack": "splits from the ground up",
+  "hoofchip": "the lowest centimetre",
+  "mudrelief": "its height",
+  "mud": "caked mud",
+  "coronetline": "a dark line of half a centimetre under the hair"
+ },
+ "own_masks": {
+  "hoofrelief": "growth rings and grain",
+  "hoofpale": "noise of 3 cm",
+  "hoofline": "grain down the hoof",
+  "groove": "furrows of the high at 5, 14 and 35 mm",
+  "edge": "convex baked curvature, broken by noise",
+  "mudthin": "dried mud, thinner upwards",
+  "splash": "splashes",
+  "crevice": "the darkest baked AO"
+ },
+ "layers": [
+  {"type": "fill", "label": "Hoof base", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [148, 136, 119], "rough": 0.36},
+  {"type": "relief", "label": "Growth rings", "op": 0.065, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 52, "levels": [0, 0.6], "own": "hoofrelief"}},
+  {"type": "fill", "label": "Paler horn", "op": 0.38, "channels": ["BaseColor", "Roughness"], "color": [171, 157, 138], "rough": 0.32, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 14, "levels": [0.48, 0.66], "own": "hoofpale"}},
+  {"type": "fill", "label": "Growth rings", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [103, 95, 83], "rough": 0.42, "mask": {"type": "slot", "name": "hoofring"}},
+  {"type": "fill", "label": "Grain", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [91, 84, 73], "rough": 0.46, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 33, "levels": [0.08, 0.22], "own": "hoofline"}},
+  {"type": "fill", "label": "Soft rim under the hair", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [91, 84, 73], "rough": 0.52, "mask": {"type": "slot", "name": "coronet"}},
+  {"type": "fill", "label": "Shadow", "op": 0.42, "channels": ["BaseColor"], "color": [68, 62, 54], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Furrows", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [47, 43, 38], "rough": 0.62, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Sole", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [82, 76, 66], "rough": 0.82, "mask": {"type": "slot", "name": "sole"}},
+  {"type": "fill", "label": "Splits", "op": 0.78, "channels": ["BaseColor", "Roughness"], "color": [38, 35, 30], "rough": 0.66, "mask": {"type": "slot", "name": "hoofcrack"}},
+  {"type": "fill", "label": "Chipped rim", "op": 0.52, "channels": ["BaseColor", "Roughness"], "color": [183, 168, 147], "rough": 0.58, "mask": {"type": "slot", "name": "hoofchip"}},
+  {"type": "fill", "label": "Worn edges", "op": 0.22, "channels": ["BaseColor", "Roughness"], "color": [189, 174, 152], "rough": 0.28, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "edge"}},
+  {"type": "fill", "label": "Thin dried mud", "op": 0.26, "channels": ["BaseColor", "Roughness"], "color": [108, 88, 67], "rough": 0.8, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 70, "levels": [0.72, 1], "own": "mudthin"}},
+  {"type": "fill", "label": "Splashes", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [92, 73, 55], "rough": 0.84, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 40, "levels": [0.3, 0.75], "own": "splash"}},
+  {"type": "relief", "label": "Caked mud, relief", "op": 0.03, "mask": {"type": "slot", "name": "mudrelief"}},
+  {"type": "fill", "label": "Caked mud", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [84, 66, 50], "rough": 0.86, "mask": {"type": "slot", "name": "mud"}},
+  {"type": "fill", "label": "Dark line of the coronet", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [35, 32, 28], "rough": 0.6, "mask": {"type": "slot", "name": "coronetline"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.88, "channels": ["BaseColor", "Roughness"], "color": [18, 13, 10], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}}
+ ]
+}

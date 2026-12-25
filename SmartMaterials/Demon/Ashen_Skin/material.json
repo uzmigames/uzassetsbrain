@@ -1,0 +1,37 @@
+{
+ "name": "Ashen_Skin",
+ "title": "Ashen skin over sinew",
+ "group": "Skin and hide",
+ "use": "Thin grey-brown skin drawn over muscle and bone: necks, legs, starved bodies.",
+ "not_for": "Blown-up skin (Taut_Membrane).",
+ "status": "passed the gate",
+ "region": "Skin",
+ "extent_cm": 472.2,
+ "slots": {
+  "inner": "skin that touches the furnace: burnt",
+  "blood": "raw blood creeping in from the flesh next to the skin",
+  "root": "the first millimetres around claws, hooks, horns or teeth: dark gum"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Taut burnt skin base", "swatch": "membrane2", "tile_cm": 30, "height_op": 0.05},
+  {"type": "swatch", "label": "Sinew relief", "swatch": "muscle", "tile_cm": 16, "height_op": 0.2, "channels": ["Height"]},
+  {"type": "fill", "label": "Ashen dark fantasy tone", "op": 0.56, "channels": ["BaseColor"], "color": [140, 117, 108]},
+  {"type": "fill", "label": "Wet base roughness", "op": 0.6, "channels": ["Roughness"], "rough": 0.36},
+  {"type": "fill", "label": "Warm mottling", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [122, 56, 52], "rough": 0.3, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 34, "levels": [0.45, 0.62], "own": "mottle"}},
+  {"type": "fill", "label": "Cold bruise mottling", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [72, 60, 76], "rough": 0.38, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 40, "levels": [0.47, 0.64], "own": "mottle_cold"}},
+  {"type": "fill", "label": "Violet occlusion shift", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [58, 28, 44], "rough": 0.42, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Deep vessel net", "op": 0.32, "channels": ["BaseColor", "Roughness"], "color": [108, 46, 54], "rough": 0.3, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 26, "levels": [0.1, 0.7], "blur": 1.0, "own": "net_halo"}},
+  {"type": "fill", "label": "Capillary net", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [88, 20, 28], "rough": 0.24, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 26, "levels": [0.35, 0.8], "own": "net"}},
+  {"type": "fill", "label": "Vein bruise", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [88, 32, 50], "rough": 0.3, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.05, 0.6], "blur": 1.5, "own": "vein_halo"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [34, 11, 16], "rough": 0.4, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Pale stretched ridges", "op": 0.12, "channels": ["BaseColor", "Roughness"], "color": [205, 176, 168], "rough": 0.26, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Grime cavities", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [26, 12, 14], "rough": 0.5, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Burnt flesh around the furnace", "op": 0.9, "rough": 0.5, "channels": ["BaseColor", "Roughness"], "color": [44, 14, 11], "mask": {"type": "slot", "name": "inner"}},
+  {"type": "fill", "label": "Raw flesh creeping in", "op": 0.93, "channels": ["BaseColor", "Roughness"], "color": [84, 12, 17], "rough": 0.2, "mask": {"type": "slot", "name": "blood"}},
+  {"type": "fill", "label": "Veins", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [92, 18, 28], "rough": 0.2, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.35, 0.8], "own": "veins"}},
+  {"type": "relief", "label": "Vein relief", "op": 0.22, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.2, 0.9], "own": "vein_relief"}},
+  {"type": "fill", "label": "Dark gum at the talons", "op": 0.88, "channels": ["BaseColor", "Roughness"], "color": [38, 18, 20], "rough": 0.3, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.65, "channels": ["Roughness"], "rough": 0.08, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 42.9}},
+  {"type": "fill", "label": "Mucus drips", "op": 0.28, "channels": ["BaseColor", "Roughness"], "color": [100, 42, 42], "rough": 0.05, "mask": {"type": "smart_mask", "name": "Water Drips"}}
+ ]
+}

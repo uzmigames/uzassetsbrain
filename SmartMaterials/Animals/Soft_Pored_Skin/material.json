@@ -1,0 +1,48 @@
+{
+ "name": "Soft_Pored_Skin",
+ "title": "Soft pink pored skin",
+ "group": "Skin and hide",
+ "use": "Bare soft skin of an animal: udder, belly, inner thigh; pores, wide faint veins, some dirt.",
+ "not_for": "Wet or raw flesh (Wet_Flesh).",
+ "status": "not judged",
+ "note": "Dry: roughness 0.42 to 0.54. Veins stay faint, they are under the skin. On the ball the cells of veins stand in for the grain of the skin, specks for the pores and veiny for the vessels. The masks of the creature give the real pores, the teats and the hair at the border.",
+ "region": "Udder",
+ "extent_cm": 274.7,
+ "slots": {
+  "occ": "baked AO with strands in the transition",
+  "teat": "the teats",
+  "teattip": "their ends",
+  "udderhair": "hair growing in from the coat"
+ },
+ "own_masks": {
+  "udderrelief": "fine lumps and pores",
+  "udderred": "flushed patches of 4.5 cm",
+  "mottle": "noise of 13 cm asked at the root of the hair",
+  "pale": "noise of 9 cm asked at the root",
+  "udderpore": "pores and a fine net",
+  "uddervein": "wide soft veins",
+  "groove": "furrows of the high at 5, 14 and 35 mm",
+  "ridge": "crests of the high",
+  "grime": "hollows of the baked curvature, broken by noise",
+  "udderdirt": "splashes",
+  "crevice": "the darkest baked AO"
+ },
+ "layers": [
+  {"type": "fill", "label": "Udder skin base", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [190, 149, 131], "rough": 0.5},
+  {"type": "relief", "label": "Soft pored skin", "op": 0.02, "mask": {"type": "grunge", "name": "veins", "tile_cm": 3, "levels": [0.45, 0.02], "own": "udderrelief"}},
+  {"type": "fill", "label": "Warm flushed skin", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [178, 122, 105], "rough": 0.48, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 20, "levels": [0.48, 0.66], "own": "udderred"}},
+  {"type": "fill", "label": "Warm mottling", "op": 0.32, "channels": ["BaseColor", "Roughness"], "color": [164, 112, 94], "rough": 0.5, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 44, "levels": [0.5, 0.68], "own": "mottle"}},
+  {"type": "fill", "label": "Pale skin", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [209, 176, 157], "rough": 0.46, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 32, "levels": [0.55, 0.85], "own": "pale"}},
+  {"type": "fill", "label": "Pores and fine lines", "op": 0.28, "channels": ["BaseColor", "Roughness"], "color": [150, 104, 88], "rough": 0.54, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 12, "levels": [0.2, 0.7], "own": "udderpore"}},
+  {"type": "fill", "label": "Veins under the skin", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [146, 106, 106], "rough": 0.44, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 46, "levels": [0.16, 0.6], "own": "uddervein"}},
+  {"type": "fill", "label": "Shadow", "op": 0.52, "channels": ["BaseColor"], "color": [112, 68, 56], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Furrows", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [100, 60, 48], "rough": 0.54, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Lit skin", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [216, 184, 166], "rough": 0.42, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "ridge"}},
+  {"type": "fill", "label": "Darker teats", "op": 0.58, "channels": ["BaseColor", "Roughness"], "color": [166, 112, 92], "rough": 0.46, "mask": {"type": "slot", "name": "teat"}},
+  {"type": "fill", "label": "Rough ends of the teats", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [132, 82, 67], "rough": 0.6, "mask": {"type": "slot", "name": "teattip"}},
+  {"type": "fill", "label": "Fine hair at the border", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [196, 178, 158], "rough": 0.74, "mask": {"type": "slot", "name": "udderhair"}},
+  {"type": "fill", "label": "Dirt", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [120, 94, 70], "rough": 0.74, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 60, "levels": [0.1, 0.7], "own": "grime"}},
+  {"type": "fill", "label": "Dirt splashes", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [112, 86, 62], "rough": 0.78, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 33, "levels": [0.4, 0.8], "own": "udderdirt"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [54, 30, 24], "rough": 0.7, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}}
+ ]
+}

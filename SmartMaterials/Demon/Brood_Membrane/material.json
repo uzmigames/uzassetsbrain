@@ -1,0 +1,35 @@
+{
+ "name": "Brood_Membrane",
+ "title": "Sealed brood membrane with a curled pup",
+ "group": "Membranes and wings",
+ "use": "A glassy skin over a pit or an egg, with something alive curled up behind it and a low ember seen through it.",
+ "not_for": "Skin blown up over the whole body (Taut_Membrane).",
+ "status": "approved",
+ "note": "Taut_Membrane made glassy: the pup curled round a round ember with streaks round it, over a warm red brown skin. A larger pup, no ember in the middle and a greyer skin were tried and refused.",
+ "region": "Membrane",
+ "extent_cm": 424.9,
+ "slots": {
+  "memhaze": "pale haze on the upper half of the bulge",
+  "embertint": "warm glow round the ember, falling off towards the rim",
+  "pup": "dark outline of the curled pup",
+  "pup_light": "its plates and rings",
+  "memvein": "fine veins from the rim inwards",
+  "streak": "stretch marks round the ember",
+  "memrim": "blood ring where the skin meets the rim"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Taut membrane base", "swatch": "membrane2", "tile_cm": 48, "height_op": 0.006},
+  {"type": "fill", "label": "Smoky brown tone", "op": 0.88, "channels": ["BaseColor"], "color": [112, 78, 72]},
+  {"type": "fill", "label": "Glassy roughness", "op": 1, "channels": ["Roughness"], "rough": 0.15},
+  {"type": "fill", "label": "Pale haze on the upper half", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [150, 124, 120], "rough": 0.14, "mask": {"type": "slot", "name": "memhaze"}},
+  {"type": "fill", "label": "Ember seen through the skin", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [188, 84, 48], "rough": 0.15, "mask": {"type": "slot", "name": "embertint"}},
+  {"type": "fill", "label": "Curled pup", "op": 0.93, "channels": ["BaseColor", "Roughness"], "color": [40, 28, 29], "rough": 0.15, "mask": {"type": "slot", "name": "pup"}},
+  {"type": "fill", "label": "Plates and rings of the pup", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [118, 76, 66], "rough": 0.15, "mask": {"type": "slot", "name": "pup_light"}},
+  {"type": "fill", "label": "Fine red veins", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [124, 26, 24], "rough": 0.14, "mask": {"type": "slot", "name": "memvein"}},
+  {"type": "relief", "label": "Vein relief", "map": "M_memvein.png", "op": 0.006},
+  {"type": "fill", "label": "Stretch marks", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [196, 160, 150], "rough": 0.2, "mask": {"type": "slot", "name": "streak"}},
+  {"type": "fill", "label": "Blood ring at the rim", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [66, 18, 20], "rough": 0.12, "mask": {"type": "slot", "name": "memrim"}},
+  {"type": "fill", "label": "Lit skin", "op": 0.06, "channels": ["BaseColor", "Roughness"], "color": [220, 190, 180], "rough": 0.1, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Wet film", "op": 0.6, "channels": ["Roughness"], "rough": 0.06, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 30.3}}
+ ]
+}

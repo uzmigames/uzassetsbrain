@@ -1,0 +1,20 @@
+{
+ "name": "Dark_Chitin",
+ "title": "Polished dark chitin",
+ "group": "Plates, shell and crust",
+ "use": "Shell, plates and horn that shine: near black, blood-red in the recesses, worn edges.",
+ "not_for": "Burnt or cracked crust (Burnt_Crust).",
+ "status": "approved",
+ "region": "Carapace",
+ "extent_cm": 245.0,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Carapace base", "swatch": "carapace", "tile_cm": 20, "height_op": 0.45},
+  {"type": "fill", "label": "Chitin roughness", "channels": ["Roughness"], "rough": 0.42},
+  {"type": "fill", "label": "Burnt brown broad", "color": [36, 28, 28], "rough": 0.6, "op": 0.4, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 81.7}},
+  {"type": "fill", "label": "Blood-red undertone", "color": [56, 16, 16], "rough": 0.45, "op": 0.35, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Soot recess", "color": [10, 9, 10], "rough": 0.85, "op": 0.65, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Polished worn edges", "color": [96, 86, 84], "rough": 0.22, "op": 0.45, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Oily sheen", "channels": ["Roughness"], "rough": 0.18, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 61.2}}
+ ]
+}

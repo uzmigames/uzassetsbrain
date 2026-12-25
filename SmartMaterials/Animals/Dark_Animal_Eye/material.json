@@ -1,0 +1,35 @@
+{
+ "name": "Dark_Animal_Eye",
+ "title": "Dark wet eye with a level pupil",
+ "group": "Flesh and mouth",
+ "use": "Eyes of cattle, sheep, goats, horses on a separate ball.",
+ "not_for": "Pale milky eyes (Small_Pale_Eye), glowing eyes.",
+ "status": "not judged",
+ "note": "A bare ball reads as a bead. Three things make it an eye: the ball nearly black brown with the shadow of the upper lid on it; an iris that fills almost all of the ball that shows, with no pale white beside it; and lids painted on the body round it: a wet black almond 1.5 times as wide as the ball with its front corner drawn forward and down, a lit roll, creases, lashes, each with relief. On the ball it is one plain colour: iris, pupil and lid need a real mask of the creature, no generic one can stand in for them.",
+ "region": "Eye",
+ "extent_cm": 274.7,
+ "slots": {
+  "eyeiris": "disc of 68 degrees round the axis on which the eye looks",
+  "eyestreak": "streaks from the pupil outwards",
+  "eyedarkstreak": "dark streaks",
+  "eyering": "dark ring round the iris",
+  "eyepupilrim": "shade round the pupil",
+  "eyepupil": "level oval, 62 by 26 degrees",
+  "eyewhite": "only the two corners",
+  "eyered": "the ends of the corners",
+  "eyetop": "shadow of the upper lid, and a little of the lower"
+ },
+ "layers": [
+  {"type": "fill", "label": "Eyeball", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [13, 8, 6], "rough": 0.05},
+  {"type": "fill", "label": "Iris", "op": 1, "channels": ["BaseColor"], "color": [42, 27, 18], "mask": {"type": "slot", "name": "eyeiris"}},
+  {"type": "fill", "label": "Light streaks", "op": 0.55, "channels": ["BaseColor"], "color": [72, 48, 31], "mask": {"type": "slot", "name": "eyestreak"}},
+  {"type": "fill", "label": "Dark streaks", "op": 0.52, "channels": ["BaseColor"], "color": [23, 14, 10], "mask": {"type": "slot", "name": "eyedarkstreak"}},
+  {"type": "fill", "label": "Dark rim of the iris", "op": 0.95, "channels": ["BaseColor"], "color": [10, 6, 4], "mask": {"type": "slot", "name": "eyering"}},
+  {"type": "fill", "label": "Shade round the pupil", "op": 0.5, "channels": ["BaseColor"], "color": [23, 14, 10], "mask": {"type": "slot", "name": "eyepupilrim"}},
+  {"type": "fill", "label": "Wide level pupil", "op": 1, "channels": ["BaseColor"], "color": [6, 5, 6], "mask": {"type": "slot", "name": "eyepupil"}},
+  {"type": "fill", "label": "Dark brown corners of the ball", "op": 0.5, "channels": ["BaseColor"], "color": [46, 33, 26], "mask": {"type": "slot", "name": "eyewhite"}},
+  {"type": "fill", "label": "Red corners", "op": 0.4, "channels": ["BaseColor"], "color": [52, 25, 20], "mask": {"type": "slot", "name": "eyered"}},
+  {"type": "fill", "label": "Shadow of the upper lid", "op": 0.88, "channels": ["BaseColor"], "color": [8, 6, 6], "mask": {"type": "slot", "name": "eyetop"}},
+  {"type": "fill", "label": "Wet eyeball", "op": 1, "channels": ["Roughness"], "rough": 0.035}
+ ]
+}

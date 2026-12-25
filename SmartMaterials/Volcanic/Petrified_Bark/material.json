@@ -1,0 +1,27 @@
+{
+ "name": "Petrified_Bark",
+ "title": "Petrified bark with rust brown ridges and dark furrows",
+ "group": "Wood",
+ "use": "Dead trees, roots, trunks and stumps from 2 to 12 m. Lay the swatch along the grain of the trunk; its size grows with the tree (40 cm on a stump of 2 m, 144 cm on a tree of 12 m).",
+ "not_for": "Sawn wood: Scorched_Planks, Old_Dry_Planks.",
+ "status": "not judged",
+ "note": "On the trees the ridges and the furrows come from the curvature and the occlusion of the bake; here the smart masks stand for them. Every tree shifts all the tones together to those of its plate; the ones here are those of one piece. The spots are wide on purpose: at the size they have on a chair they went across a branch like rings.",
+ "region": "wood",
+ "extent_cm": 1220.228566317697,
+ "slots": {
+  "check": "the checked skin of the charcoal",
+  "foot": "the lowest 22 cm of a tree of 2.5 m, damp and dark; it grows with the tree"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed charred wood", "swatch": "wood_char", "tile_cm": 144, "height_op": 0.12},
+  {"type": "fill", "label": "Dark fibre", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [46, 38, 35], "rough": 0.84},
+  {"type": "fill", "label": "Ashen fibre", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [118, 103, 93], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 290, "levels": [0.1, 0.95]}},
+  {"type": "fill", "label": "Weathered silver", "op": 0.2, "channels": ["BaseColor", "Roughness"], "color": [148, 133, 122], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 460, "levels": [0.35, 0.95]}},
+  {"type": "fill", "label": "Tannin brown", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [108, 72, 47], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 300, "levels": [0.4, 0.95]}},
+  {"type": "fill", "label": "Charred in wide soft places", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [26, 22, 20], "rough": 0.72, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 830, "levels": [0.3, 0.9]}},
+  {"type": "fill", "label": "Checked charcoal skin", "op": 0.44, "channels": ["BaseColor", "Roughness"], "color": [76, 72, 66], "rough": 0.74, "mask": {"type": "slot", "name": "check"}},
+  {"type": "fill", "label": "Rust brown ridges", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [145, 98, 61], "rough": 0.84, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dark furrows", "op": 0.75, "channels": ["BaseColor", "Roughness"], "color": [23, 18, 16], "rough": 0.88, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Damp foot", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [35, 30, 29], "rough": 0.86, "mask": {"type": "slot", "name": "foot"}}
+ ]
+}

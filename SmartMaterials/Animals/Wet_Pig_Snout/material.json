@@ -1,0 +1,34 @@
+{
+ "name": "Wet_Pig_Snout",
+ "title": "Leathery wet snout",
+ "group": "Skin and hide",
+ "use": "The disc of a pig or a boar: pores, fine wrinkles, wet, soil on its rim.",
+ "not_for": "Pebbled noses of cattle and dogs (Pebbled_Muzzle).",
+ "status": "passed the gate",
+ "note": "Wet only on the disc, broken by noise; the skin round it is dry. Inside the nostrils keep the relief flat and the roughness near 0.5: at 0.2 with pores they sparkle. On the ball veiny stands in for the net of pores.",
+ "region": "Snout",
+ "extent_cm": 197.9,
+ "slots": {
+  "occ": "baked AO, broken by noise in the transition",
+  "groove": "furrows of the high at three sizes",
+  "ridge": "crests of the high",
+  "lip": "round the corner of the mouth",
+  "nostril": "inside the nostrils"
+ },
+ "layers": [
+  {"type": "fill", "label": "Leathery snout skin", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [142, 101, 89], "rough": 0.46},
+  {"type": "relief", "label": "Pores and wrinkles, relief", "op": 0.06, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 6, "levels": [0.1, 0.8], "own": "snoutrelief"}},
+  {"type": "fill", "label": "Pink patches", "op": 0.5, "channels": ["BaseColor"], "color": [170, 118, 106], "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 16, "levels": [0.44, 0.64], "own": "snoutpink"}},
+  {"type": "fill", "label": "Dark patches", "op": 0.46, "channels": ["BaseColor"], "color": [98, 69, 62], "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 12, "levels": [0.54, 0.68], "own": "snoutdark"}},
+  {"type": "fill", "label": "Pores", "op": 0.58, "channels": ["BaseColor", "Roughness"], "color": [72, 47, 42], "rough": 0.54, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 6, "levels": [0.35, 0.8], "own": "pore"}},
+  {"type": "fill", "label": "Shade of the sculpted folds", "op": 0.46, "channels": ["BaseColor"], "color": [72, 48, 43], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Sculpted furrows", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [58, 38, 34], "rough": 0.56, "mask": {"type": "slot", "name": "groove"}},
+  {"type": "fill", "label": "Lit crests", "op": 0.32, "channels": ["BaseColor", "Roughness"], "color": [192, 144, 130], "rough": 0.4, "mask": {"type": "slot", "name": "ridge"}},
+  {"type": "fill", "label": "Wet snout disc", "op": 0.82, "channels": ["Roughness"], "rough": 0.24, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 8, "levels": [0.3, 0.6], "own": "snoutwet"}},
+  {"type": "fill", "label": "Soil on the snout", "op": 0.56, "channels": ["BaseColor", "Roughness"], "color": [84, 65, 51], "rough": 0.78, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 20, "levels": [0.55, 0.8], "own": "snoutdirt"}},
+  {"type": "fill", "label": "Moist lips", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [84, 53, 46], "rough": 0.24, "mask": {"type": "slot", "name": "lip"}},
+  {"type": "fill", "label": "Nostrils", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [30, 18, 16], "rough": 0.48, "mask": {"type": "slot", "name": "nostril"}},
+  {"type": "fill", "label": "Worn edges", "op": 0.24, "channels": ["BaseColor", "Roughness"], "color": [198, 152, 138], "rough": 0.36, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "edge"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [22, 14, 12], "rough": 0.7, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}}
+ ]
+}

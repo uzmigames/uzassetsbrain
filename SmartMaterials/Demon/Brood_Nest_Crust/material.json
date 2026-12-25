@@ -1,0 +1,20 @@
+{
+ "name": "Brood_Nest_Crust",
+ "title": "Crust of the brood nest",
+ "group": "Plates, shell and crust",
+ "use": "Nest walls, spires and ribs grown over stone.",
+ "not_for": "Plates of a living creature: Burnt_Crust, Chipped_Slate_Plate.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "crust",
+ "extent_cm": 300.05841288769204,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Photographed crust", "swatch": "crust", "tile_cm": 45, "height_op": 0.06},
+  {"type": "fill", "label": "Dark crust", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [36, 32, 34], "rough": 0.62},
+  {"type": "fill", "label": "Lighter crust", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [70, 63, 63], "rough": 0.62, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 120, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "Brown resin in the crust", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [82, 50, 40], "rough": 0.5, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 80, "levels": [0.5, 0.78]}},
+  {"type": "fill", "label": "Pale worn ridges", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [126, 116, 112], "rough": 0.66, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Depths", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [18, 14, 14], "rough": 0.84, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "format": "preview-scenes-1",
+ "unreal_project": "Unreal/Brain.uproject",
+ "staging": "_tmp/engine/preview",
+ "template_level": "/Engine/Maps/Templates/Template_Default",
+ "template_note": "Unreal's Basic level template (File > New Level > Basic). The scripts add only the character; no light is built or changed.",
+ "characters_note": "One entry per character, by the name of its folder in /Game: kind skeletal or static, its mesh, the clip it stands in, and what hangs on its sockets.",
+ "characters": {
+  "Walker": {
+   "kind": "skeletal",
+   "mesh": "/Game/Walker/Meshes/SKM_Walker",
+   "anim": "/Game/Walker/Animations/A_Walker_idle",
+   "attach": [
+    {
+     "mesh": "/Game/Walker/StaticMeshes/SM_Walker_Staff",
+     "socket": "hand_r_weapon"
+    }
+   ]
+  }
+ }
+}

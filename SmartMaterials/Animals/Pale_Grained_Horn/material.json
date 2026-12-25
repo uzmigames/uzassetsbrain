@@ -1,0 +1,51 @@
+{
+ "name": "Pale_Grained_Horn",
+ "title": "Pale horn with a dark point",
+ "group": "Teeth, horn and claws",
+ "use": "Horns of cattle: cream at the root, brown in the middle, dark smooth point, grain along the horn and cracks part of the way round it.",
+ "not_for": "Claws and burnt horns (Dark_Horn, Burnt_Banded_Horn).",
+ "status": "not judged",
+ "note": "Root, middle and point follow the way over the surface of the horn, not a direction in space. On the ball the fibres of grunge_humidity stand in for the lengthwise grain: there are no growth rings, no cracks round the horn and no dark point. The masks ringrelief, ringtone, ringgap, ringlip, hornmid and horntip of the creature give them.",
+ "region": "Horn",
+ "extent_cm": 335.3,
+ "slots": {
+  "ringtone": "one tone per ring",
+  "hornmid": "the middle of the horn, by the way over its surface",
+  "horntip": "its last third",
+  "occ": "baked AO with strands in the transition",
+  "ringgap": "cracks that run part of the way round",
+  "ringlip": "their worn lower lips",
+  "horncrack": "short splits",
+  "hornroot": "the first centimetres at the hair"
+ },
+ "own_masks": {
+  "ringrelief": "rings and lengthwise grain",
+  "hornwarm": "noise of 7 cm",
+  "hornline": "grain drawn along the horn",
+  "hornlight": "the light part of it",
+  "hornworn": "the front",
+  "grime": "hollows of the baked curvature, broken by noise",
+  "crevice": "the darkest baked AO",
+  "edge": "convex baked curvature, broken by noise"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Horn base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 14, "height_op": 0.015, "base_darken": [178, 155, 127]},
+  {"type": "fill", "label": "Horn roughness", "op": 0.95, "channels": ["Roughness"], "rough": 0.5},
+  {"type": "relief", "label": "Rings and grain", "op": 0.07, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 64, "levels": [0, 0.6], "own": "ringrelief"}},
+  {"type": "fill", "label": "Warm stains", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [152, 123, 93], "rough": 0.5, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 28, "levels": [0.48, 0.66], "own": "hornwarm"}},
+  {"type": "fill", "label": "Rings of another year", "op": 0.22, "channels": ["BaseColor", "Roughness"], "color": [142, 124, 101], "rough": 0.54, "mask": {"type": "slot", "name": "ringtone"}},
+  {"type": "fill", "label": "Browner middle", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [114, 94, 76], "rough": 0.46, "mask": {"type": "slot", "name": "hornmid"}},
+  {"type": "fill", "label": "Dark point", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [52, 44, 39], "rough": 0.32, "mask": {"type": "slot", "name": "horntip"}},
+  {"type": "fill", "label": "Dark lengthwise grain", "op": 0.44, "channels": ["BaseColor", "Roughness"], "color": [70, 58, 47], "rough": 0.56, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 42, "levels": [0.1, 0.28], "own": "hornline"}},
+  {"type": "fill", "label": "Light lengthwise grain", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [159, 137, 112], "rough": 0.42, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 58, "levels": [0.14, 0.36], "own": "hornlight"}},
+  {"type": "fill", "label": "Shadow", "op": 0.45, "channels": ["BaseColor"], "color": [62, 51, 41], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Cracks round the horn", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [47, 39, 31], "rough": 0.7, "mask": {"type": "slot", "name": "ringgap"}},
+  {"type": "fill", "label": "Worn lips of the cracks", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [199, 173, 142], "rough": 0.36, "mask": {"type": "slot", "name": "ringlip"}},
+  {"type": "fill", "label": "Rubbed front", "op": 0.24, "channels": ["BaseColor", "Roughness"], "color": [192, 167, 137], "rough": 0.34, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 60, "levels": [0.54, 0.72], "own": "hornworn"}},
+  {"type": "fill", "label": "Splits", "op": 0.74, "channels": ["BaseColor", "Roughness"], "color": [34, 28, 22], "rough": 0.66, "mask": {"type": "slot", "name": "horncrack"}},
+  {"type": "fill", "label": "Dirt in the cavities", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [51, 42, 34], "rough": 0.76, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "grime"}},
+  {"type": "fill", "label": "Rough foot in the hair", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [68, 56, 45], "rough": 0.8, "mask": {"type": "slot", "name": "hornroot"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.85, "channels": ["BaseColor", "Roughness"], "color": [20, 15, 12], "rough": 0.7, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}},
+  {"type": "fill", "label": "Polished edges", "op": 0.16, "channels": ["BaseColor", "Roughness"], "color": [210, 182, 149], "rough": 0.28, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "edge"}}
+ ]
+}

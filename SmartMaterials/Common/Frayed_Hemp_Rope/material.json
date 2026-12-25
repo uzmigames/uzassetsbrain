@@ -1,0 +1,19 @@
+{
+ "name": "Frayed_Hemp_Rope",
+ "title": "Frayed hemp rope",
+ "group": "Cloth and leather",
+ "use": "Ropes and bindings of 2 to 8 cm. Lay the swatch along the rope, per texel (`along()` of `Pipeline/environment/props/prop_paint.py`).",
+ "not_for": "Cloth: Coarse_Wool.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "rope",
+ "extent_cm": 319.7074091928389,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Photographed rope", "swatch": "rope", "tile_cm": 12, "height_op": 0.1},
+  {"type": "fill", "label": "Dark strands", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [82, 60, 42], "rough": 0.93},
+  {"type": "fill", "label": "Straw strands", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [158, 126, 92], "rough": 0.93, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 22, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "Worn open strands", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [158, 126, 92], "rough": 0.93, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Grime between the strands", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [34, 25, 20], "rough": 0.93, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "Old_Clean_Ivory",
+ "title": "Old ivory tusk without blood, brown at the root",
+ "group": "Teeth, horn and claws",
+ "use": "Large tusks of a beast that is not feeding: root to point in one soft change with long brown tongues, grain, chips, a wet point.",
+ "not_for": "Bloody teeth (Bloody_Fangs, Blood_Ivory).",
+ "status": "not judged",
+ "starts_from": "Blood_Ivory without its blood, as on the concept: the change from root to tip is soft and runs in long tongues",
+ "note": "On the ball fibres stand in for the grain and clouds for the brown of the root: there is no way from root to point. The masks tuskroot, tuskdeep and tusktip of the creature give it.",
+ "region": "Tusk",
+ "extent_cm": 533.57,
+ "slots": {
+  "tuskdeep": "the same, shorter and darker",
+  "tusktip": "the polished point, coming in slowly",
+  "tuskdent": "height of the horn round the chips, so that these lie deeper; from nothing at the root",
+  "tuskgum": "wet line at the gum"
+ },
+ "own_masks": {
+  "tuskgrain": "fine lines along each tusk, from root to point",
+  "tuskpale": "pale streaks, outer half",
+  "tuskroot": "brown from the root, thinning out in long tongues to two thirds of the length",
+  "tuskdark": "brown lengthwise lines",
+  "tuskcrack": "fine splits",
+  "tuskchip": "chips on the edges and near the point",
+  "groove": "furrows of the sculpture",
+  "crevice": "contact shadow",
+  "tuskwet": "wet film down the outer face"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Ivory base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 13.2, "height_op": 0.006, "base_darken": [188, 164, 138]},
+  {"type": "fill", "label": "Enamel roughness", "op": 0.95, "channels": ["Roughness"], "rough": 0.27},
+  {"type": "relief", "label": "Lengthwise grain, relief", "op": 0.026, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 64, "levels": [0, 0.5], "own": "tuskgrain"}},
+  {"type": "fill", "label": "Pale streaks", "op": 0.52, "channels": ["BaseColor", "Roughness"], "color": [218, 198, 170], "rough": 0.2, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 74, "levels": [0.14, 0.34], "own": "tuskpale"}},
+  {"type": "fill", "label": "Brown towards the root, in tongues", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [100, 72, 57], "rough": 0.33, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 120, "levels": [0.54, 0.72], "own": "tuskroot"}},
+  {"type": "fill", "label": "Dark root", "op": 0.78, "channels": ["BaseColor", "Roughness"], "color": [44, 27, 21], "rough": 0.38, "mask": {"type": "slot", "name": "tuskdeep"}},
+  {"type": "fill", "label": "Brown lengthwise lines", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [74, 49, 37], "rough": 0.36, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 50, "levels": [0.13, 0.3], "own": "tuskdark"}},
+  {"type": "fill", "label": "Old stain broad", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [116, 86, 66], "rough": 0.34, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 16.5}},
+  {"type": "fill", "label": "Polished ivory tip", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [228, 208, 182], "rough": 0.13, "mask": {"type": "slot", "name": "tusktip"}},
+  {"type": "fill", "label": "Lines through the tip", "op": 0.24, "channels": ["BaseColor"], "color": [128, 96, 74], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 64, "levels": [0, 0.5], "own": "tuskgrain"}},
+  {"type": "fill", "label": "Fine splits", "op": 0.78, "channels": ["BaseColor", "Roughness"], "color": [36, 22, 18], "rough": 0.46, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 56, "levels": [0.4, 0.74], "own": "tuskcrack"}},
+  {"type": "relief", "label": "Chips, relief", "op": 0.014, "mask": {"type": "slot", "name": "tuskdent"}},
+  {"type": "fill", "label": "Chips on the worn edges", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [138, 108, 84], "rough": 0.46, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 40, "levels": [0.5, 0.85], "own": "tuskchip"}},
+  {"type": "fill", "label": "Furrows", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [56, 36, 29], "rough": 0.4, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [22, 10, 9], "rough": 0.28, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}},
+  {"type": "fill", "label": "Wet dark line at the gum", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [36, 13, 12], "rough": 0.14, "mask": {"type": "slot", "name": "tuskgum"}},
+  {"type": "fill", "label": "Wet film down the outer face", "op": 0.85, "channels": ["Roughness"], "rough": 0.07, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 60, "levels": [0.5, 0.68], "own": "tuskwet"}},
+  {"type": "fill", "label": "Saliva", "op": 0.5, "channels": ["Roughness"], "rough": 0.06, "mask": {"type": "grunge", "name": "grunge_leaks", "tile_cm": 19.8}},
+  {"type": "fill", "label": "Wet tip", "op": 0.72, "channels": ["Roughness"], "rough": 0.06, "mask": {"type": "slot", "name": "tusktip"}}
+ ]
+}

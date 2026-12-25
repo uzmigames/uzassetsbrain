@@ -1,0 +1,24 @@
+{
+ "name": "Old_Dry_Bone",
+ "title": "Old dry bone, stained by earth",
+ "group": "Teeth, horn and claws",
+ "use": "Skeletons, skulls and bone heaps that lie or hang in a dungeon.",
+ "not_for": "Fresh teeth and fangs: Blood_Ivory, Bloody_Fangs.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "bone",
+ "extent_cm": 229.62389927726852,
+ "slots": {
+  "under": "the lower third, darker from the ground"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed bone", "swatch": "bone", "tile_cm": 14, "height_op": 0.07},
+  {"type": "fill", "label": "Brown bone", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [104, 78, 60], "rough": 0.66},
+  {"type": "fill", "label": "Pale bone", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [168, 140, 113], "rough": 0.68, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 50, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "Earth stain", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [90, 52, 35], "rough": 0.72, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 42, "levels": [0.45, 0.75]}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.75, "channels": ["BaseColor", "Roughness"], "color": [46, 33, 26], "rough": 0.78, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Rubbed edges", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [196, 172, 144], "rough": 0.56, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dark side to the ground", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [52, 42, 37], "rough": 0.74, "mask": {"type": "slot", "name": "under"}},
+  {"type": "fill", "label": "Mould", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [38, 32, 30], "rough": 0.78, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 70, "levels": [0.66, 0.85]}}
+ ]
+}

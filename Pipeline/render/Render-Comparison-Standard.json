@@ -1,0 +1,163 @@
+{
+  "format": "render-standard/2",
+  "name": "One light for every comparison",
+  "purpose": "Every piece and every stage is judged under the same light, so that a change of the paint is told apart from a change of the light. Applied by Pipeline/render/blender_render_standard.py; the rules are in Render-Comparison.md.",
+  "working_space": "Scene linear Rec.709 / sRGB primaries, D65",
+  "texture_contract": {
+    "base_color": "sRGB",
+    "roughness_metallic_ao": "Non-Color / Raw",
+    "normal": "OpenGL, Non-Color / Raw",
+    "height": "Non-Color / Raw; never applied twice when it is already in the exported normal"
+  },
+  "presets": {
+    "ref_match": {
+      "purpose": "A light like the one of the reference pictures of this pipeline (plain light grey ground, soft key, weak fill), so that the board reads like the reference. It was measured once on the references of a whole character: the direction of the key from the shading of round bones and of a skull, its softness and the fill from their cross-profiles, its level by the smallest mean difference over 19 regions of material. It is never tuned for one asset: when the asset still differs under this light, the paint or the mesh is wrong, not the light.",
+      "usage": {
+        "python": "standard.apply(config_path, scene, preset='ref_match')",
+        "command": "blender -b review.blend --python Pipeline/render/blender_render_standard.py -- --config Pipeline/render/Render-Comparison-Standard.json --render out.png"
+      },
+      "blender": {
+        "environment": {
+          "path": "HDRI/ref-match.exr",
+          "strength": 1.0,
+          "camera_relative": true,
+          "camera_frame_matrix_3x3": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "vector_matrix_3x3": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "generator": {
+            "script": "make_studio_hdri.py",
+            "args": [
+              "--camera-look",
+              "0",
+              "-5",
+              "1",
+              "0",
+              "0",
+              "1",
+              "--width",
+              "1024",
+              "--key",
+              "13.0627",
+              "20",
+              "-0.074",
+              "0.707",
+              "-0.703",
+              "--fill",
+              "0",
+              "26",
+              "0",
+              "0",
+              "-1",
+              "--rim",
+              "0",
+              "10",
+              "0",
+              "0",
+              "1",
+              "--backdrop",
+              "0",
+              "40",
+              "--sky",
+              "0.050415",
+              "--horizon",
+              "0.043206",
+              "--floor",
+              "0.028787"
+            ]
+          },
+          "lights": {
+            "key": "soft key that follows the camera (Gaussian sigma 20 degrees), 6 degrees to the camera's left and 45 degrees above the view axis, peak 13.06",
+            "fill": "dim ambient gradient, sky 0.0504 / horizon 0.0432 / floor 0.0288 (0.1 of the flux of the key)",
+            "rim": "none"
+          }
+        },
+        "color_management": {
+          "display_device": "sRGB",
+          "view_transform": "Standard",
+          "look": "None",
+          "exposure_ev": 0.0,
+          "gamma": 1.0
+        },
+        "render": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples": 256,
+          "seed": 0,
+          "resolution": [
+            1200,
+            1200
+          ],
+          "denoise": false,
+          "transparent": false
+        },
+        "background": {
+          "screen_gradient_srgb8": [
+            [
+              0.0,
+              [
+                163,
+                164,
+                169
+              ]
+            ],
+            [
+              0.5,
+              [
+                141,
+                142,
+                148
+              ]
+            ],
+            [
+              1.0,
+              [
+                144,
+                145,
+                150
+              ]
+            ]
+          ],
+          "neutral_camera": true,
+          "source": "the ground of the reference pictures, bottom / middle / top of the centre column (sRGB8); seen by the camera only, it does not light the asset"
+        },
+        "renderer_light_policy": "hide_scene_lights"
+      },
+      "limits": [
+        "No floor and no contact shadow.",
+        "The key is a lobe of the environment, not a lamp.",
+        "The references are generated pictures with an unknown camera response, so the level of the key is a best fit, not a measurement of the original light."
+      ]
+    }
+  }
+}

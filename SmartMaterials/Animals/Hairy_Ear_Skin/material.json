@@ -1,0 +1,38 @@
+{
+ "name": "Hairy_Ear_Skin",
+ "title": "Thin ear skin with hair from the rim",
+ "group": "Membranes and wings",
+ "use": "Inside of an animal ear.",
+ "not_for": "Wing skin (Wing_Skin).",
+ "status": "not judged",
+ "note": "The fringe is hair drawn along the ear that grows in from the border with the coat. Keep the roughness near 0.80: dark and smooth together mirror the light as a flat blue-grey sheen. On the ball the fibres of grunge_humidity stand in for the hair, spread over the whole face: the fringe that grows in from the rim and the dark depth of the ear come only from the masks of the creature.",
+ "region": "EarInner",
+ "extent_cm": 274.7,
+ "slots": {
+  "eardeep": "the middle of the ear",
+  "occ": "baked AO with strands in the transition"
+ },
+ "own_masks": {
+  "hairrelief": "height of the locks: dome across, rising to the point, a ridge per strand, lower in the shadow of the lock above",
+  "mottle": "noise of 13 cm asked at the root of the hair",
+  "hairlight": "strands of a lighter tone",
+  "hairdark": "strands of a darker tone",
+  "groove": "furrows of the high at 5, 14 and 35 mm",
+  "ridge": "crests of the high",
+  "earfringe": "hair growing in from the rim",
+  "crevice": "the darkest baked AO"
+ },
+ "layers": [
+  {"type": "fill", "label": "Thin skin base", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [152, 103, 86], "rough": 0.8},
+  {"type": "relief", "label": "Fine hair", "op": 0.03, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 36, "levels": [0, 0.45], "own": "hairrelief"}},
+  {"type": "fill", "label": "Warm mottling", "op": 0.36, "channels": ["BaseColor", "Roughness"], "color": [179, 100, 79], "rough": 0.78, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 30, "levels": [0.48, 0.66], "own": "mottle"}},
+  {"type": "fill", "label": "Sparse strands", "op": 0.4, "channels": ["BaseColor"], "color": [130, 87, 64], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 41, "levels": [0.12, 0.3], "own": "hairlight"}},
+  {"type": "fill", "label": "Dark strands", "op": 0.44, "channels": ["BaseColor"], "color": [92, 54, 43], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 33, "levels": [0.1, 0.28], "own": "hairdark"}},
+  {"type": "fill", "label": "Dark depth of the ear", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [92, 54, 43], "rough": 0.8200000000000001, "mask": {"type": "slot", "name": "eardeep"}},
+  {"type": "fill", "label": "Shadow", "op": 0.5, "channels": ["BaseColor"], "color": [92, 54, 43], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Furrows", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [92, 54, 43], "rough": 0.8200000000000001, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Lit edges", "op": 0.28, "channels": ["BaseColor"], "color": [130, 87, 64], "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "ridge"}},
+  {"type": "fill", "label": "Hair growing in from the rim", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [130, 87, 64], "rough": 0.76, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 47, "levels": [0.2, 0.38], "own": "earfringe"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.85, "channels": ["BaseColor", "Roughness"], "color": [18, 13, 11], "rough": 0.7, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}}
+ ]
+}

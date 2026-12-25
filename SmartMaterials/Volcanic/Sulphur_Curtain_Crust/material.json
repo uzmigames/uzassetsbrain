@@ -1,0 +1,25 @@
+{
+ "name": "Sulphur_Curtain_Crust",
+ "title": "Pale mineral curtains with sulphur and rust",
+ "group": "Stone",
+ "use": "Terraces, chimneys and rims of hot springs, from 1 to 7 m. For the drier chimneys take the pale tone up to (232, 219, 198) and the yellow down to a third.",
+ "not_for": "Sawn blocks of sulphur: Sawn_Sulphur_Block.",
+ "status": "not judged",
+ "note": "The colours are clusters measured on the plate and stand as they are: matched afterwards, the blue of a yellow stone was doubled, its pale places turned blue and the brown ones olive.",
+ "region": "crust",
+ "extent_cm": 600,
+ "slots": {
+  "curtain": "pale runs that hang down upright faces, about 10 cm wide and 130 cm long",
+  "opentop": "faces that look up under the open sky, in broad patches"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed mineral crust", "swatch": "crust_mineral", "tile_cm": 60, "height_op": 0.06},
+  {"type": "fill", "label": "Brown ground", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [128, 98, 56], "rough": 0.84},
+  {"type": "fill", "label": "Pale curtains", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [214, 190, 148], "rough": 0.8, "mask": {"type": "slot", "name": "curtain"}},
+  {"type": "fill", "label": "Sulphur in broad patches", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [204, 158, 52], "rough": 0.82, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 150, "levels": [0.45, 0.8]}},
+  {"type": "fill", "label": "Grey ash of the spring", "op": 0.51, "channels": ["BaseColor", "Roughness"], "color": [146, 137, 126], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 120, "levels": [0.5, 0.85]}},
+  {"type": "fill", "label": "Rust on the open top", "op": 0.68, "channels": ["BaseColor", "Roughness"], "color": [168, 98, 58], "rough": 0.84, "mask": {"type": "slot", "name": "opentop"}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.38, "channels": ["BaseColor", "Roughness"], "color": [226, 212, 184], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Brown in the depths", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [74, 55, 33], "rough": 0.84, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

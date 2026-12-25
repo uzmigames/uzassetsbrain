@@ -1,0 +1,34 @@
+{
+ "name": "Young_Charred_Plate",
+ "title": "Young charred plate",
+ "group": "Plates, shell and crust",
+ "use": "Small cold-charcoal plates in a row on a back: leathery cells, copper on the edges.",
+ "not_for": "Shiny chitin (Dark_Chitin), old basalt crust (Burnt_Crust).",
+ "status": "passed the gate",
+ "note": "Charred_Skull at the scale of plates of a few centimetres, colder. The cells are drawn on the creature; the library grunge replaces them here.",
+ "region": "Plate",
+ "extent_cm": 116.9,
+ "slots": {
+  "rim": "the edge of each plate, where the copper dries",
+  "root": "raw flesh where the plate leaves the skin or the gum"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Charred plate base", "swatch": "carapace", "tile_cm": 10, "height_op": 0.019},
+  {"type": "swatch", "label": "Layered crust relief", "swatch": "crust2", "tile_cm": 16, "height_op": 0.011, "channels": ["Height"]},
+  {"type": "fill", "label": "Cold charcoal tone", "op": 0.84, "channels": ["BaseColor"], "color": [70, 64, 67]},
+  {"type": "fill", "label": "Chitin roughness", "op": 0.8, "channels": ["Roughness"], "rough": 0.36},
+  {"type": "fill", "label": "Soot broad", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [40, 35, 36], "rough": 0.52, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 10.6}},
+  {"type": "fill", "label": "Warm undertone", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [56, 27, 19], "rough": 0.46, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Furrows between the plates", "op": 0.88, "channels": ["BaseColor", "Roughness"], "color": [12, 8, 9], "rough": 0.66, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.45, 0.8], "own": "groove"}},
+  {"type": "fill", "label": "Cracks between the cells", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [16, 12, 13], "rough": 0.7, "mask": {"type": "grunge", "name": "cracks_leather", "tile_cm": 9, "levels": [0.5, 0.68], "own": "cells"}},
+  {"type": "relief", "label": "Leathery cells", "op": 0.059, "mask": {"type": "grunge", "name": "cracks_leather", "tile_cm": 9, "levels": [0.3, 0.7], "own": "cell_relief"}},
+  {"type": "fill", "label": "Copper in the cracks", "op": 0.1, "channels": ["BaseColor", "Roughness"], "color": [112, 62, 46], "rough": 0.38, "mask": {"type": "grunge", "name": "cracks_leather", "tile_cm": 9, "levels": [0.5, 0.68], "own": "cells"}},
+  {"type": "fill", "label": "Soot recess", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [10, 8, 8], "rough": 0.76, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [8, 5, 6], "rough": 0.72, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Worn ridges", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [122, 113, 112], "rough": 0.32, "mask": {"type": "smart_mask", "name": "Edges Uber", "own": "ridge"}},
+  {"type": "fill", "label": "Dried copper on the plate edges", "op": 0.74, "channels": ["BaseColor", "Roughness"], "color": [140, 88, 68], "rough": 0.3, "mask": {"type": "slot", "name": "rim"}},
+  {"type": "fill", "label": "Polished edges", "op": 0.16, "channels": ["BaseColor", "Roughness"], "color": [154, 144, 142], "rough": 0.2, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Raw flesh at the gum and the skin", "op": 0.85, "channels": ["BaseColor", "Roughness"], "color": [72, 14, 17], "rough": 0.2, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Oily sheen", "op": 0.6, "channels": ["Roughness"], "rough": 0.18, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 7.8}}
+ ]
+}

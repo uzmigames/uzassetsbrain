@@ -1,0 +1,25 @@
+{
+ "name": "Rusted_Iron_Plate",
+ "title": "Rusted iron of bars, bands and plates",
+ "group": "Metal",
+ "use": "Cages, gates, bands, plates and tools of 10 cm to 3 m.",
+ "not_for": "Buckles and rivets of a few centimetres: Rusty_Forged_Iron. Blades: Butcher_Blade_Iron.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "iron",
+ "extent_cm": 154.92723936102735,
+ "slots": {
+  "wet": "where water stays: recesses and sides without sky"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed iron", "swatch": "iron", "tile_cm": 28, "height_op": 0.07},
+  {"type": "fill", "label": "Dark iron", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [56, 48, 46], "rough": 0.62, "metal": 0.55},
+  {"type": "fill", "label": "Lighter iron", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [82, 70, 66], "rough": 0.6, "metal": 0.55, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 45, "levels": [0.16, 0.89]}},
+  {"type": "fill", "label": "Brown rust", "op": 0.72, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [96, 55, 38], "rough": 0.86, "metal": 0.08, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 80, "levels": [0.29, 0.79]}},
+  {"type": "fill", "label": "Brown rust where water stays", "op": 0.72, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [96, 55, 38], "rough": 0.88, "metal": 0.05, "mask": {"type": "slot", "name": "wet"}},
+  {"type": "fill", "label": "Live orange bloom", "op": 0.55, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [146, 82, 45], "rough": 0.9, "metal": 0.05, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 26, "levels": [0.44, 0.9]}},
+  {"type": "fill", "label": "Old dark scale", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [62, 32, 25], "rough": 0.84, "metal": 0.1, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 34, "levels": [0.46, 0.92]}},
+  {"type": "fill", "label": "Bright worn edges", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [158, 142, 131], "rough": 0.4, "metal": 1.0, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.68, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [24, 18, 16], "rough": 0.84, "metal": 0.1, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

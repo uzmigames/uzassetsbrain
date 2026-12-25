@@ -1,0 +1,23 @@
+{
+ "name": "Ashen_Canvas",
+ "title": "Pale canvas soiled by ash and smoke",
+ "group": "Cloth and leather",
+ "use": "Tents, awnings, wagon covers and sacks left in a burnt land.",
+ "not_for": "Worn wool of a figure: Coarse_Wool.",
+ "status": "not judged",
+ "note": "On the tent the soiled hem comes from the height above the ground and the dirt in the folds from the occlusion of the bake; here clouds of the same size and the smart masks stand for them, and what only a piece can give is a slot. The first swatch, a red cloth, gave the tent a camouflage: the canvas has one of its own.",
+ "region": "cloth",
+ "extent_cm": 327.06736382688115,
+ "slots": {
+  "hem": "the lowest 40 percent of the cloth, soaked and dark"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed canvas", "swatch": "cloth_canvas", "tile_cm": 16, "height_op": 0.06},
+  {"type": "fill", "label": "Undyed canvas", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [139, 126, 112], "rough": 0.92},
+  {"type": "fill", "label": "Bleached places", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [176, 164, 147], "rough": 0.93, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 70, "levels": [0.35, 0.95]}},
+  {"type": "fill", "label": "Dirt in the folds", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [88, 78, 72], "rough": 0.93, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Soaked hem", "op": 0.68, "channels": ["BaseColor", "Roughness"], "color": [88, 78, 72], "rough": 0.93, "mask": {"type": "slot", "name": "hem"}},
+  {"type": "fill", "label": "Smoke and burns", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [55, 50, 51], "rough": 0.93, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 160, "levels": [0.62, 0.95]}},
+  {"type": "fill", "label": "Old stains", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [155, 115, 88], "rough": 0.93, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 41, "levels": [0.62, 0.95]}}
+ ]
+}

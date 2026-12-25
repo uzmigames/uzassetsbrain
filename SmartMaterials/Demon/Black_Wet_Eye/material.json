@@ -1,0 +1,36 @@
+{
+ "name": "Black_Wet_Eye",
+ "title": "Black wet eye with an ember for an iris",
+ "group": "Flesh and mouth",
+ "use": "Small eyes in the shade of a brow that must be found at game distance: black wet ball, an amber iris that fades before its rim, a weak glow. The light socket and the wet red lid belong to the skin.",
+ "not_for": "Pale or blind eyes (Small_Pale_Eye).",
+ "status": "not judged",
+ "starts_from": "Small_Pale_Eye for the build; here a black wet ball with an ember for an iris",
+ "region": "Eye",
+ "extent_cm": 157.33,
+ "slots": {
+  "eyeiris": "disc of the iris",
+  "eyeember": "the iris as an ember: lighter below, gone before the rim",
+  "eyestreak": "streaks from the pupil outwards",
+  "eyehot": "the light spot under the pupil",
+  "eyering": "dark ring round the iris",
+  "eyepupil": "the pupil",
+  "eyespot": "one small spot of light, on the same side of both balls",
+  "eyerim": "where the ball meets the lids",
+  "eyeglow": "the weak glow of the iris"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Eye base (flat, no relief)", "swatch": "bone", "tile_cm": 8, "height_op": 0.0, "base_darken": [9, 7, 7]},
+  {"type": "fill", "label": "Deep amber iris", "op": 0.95, "channels": ["BaseColor"], "color": [74, 27, 10], "mask": {"type": "slot", "name": "eyeiris"}},
+  {"type": "fill", "label": "Ember iris, black at its rim", "op": 0.96, "channels": ["BaseColor"], "color": [212, 88, 24], "mask": {"type": "slot", "name": "eyeember"}},
+  {"type": "fill", "label": "Dark streaks of the iris", "op": 0.5, "channels": ["BaseColor"], "color": [44, 14, 6], "mask": {"type": "slot", "name": "eyestreak"}},
+  {"type": "fill", "label": "Lighter under the pupil", "op": 0.85, "channels": ["BaseColor"], "color": [255, 172, 78], "mask": {"type": "slot", "name": "eyehot"}},
+  {"type": "fill", "label": "Black rim of the iris", "op": 0.6, "channels": ["BaseColor"], "color": [6, 3, 3], "mask": {"type": "slot", "name": "eyering"}},
+  {"type": "fill", "label": "Pupil", "op": 1, "channels": ["BaseColor"], "color": [2, 1, 1], "mask": {"type": "slot", "name": "eyepupil"}},
+  {"type": "fill", "label": "One spot of light", "op": 0.85, "channels": ["BaseColor"], "color": [222, 208, 196], "mask": {"type": "slot", "name": "eyespot"}},
+  {"type": "fill", "label": "Dark wet rim", "op": 0.7, "channels": ["BaseColor"], "color": [26, 7, 7], "mask": {"type": "slot", "name": "eyerim"}},
+  {"type": "fill", "label": "Wet eyeball", "op": 1, "channels": ["Roughness"], "rough": 0.05},
+  {"type": "fill", "label": "Ember in the eyes", "op": 0.45, "channels": [], "emissive": [240, 96, 24], "mask": {"type": "slot", "name": "eyeglow"}},
+  {"type": "fill", "label": "Spot of light in the eyes", "op": 0.4, "channels": [], "emissive": [214, 196, 180], "mask": {"type": "slot", "name": "eyespot"}}
+ ]
+}

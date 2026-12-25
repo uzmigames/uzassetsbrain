@@ -1,0 +1,39 @@
+{
+ "name": "Bloody_Fangs",
+ "title": "Fangs with blood of their own",
+ "group": "Teeth, horn and claws",
+ "use": "Large teeth seen close: ivory with dentine, enamel lines, and blood that starts at the gum and at the point.",
+ "not_for": "Small or distant teeth (Blood_Ivory costs less).",
+ "status": "passed the gate",
+ "note": "The blood must differ from tooth to tooth (reach, edge, streaks): one recipe repeated on every tooth was refused. The per-tooth masks come from the creature.",
+ "region": "Teeth",
+ "extent_cm": 156.3,
+ "slots": {
+  "enamel": "lines along each tooth, from root to tip",
+  "warm": "the root half of each tooth: dentine",
+  "back": "the small rear teeth",
+  "amber": "a wider stain under the blood of each tooth",
+  "bleed": "streaks that run from the gum down each tooth, each with its own length",
+  "root": "the first millimetres around teeth and claws: dark flesh",
+  "tip": "the point of each tooth, each with its own reach",
+  "deep": "the thick middle of the blood"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Ivory base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 4, "height_op": 0.006, "base_darken": [196, 172, 144]},
+  {"type": "fill", "label": "Enamel roughness", "op": 0.9, "channels": ["Roughness"], "rough": 0.3},
+  {"type": "relief", "label": "Lengthwise enamel relief", "op": 0.006, "mask": {"type": "slot", "name": "enamel"}},
+  {"type": "fill", "label": "Bone tone of the concept", "op": 0.3, "channels": ["BaseColor"], "color": [178, 146, 130]},
+  {"type": "fill", "label": "Lengthwise enamel lines", "op": 0.08, "channels": ["BaseColor"], "color": [140, 100, 76], "mask": {"type": "slot", "name": "enamel"}},
+  {"type": "fill", "label": "Old stain broad", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [138, 100, 76], "rough": 0.3, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 7.8}},
+  {"type": "fill", "label": "Warm dentine towards the root", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [122, 82, 58], "rough": 0.34, "mask": {"type": "slot", "name": "warm"}},
+  {"type": "fill", "label": "Darker rear teeth", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [128, 76, 66], "rough": 0.28, "mask": {"type": "slot", "name": "back"}},
+  {"type": "fill", "label": "Fine irregular cracks", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [58, 26, 20], "rough": 0.4, "mask": {"type": "grunge", "name": "veins", "tile_cm": 12, "levels": [0.6, 0.85], "own": "crack"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [34, 9, 10], "rough": 0.28, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Amber stain under the blood", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [120, 58, 46], "rough": 0.2, "mask": {"type": "slot", "name": "amber"}},
+  {"type": "fill", "label": "Blood running from the gum", "op": 0.96, "channels": ["BaseColor", "Roughness"], "color": [76, 13, 14], "rough": 0.12, "mask": {"type": "slot", "name": "bleed"}},
+  {"type": "fill", "label": "Dark blood at the gum", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [44, 6, 9], "rough": 0.14, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Blood on the points", "op": 1.0, "channels": ["BaseColor", "Roughness"], "color": [78, 13, 14], "rough": 0.09, "mask": {"type": "slot", "name": "tip"}},
+  {"type": "fill", "label": "Thick blood", "op": 0.95, "channels": ["BaseColor", "Roughness"], "color": [38, 5, 8], "rough": 0.06, "mask": {"type": "slot", "name": "deep"}},
+  {"type": "fill", "label": "Saliva", "op": 0.5, "channels": ["Roughness"], "rough": 0.05, "mask": {"type": "grunge", "name": "grunge_leaks", "tile_cm": 9.8}}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "name": "Pit_Rim",
+ "title": "Raw rim of a pit with a bony lip",
+ "group": "Flesh and mouth",
+ "use": "Swollen ring of flesh round a hole: muscle on the outside, a pale segmented lip on the crest, dark foot at the opening.",
+ "not_for": "Lips with teeth (Wet_Gum).",
+ "status": "not judged",
+ "note": "Wet_Muscle with a lip after Blood_Ivory. The pale lip is what separates one pit from the next at game distance.",
+ "region": "Rim",
+ "extent_cm": 424.9,
+ "slots": {
+  "ridge": "crests of the baked normal",
+  "tendon": "strands across the ring",
+  "groove": "furrows of the baked normal",
+  "net": "vessel net",
+  "pale": "crest of the lip",
+  "seg": "dark cuts between the segments of the lip",
+  "foot": "the first centimetres next to the membrane",
+  "crevice": "contact with the next ring",
+  "web": "mucus strings"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Muscle base", "swatch": "muscle", "tile_cm": 24, "height_op": 0.1},
+  {"type": "fill", "label": "Raw red tone", "op": 0.82, "channels": ["BaseColor"], "color": [124, 50, 48]},
+  {"type": "fill", "label": "Wet base roughness", "op": 1, "channels": ["Roughness"], "rough": 0.2},
+  {"type": "fill", "label": "Pink ridges", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [176, 112, 106], "rough": 0.18, "mask": {"type": "slot", "name": "ridge"}},
+  {"type": "fill", "label": "Pale tendon strands", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [178, 122, 114], "rough": 0.2, "mask": {"type": "slot", "name": "tendon"}},
+  {"type": "fill", "label": "Furrows", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [62, 12, 15], "rough": 0.2, "mask": {"type": "slot", "name": "groove"}},
+  {"type": "fill", "label": "Violet occlusion shift", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [56, 12, 22], "rough": 0.3, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Vessel net", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [126, 20, 22], "rough": 0.15, "mask": {"type": "slot", "name": "net"}},
+  {"type": "fill", "label": "Bony lip", "op": 0.95, "channels": ["BaseColor", "Roughness"], "color": [190, 164, 152], "rough": 0.3, "mask": {"type": "slot", "name": "pale"}},
+  {"type": "relief", "label": "Lip relief", "map": "M_pale.png", "op": 0.012},
+  {"type": "fill", "label": "Dark segments of the lip", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [88, 44, 40], "rough": 0.24, "mask": {"type": "slot", "name": "seg"}},
+  {"type": "fill", "label": "Dark foot at the membrane", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [50, 8, 12], "rough": 0.12, "mask": {"type": "slot", "name": "foot"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [24, 4, 8], "rough": 0.28, "mask": {"type": "slot", "name": "crevice"}},
+  {"type": "fill", "label": "Blood in the grooves", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [62, 8, 12], "rough": 0.1, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Mucus strings", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [204, 170, 162], "rough": 0.06, "mask": {"type": "slot", "name": "web"}},
+  {"type": "relief", "label": "Mucus relief", "map": "M_web.png", "op": 0.03},
+  {"type": "fill", "label": "Lit edges", "op": 0.1, "channels": ["BaseColor", "Roughness"], "color": [222, 186, 176], "rough": 0.16, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.7, "channels": ["Roughness"], "rough": 0.07, "mask": {"type": "grunge", "name": "grunge_leaks", "tile_cm": 26.6}}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "Scorched_Planks",
+ "title": "Grey planks burnt by a passing fire",
+ "group": "Wood",
+ "use": "Wagons, wheels, posts, hoists and siege engines left in a burnt land, from 1 to 9 m. Lay the swatch along the grain of every plank, per texel (`along()` of `Pipeline/environment/props/prop_paint.py`).",
+ "not_for": "Sound or indoor wood: Old_Dry_Planks. The three-way projection of the preview runs across some planks: on a piece the grain comes from the plank.",
+ "status": "not judged",
+ "note": "On a piece the masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Every piece shifts all the tones together to those of its plate; the ones here are those of one piece.",
+ "region": "wood",
+ "extent_cm": 350.0040453230169,
+ "slots": {
+  "check": "the checked skin of the charcoal",
+  "rustwater": "rust water in the 28 cm below an iron part",
+  "foot": "the lowest 22 cm, damp and dark"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed charred wood", "swatch": "wood_char", "tile_cm": 40, "height_op": 0.12},
+  {"type": "fill", "label": "Dark fibre", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [40, 35, 33], "rough": 0.84},
+  {"type": "fill", "label": "Ashen fibre", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [121, 115, 108], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 60, "levels": [0.1, 0.95]}},
+  {"type": "fill", "label": "Weathered silver", "op": 0.16, "channels": ["BaseColor", "Roughness"], "color": [155, 169, 174], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 95, "levels": [0.35, 0.95]}},
+  {"type": "fill", "label": "Tannin brown", "op": 0.22, "channels": ["BaseColor", "Roughness"], "color": [110, 76, 48], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 62, "levels": [0.4, 0.95]}},
+  {"type": "fill", "label": "Charred in wide soft places", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [13, 16, 22], "rough": 0.72, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 170, "levels": [0.25, 0.9]}},
+  {"type": "fill", "label": "Checked charcoal skin", "op": 0.44, "channels": ["BaseColor", "Roughness"], "color": [68, 79, 91], "rough": 0.74, "mask": {"type": "slot", "name": "check"}},
+  {"type": "fill", "label": "Splintered edges", "op": 0.08, "channels": ["BaseColor", "Roughness"], "color": [171, 175, 167], "rough": 0.86, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the joints", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [7, 3, 2], "rough": 0.86, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Damp foot", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [27, 25, 26], "rough": 0.86, "mask": {"type": "slot", "name": "foot"}},
+  {"type": "fill", "label": "Rust water", "op": 0.48, "channels": ["BaseColor", "Roughness"], "color": [89, 51, 32], "rough": 0.86, "mask": {"type": "slot", "name": "rustwater"}}
+ ]
+}

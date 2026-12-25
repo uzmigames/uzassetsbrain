@@ -1,0 +1,33 @@
+{
+ "name": "Small_Pale_Eye",
+ "title": "Small pale eye with a milky iris",
+ "group": "Flesh and mouth",
+ "use": "Small eyes under a heavy brow that must still read as eyes at game distance.",
+ "not_for": "Glowing eyes.",
+ "status": "passed the gate",
+ "note": "No relief on the ball and roughness 0.05 over all of it. The iris must be clearly darker than the white, with a dark ring and a small pupil: the first version had neither, and was refused. The masks are circles round a centre measured in 3D; a moist red lid belongs to the skin.",
+ "region": "Eye",
+ "extent_cm": 345.6,
+ "slots": {
+  "eyepink": "pink towards the corners",
+  "eyevessel": "thin red vessels",
+  "eyeiris": "disc of the iris",
+  "eyestreak": "streaks from the pupil outwards",
+  "eyering": "dark ring round the iris",
+  "eyepupil": "the pupil",
+  "eyetop": "shadow of the upper lid",
+  "eyerim": "where the ball meets the lids"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Eye base (flat, no relief)", "swatch": "membrane2", "tile_cm": 8, "height_op": 0.0, "base_darken": [205, 188, 165]},
+  {"type": "fill", "label": "Pink corners", "op": 0.6, "channels": ["BaseColor"], "color": [178, 118, 104], "mask": {"type": "slot", "name": "eyepink"}},
+  {"type": "fill", "label": "Red vessels", "op": 0.7, "channels": ["BaseColor"], "color": [142, 42, 36], "mask": {"type": "slot", "name": "eyevessel"}},
+  {"type": "fill", "label": "Milky amber iris", "op": 1, "channels": ["BaseColor"], "color": [178, 165, 128], "mask": {"type": "slot", "name": "eyeiris"}},
+  {"type": "fill", "label": "Streaks of the iris", "op": 0.6, "channels": ["BaseColor"], "color": [112, 88, 58], "mask": {"type": "slot", "name": "eyestreak"}},
+  {"type": "fill", "label": "Dark ring of the iris", "op": 0.9, "channels": ["BaseColor"], "color": [72, 50, 40], "mask": {"type": "slot", "name": "eyering"}},
+  {"type": "fill", "label": "Pupil", "op": 1, "channels": ["BaseColor"], "color": [8, 5, 5], "mask": {"type": "slot", "name": "eyepupil"}},
+  {"type": "fill", "label": "Shadow of the brow", "op": 0.3, "channels": ["BaseColor"], "color": [30, 14, 12], "mask": {"type": "slot", "name": "eyetop"}},
+  {"type": "fill", "label": "Wet red rim", "op": 0.9, "channels": ["BaseColor"], "color": [60, 14, 14], "mask": {"type": "slot", "name": "eyerim"}},
+  {"type": "fill", "label": "Wet eyeball", "op": 1, "channels": ["Roughness"], "rough": 0.05}
+ ]
+}

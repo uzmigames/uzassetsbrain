@@ -1,0 +1,48 @@
+{
+ "name": "Short_Black_Coat",
+ "title": "Short black hair, dry",
+ "group": "Skin and hide",
+ "use": "Short dark hair on the face and legs of an animal.",
+ "not_for": "Long hair (Ragged_Long_Coat, Shaggy_Dark_Coat).",
+ "status": "not judged",
+ "note": "Never painted pure black: the base is a dark warm grey and the light strands carry the form, or the shape of the face is lost at game distance. On the ball the fibres of grunge_humidity stand in for the hair, all in one direction, and the same fibres, placed wider, for the tones of the locks: there are no locks and the hair follows no body. The masks of the creature give both.",
+ "region": "FaceCoat",
+ "extent_cm": 160.3,
+ "slots": {
+  "occ": "baked AO with strands in the transition",
+  "ridge": "crests of the high",
+  "fringe": "wool that hangs over the short hair at the border"
+ },
+ "own_masks": {
+  "hairrelief": "height of the hair: three widths of strands drawn out along the lie of the hair",
+  "mottle": "noise of 6 cm, warm patches",
+  "mottle_cold": "noise of 8.5 cm, cold patches",
+  "pale": "noise of 5 cm, pale patches",
+  "lockdark": "locks of a darker tone",
+  "clumpdark": "dark clumps, strands of 3 to 4 mm",
+  "clumplight": "light clumps, strands of 3 to 4 mm",
+  "hairdark": "dark strands of 1.2 mm",
+  "hairlight": "light strands of 1.2 mm",
+  "groove": "furrows of the high at three scales",
+  "dust": "what looks up",
+  "crevice": "the darkest baked AO"
+ },
+ "layers": [
+  {"type": "fill", "label": "Hair base", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [58, 52, 49], "rough": 0.62},
+  {"type": "relief", "label": "Strands and clumps", "op": 0.034, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 24, "levels": [0, 0.3], "own": "hairrelief"}},
+  {"type": "fill", "label": "Warm mottling", "op": 0.36, "channels": ["BaseColor", "Roughness"], "color": [76, 62, 53], "rough": 0.65, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 20, "levels": [0.48, 0.66], "own": "mottle"}},
+  {"type": "fill", "label": "Cold mottling", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [55, 54, 56], "rough": 0.6, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 28, "levels": [0.5, 0.68], "own": "mottle_cold"}},
+  {"type": "fill", "label": "Pale patches", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [96, 87, 82], "rough": 0.6, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 15, "levels": [0.72, 0.95], "own": "pale"}},
+  {"type": "fill", "label": "Darker locks", "op": 0.42, "channels": ["BaseColor"], "color": [40, 36, 34], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 44.4, "levels": [0.08, 0.18], "own": "lockdark"}},
+  {"type": "fill", "label": "Dark clumps", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [36, 32, 30], "rough": 0.66, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 33.3, "levels": [0.1, 0.2], "own": "clumpdark"}},
+  {"type": "fill", "label": "Light clumps", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [102, 92, 86], "rough": 0.57, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 37.0, "levels": [0.2, 0.36], "own": "clumplight"}},
+  {"type": "fill", "label": "Dark strands", "op": 0.52, "channels": ["BaseColor", "Roughness"], "color": [28, 25, 24], "rough": 0.67, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 20.4, "levels": [0.07, 0.18], "own": "hairdark"}},
+  {"type": "fill", "label": "Light strands", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [116, 106, 99], "rough": 0.54, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 30, "levels": [0.18, 0.34], "own": "hairlight"}},
+  {"type": "fill", "label": "Shadow between the locks", "op": 0.46, "channels": ["BaseColor"], "color": [32, 28, 26], "mask": {"type": "slot", "name": "occ"}},
+  {"type": "fill", "label": "Furrows between the locks", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [26, 22, 21], "rough": 0.84, "mask": {"type": "smart_mask", "name": "Dirt Cavities", "own": "groove"}},
+  {"type": "fill", "label": "Lit tips of the locks", "op": 0.36, "channels": ["BaseColor"], "color": [98, 89, 83], "mask": {"type": "slot", "name": "ridge"}},
+  {"type": "fill", "label": "Dust", "op": 0.16, "channels": ["BaseColor", "Roughness"], "color": [142, 126, 106], "rough": 0.82, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 60, "levels": [0.86, 1], "own": "dust"}},
+  {"type": "fill", "label": "Wool that hangs over the border", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [180, 161, 133], "rough": 0.86, "mask": {"type": "slot", "name": "fringe"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [13, 11, 10], "rough": 0.75, "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}}
+ ]
+}

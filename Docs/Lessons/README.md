@@ -18,7 +18,7 @@ One card per mistake that was really made and paid for. Each card says what was 
 4. The title says the lesson, not the topic: "Do not add Height to a normal that already contains it", not "Height and normals".
 5. No names of people, characters or projects, and no paths of one machine. "A quadruped with chains on its back" tells a stranger more than its name. Paths start at the root of the repository.
 6. Add its line to the index below, and its checks to the page of the stage in `Docs/Gates/`.
-7. Run `python Pipeline/catalog/catalog.py build` and read its problems.
+7. Run `python Pipeline/catalog/catalog.py build`: it checks the heads of all lessons and scripts.
 
 ```markdown
 <!-- LESSON_JSON_BEGIN

@@ -1,0 +1,258 @@
+{
+ "schema": "rom-reference/1",
+ "source": "measured on a finished humanoid of our own",
+ "source_sha256": "e0734416c1978c9bada502e37d6d394b1626ace4fba074a88dd0933b430168fa",
+ "gate_sha256": "f133e4813dce911e62a3c16ee339a62f18c2dd13caee747a4cf9fa3c99dca9e4",
+ "measured_blender": "5.2.2 LTS",
+ "sides": "stricter",
+ "poses": {
+  "elbow_60_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.058891984676817,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 0,
+   "visible_intersection_pairs": 0,
+   "volume_loss_percent": 0.0
+  },
+  "elbow_120_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.6392277148137144,
+   "intersection_depth_mm": 5.355244030141648,
+   "inverted_triangles": 24,
+   "visible_intersection_pairs": 0,
+   "volume_loss_percent": 7.254469321446155
+  },
+  "elbow_140_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.965622299809336,
+   "intersection_depth_mm": 6.369181845051685,
+   "inverted_triangles": 28,
+   "visible_intersection_pairs": 2,
+   "volume_loss_percent": 13.343400217575386
+  },
+  "knee_60_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 1.7311283674463518,
+   "intersection_depth_mm": 0.39771228459323993,
+   "inverted_triangles": 9,
+   "visible_intersection_pairs": 3,
+   "volume_loss_percent": 0.9554368135635372
+  },
+  "knee_120_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.13162342577722,
+   "intersection_depth_mm": 4.947369710011145,
+   "inverted_triangles": 76,
+   "visible_intersection_pairs": 5,
+   "volume_loss_percent": 25.87302271022408
+  },
+  "knee_130_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.471293495942534,
+   "intersection_depth_mm": 5.558069017709613,
+   "inverted_triangles": 81,
+   "visible_intersection_pairs": 16,
+   "volume_loss_percent": 31.64280883900673
+  },
+  "shoulder_90_l": {
+   "armpit_collapse_mm": 0.5096589794610542,
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.2874254081853755,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 2,
+   "visible_intersection_pairs": 0
+  },
+  "shoulder_150_l": {
+   "armpit_collapse_mm": 5.1114501210354275,
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.730123468989411,
+   "intersection_depth_mm": 1.784134924264663,
+   "inverted_triangles": 42,
+   "visible_intersection_pairs": 6
+  },
+  "forearm_twist_+90_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.2724049792804606,
+   "intersection_depth_mm": 0.34910688145942004,
+   "inverted_triangles": 9,
+   "visible_intersection_pairs": 1
+  },
+  "forearm_twist_-90_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.561107389407712,
+   "intersection_depth_mm": 0.40383126670258207,
+   "inverted_triangles": 15,
+   "visible_intersection_pairs": 12
+  },
+  "hip_90_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.117303160343375,
+   "intersection_depth_mm": 3.3441435868844565,
+   "inverted_triangles": 95,
+   "visible_intersection_pairs": 19
+  },
+  "hip_110_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 5.29075085904769,
+   "intersection_depth_mm": 4.636548378998668,
+   "inverted_triangles": 160,
+   "visible_intersection_pairs": 33
+  },
+  "wrist_+60_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.8715400184297883,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 1,
+   "visible_intersection_pairs": 0
+  },
+  "wrist_-60_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.6303742111948396,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 7,
+   "visible_intersection_pairs": 0
+  },
+  "fingers_90_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.561117847839423,
+   "intersection_depth_mm": 3.4602895977560593,
+   "inverted_triangles": 16,
+   "visible_intersection_pairs": 5
+  },
+  "fist_l": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.481128081611179,
+   "intersection_depth_mm": 6.215422751861297,
+   "inverted_triangles": 29,
+   "visible_intersection_pairs": 76
+  },
+  "elbow_60_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.058891984676817,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 0,
+   "visible_intersection_pairs": 0,
+   "volume_loss_percent": 0.0
+  },
+  "elbow_120_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.6392277148137144,
+   "intersection_depth_mm": 5.355244030141648,
+   "inverted_triangles": 24,
+   "visible_intersection_pairs": 0,
+   "volume_loss_percent": 7.254469321446155
+  },
+  "elbow_140_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.965622299809336,
+   "intersection_depth_mm": 6.369181845051685,
+   "inverted_triangles": 28,
+   "visible_intersection_pairs": 2,
+   "volume_loss_percent": 13.343400217575386
+  },
+  "knee_60_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 1.7311283674463518,
+   "intersection_depth_mm": 0.39771228459323993,
+   "inverted_triangles": 9,
+   "visible_intersection_pairs": 3,
+   "volume_loss_percent": 0.9554368135635372
+  },
+  "knee_120_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.13162342577722,
+   "intersection_depth_mm": 4.947369710011145,
+   "inverted_triangles": 76,
+   "visible_intersection_pairs": 5,
+   "volume_loss_percent": 25.87302271022408
+  },
+  "knee_130_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.471293495942534,
+   "intersection_depth_mm": 5.558069017709613,
+   "inverted_triangles": 81,
+   "visible_intersection_pairs": 16,
+   "volume_loss_percent": 31.64280883900673
+  },
+  "shoulder_90_r": {
+   "armpit_collapse_mm": 0.5096589794610542,
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.2874254081853755,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 2,
+   "visible_intersection_pairs": 0
+  },
+  "shoulder_150_r": {
+   "armpit_collapse_mm": 5.1114501210354275,
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.730123468989411,
+   "intersection_depth_mm": 1.784134924264663,
+   "inverted_triangles": 42,
+   "visible_intersection_pairs": 6
+  },
+  "forearm_twist_+90_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.2724049792804606,
+   "intersection_depth_mm": 0.34910688145942004,
+   "inverted_triangles": 9,
+   "visible_intersection_pairs": 1
+  },
+  "forearm_twist_-90_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 3.561107389407712,
+   "intersection_depth_mm": 0.40383126670258207,
+   "inverted_triangles": 15,
+   "visible_intersection_pairs": 12
+  },
+  "hip_90_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 4.117303160343375,
+   "intersection_depth_mm": 3.3441435868844565,
+   "inverted_triangles": 95,
+   "visible_intersection_pairs": 19
+  },
+  "hip_110_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 5.29075085904769,
+   "intersection_depth_mm": 4.636548378998668,
+   "inverted_triangles": 160,
+   "visible_intersection_pairs": 33
+  },
+  "wrist_+60_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.8715400184297883,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 1,
+   "visible_intersection_pairs": 0
+  },
+  "wrist_-60_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.6303742111948396,
+   "intersection_depth_mm": 0,
+   "inverted_triangles": 7,
+   "visible_intersection_pairs": 0
+  },
+  "fingers_90_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.561117847839423,
+   "intersection_depth_mm": 3.4602895977560593,
+   "inverted_triangles": 16,
+   "visible_intersection_pairs": 5
+  },
+  "fist_r": {
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 2.481128081611179,
+   "intersection_depth_mm": 6.215422751861297,
+   "inverted_triangles": 29,
+   "visible_intersection_pairs": 76
+  },
+  "crouch": {
+   "volume_loss_percent": 26.119736478164047,
+   "inverted_triangles": 808,
+   "degenerate_triangles": 0,
+   "edge_stretch_max": 6.512563631257344,
+   "visible_intersection_pairs": 3420,
+   "intersection_depth_mm": 7.091336036534585
+  }
+ }
+}

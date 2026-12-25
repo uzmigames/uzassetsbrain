@@ -1,0 +1,26 @@
+{
+ "name": "Iron_Gate_Sheet",
+ "title": "Lapped iron sheets with rust that runs from the bands",
+ "group": "Metal",
+ "use": "Great gates, doors and wall plates clad with iron sheets, seen from 3 m on.",
+ "not_for": "Small forged things in the hand: Rusty_Forged_Iron, Rusted_Iron_Plate.",
+ "status": "not judged",
+ "note": "On the gate every sheet has its own tone and dark joints, found from its place; here the joints and the runs are slots.",
+ "region": "iron",
+ "extent_cm": 1000,
+ "slots": {
+  "joint": "the joints between two sheets, 4 cm wide",
+  "rustrun": "rust that runs down from a band, 80 cm long, fading"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed iron sheet, flat", "swatch": "iron_sheet", "tile_cm": 64, "height_op": 0.07},
+  {"type": "fill", "label": "Dark iron", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [46, 42, 40], "rough": 0.66},
+  {"type": "fill", "label": "Worn grey", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [94, 87, 82], "rough": 0.66, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 110, "levels": [0.25, 0.85]}},
+  {"type": "fill", "label": "Rust in broad patches", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [96, 60, 42], "rough": 0.74, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 60, "levels": [0.6, 0.9]}},
+  {"type": "fill", "label": "Rust runs from the bands", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [140, 78, 42], "rough": 0.86, "mask": {"type": "slot", "name": "rustrun"}},
+  {"type": "fill", "label": "Old dark rust", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [62, 33, 25], "rough": 0.8, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 30, "levels": [0.65, 0.9]}},
+  {"type": "fill", "label": "Bare edges", "op": 0.43, "channels": ["BaseColor", "Roughness"], "color": [150, 134, 122], "rough": 0.55, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dark joints", "op": 0.75, "channels": ["BaseColor", "Roughness"], "color": [15, 12, 11], "rough": 0.8, "mask": {"type": "slot", "name": "joint"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [15, 12, 11], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

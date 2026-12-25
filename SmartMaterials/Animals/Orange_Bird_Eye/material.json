@@ -1,0 +1,39 @@
+{
+ "name": "Orange_Bird_Eye",
+ "title": "Orange-brown eye with a round pupil",
+ "group": "Flesh and mouth",
+ "use": "Birds; a separate ball without lids of its own.",
+ "not_for": "Mammals (Dark_Animal_Eye).",
+ "status": "not judged",
+ "note": "No white. The lids are painted on the outer band of the ball, with relief, because the socket has none.",
+ "region": "Eye",
+ "extent_cm": 73.3,
+ "slots": {
+  "eyeiris": "disc round it",
+  "eyestreak": "streaks from the pupil outwards",
+  "eyedarkstreak": "dark streaks",
+  "eyeinner": "ring round the pupil",
+  "eyering": "dark ring round the iris",
+  "eyepupil": "round disc on the axis on which the eye looks",
+  "eyetop": "shadow of the upper lid",
+  "lidrelief": "height of the lids over the ball",
+  "lidskin": "the outer band of the ball, painted as lids",
+  "lidfold": "folds of the lids",
+  "lidrim": "their rim"
+ },
+ "layers": [
+  {"type": "fill", "label": "Eyeball", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [30, 19, 14], "rough": 0.05},
+  {"type": "fill", "label": "Orange-brown iris", "op": 1, "channels": ["BaseColor"], "color": [134, 70, 30], "mask": {"type": "slot", "name": "eyeiris"}},
+  {"type": "fill", "label": "Light streaks", "op": 0.5, "channels": ["BaseColor"], "color": [182, 112, 52], "mask": {"type": "slot", "name": "eyestreak"}},
+  {"type": "fill", "label": "Dark streaks", "op": 0.5, "channels": ["BaseColor"], "color": [98, 44, 18], "mask": {"type": "slot", "name": "eyedarkstreak"}},
+  {"type": "fill", "label": "Darker ring round the pupil", "op": 0.46, "channels": ["BaseColor"], "color": [92, 40, 18], "mask": {"type": "slot", "name": "eyeinner"}},
+  {"type": "fill", "label": "Dark rim of the iris", "op": 0.9, "channels": ["BaseColor"], "color": [34, 17, 10], "mask": {"type": "slot", "name": "eyering"}},
+  {"type": "fill", "label": "Round pupil", "op": 1, "channels": ["BaseColor"], "color": [6, 5, 6], "mask": {"type": "slot", "name": "eyepupil"}},
+  {"type": "fill", "label": "Shadow of the lid", "op": 0.44, "channels": ["BaseColor"], "color": [26, 15, 10], "mask": {"type": "slot", "name": "eyetop"}},
+  {"type": "fill", "label": "Wet eyeball", "op": 1, "channels": ["Roughness"], "rough": 0.045},
+  {"type": "relief", "label": "Lids stand out", "op": 0.06, "mask": {"type": "slot", "name": "lidrelief"}},
+  {"type": "fill", "label": "Lids", "op": 1, "channels": ["BaseColor", "Roughness"], "color": [166, 76, 60], "rough": 0.46, "mask": {"type": "slot", "name": "lidskin"}},
+  {"type": "fill", "label": "Folds of the lids", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [98, 36, 32], "rough": 0.56, "mask": {"type": "slot", "name": "lidfold"}},
+  {"type": "fill", "label": "Dark wet rim of the lids", "op": 0.96, "channels": ["BaseColor", "Roughness"], "color": [26, 11, 10], "rough": 0.1, "mask": {"type": "slot", "name": "lidrim"}}
+ ]
+}

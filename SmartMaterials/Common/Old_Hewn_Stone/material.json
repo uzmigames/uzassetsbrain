@@ -1,0 +1,27 @@
+{
+ "name": "Old_Hewn_Stone",
+ "title": "Old hewn stone, sooted and chipped",
+ "group": "Stone",
+ "use": "Altars, columns, statues, tombs and walls of dark stone, from 1 to 6 m.",
+ "not_for": "Small stones in the hand: the clouds are 20 to 90 cm wide.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "stone",
+ "extent_cm": 269.9645551131828,
+ "slots": {
+  "bloom": "brown bloom of the iron in the stone, stronger in the lowest 30 cm",
+  "soot": "soot that ran down, on upright faces",
+  "lime": "pale lime runs, on upright faces, never as hard lines"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed stone", "swatch": "stone", "tile_cm": 60, "height_op": 0.06},
+  {"type": "fill", "label": "Dark tone", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [62, 55, 52], "rough": 0.86},
+  {"type": "fill", "label": "Lighter clouds", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [96, 86, 81], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 150, "levels": [0.13, 0.97]}},
+  {"type": "fill", "label": "Burnt denser stone", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [45, 42, 44], "rough": 0.84, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 110, "levels": [0.41, 0.94]}},
+  {"type": "fill", "label": "Iron bloom", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [116, 72, 47], "rough": 0.86, "mask": {"type": "slot", "name": "bloom"}},
+  {"type": "fill", "label": "Soot runs", "op": 0.47, "channels": ["BaseColor", "Roughness"], "color": [40, 35, 33], "rough": 0.88, "mask": {"type": "slot", "name": "soot"}},
+  {"type": "fill", "label": "Lime runs", "op": 0.16, "channels": ["BaseColor", "Roughness"], "color": [136, 126, 117], "rough": 0.86, "mask": {"type": "slot", "name": "lime"}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.53, "channels": ["BaseColor", "Roughness"], "color": [140, 127, 117], "rough": 0.92, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.68, "channels": ["BaseColor", "Roughness"], "color": [27, 23, 22], "rough": 0.88, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

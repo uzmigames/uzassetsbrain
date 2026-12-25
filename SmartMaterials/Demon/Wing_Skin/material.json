@@ -1,0 +1,38 @@
+{
+ "name": "Wing_Skin",
+ "title": "Dry dried-blood wing skin",
+ "group": "Membranes and wings",
+ "use": "Wings, ears, fins, webs: dry leather in dried-blood red with a vessel net and veins.",
+ "not_for": "Wet skin (Wet_Flesh, Taut_Membrane).",
+ "status": "passed the gate",
+ "region": "WingSkin",
+ "extent_cm": 472.2,
+ "slots": {
+  "flesh": "raw flesh from the arm onto the wing",
+  "wrinkle": "tension folds that run from the struts",
+  "scorch": "scorched stretches towards the rim",
+  "burn": "the burnt rim of the cuts",
+  "rim_relief": "the shrunken rim of the cuts"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Taut wing skin base", "swatch": "membrane2", "tile_cm": 34, "height_op": 0.03},
+  {"type": "fill", "label": "Dried blood tone", "op": 0.74, "channels": ["BaseColor"], "color": [126, 45, 40]},
+  {"type": "fill", "label": "Dry leathery roughness", "op": 1.0, "channels": ["Roughness"], "rough": 0.82},
+  {"type": "fill", "label": "Leathery pale patches", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [172, 112, 98], "rough": 0.8, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 46, "levels": [0.5, 0.75], "own": "pale"}},
+  {"type": "fill", "label": "Warm mottling", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [112, 30, 28], "rough": 0.76, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 34, "levels": [0.45, 0.62], "own": "mottle"}},
+  {"type": "fill", "label": "Cold bruise mottling", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [60, 38, 52], "rough": 0.8, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 40, "levels": [0.47, 0.64], "own": "mottle_cold"}},
+  {"type": "fill", "label": "Raw flesh from the arm", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [104, 16, 20], "rough": 0.5, "mask": {"type": "slot", "name": "flesh"}},
+  {"type": "fill", "label": "Deep vessel net", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [82, 20, 26], "rough": 0.72, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 26, "levels": [0.1, 0.7], "blur": 1.0, "own": "net_halo"}},
+  {"type": "fill", "label": "Capillary net", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [58, 8, 13], "rough": 0.7, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 26, "levels": [0.35, 0.8], "own": "net"}},
+  {"type": "fill", "label": "Fold shadow", "op": 0.16, "channels": ["BaseColor", "Roughness"], "color": [50, 14, 17], "rough": 0.8, "mask": {"type": "slot", "name": "wrinkle"}},
+  {"type": "relief", "label": "Tension folds", "op": 0.025, "mask": {"type": "slot", "name": "wrinkle"}},
+  {"type": "fill", "label": "Vein bruise", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [62, 10, 20], "rough": 0.7, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.05, 0.6], "blur": 1.5, "own": "vein_halo"}},
+  {"type": "fill", "label": "Scorched skin", "op": 0.74, "channels": ["BaseColor", "Roughness"], "color": [27, 15, 14], "rough": 0.9, "mask": {"type": "slot", "name": "scorch"}},
+  {"type": "fill", "label": "Veins", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [56, 5, 10], "rough": 0.42, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.35, 0.8], "own": "veins"}},
+  {"type": "relief", "label": "Vein relief", "op": 0.3, "mask": {"type": "grunge", "name": "veins", "tile_cm": 40, "levels": [0.2, 0.9], "own": "vein_relief"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [26, 7, 11], "rough": 0.7, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Burnt rim of the cuts", "op": 0.97, "channels": ["BaseColor", "Roughness"], "color": [8, 6, 6], "rough": 0.92, "mask": {"type": "slot", "name": "burn"}},
+  {"type": "relief", "label": "Shrunken rim relief", "op": 0.25, "mask": {"type": "slot", "name": "rim_relief"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.12, "channels": ["Roughness"], "rough": 0.35, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 42.9}}
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "name": "Black_Fluted_Rock",
+ "title": "Charcoal rock with rust veins down its flutes",
+ "group": "Stone",
+ "use": "Spires, horns and columns of black rock, from 20 to 100 m; the sizes grow with the piece.",
+ "not_for": "Beds and cliffs: Red_Bedded_Rock.",
+ "status": "not judged",
+ "note": "On the spire the veins and the charcoal streaks run along its curved axis; here they are slots, because only a piece has an axis. The spire is 100 m high: its sizes are given for that.",
+ "region": "stone",
+ "extent_cm": 10000,
+ "slots": {
+  "charcoal": "streaks of charcoal along the flutes, about 6 m wide and 110 m long on the spire",
+  "rustvein": "rust veins along the flutes, about 9 m wide and 175 m long, a quarter of the surface"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed black rock", "swatch": "stone_black", "tile_cm": 2040, "height_op": 0.06},
+  {"type": "fill", "label": "Dark tone", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [24, 21, 21], "rough": 0.88},
+  {"type": "fill", "label": "Light clouds", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [66, 57, 54], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 3000, "levels": [0.2, 0.85]}},
+  {"type": "fill", "label": "Charcoal streaks", "op": 0.61, "channels": ["BaseColor", "Roughness"], "color": [27, 24, 24], "rough": 0.88, "mask": {"type": "slot", "name": "charcoal"}},
+  {"type": "fill", "label": "Rust veins", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [148, 75, 47], "rough": 0.88, "mask": {"type": "slot", "name": "rustvein"}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.43, "channels": ["BaseColor", "Roughness"], "color": [132, 96, 78], "rough": 0.93, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [28, 22, 20], "rough": 0.88, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

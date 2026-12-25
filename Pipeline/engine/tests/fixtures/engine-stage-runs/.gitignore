@@ -1,0 +1,4 @@
+# Run scratch of Pipeline/engine/tests/test_engine_export_stage.py: each run's stage attempt lives here (the exporter
+# refuses a rig under _tmp); a failed headless run stays as repro evidence, a passing one is removed. Never committed.
+*
+!.gitignore

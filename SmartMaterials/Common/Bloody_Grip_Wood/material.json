@@ -1,0 +1,33 @@
+{
+ "name": "Bloody_Grip_Wood",
+ "title": "Old dark wood polished by the hand",
+ "group": "Wood",
+ "use": "Handles and shafts of tools and weapons.",
+ "not_for": "Planks and beams of a building: the grain is sized for a handle.",
+ "status": "passed the gate",
+ "note": "The grain runs along the handle and is drawn by the mask; the swatch gives only a little relief.",
+ "region": "Wood",
+ "extent_cm": 140.0,
+ "slots": {
+  "hollow": "recesses between the parts",
+  "crevice": "contact with the next piece",
+  "grain": "height of the grain",
+  "graindark": "dark lines of the grain",
+  "grainlit": "pale lines of the grain",
+  "woodblood": "old blood",
+  "split": "splits at the end"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Wood base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 14, "height_op": 0.02, "base_darken": [94, 55, 45]},
+  {"type": "fill", "label": "Wood roughness", "op": 0.9, "channels": ["Roughness"], "rough": 0.58},
+  {"type": "relief", "label": "Grain relief", "op": 0.06, "mask": {"type": "slot", "name": "grain"}},
+  {"type": "fill", "label": "Dark grain", "op": 0.75, "channels": ["BaseColor", "Roughness"], "color": [50, 26, 21], "rough": 0.64, "mask": {"type": "slot", "name": "graindark"}},
+  {"type": "fill", "label": "Lit grain", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [138, 86, 68], "rough": 0.5, "mask": {"type": "slot", "name": "grainlit"}},
+  {"type": "fill", "label": "Old blood in the wood", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [78, 24, 20], "rough": 0.42, "mask": {"type": "slot", "name": "woodblood"}},
+  {"type": "fill", "label": "Splits", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [18, 10, 8], "rough": 0.8, "mask": {"type": "slot", "name": "split"}},
+  {"type": "fill", "label": "Grime in the hollows", "op": 0.82, "channels": ["BaseColor", "Roughness"], "color": [24, 14, 11], "rough": 0.78, "mask": {"type": "slot", "name": "hollow"}},
+  {"type": "fill", "label": "Warm occlusion shift", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [28, 13, 11], "rough": 0.66, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [9, 5, 5], "rough": 0.82, "mask": {"type": "slot", "name": "crevice"}},
+  {"type": "fill", "label": "Hand polish", "op": 0.55, "channels": ["Roughness"], "rough": 0.3, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 11.7}}
+ ]
+}

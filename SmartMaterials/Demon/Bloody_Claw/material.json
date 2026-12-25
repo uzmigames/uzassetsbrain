@@ -1,0 +1,42 @@
+{
+ "name": "Bloody_Claw",
+ "title": "Dark horn claw that turns to wet blood",
+ "group": "Teeth, horn and claws",
+ "use": "Claws of fingers and toes: striated grey-brown horn at the root, a ragged change to deep blood, one narrow worn line on the ridge.",
+ "not_for": "Claws that stay clean (Dark_Horn).",
+ "status": "not judged",
+ "starts_from": "Dark_Horn, with blood; every claw its own reach",
+ "note": "Goals, measured on the region of the final maps, 8 texels inside at 4096: L* median 16 to 22, p95 over 45, chroma under 18 in the root third. Refused before: a warm red-brown middle with pale sides and polished edges over a quarter of the claw, which reads as a finger of flesh; and a pale band along the ridge, which reads as a stripe. The paint it comes from measured L* 5.4 / 14.4 / 35.9 and was accepted by eye: reach the p95 with pale horn at the root, never with a wider ridge. The striation shows in the colour and in the normal; every claw has its own reach.",
+ "region": "Claw",
+ "extent_cm": 157.33,
+ "slots": {
+  "clawstria": "lengthwise striation of the horn, as height",
+  "clawdark": "the dark lines of the striation",
+  "clawpale": "the pale lines of the striation, near the root",
+  "clawroot": "the first tenth at the flesh",
+  "clawblood": "from the first third to the point, ragged, each claw with its own reach",
+  "clawdeep": "the thick part of the blood",
+  "clawblack": "the very point of some claws",
+  "clawridge": "one narrow line on the outer ridge, broken up",
+  "clawcrack": "fine splits along the horn",
+  "crevice": "contact shadow"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Claw base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 5, "height_op": 0.02, "base_darken": [84, 66, 60]},
+  {"type": "fill", "label": "Horn roughness", "op": 0.9, "channels": ["Roughness"], "rough": 0.28},
+  {"type": "relief", "label": "Lengthwise striation, relief", "op": 0.06, "mask": {"type": "slot", "name": "clawstria"}},
+  {"type": "fill", "label": "Dark grey-brown horn", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [72, 57, 52], "rough": 0.27},
+  {"type": "fill", "label": "Dark striation", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [26, 19, 18], "rough": 0.36, "mask": {"type": "slot", "name": "clawdark"}},
+  {"type": "fill", "label": "Pale striation", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [148, 118, 104], "rough": 0.2, "mask": {"type": "slot", "name": "clawpale"}},
+  {"type": "fill", "label": "Old stain", "op": 0.24, "channels": ["BaseColor", "Roughness"], "color": [46, 29, 26], "rough": 0.4, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 9.0}},
+  {"type": "fill", "label": "Dark root", "op": 0.85, "channels": ["BaseColor", "Roughness"], "color": [24, 18, 17], "rough": 0.4, "mask": {"type": "slot", "name": "clawroot"}},
+  {"type": "fill", "label": "Blood towards the point", "op": 0.97, "channels": ["BaseColor", "Roughness"], "color": [78, 13, 14], "rough": 0.11, "mask": {"type": "slot", "name": "clawblood"}},
+  {"type": "fill", "label": "Thick blood", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [38, 5, 8], "rough": 0.07, "mask": {"type": "slot", "name": "clawdeep"}},
+  {"type": "fill", "label": "Striation through the blood", "op": 0.34, "channels": ["BaseColor"], "color": [24, 4, 6], "mask": {"type": "slot", "name": "clawdark"}},
+  {"type": "fill", "label": "Nearly black point", "op": 0.88, "channels": ["BaseColor", "Roughness"], "color": [15, 5, 6], "rough": 0.08, "mask": {"type": "slot", "name": "clawblack"}},
+  {"type": "fill", "label": "Pale worn line on the ridge", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [154, 112, 96], "rough": 0.1, "mask": {"type": "slot", "name": "clawridge"}},
+  {"type": "fill", "label": "Fine splits", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [18, 9, 9], "rough": 0.36, "mask": {"type": "slot", "name": "clawcrack"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.85, "channels": ["BaseColor"], "color": [14, 8, 8], "mask": {"type": "slot", "name": "crevice"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.55, "channels": ["Roughness"], "rough": 0.07, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 8.0}}
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "Clean_Dark_Claw",
+ "title": "Dark horn claw, grey at the root, black and wet at the point",
+ "group": "Teeth, horn and claws",
+ "use": "Large claws and talons without blood: soft change from root to point, striation, growth rings, one worn tan line on the ridge, chips.",
+ "not_for": "Claws with blood (Bloody_Claw).",
+ "status": "not judged",
+ "starts_from": "Dark_Horn with the striation of Bloody_Claw and no blood; every claw its own reach",
+ "note": "On the ball fibres stand in for the striation: there is no grey root, no black wet point, no growth ring and no worn line on the ridge (Edges Uber in its place gave camouflage). The masks clawroot, clawtip, clawring and clawridge of the creature give them.",
+ "region": "Claw",
+ "extent_cm": 533.57,
+ "slots": {
+  "clawtip": "darker by degrees from the middle to the point",
+  "clawring": "growth rings",
+  "clawridge": "one worn line on the outer ridge, broken up",
+  "clawdent": "height of the horn round the chips; from nothing at the root",
+  "clawgum": "line at the skin"
+ },
+ "own_masks": {
+  "clawstria": "lengthwise striation of the horn, as height",
+  "clawroot": "greyer and paler horn from the root to the middle, soft",
+  "clawdark": "the dark lines of the striation",
+  "clawpale": "the pale lines of the striation",
+  "clawchip": "chips on the edges",
+  "clawcrack": "fine splits along the horn",
+  "crevice": "contact shadow"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Claw base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 16.5, "height_op": 0.02, "base_darken": [72, 60, 56]},
+  {"type": "fill", "label": "Horn roughness", "op": 0.92, "channels": ["Roughness"], "rough": 0.3},
+  {"type": "relief", "label": "Lengthwise striation, relief", "op": 0.06, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 60, "levels": [0, 0.5], "own": "clawstria"}},
+  {"type": "fill", "label": "Dark grey-brown horn", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [36, 30, 29], "rough": 0.29},
+  {"type": "fill", "label": "Greyer and paler towards the root", "op": 0.58, "channels": ["BaseColor", "Roughness"], "color": [100, 85, 77], "rough": 0.36, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 100, "levels": [0.5, 0.68], "own": "clawroot"}},
+  {"type": "fill", "label": "Darker by degrees to the tip", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [20, 16, 17], "rough": 0.13, "mask": {"type": "slot", "name": "clawtip"}},
+  {"type": "fill", "label": "Growth rings", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [38, 29, 27], "rough": 0.4, "mask": {"type": "slot", "name": "clawring"}},
+  {"type": "fill", "label": "Dark striation", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [24, 18, 18], "rough": 0.38, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 50, "levels": [0.1, 0.26], "own": "clawdark"}},
+  {"type": "fill", "label": "Pale striation", "op": 0.62, "channels": ["BaseColor", "Roughness"], "color": [156, 137, 125], "rough": 0.22, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 72, "levels": [0.2, 0.42], "own": "clawpale"}},
+  {"type": "fill", "label": "Old stain", "op": 0.26, "channels": ["BaseColor", "Roughness"], "color": [42, 31, 28], "rough": 0.42, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 29.7}},
+  {"type": "fill", "label": "Worn tan line on the ridge", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [192, 164, 143], "rough": 0.14, "mask": {"type": "slot", "name": "clawridge"}},
+  {"type": "relief", "label": "Chips, relief", "op": 0.018, "mask": {"type": "slot", "name": "clawdent"}},
+  {"type": "fill", "label": "Chips on the edges", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [104, 90, 82], "rough": 0.42, "mask": {"type": "grunge", "name": "grunge_dust_small", "tile_cm": 40, "levels": [0.5, 0.85], "own": "clawchip"}},
+  {"type": "fill", "label": "Fine splits", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [14, 10, 10], "rough": 0.4, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 56, "levels": [0.4, 0.74], "own": "clawcrack"}},
+  {"type": "fill", "label": "Dark wet line at the skin", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [30, 18, 17], "rough": 0.24, "mask": {"type": "slot", "name": "clawgum"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.85, "channels": ["BaseColor"], "color": [12, 8, 8], "mask": {"type": "smart_mask", "name": "Occlusion Strong", "own": "crevice"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.55, "channels": ["Roughness"], "rough": 0.09, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 26.4}},
+  {"type": "fill", "label": "Wet tip", "op": 0.74, "channels": ["Roughness"], "rough": 0.06, "mask": {"type": "slot", "name": "clawtip"}}
+ ]
+}

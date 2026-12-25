@@ -1,0 +1,41 @@
+{
+ "name": "Burnt_Banded_Horn",
+ "title": "Bone horn with a burnt band and a blood tip",
+ "group": "Teeth, horn and claws",
+ "use": "Rib hooks, walking claws, spikes: pale bone, a charred band above the root, wet blood on the last part.",
+ "not_for": "Teeth (Bloody_Fangs, Blood_Ivory), horn that is dark all over (Dark_Horn).",
+ "status": "passed the gate",
+ "note": "Keep Polished edges at 3%: the smart mask covers the whole of a thin horn, and at 12% it washed out the band and the blood. Bands and tips are drawn along each horn, so the ball does not show them.",
+ "region": "Hook",
+ "extent_cm": 357.0,
+ "slots": {
+  "enamel": "soft lines along the horn",
+  "crack": "thin dark grain along the horn",
+  "warm": "from the root to the middle, fading",
+  "burn": "the charred band: starts at 8 to 16% of the length and ends at 42 to 60%, different on each horn, ragged edges",
+  "claw": "a whole claw that is raw flesh to the tip (the mandibles)",
+  "amber": "a thin stain where the blood ends",
+  "tip": "blood on the last part of the horn",
+  "deep": "clots inside the blood",
+  "root": "raw flesh at the root"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Horn base (flat, swatch relief only)", "swatch": "bone", "tile_cm": 7, "height_op": 0.018, "base_darken": [150, 128, 107]},
+  {"type": "fill", "label": "Horn roughness", "op": 0.85, "channels": ["Roughness"], "rough": 0.34},
+  {"type": "relief", "label": "Lengthwise relief", "op": 0.012, "mask": {"type": "slot", "name": "enamel"}},
+  {"type": "fill", "label": "Bone tone of the concept", "op": 0.35, "channels": ["BaseColor"], "color": [158, 132, 108]},
+  {"type": "fill", "label": "Brown lengthwise lines", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [92, 66, 50], "rough": 0.38, "mask": {"type": "slot", "name": "enamel"}},
+  {"type": "fill", "label": "Lengthwise grain", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [58, 40, 32], "rough": 0.4, "mask": {"type": "slot", "name": "crack"}},
+  {"type": "fill", "label": "Old stain", "op": 0.36, "channels": ["BaseColor", "Roughness"], "color": [96, 68, 52], "rough": 0.4, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 9.9}},
+  {"type": "fill", "label": "Warm horn towards the root", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [112, 80, 62], "rough": 0.36, "mask": {"type": "slot", "name": "warm"}},
+  {"type": "fill", "label": "Burnt band", "op": 1.0, "channels": ["BaseColor", "Roughness"], "color": [27, 23, 25], "rough": 0.42, "mask": {"type": "slot", "name": "burn"}},
+  {"type": "fill", "label": "Raw claw of the mandible", "op": 1.0, "channels": ["BaseColor", "Roughness"], "color": [112, 20, 22], "rough": 0.17, "mask": {"type": "slot", "name": "claw"}},
+  {"type": "fill", "label": "Amber stain at the blood", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [112, 54, 42], "rough": 0.24, "mask": {"type": "slot", "name": "amber"}},
+  {"type": "fill", "label": "Blood on the points", "op": 0.96, "channels": ["BaseColor", "Roughness"], "color": [92, 12, 14], "rough": 0.15, "mask": {"type": "slot", "name": "tip"}},
+  {"type": "fill", "label": "Dark clotted blood", "op": 0.84, "channels": ["BaseColor", "Roughness"], "color": [48, 6, 9], "rough": 0.14, "mask": {"type": "slot", "name": "deep"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [22, 9, 10], "rough": 0.42, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Flesh at the root", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [86, 18, 21], "rough": 0.18, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Polished edges", "op": 0.03, "channels": ["BaseColor", "Roughness"], "color": [182, 158, 140], "rough": 0.2, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.45, "channels": ["Roughness"], "rough": 0.11, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 11.2}}
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Dark_Tree_Sap",
+ "title": "Dark red sap that bleeds from a dead tree",
+ "group": "Wood",
+ "use": "Wounds, runs, drops and pools of sap on trees and roots. Keep dust and the splashed foot off it: they turn it matt and grey.",
+ "not_for": "Webs and sheets that let light through: Brood_Resin_Web. Blood on skin or iron.",
+ "status": "not judged",
+ "note": "On the trees the light places come from open edges and clouds of 30 cm, the dark ones from the occlusion of the bake. The swatch is made from the one of Brood_Resin_Web with its relief flattened: the photographed one turned pink with white sparkles.",
+ "region": "resin",
+ "extent_cm": 289.935848583848,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Dark sap", "swatch": "resin_sap", "tile_cm": 18, "height_op": 0.08},
+  {"type": "fill", "label": "Thick sap", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [34, 9, 8], "rough": 0.24},
+  {"type": "fill", "label": "Thin red sap", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [88, 22, 18], "rough": 0.22, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 95, "levels": [0.3, 0.85]}},
+  {"type": "fill", "label": "Thin red edges", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [88, 22, 18], "rough": 0.22, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Depths", "op": 0.6, "channels": ["BaseColor", "Roughness"], "color": [24, 9, 9], "rough": 0.34, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

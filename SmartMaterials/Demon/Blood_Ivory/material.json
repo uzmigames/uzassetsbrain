@@ -1,0 +1,20 @@
+{
+ "name": "Blood_Ivory",
+ "title": "Ivory teeth and bone with blood",
+ "group": "Teeth, horn and claws",
+ "use": "Teeth, fangs, bare bone: warm ivory, dark roots, dried blood in the grooves, fresh leaks.",
+ "not_for": "Dark claws (Dark_Horn).",
+ "status": "approved",
+ "region": "Bone",
+ "extent_cm": 245.0,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Bone base (flat ivory, swatch relief only)", "swatch": "bone", "tile_cm": 4, "height_op": 0.08, "base_darken": [150, 128, 98]},
+  {"type": "fill", "label": "Tone down", "channels": ["BaseColor"], "color": [112, 92, 70], "op": 0.25},
+  {"type": "fill", "label": "Dark gum roots", "color": [46, 18, 16], "rough": 0.3, "op": 0.7, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Old stain broad", "color": [64, 48, 36], "rough": 0.7, "op": 0.45, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 61.2}},
+  {"type": "fill", "label": "Dried blood recess", "color": [52, 14, 12], "rough": 0.5, "op": 0.4, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Fresh blood leaks", "color": [70, 6, 10], "rough": 0.1, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_leaks", "tile_cm": 61.2}},
+  {"type": "fill", "label": "Polished ridges", "color": [196, 178, 150], "rough": 0.3, "op": 0.25, "mask": {"type": "smart_mask", "name": "Edges Uber"}}
+ ]
+}

@@ -69,6 +69,15 @@ The method, its order and its mistakes: [Docs/Environment-Guide.md](../../Docs/E
 
 The form of the plan: [Docs/Environment-Guide.md](../../Docs/Environment-Guide.md), "The plan as a file".
 
+## Plants
+
+| Command | Does |
+|---|---|
+| `python Pipeline/environment/foliage/sheet.py <recipes.py> [summer autumn]` | the sheets of twigs, leaves and grass of a place, one set for all its plants |
+| `python Pipeline/environment/foliage/make.py <recipes.py> [Name ...]` | trees, bushes, ivy, grass and flowers with their levels of detail and wind weights: `.glb`, `.fbx` |
+
+How to start, what the channels mean and what went wrong: [`foliage/README.md`](foliage/README.md).
+
 ## Tests
 
 ```bash

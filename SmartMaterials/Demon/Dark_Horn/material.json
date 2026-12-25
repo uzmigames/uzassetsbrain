@@ -1,0 +1,29 @@
+{
+ "name": "Dark_Horn",
+ "title": "Dark horn claw",
+ "group": "Teeth, horn and claws",
+ "use": "Claws, talons, beaks, horns, wing struts: dark horn with soot in the grooves.",
+ "not_for": "Ivory teeth (Blood_Ivory).",
+ "status": "passed the gate",
+ "variants": {
+  "Burnt strut": "colour 23,17,16 and roughness 0.40 in the layer \"Dark horn of the claws\""
+ },
+ "region": "Bone",
+ "extent_cm": 472.2,
+ "slots": {
+  "root": "the first millimetres around claws, hooks, horns or teeth: dark gum",
+  "tip": "the points of claws and teeth: blood"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Bone base (flat ivory, swatch relief only)", "swatch": "bone", "tile_cm": 7, "height_op": 0.07, "base_darken": [158, 136, 106]},
+  {"type": "fill", "label": "Bone roughness", "op": 0.8, "channels": ["Roughness"], "rough": 0.36},
+  {"type": "fill", "label": "Dark horn of the claws", "op": 0.96, "channels": ["BaseColor", "Roughness"], "color": [37, 21, 18], "rough": 0.28},
+  {"type": "fill", "label": "Old stain broad", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [40, 30, 26], "rough": 0.5, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 29.5}},
+  {"type": "fill", "label": "Worn joints and ridges", "op": 0.03, "channels": ["BaseColor", "Roughness"], "color": [158, 118, 84], "rough": 0.3, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Soot recess", "op": 0.75, "channels": ["BaseColor", "Roughness"], "color": [14, 10, 10], "rough": 0.6, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.8, "channels": ["BaseColor", "Roughness"], "color": [12, 8, 9], "rough": 0.5, "mask": {"type": "generator", "name": "Ambient Occlusion", "levels": [0.38, 0.82], "own": "crevice"}},
+  {"type": "fill", "label": "Dark gum roots", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [40, 16, 16], "rough": 0.3, "mask": {"type": "slot", "name": "root"}},
+  {"type": "fill", "label": "Blood on the points", "op": 0.95, "channels": ["BaseColor", "Roughness"], "color": [92, 8, 12], "rough": 0.12, "mask": {"type": "slot", "name": "tip"}},
+  {"type": "fill", "label": "Wet sheen", "op": 0.5, "channels": ["Roughness"], "rough": 0.12, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 33.7}}
+ ]
+}

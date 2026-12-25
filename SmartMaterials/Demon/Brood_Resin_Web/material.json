@@ -1,0 +1,23 @@
+{
+ "name": "Brood_Resin_Web",
+ "title": "Amber resin web of the brood",
+ "group": "Membranes and wings",
+ "use": "Webs, strands and sheets that the brood spins over stone, eggs and the dead.",
+ "not_for": "Skin of a creature: Taut_Membrane, Wing_Skin.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "resin",
+ "extent_cm": 339.42781904632824,
+ "slots": {
+  "thin": "thin places and free edges, where light comes through; it also writes a weak Emissive"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed resin", "swatch": "resin", "tile_cm": 18, "height_op": 0.08},
+  {"type": "fill", "label": "Dark resin", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [48, 26, 19], "rough": 0.36},
+  {"type": "fill", "label": "Red brown resin", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [96, 52, 34], "rough": 0.4, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 60, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "Amber edges", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [172, 104, 48], "rough": 0.36, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Amber thin places", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [172, 104, 48], "rough": 0.34, "mask": {"type": "slot", "name": "thin"}, "emissive": [46, 25, 11]},
+  {"type": "fill", "label": "Depths", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [22, 13, 12], "rough": 0.56, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Grey bloom", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [64, 48, 44], "rough": 0.5, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 100, "levels": [0.62, 0.85]}}
+ ]
+}

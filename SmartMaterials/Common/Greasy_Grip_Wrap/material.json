@@ -1,0 +1,41 @@
+{
+ "name": "Greasy_Grip_Wrap",
+ "title": "Cloth strips wound round a grip, greased and bloody",
+ "group": "Cloth and leather",
+ "use": "Grips, bandages and straps of cloth wound round something held in a hand.",
+ "not_for": "Large cloth (Coarse_Wool).",
+ "status": "passed the gate",
+ "note": "Each turn needs its own dark fold and one worn edge, or the grip reads as one tube.",
+ "region": "Wrap",
+ "extent_cm": 140.0,
+ "slots": {
+  "hollow": "recesses between the parts",
+  "crevice": "contact with the next piece",
+  "weave": "height of the threads",
+  "weavegap": "gaps between the threads",
+  "thread": "worn pale threads",
+  "wrapfold": "wrinkles along the strip",
+  "wrapgrease": "grease of the hand",
+  "wrapedge": "worn edges of the strips",
+  "wrapblood": "dried blood",
+  "wrapblood_deep": "blood soaked in"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Cloth base", "swatch": "cloth", "tile_cm": 14, "height_op": 0.03},
+  {"type": "fill", "label": "Greasy hide tone", "op": 0.74, "channels": ["BaseColor"], "color": [128, 103, 86]},
+  {"type": "fill", "label": "Strip roughness", "op": 1, "channels": ["Roughness"], "rough": 0.7},
+  {"type": "relief", "label": "Weave relief", "op": 0.07, "mask": {"type": "slot", "name": "weave"}},
+  {"type": "fill", "label": "Gaps of the weave", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [52, 36, 29], "rough": 0.85, "mask": {"type": "slot", "name": "weavegap"}},
+  {"type": "fill", "label": "Pale worn threads", "op": 0.46, "channels": ["BaseColor", "Roughness"], "color": [168, 144, 122], "rough": 0.68, "mask": {"type": "slot", "name": "thread"}},
+  {"type": "fill", "label": "Wrinkles along the strip", "op": 0.66, "channels": ["BaseColor", "Roughness"], "color": [54, 35, 28], "rough": 0.74, "mask": {"type": "slot", "name": "wrapfold"}},
+  {"type": "fill", "label": "Old grease", "op": 0.72, "channels": ["BaseColor", "Roughness"], "color": [60, 42, 33], "rough": 0.4, "mask": {"type": "slot", "name": "wrapgrease"}},
+  {"type": "fill", "label": "Dried blood", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [104, 38, 31], "rough": 0.5, "mask": {"type": "slot", "name": "wrapblood"}},
+  {"type": "fill", "label": "Dark blood soaked in", "op": 0.86, "channels": ["BaseColor", "Roughness"], "color": [66, 16, 15], "rough": 0.3, "mask": {"type": "slot", "name": "wrapblood_deep"}},
+  {"type": "fill", "label": "Warm occlusion shift", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [34, 17, 14], "rough": 0.72, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Folds between the turns", "op": 0.85, "channels": ["BaseColor", "Roughness"], "color": [26, 16, 13], "rough": 0.8, "mask": {"type": "slot", "name": "hollow"}},
+  {"type": "fill", "label": "Worn edges of the strips", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [164, 138, 116], "rough": 0.66, "mask": {"type": "slot", "name": "wrapedge"}},
+  {"type": "fill", "label": "Contact shadow", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [10, 6, 5], "rough": 0.85, "mask": {"type": "slot", "name": "crevice"}},
+  {"type": "fill", "label": "Greasy sheen", "op": 0.55, "channels": ["Roughness"], "rough": 0.3, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 11.7}},
+  {"type": "fill", "label": "Wet blood", "op": 0.6, "channels": ["Roughness"], "rough": 0.16, "mask": {"type": "slot", "name": "wrapblood_deep"}}
+ ]
+}

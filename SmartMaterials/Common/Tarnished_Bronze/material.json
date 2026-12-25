@@ -1,0 +1,24 @@
+{
+ "name": "Tarnished_Bronze",
+ "title": "Tarnished bronze with green runs",
+ "group": "Metal",
+ "use": "Bells, bowls, fittings and ornaments.",
+ "not_for": "Polished gold or brass.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "bronze",
+ "extent_cm": 319.7074091928389,
+ "slots": {
+  "run": "green runs down the upright faces"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed bronze", "swatch": "bronze", "tile_cm": 24, "height_op": 0.06},
+  {"type": "fill", "label": "Dark bronze", "op": 0.55, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [62, 50, 36], "rough": 0.5, "metal": 0.85},
+  {"type": "fill", "label": "Lighter bronze", "op": 0.55, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [108, 88, 62], "rough": 0.5, "metal": 0.85, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 70, "levels": [0.16, 0.89]}},
+  {"type": "fill", "label": "Dull green", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [78, 88, 78], "rough": 0.8, "metal": 0.12, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 55, "levels": [0.4, 0.94]}},
+  {"type": "fill", "label": "Green runs", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [78, 88, 78], "rough": 0.82, "metal": 0.12, "mask": {"type": "slot", "name": "run"}},
+  {"type": "fill", "label": "Pale green salt", "op": 0.3, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [112, 122, 108], "rough": 0.84, "metal": 0.1, "mask": {"type": "grunge", "name": "grunge_leaks", "tile_cm": 60}},
+  {"type": "fill", "label": "Rubbed bright", "op": 0.5, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [176, 140, 92], "rough": 0.34, "metal": 1.0, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.68, "channels": ["BaseColor", "Roughness", "Metallic"], "color": [26, 22, 18], "rough": 0.82, "metal": 0.1, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}

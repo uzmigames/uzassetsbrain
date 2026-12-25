@@ -1,0 +1,18 @@
+{
+ "name": "Furnace_Core",
+ "title": "Furnace (emissive)",
+ "group": "Glow",
+ "use": "The glowing core of a burning creature; it writes Emissive. Its light on the parts around it is a separate layer of the creature.",
+ "status": "approved",
+ "region": "Core",
+ "extent_cm": 83.7,
+ "slots": {
+  "char": "the burnt rim of the furnace, where it meets the crust"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Furnace base", "swatch": "core", "tile_cm": 11, "height_op": 0.3, "emissive": true, "base_darken": [70, 20, 10]},
+  {"type": "fill", "label": "Charred rim", "color": [52, 10, 9], "rough": 0.4, "op": 0.92, "channels": ["BaseColor", "Roughness"], "emissive": [34, 5, 0], "mask": {"type": "slot", "name": "char"}},
+  {"type": "fill", "label": "Charred recess", "color": [26, 10, 8], "rough": 0.7, "op": 0.35, "channels": ["BaseColor", "Roughness"], "emissive": [60, 12, 0], "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Wet strands", "rough": 0.16, "op": 0.5, "channels": ["Roughness"], "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 20.9}}
+ ]
+}

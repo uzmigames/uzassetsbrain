@@ -1,0 +1,22 @@
+{
+ "name": "Wet_Flesh",
+ "title": "Wet dark red flesh",
+ "group": "Skin and hide",
+ "use": "Skin of a wet, skinned or slimy creature: dark red, violet in the recesses, mucus in patches.",
+ "not_for": "Dry or taut skin (Taut_Membrane, Ashen_Skin).",
+ "status": "approved",
+ "region": "Skin",
+ "extent_cm": 245.0,
+ "slots": {},
+ "layers": [
+  {"type": "swatch", "label": "Striated flesh base", "swatch": "muscle", "tile_cm": 16, "height_op": 0.3, "base_darken": [86, 36, 40]},
+  {"type": "fill", "label": "Wet base roughness", "channels": ["Roughness"], "rough": 0.34},
+  {"type": "fill", "label": "Deep red mottling", "color": [112, 26, 30], "rough": 0.28, "op": 0.5, "mask": {"type": "grunge", "name": "grunge_dirt_large", "tile_cm": 81.7}},
+  {"type": "fill", "label": "Violet occlusion shift", "color": [44, 16, 38], "rough": 0.42, "op": 0.75, "mask": {"type": "smart_mask", "name": "Occlusion Strong"}},
+  {"type": "fill", "label": "Veins", "color": [58, 14, 46], "rough": 0.22, "op": 0.55, "mask": {"type": "grunge", "name": "veiny", "tile_cm": 40.8}},
+  {"type": "fill", "label": "Grime cavities", "color": [24, 10, 12], "rough": 0.55, "op": 0.6, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Pale stretched ridges", "color": [168, 104, 98], "rough": 0.26, "op": 0.35, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Wet sheen", "channels": ["Roughness"], "rough": 0.08, "op": 0.7, "mask": {"type": "grunge", "name": "grunge_humidity", "tile_cm": 81.7}},
+  {"type": "fill", "label": "Mucus drips", "color": [96, 30, 34], "rough": 0.05, "op": 0.45, "mask": {"type": "smart_mask", "name": "Water Drips"}}
+ ]
+}

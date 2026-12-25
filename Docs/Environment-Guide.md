@@ -241,7 +241,7 @@ the edge. A player in it walks up what rises 0.75 m in a metre, falls from any h
 - **Every region has its own ground, colour and pieces,** and one landmark stands in the middle of all of them. Every place has one thing that happens there, like a room.
 - **Roads** are looked for on the finished blocks, over flat ground and ramps, and join a road that is already there; a deck where there is water or nothing. Mountains keep away from places.
 - **Along a road a thing is placed by metres from its start and metres from its middle:** when the road moves, its lamps and walls move with it.
-- **Plants** are real blades and leaves or cards, made once for every engine; in Unreal heavy vegetation goes through Foliage or PCG, never as single actors (`AGENTS.override.md` section 2).
+- **Plants** are real blades and leaves or cards, made once for every engine; in Unreal heavy vegetation goes through Foliage or PCG, never as single actors (`AGENTS.override.md` section 2). Scripts: `Pipeline/environment/foliage/README.md`.
 
 ## Mistakes already paid for
 

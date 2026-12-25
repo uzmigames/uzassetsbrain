@@ -1,0 +1,25 @@
+{
+ "name": "Old_Fired_Clay",
+ "title": "Old fired clay with throwing marks",
+ "group": "Stone",
+ "use": "Urns, jars, tiles and lamps.",
+ "not_for": "Glazed pottery.",
+ "status": "not judged",
+ "note": "On a piece most masks come from the place of every texel in space (`Pipeline/environment/props/`); here clouds of the same size stand for them, and what only a piece can give is a slot. Edges and depths there: edges that stand open, from the curvature of the bake; depths, from the occlusion of the bake.",
+ "region": "clay",
+ "extent_cm": 135.0,
+ "slots": {
+  "pot": "one tone per pot",
+  "dust": "dust on the faces that look up"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed clay", "swatch": "clay", "tile_cm": 22, "height_op": 0.06},
+  {"type": "fill", "label": "Dark clay", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [80, 54, 43], "rough": 0.7},
+  {"type": "fill", "label": "Lighter clay", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [132, 88, 64], "rough": 0.74, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 55, "levels": [0.35, 0.7]}},
+  {"type": "fill", "label": "One tone per pot", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [132, 88, 64], "rough": 0.74, "mask": {"type": "slot", "name": "pot"}},
+  {"type": "fill", "label": "Smoke of the kiln", "op": 0.55, "channels": ["BaseColor", "Roughness"], "color": [44, 37, 35], "rough": 0.74, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 85, "levels": [0.52, 0.8]}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.5, "channels": ["BaseColor", "Roughness"], "color": [166, 128, 100], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.64, "channels": ["BaseColor", "Roughness"], "color": [28, 21, 18], "rough": 0.8, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}},
+  {"type": "fill", "label": "Dust", "op": 0.34, "channels": ["BaseColor", "Roughness"], "color": [120, 110, 102], "rough": 0.9, "mask": {"type": "slot", "name": "dust"}}
+ ]
+}

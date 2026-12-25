@@ -1,0 +1,28 @@
+{
+ "name": "Red_Bedded_Rock",
+ "title": "Rust red rock with hard black beds",
+ "group": "Stone",
+ "use": "Cliffs, ledges, rock stacks and fallen blocks of an iron-red land, from 2 to 12 m. The black crust belongs on the beds that stand out and on the open top, the red in the hollows between them.",
+ "not_for": "Cut stone: Sooted_Limestone, Old_Hewn_Stone.",
+ "status": "not judged",
+ "note": "On the rocks the crust is found on the shape itself: how far a bed stands out of the wall round it; here that place is the slot blackbed and clouds stand for the rest. Every rock shifts all the tones together to those of its plate; the ones here are those of one piece.",
+ "region": "stone",
+ "extent_cm": 800,
+ "slots": {
+  "blackbed": "the beds that stand out by more than about 5 cm, and the upper tenth of the rock",
+  "opentop": "faces that look up under the open sky",
+  "thinrun": "thin dark runs, on upright faces only"
+ },
+ "layers": [
+  {"type": "swatch", "label": "Photographed red rock", "swatch": "stone_rust", "tile_cm": 204, "height_op": 0.06},
+  {"type": "fill", "label": "Dark red tone", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [128, 53, 31], "rough": 0.88},
+  {"type": "fill", "label": "Light red clouds", "op": 0.42, "channels": ["BaseColor", "Roughness"], "color": [224, 106, 64], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_1", "tile_cm": 400, "levels": [0.2, 0.85]}},
+  {"type": "fill", "label": "Black crust on the beds", "op": 0.9, "channels": ["BaseColor", "Roughness"], "color": [48, 38, 35], "rough": 0.88, "mask": {"type": "slot", "name": "blackbed"}},
+  {"type": "fill", "label": "Worn places of the crust", "op": 0.4, "channels": ["BaseColor", "Roughness"], "color": [79, 67, 59], "rough": 0.86, "mask": {"type": "grunge", "name": "noise_clouds_2", "tile_cm": 90, "levels": [0.45, 0.85]}},
+  {"type": "fill", "label": "Baked open top", "op": 0.92, "channels": ["BaseColor", "Roughness"], "color": [57, 48, 43], "rough": 0.88, "mask": {"type": "slot", "name": "opentop"}},
+  {"type": "fill", "label": "Pale red flecks", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [224, 140, 100], "rough": 0.88, "mask": {"type": "grunge", "name": "noise_clouds_3", "tile_cm": 60, "levels": [0.6, 0.9]}},
+  {"type": "fill", "label": "Thin dark runs", "op": 0.3, "channels": ["BaseColor", "Roughness"], "color": [43, 35, 33], "rough": 0.88, "mask": {"type": "slot", "name": "thinrun"}},
+  {"type": "fill", "label": "Chipped edges", "op": 0.45, "channels": ["BaseColor", "Roughness"], "color": [255, 167, 121], "rough": 0.93, "mask": {"type": "smart_mask", "name": "Edges Uber"}},
+  {"type": "fill", "label": "Dirt in the depths", "op": 0.7, "channels": ["BaseColor", "Roughness"], "color": [23, 14, 12], "rough": 0.88, "mask": {"type": "smart_mask", "name": "Dirt Cavities"}}
+ ]
+}
