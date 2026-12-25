@@ -10,6 +10,9 @@ Toolbox/
 Tools/
 .agents/
 
+# --- reference material for study: on this disk only, never pushed
+Animations/Ref/
+
 # --- scratch and state
 _tmp/
 .collab/
