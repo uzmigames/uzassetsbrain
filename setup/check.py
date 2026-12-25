@@ -74,8 +74,8 @@ def look():
         good, line = says(['nvidia-smi', '--query-gpu=name,memory.total,driver_version', '--format=csv,noheader'], r'MiB')
         row('for more', 'NVIDIA card (generators)', good, line if good else 'none found: the local generators need one')
     models = ROOT / 'Tools/local3d/models/diffusion_models'
-    row('for more', 'props from a picture (TRELLIS.2)', (models / 'trellis_2_bf16.safetensors').is_file(), 'setup/install.ps1 -Props3D, 18 GB')
-    row('for more', 'creatures from four views (Direct3D-V3)', (models / 'direct3d_v3_1.1_1536_bf16.safetensors').is_file(), 'setup/install.ps1 -Creatures3D, 33 GB more')
+    row('for more', 'second generator (TRELLIS.2)', (models / 'trellis_2_bf16.safetensors').is_file(), 'setup/install.ps1 -Props3D')
+    row('for more', 'props and creatures from pictures (Direct3D-V3)', (models / 'direct3d_v3_1.1_1536_bf16.safetensors').is_file(), 'setup/install.ps1 -Props3D, 51 GB for both')
     row('for more', 'Unreal Engine 5.9', UNREAL.is_file(), str(UNREAL) + ('' if UNREAL.is_file() else '   (elsewhere: set UZ_UNREAL_EDITOR)'))
     row('for more', 'Node (rulebook, 9Router)', shutil.which('npx'), 'npx')
     keys = env_file()

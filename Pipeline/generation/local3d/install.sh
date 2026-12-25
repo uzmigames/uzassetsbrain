@@ -2,7 +2,7 @@
 # bash Pipeline/generation/local3d/install.sh code|models|others : the generators of highs, all inside Tools/local3d/ (git ignores it). What it needs: README.md.
 #   code     ComfyUI (official repository) and its own Python 3.12 with PyTorch for CUDA 13.0; Tools/mesh-venv and Tools/uv-relax-lib when they are missing
 #   models   the weights of TRELLIS.2 packed by Comfy-Org, 13 GB; a file that is there with its full size is not loaded again
-#   others   Pixal3D (one picture, and four views) and Direct3D-V3 1.1 as well, 33 GB more: needed for the highs of creatures
+#   others   Pixal3D (one picture, and four views) and Direct3D-V3 1.1 as well, 33 GB more: needed for props and creatures
 # Licences, read in December 2026: Direct3D-V3, Pixal3D and TRELLIS.2 are MIT, their picture encoder DINOv3 has Meta's own licence. Hunyuan3D is left out on purpose: its licence forbids
 # the use of the results in the European Union, the United Kingdom and South Korea.
 set -e

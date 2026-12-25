@@ -1,11 +1,12 @@
-"""Props from their pictures to the low, with TRELLIS.2 on this computer, no credits:   PROPS_HOME=<biome> python Pipeline/generation/local3d/make_props.py NAME ... [--again] [--high] [--low]
+"""Props from their pictures to the low, with Direct3D-V3 1.1 on this computer, no credits:   PROPS_HOME=<biome> python Pipeline/generation/local3d/make_props.py NAME ... [--again] [--high] [--low]
 
 Before: Concept/Props/NAME.png (one object alone on a plain ground, by GPT), NAME-ID.png when it has several substances, and its line in the table P of Project/props_tables.py
         (example: Pipeline/environment/props/examples/props_tables.py).
+        NAME-left.png, NAME-back.png, NAME-right.png beside it, true views of the same object each named by its own side: they are used when they are there, else the generator invents those sides.
 After:  high, low with UV, substances, and Project/local/look-*.jpg: high, id, low and islands from four sides. LOOK AT THEM before the bake: the generator invents what the picture does not
 show and can get a form wrong (an axle came with an elbow). A form that is wrong is generated again from a clearer picture, or built by script.
 What is there already is not made again; --again makes it anew from the generation on, --high from the cleaned mesh on (a changed size, turn or list of
-substances), --low from the finished high on (another number of triangles). Two runs may work on the same biome: each piece belongs to the one that began it, the other waits and goes on. --sheet=NAME gives the
+substances), --low from the finished high on (another number of triangles). A form that Direct3D-V3 did not get right: --again --trellis makes it with TRELLIS.2, from the front picture only; the newest one counts. Two runs may work on the same biome: each piece belongs to the one that began it, the other waits and goes on. --sheet=NAME gives the
 pictures another name than `look`, so that two runs for the same biome do not write over each other's."""
 import atexit
 import os
@@ -25,6 +26,7 @@ from prop_home import HOME   # noqa: E402   PROPS_HOME, or a message that says w
 LOCAL = HOME / 'Project/local'
 names = [a for a in sys.argv[1:] if not a.startswith('-')]
 again, high, low = ('--again' in sys.argv), ('--high' in sys.argv), ('--low' in sys.argv)
+model = 'trellis' if '--trellis' in sys.argv else 'direct'
 sheet_name = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--sheet=')), 'look')
 env = {**os.environ, 'PROPS_HOME': str(HOME), 'PYTHONUTF8': '1', 'PYTHONPATH': str(ROOT / 'Tools/uv-relax-lib')}
 clean_env = {k: v for k, v in env.items() if k != 'PYTHONPATH'}          # the model's Python has its own packages
@@ -62,16 +64,30 @@ def claim(name):
             time.sleep(2)
 
 
+def newest(name):
+    """The raw mesh of a piece that was generated last, by either generator; None when it has none."""
+    return max((f for m in ('direct', 'trellis') if (f := LOCAL / f'{name}-{m}.glb').is_file()), key=lambda f: f.stat().st_mtime, default=None)
+
+
 missing = [n for n in names if not (HOME / f'Concept/Props/{n}.png').is_file()]
 if missing or not names:
     sys.exit(f'no picture in {HOME / "Concept/Props"} for: {", ".join(missing)}' if names else __doc__)
 LOCAL.mkdir(parents=True, exist_ok=True)
-todo = [n for n in names if again or not (LOCAL / f'{n}-trellis.glb').is_file()]
-if todo:
-    run(VENV, HERE / 'local3d.py', '--out', LOCAL, *[HOME / f'Concept/Props/{n}.png' for n in todo], env=clean_env)
-raw = [n for n in names if n in todo or not (LOCAL / f'{n}-trellis-clean.npz').is_file()]
+# a piece whose low is there is made, by whatever generator, also when its raw mesh was thrown away since
+todo = [n for n in names if again or not (newest(n) or (HOME / f'Props/{n}/Project/packed.npz').is_file())]
+sides = {n: [x for s in ('left', 'back', 'right') if (p := HOME / f'Concept/Props/{n}-{s}.png').is_file() for x in (f'--{s}', p)] for n in todo if model == 'direct'}
+single = [n for n in todo if not sides.get(n)]
+if single and model == 'direct':
+    print('from one picture only, the generator invents the other sides:', *single, flush=True)
+for some in [[n] for n in todo if n not in single] + ([single] if single else []):          # the other sides belong to one front picture
+    start = time.time() - 1
+    run(VENV, HERE / 'local3d.py', '--out', LOCAL, '--models', model, *sides.get(some[0], []), *[HOME / f'Concept/Props/{n}.png' for n in some], env=clean_env)
+    if failed := [n for n in some if not (f := LOCAL / f'{n}-{model}.glb').is_file() or f.stat().st_mtime < start]:
+        sys.exit(f'not generated: {", ".join(failed)}')          # stopped as asked, or by the guard: never go on with an older mesh
+meshes = {n: LOCAL / f'{n}-{model}.glb' if n in todo else newest(n) for n in names}
+raw = [n for n in names if n in todo or meshes[n] and not meshes[n].with_name(f'{meshes[n].stem}-clean.npz').is_file()]
 if raw:
-    run(VENV, HERE / 'clean.py', *[LOCAL / f'{n}-trellis.glb' for n in raw], env=clean_env)
+    run(VENV, HERE / 'clean.py', *[meshes[n] for n in raw], env=clean_env)
 for n in sorted(names):
     claim(n)
 new = [n for n in names if n in raw or high or low or not (HOME / f'Props/{n}/Project/packed.npz').is_file()]

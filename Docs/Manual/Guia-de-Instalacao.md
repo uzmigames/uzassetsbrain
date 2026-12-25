@@ -15,8 +15,8 @@ Conferido em dezembro de 2026. Os comandos são para o **PowerShell**.
 | UzCatalog | O visualizador: mostra cada modelo e em que etapa ele está. Vem com o UzToolbox | Sim |
 | [UzPainter](https://github.com/uzmigames/uzpainter) | UV, bake, pintura em camadas e exportação dos mapas PBR, sem janela | Sim |
 | Blender 5.2 | Montagem, rig, animação e FBX | Sim |
-| [TRELLIS.2](https://huggingface.co/microsoft/TRELLIS.2-4B) | Gera objetos de cenário a partir de uma imagem, no seu computador e sem crédito | Se for gerar props; pede placa NVIDIA |
-| [Direct3D-V3](https://github.com/DreamTechAI/Direct3D-V3) | Gera o modelo de alta resolução de criaturas e personagens a partir de quatro vistas, no seu computador e sem crédito | Se for gerar criaturas; pede placa NVIDIA |
+| [Direct3D-V3](https://github.com/DreamTechAI/Direct3D-V3) | Gera o modelo de alta resolução de criaturas, personagens e objetos de cenário a partir de imagens, no seu computador e sem crédito | Se for gerar modelos; pede placa NVIDIA |
+| [TRELLIS.2](https://huggingface.co/microsoft/TRELLIS.2-4B) | A segunda opção, a partir de uma imagem só, também no seu computador e sem crédito | Vem junto com o Direct3D-V3 |
 | GPT (imagens) | Conceito e vistas de referência | Se você não tiver as suas imagens |
 | Meshy | Serviço pago que gera modelos na internet | Só se os dois geradores locais não bastarem ou não rodarem aí |
 | ElevenLabs | Serviço pago que faz os sons das criaturas | Só se quiser sons |
@@ -30,7 +30,7 @@ O instalador traz tudo o que é programa livre. Contas, chaves e a Unreal ficam 
 
 - Windows 10 ou 11, 64 bits.
 - Placa de vídeo com DirectX 12 e Shader Model 6.6, com o driver atualizado.
-- Disco: cerca de 10 GB para a base, mais 18 GB para o gerador de props e mais 33 GB para o de criaturas.
+- Disco: cerca de 10 GB para a base, mais 51 GB para os geradores de 3D.
 - Memória: quanto mais, melhor. Uma exportação de cinco mapas em 4K já chegou a 34 GB. Com menos dá para limitar o uso (veja [Problemas comuns](#problemas-comuns)); ela só demora mais.
 - **Para os geradores locais:** placa NVIDIA com driver para CUDA 13. Eles rodaram numa RTX 4090 de 24 GB, que chegou a 21 GB ocupados, num computador com 127 GB de memória. Uma peça só começa quando a placa tem 14 GB livres e o Windows tem 45 GB para dar. Placa e memória menores não foram testadas.
 
@@ -93,13 +93,12 @@ Na primeira vez ele abre o navegador para o login e pergunta se você confia na 
 
 > Instala tudo.
 
-O agente lê as instruções em `INSTALL.md`, vê o que já existe no computador e conta o que vai fazer. Depois faz uma única pergunta: quais geradores de 3D você quer.
+O agente lê as instruções em `INSTALL.md`, vê o que já existe no computador e conta o que vai fazer. Depois faz uma única pergunta: se você quer os geradores de 3D.
 
 | Resposta | Disco | Quando escolher |
 |---|---|---|
-| Nenhum | Nada a mais | Sem placa NVIDIA, ou se você já tem os modelos |
-| Só props | 18 GB | Objetos e peças de cenário, a partir de uma imagem |
-| Props e criaturas | 51 GB | Também criaturas e personagens, a partir de quatro vistas |
+| Não | Nada a mais | Sem placa NVIDIA, ou se você já tem os modelos |
+| Sim | 51 GB | Para gerar objetos de cenário, criaturas e personagens a partir de imagens |
 
 A resposta não é definitiva: dá para pedir os geradores depois.
 
@@ -116,8 +115,7 @@ Se uma parte falhar, as outras seguem, e o resumo no fim diz o nome dela. Peça 
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup/install.ps1                 # tudo, menos os geradores
-powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Props3D        # com o TRELLIS.2
-powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Creatures3D    # com o TRELLIS.2 e o Direct3D-V3
+powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Props3D        # com o Direct3D-V3 e o TRELLIS.2
 ```
 
 ## Passo 4: o que só você pode fazer

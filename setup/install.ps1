@@ -3,8 +3,8 @@ Installs everything UzAssetsBrain needs, inside this folder where it can be:
     powershell -ExecutionPolicy Bypass -File setup/install.ps1 [-Props3D] [-Creatures3D] [-Update] [-SessionOnly]
 
   (nothing)      programs that are missing (winget), UzToolbox and UzCatalog, UzPainter, Python packages, the Blender bridge, .env, the skills for Codex. About 10 GB with the C++ compiler.
-  -Props3D       also TRELLIS.2: props from one picture, on an NVIDIA card (18 GB)
-  -Creatures3D   also Direct3D-V3: creatures from four views (33 GB more); brings -Props3D with it
+  -Props3D       also the 3D generators, Direct3D-V3 and TRELLIS.2: props and creatures from pictures, on an NVIDIA card (51 GB)
+  -Creatures3D   the same: props and creatures need the same two
   -Update        pulls and builds UzToolbox and UzPainter again
   -SessionOnly   for a trial: no variables for the user, no add-on in Blender, the packages of the system's Python are only looked up, not installed
 
@@ -193,7 +193,7 @@ if ($Props3D -or $Creatures3D) {
     $bash = "$env:ProgramFiles\Git\bin\bash.exe"
     Step 'Generator: ComfyUI and its Python' { Run $bash Pipeline/generation/local3d/install.sh code }
     Step 'Generator: TRELLIS.2 (13 GB to load)' { Run $bash Pipeline/generation/local3d/install.sh models }
-    if ($Creatures3D) { Step 'Generator: Direct3D-V3 (33 GB to load)' { Run $bash Pipeline/generation/local3d/install.sh others } }
+    Step 'Generator: Direct3D-V3 (33 GB to load)' { Run $bash Pipeline/generation/local3d/install.sh others }
 }
 
 # ---------------------------------------------------------------- result

@@ -3,7 +3,7 @@
 Written for the agent that installs (Claude Code, Codex, Gemini CLI or another). The owner has cloned this repository and said "install". Do it from top to bottom; the steps marked **owner** are the only ones you ask for. For a
 person who prefers to read a guide in Portuguese: [Docs/Manual/Guia-de-Instalacao.md](Docs/Manual/Guia-de-Instalacao.md).
 
-**What it needs:** Windows 10 or 11, 64 bit; a graphics card with DirectX 12 and Shader Model 6.6; about 10 GB of disk, 18 GB more for the props generator and 33 GB more for the creature generator. The generators need an NVIDIA
+**What it needs:** Windows 10 or 11, 64 bit; a graphics card with DirectX 12 and Shader Model 6.6; about 10 GB of disk, 51 GB more for the 3D generators. The generators need an NVIDIA
 card: they were run on 24 GB, a smaller card was not tried. Everything is installed inside this folder, except programs (winget), the Python packages of `setup/requirements.txt` and the Blender add-on.
 
 ## 1. Look first
@@ -20,7 +20,7 @@ In a few lines: what will be installed, the disk it takes, that Windows will ask
 projects of theirs on the same Python will see these versions too. Ask **one** question, with your recommendation from
 the card that `check.py` found:
 
-> Which generators do you want: none, props (18 GB), or props and creatures (51 GB)?
+> Do you want the 3D generators, for props and creatures (51 GB)?
 
 ## 3. Run the installer
 
@@ -28,8 +28,7 @@ In the background, because it takes long; read its output when it ends. Inside a
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup/install.ps1                 # everything but the generators
-powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Props3D        # with TRELLIS.2
-powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Creatures3D    # with TRELLIS.2 and Direct3D-V3
+powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Props3D        # with Direct3D-V3 and TRELLIS.2
 ```
 
 | Step | What it does | Where |

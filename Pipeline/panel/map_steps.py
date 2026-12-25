@@ -26,7 +26,7 @@ def proofs(name, props, sketches=None):
     files = {'picture': [home / f'Concept/Props/{name}.png'], 'sketch': [Path(sketches) / f'SM_Prop_{name}.npz'] if sketches else [], 'high': [work / 'high.npz'],
              'low_uv': [work / 'packed.npz'], 'bake': [work / 'maps/bake.json'], 'paint': [work / f'paint/out/{name}_BaseColor.png'],
              'final': [own / f'Final/SM_{name}.glb', own / 'preview.png']}          # the picture is published once somebody has looked at the piece
-    born, out = when(home / f'Project/local/{name}-trellis.glb'), {}
+    born, out = max(when(home / f'Project/local/{name}-{model}.glb') for model in ('direct', 'trellis')), {}
     for step, needed in files.items():
         times = [when(f) for f in needed]
         if times and min(times) > (born if step in sculpted else 0):

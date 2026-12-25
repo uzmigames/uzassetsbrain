@@ -34,7 +34,7 @@ You need Windows 10 or 11 and a graphics card with DirectX 12. The generators th
 | Step | Tool |
 |---|---|
 | Concept, rest pose, four views | GPT, with your approval |
-| High: the detailed sculpture | Direct3D-V3 (creatures) or TRELLIS.2 (props), on your own graphics card, without credits |
+| High: the detailed sculpture | Direct3D-V3, then TRELLIS.2, on your own graphics card, without credits |
 | Regions, low, UV | the scripts of `Pipeline/creature/`, [UzToolbox](https://github.com/uzmigames/uztoolbox) |
 | Bake and paint in layers | [UzPainter](https://github.com/uzmigames/uzpainter), without a window |
 | Rig, weights, clips and the passages between them | `Pipeline/rig/`, Blender without a window |

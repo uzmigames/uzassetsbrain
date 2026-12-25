@@ -5,7 +5,7 @@ Every high is generated here, without credits, and without internet once it is i
 | What | First | When that is not enough |
 |---|---|---|
 | Creatures, characters, equipment, hand items | **Direct3D-V3 1.1** from four views, about 22 minutes | TRELLIS.2, then Meshy |
-| Props and scenery pieces | **TRELLIS.2** from one picture, about a minute or two | Direct3D-V3, then Meshy |
+| Props and scenery pieces | **Direct3D-V3 1.1** too, from four views or one picture, 2 to 7 minutes in the test | TRELLIS.2, then Meshy |
 
 Why these two, from tests on the same pictures:
 
@@ -32,7 +32,7 @@ From the root of the repository, in Git Bash:
 ```bash
 bash Pipeline/generation/local3d/install.sh code      # ComfyUI at a fixed version and its own Python
 bash Pipeline/generation/local3d/install.sh models    # the weights of TRELLIS.2, 13 GB; run it again after a broken download
-bash Pipeline/generation/local3d/install.sh others    # Direct3D-V3 1.1 with the Pixal3D it starts from, 33 GB more: needed for the highs of creatures
+bash Pipeline/generation/local3d/install.sh others    # Direct3D-V3 1.1 with the Pixal3D it starts from, 33 GB more: needed for every high, props and creatures
 ```
 
 Everything lies in `Tools/local3d/`, which git ignores; to remove it, delete that folder. The steps after the generator also use `Tools/mesh-venv` and `Tools/uv-relax-lib`; `code` makes them when they are missing.
@@ -78,6 +78,9 @@ Nothing heavy beside it: for Direct3D-V3 the script keeps 15 GB more of the memo
 
 1. **Picture:** `<biome>/Concept/Props/<Name>.png`, by GPT: the object alone and whole, on a plain light ground, filling the frame, front and one side visible. With several substances also `<Name>-ID.png`: the same picture, each substance
    one flat colour (`INK` in [props_id.py](../../environment/props/props_id.py)), the ground grey 128. [pictures.py](../../environment/props/pictures.py) makes both.
+   **The other sides,** for a thing that does not look alike from all of them: `<Name>-left.png`, `<Name>-back.png`, `<Name>-right.png`, made by GPT from the approved picture and named by the object's own sides.
+   The model sets its four cameras a quarter turn apart and level with the object. So all four pictures are straight views from that height, the front included; a three-quarter front contradicts the sides. Where the
+   approved picture is a three-quarter one, GPT makes the straight front from it too, and that one is `<Name>.png`. Four views are proven on a creature, not yet on a prop.
 2. **Line in `<biome>/Project/props_tables.py`:** `P = {'Chest': ('Chest', 0, 'l', 1.10, 0, 'wood iron', {})}` = name, 0, `h` height or `l` longest side, metres, quarter turns that bring the front
    to -Y, substances, paint options. Every key with its meaning: [examples/props_tables.py](../../environment/props/examples/props_tables.py).
    Only that one measure is set; the other two come from the picture, and they are often too thick: a beam asked 3.0 x 0.20 m came 0.40 m wide. So what a house is **built of** (beams, boards, roof,
@@ -87,6 +90,8 @@ Nothing heavy beside it: for Direct3D-V3 the script keeps 15 GB more of the memo
 ```bash
 PROPS_HOME=Environments/<Biome> python Pipeline/generation/local3d/make_props.py Chest Barrel
 ```
+
+   It takes the other sides when they lie beside the front picture, and says so when they do not. A piece that is there already is not made again, whatever made it.
 
 4. **Look** at `<biome>/Project/local/look-high.jpg`, `look-id.jpg`, `look-low.jpg` and `look-islands.jpg`, four sides each. Is the form right? Is it level? Does the front look to -Y? Is every
    substance the right one?
@@ -101,7 +106,8 @@ PROPS_HOME=Environments/<Biome> python Pipeline/generation/local3d/make_props.py
 | A flat piece that was pictured on a slope | its name in `TILT` lays it down |
 | Straight lines like the rings of wood on a wide smooth surface | `soft.py NAME SUBSTANCE` takes the steps of the generator's grid out of the high |
 | Twigs or pins that hang in the air | `loose.py NAME` names them, `--drop` takes them out |
-| The form | a clearer picture and `--again`; what is square, or round and regular, is built by script; else Direct3D-V3 (`local3d.py --models direct`; `make_props.py` itself calls TRELLIS.2 only) |
+| The form | clearer pictures, or the other sides, and `--again`; what is square, or round and regular, is built by script; else TRELLIS.2: `make_props.py NAME --again --trellis`, from the front picture only |
+| Broken stone or bark came out soft | `--again --trellis` |
 
 5. **Bake, paint, `Final/`:** as for every prop, [Props-Guide](../../../Docs/Props-Guide.md).
 

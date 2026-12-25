@@ -535,7 +535,8 @@ class CatalogIndexCase(unittest.TestCase):
         self.assertEqual((rows['Barn Door'], pieces['stale']), (('Pre-high', 1 / 6), False))
 
         own = 'Environments/Cave/Props/'
-        self.file('Environments/Cave/Project/local/Bell-trellis.glb', 300)
+        self.file('Environments/Cave/Project/local/Bell-trellis.glb', 200)
+        self.file('Environments/Cave/Project/local/Bell-direct.glb', 300)   # the newest generation counts, by whichever generator
         self.file(own + 'Bell/Project/high.npz', 310)
         self.file(own + 'Bell/Project/packed.npz', 290)                      # the low of the form before it
         for name in ('Urn', 'Web'):                                          # built by script: they have only what is delivered

@@ -1,4 +1,5 @@
-"""Image to 3D on this computer, without credits, through ComfyUI without a window: TRELLIS.2 for props, Direct3D-V3 1.1 for creatures (install.sh others). Install first: README.md, install.sh.
+"""Image to 3D on this computer, without credits, through ComfyUI without a window: Direct3D-V3 1.1 for every high, props included, and TRELLIS.2, the second choice.
+Install first: README.md, install.sh. Without --models it is TRELLIS.2; make_props.py asks for the right one.
 
   Tools/local3d/venv/Scripts/python.exe Pipeline/generation/local3d/local3d.py --out DIR [--models trellis|direct|pixal] [--resolution 1536] [--again N] PICTURE.png ...
 
