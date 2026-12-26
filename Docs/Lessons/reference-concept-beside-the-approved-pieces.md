@@ -8,7 +8,7 @@
  ],
  "archetypes": [],
  "cause": "confirmed",
- "fix": "confirmed",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
