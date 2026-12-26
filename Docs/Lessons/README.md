@@ -96,6 +96,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [props-square-by-script-grown-by-generator](props-square-by-script-grown-by-generator.md): walls, gates and everything that repeats are built by script; generate only what is grown, broken or bent.
 - [generation-complexity-analysis-splits-the-high](generation-complexity-analysis-splits-the-high.md): a generator shares its detail over the picture; count the pixels of each region and give the head and what is ornate a generation of its own.
 - [generation-long-body-perspective-shrinks-hind-legs](generation-long-body-perspective-shrinks-hind-legs.md): a long body from four flat views needs a camera of about 4 degrees; measure every pair of legs before anything is built on the body.
+- [generation-torn-small-shells-taken-from-the-sibling](generation-torn-small-shells-taken-from-the-sibling.md): thin fingers may come out with torn shells; take the hands of the sibling and let the own wrist go over into them, never a plane cut at the cuff.
 - [geometry-whole-body-in-one-generation-is-too-plain](geometry-whole-body-in-one-generation-is-too-plain.md): a large body needs generations by region like its head; judge the bare high beside the piece the owner named as the bar, not only beside its picture.
 
 ### Regions
