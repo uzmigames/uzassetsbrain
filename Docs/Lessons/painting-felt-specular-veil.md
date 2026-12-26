@@ -10,7 +10,8 @@
  ],
  "archetypes": [
   "cloth-tunic",
-  "wrapped-cloth-sash"
+  "wrapped-cloth-sash",
+  "quadruped"
  ],
  "cause": "confirmed",
  "fix": "validated",
@@ -28,7 +29,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-10-09"
@@ -52,5 +53,8 @@ LESSON_JSON_END -->
 - Do not compensate by lowering the G and B of the albedo or by changing the light.
 
 **Check.** The render with the weight landed in the range of the reference (table).
+
+**Again, on black hair (2026-12-26).** The black lower legs of a bay animal looked grey-brown, paler towards the hoof: L 14 to 24 in the picture with sRGB 32/21/16 in the map. Roughness .67, and .86 where a layer of road dust made it matt, gave a haze as strong as the colour. A darker colour alone took off 2 to 3 L.
+Roughness .56 and a metallic of .42 (it lowers the 4 % of a dielectric when the colour is black; for a material without a specular map) brought L 10 to 17, matt and black; roughness .46 looked like rubber on the joints. So on anything black measure the picture, not the map, and look at the shine first.
 
 **Limit.** A sheen over the whole felt (weight 0.7) washed it out again. The velvety look of the reference is local, on ridges and worn edges, and comes from the light fibres. An engine material that ignores the specular map gets the veil back.
