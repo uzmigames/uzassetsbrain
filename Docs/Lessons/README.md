@@ -231,6 +231,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [video-measure-every-frame-for-jumps](video-measure-every-frame-for-jumps.md): one picture a second hides jumps; compare every frame with the one before, in blocks.
 - [render-light-for-skin-before-the-paint](render-light-for-skin-before-the-paint.md): large soft lamps, a fill, a warm bounce and light that spreads in the skin come before the first round of colour.
 - [render-time-of-a-frame-before-a-release](render-time-of-a-frame-before-a-release.md): tests with still pictures say nothing about speed; time a frame in motion before the release.
+- [render-tone-each-sample-before-coverage](render-tone-each-sample-before-coverage.md): light hair against the light: film curve on each sample first, then coverage; look at it in motion.
 
 ### Rig, pose and animation
 
