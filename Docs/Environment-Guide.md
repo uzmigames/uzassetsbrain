@@ -106,6 +106,8 @@ Lesson: [light is measured, and it is islands](Lessons/level-light-is-measured-i
 ### Concept pictures
 
 - **One picture of the whole place first.** It is approved, and then goes with every other view as its reference: rooms made one by one from words do not belong together.
+- **Proposals to choose from are pairs:** the place from outside, then its main room made with that picture as reference. Three pairs that differ in one strong idea each were enough for a choice at the first look; the chosen
+  pair is the reference of all pictures of detail.
 - **Three parts in every prompt:** what this view shows; what is the same in all of them (materials, age, light, palette), word by word; the camera, from the game's angle, and the line that it is
   built from a kit of repeating pieces, so that what is drawn can be built.
 - **The command:** `python Pipeline/generation/generators_3d.py gpt-image`; the 3D generators never make pictures.
