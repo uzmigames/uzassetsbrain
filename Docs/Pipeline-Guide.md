@@ -20,12 +20,13 @@ How a piece moves, which tool each step uses, what must be true before the next 
 
 ## 2. The chain and what each step must prove
 
-**Faithful low -> shape checked against the high -> valid UV -> bake -> low with normal map beside the high -> masks -> paint -> maps checked -> render -> lesson written down.** The UV may be prepared beside the low, but it is checked again after any change of shape.
+**Real measures -> approved views -> plan of the parts -> parts generated and fitted -> one closed high with its eyes -> regions -> faithful low -> shape checked against the high -> valid UV -> bake -> low with normal map beside the high -> masks -> paint -> maps checked -> render -> lesson written down.** The UV may be prepared beside the low, but it is checked again after any change of shape.
 
 | Step | True before the next one starts | Tools | Skill |
 |---|---|---|---|
-| Pictures | the owner has approved them; four true views of one pose, measured against real references; hands open; no hair that will be cards | `Pipeline/generation/generators_3d.py gpt-image`, `Pipeline/generation/reference_views_board.py` | [reference-package](../.claude/skills/reference-package/SKILL.md) |
-| High | the creature of the concept at full view; counts of fingers, toes, horns, straps; both eyes set as spheres | `Pipeline/generation/local3d/local3d.py`, `clean.py`; `Pipeline/creature/eyes_blender.py` | [README of the generator](../Pipeline/generation/local3d/README.md) |
+| Pictures | the owner has approved them; four true views of one pose, measured against real references; hands open; no hair that will be cards; the same four as unpainted clay | `Pipeline/generation/generators_3d.py gpt-image`, `Pipeline/generation/reference_views_board.py` | [reference-package](../.claude/skills/reference-package/SKILL.md) |
+| Plan of the parts | every region counted in pixels, the head apart, cuts under hidden seams; four views of each part, checked against the whole; the owner has seen the sheet | step 1b of [Production-Spec.md](Production-Spec.md) | reference-package, section 5 |
+| High | each part in clay beside its own picture and fitted to its neighbours while the next one is generated; joined into one closed mesh, every seam looked at, the outline within 2 % of the views; counts of fingers, toes, horns, straps; legs and hands of a near-human judged bare; both eyes set as spheres | `Pipeline/generation/local3d/local3d.py`, `clean.py`; `Pipeline/creature/eyes_blender.py` | [README of the generator](../Pipeline/generation/local3d/README.md) |
 | Assembly (separate parts only) | rigid moves only; covered body cut; overlap audit; the whole high accepted once | `Pipeline/assembly/`, `Pipeline/qa/assembly_overlap_audit.py` | [character-assembly](../.claude/skills/character-assembly/SKILL.md) |
 | Region ID on the high | one material per region, borders on creases, looked at in light | `Pipeline/creature/regions.sh`, `thickness_blender.py` | [pbr-painting](../.claude/skills/pbr-painting/SKILL.md) |
 | Low | silhouette, layers and openings of the high; counts kept; triangle budget | `Pipeline/creature/simplify.py`, `slivers.py`, `check_low.py`; `Pipeline/retopology/` | section 4 |
@@ -33,7 +34,7 @@ How a piece moves, which tool each step uses, what must be true before the next 
 | Bake | no misses of the cage; no seams; the ID of the bake is the ID of the high | `Pipeline/creature/bake_stage.py` | pbr-painting |
 | **Low + normal beside the high** | same neutral material, same light, front, back, sides, three quarters, close and at game distance: the same or nearly the same | `Pipeline/render/render_fidelity_pairs.py` | pbr-painting |
 | Paint | gates R1 to R6; unlit colour and lit material at game framing | `Pipeline/creature/uz_paint.py`, `paint_look.py`, `paint_record.py` | pbr-painting |
-| Rig and clips | beside the paint, on the same low | `Pipeline/rig/` | [README of the rig](../Pipeline/rig/README.md) |
+| Rig and clips | beside the paint, on the same low; the hair beside both | `Pipeline/rig/` | [README of the rig](../Pipeline/rig/README.md) |
 | Engine and `Final/` | scale, root, materials, clips, physics asset tried in the engine | `Pipeline/engine/` | [README of the engine](../Pipeline/engine/README.md) |
 
 - **A valid UV does not make up for a lost layer, and a normal map does not give back a silhouette.** When the low with its normal map differs clearly from the high, the cause is cured before any paint.
@@ -44,12 +45,12 @@ How a piece moves, which tool each step uses, what must be true before the next 
 
 | Step | Expected | At most | Tries |
 |---|---|---|---|
-| Pictures | 45 min to 1.5 h | 3 h | one generation and one correction per view |
-| High | 0.5 to 1 h | 2 h | 2 |
-| Assembly and its check | 1 h | 2 h | one placement and one correction per part |
+| Pictures and plan of the parts | 45 min to 1.5 h, and 30 min for the plan | 3 h | one generation and one correction per view |
+| High | about 22 min of the graphics card per part, the fitting beside it | by the number of parts | 2 per part |
+| Assembly of separate equipment and its check | 1 h | 2 h | one placement and one correction per part |
 | Low and UV | 0.5 h | 1.5 h | 2 |
 | Bake | 0.5 h | 1.5 h | 2 |
-| Paint | 1 to 2 h | 4 h | one candidate and one targeted correction |
+| Paint | until it stands beside the approved pieces | no limit | no limit |
 | Rig | 1 h | 3 h | 2 |
 | Export, engine | 0.5 h | 1 h | 2 |
 

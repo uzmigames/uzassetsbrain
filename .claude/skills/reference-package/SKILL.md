@@ -88,7 +88,7 @@ The approved front, left, back and right go once more through GPT, each with its
 
 ## 6. Separate parts
 
-Only for a character whose equipment comes off. One generation per part.
+Only for a character whose equipment comes off in the game. The parts of a closed creature are another thing: section 5, plan of the parts.
 
 1. **Parts sheet.** One picture with every part apart at one scale, split by **game slot**: head with neck, hands; helm (a hood is a helm); one body garment, or trousers and chest, with its inner layers, belt and neck accessory; footwear with socks or wraps; each hand item. No couplers on belts. The sheet fixes the grouping and the
    proportions; it has too few pixels to be a source of quality. The owner approves the grouping. Output `<Name>-03-Parts-Sheet-v1.png`.
@@ -119,7 +119,7 @@ For parts with many materials one more edit per view: the same outline, every ma
 - [ ] One subject, one view, whole, plain ground, no effects, no text
 - [ ] The identity of the concept: face, proportions, materials, colours
 - [ ] Four true views of one pose; sides not swapped, nothing mirrored
-- [ ] Counts equal in every view; hands open, background between the fingers
+- [ ] Counts equal in every view; hands open, gaps between the fingers in the side views
 - [ ] No hair that will be cards or groom; no hand item in the hand
 - [ ] Tails, wings and chains straight and open
 - [ ] Every garment can be named and could be sewn
