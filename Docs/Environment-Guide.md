@@ -130,7 +130,7 @@ judges the composition before the graphics card has worked an hour, and every pi
 
 **What made the sketch of a large building pass** (a castle of 58 rooms, about 7,700 placed pieces, accepted at once; the version before it, 26 rooms and plain boxes for furniture, was called too simple):
 - **The map is one table** (rooms with their box, floor and height; passages with their place and width). Walls, doors, roofs, drawing and checks are all built from it, so more rooms are more lines.
-- **A thing without a picture gets its own shape,** not a box: some 80 pieces of furniture from boxes, turned bodies and rods in one file, an hour's work. A picture that exists is cut out and given depth instead.
+- **A thing without a picture gets its own shape,** not a box: some 80 pieces of furniture from boxes, turned bodies and rods in one file. A picture that exists is cut out and given depth instead.
 - **Rooms are furnished twice:** the few things that tell what the room is, by hand; then a list per room that fills every free stretch of wall and leaves out doors, stairs and what already stands.
 - **Three views in the viewer:** whole; opened like a doll's house (no roofs, no chandeliers, all walls cut to one even height of about 10 m); what lies under the ground. Without the cut nobody sees the rooms.
 - **A stand-in that looks like a mistake is left out:** cut-out rock slabs against a cliff read as pieces that hang there. The colours are a little lighter than the pictures, because the studio throws no light back between walls.
