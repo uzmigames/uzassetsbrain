@@ -6,6 +6,8 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | measure | girth across the bone every tenth of thigh, shin, upper arm and forearm, against the survey and its spread | [body-form-from-a-real-body-not-from-strokes](../Lessons/body-form-from-a-real-body-not-from-strokes.md) |
+| cheap | by eye | limb in clay with light from both sides, from front, side and back, beside a photograph of a trained person: no cord, no ball, no step | [body-form-from-a-real-body-not-from-strokes](../Lessons/body-form-from-a-real-body-not-from-strokes.md) |
 | cheap | measure | the table of heights and girths in Docs/Near-Human-Guide.md, section 4, on the bare clay | [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md) |
 | cheap | by eye | clay beside photographs of real legs and hands from the same sides, point by point of the look list | [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md) |
 | cheap | measure | before the cut: lateral and depth clearance between the rib cage and the inner wall of the clothing, per height (both sides should be similar), and a piercing map (red = body beyond the cloth) on the complete body | [fit-clothing-stack-cut-at-surface](../Lessons/fit-clothing-stack-cut-at-surface.md) |

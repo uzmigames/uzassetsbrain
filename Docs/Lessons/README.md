@@ -119,6 +119,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-snapshot-semantic-lineage](geometry-snapshot-semantic-lineage.md): before freezing a border, trace where its points came from; the frozen part may be the fault.
 - [gate-no-paint-on-failed-geometry](gate-no-paint-on-failed-geometry.md): no paint before geometry and fit have passed; a failed gate sends the piece back to the stage that caused it.
 - [geometry-cloth-is-a-piece-of-its-own](geometry-cloth-is-a-piece-of-its-own.md): decide with the references that hanging cloth is a piece of its own; a skirt fused with the legs fails in every group of clips.
+- [body-form-from-a-real-body-not-from-strokes](body-form-from-a-real-body-not-from-strokes.md): limbs drawn as cords after a board were refused twice; form from a free real body, girth from a survey, muscles as broad bellies beside photographs.
 - [body-legs-and-hands-before-uv](body-legs-and-hands-before-uv.md): good weights, clean clips and a close outline do not say whether a leg is a leg; lay the bare clay beside a photograph.
 - [geometry-bigger-form-needs-a-new-mesh](geometry-bigger-form-needs-a-new-mesh.md): moving the points of a low makes no new ones; a volume that was never modelled needs a new mesh, UV and pattern.
 - [geometry-body-openings-from-the-mesh-own-faces](geometry-body-openings-from-the-mesh-own-faces.md): bring the small faces of the mesh to where the opening goes before hollowing it; no rim, no floor.
