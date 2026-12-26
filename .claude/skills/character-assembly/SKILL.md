@@ -5,7 +5,7 @@ description: Process for putting together in Blender a character that was genera
 
 # Assembling a character from separate parts
 
-Expected: 1 hour, at most 2. One placement and one correction per part; a flaw that is seen only up close is recorded in the occurrence register and the work goes on. Values and methods in detail: [REFERENCE.md](REFERENCE.md). House rules that apply: `AGENTS.override.md` sections 2 and 4.
+Expected: 1 hour, at most 2. One placement and one correction per part; a flaw that is seen only up close is recorded in the occurrence register and the work goes on. Values and methods in detail: [REFERENCE.md](REFERENCE.md). House rules that apply: `AGENTS.override.md`, on construction and process.
 
 First ask whether an assembly is needed at all: a creature whose equipment never comes off is **one** generation ([Production-Spec](../../../Docs/Production-Spec.md)). This skill is for characters with separate equipment, for hand items, and for teeth and other parts added to a finished body.
 

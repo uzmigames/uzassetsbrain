@@ -161,7 +161,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **Commit finished work in the same work block:** one commit per finished unit, only its own files, by path; never `git add -A` when several sessions share the folder; push when the owner asks. Models and textures are not in git
   (`.gitignore`); keep a copy of them elsewhere.
 - **Never without the owner's explicit word:** `reset --hard`, `checkout -- .`, `clean -f`, `push --force`, `stash`, `rebase` of shared branches, deleting files that are not your own scratch.
-- **Scratch lives in `_tmp/` or the creature's `Temp/`,** inside the repository, and goes away with the block that made it (`python Pipeline/production/temp_cleanup.py --apply`). What must last is moved to `Docs/` first.
+- **Scratch lives in `_tmp/` or the creature's `Temp/`,** inside the repository, and goes away with the block that made it (`python Pipeline/production/temp_cleanup.py --apply`). Paused work holds itself: a file `HOLD.md` in its `Temp/`, first line why and since when. What must last is moved to `Docs/` first.
 - **A finished model closes its project:** `Docs/<Name>-Learnings.md` in the creature's folder (result in numbers, what worked, what failed with its cause and cure, what to do differently), what has value moves from `Temp/` to
   `Docs/`, then `Temp/` is deleted. A lesson that serves other models becomes a card in `Docs/Lessons/`.
 - **The computer belongs to the owner:** Blender and Unreal run without a window; never drive the mouse or the keyboard; one Blender at a time on the graphics card (`Pipeline/render/gpu_turn.py`; a script of your own calls

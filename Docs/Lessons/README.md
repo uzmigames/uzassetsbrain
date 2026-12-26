@@ -321,6 +321,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-shell-heredoc-mangles-backslashes](process-shell-heredoc-mangles-backslashes.md): patch files with a script file or the editor; a heredoc turns `\b` into a byte.
 - [operation-background-paths-and-saving](operation-background-paths-and-saving.md): absolute paths, and a look at the file after every export that runs without a window.
 - [operation-recovery-before-cleanup](operation-recovery-before-cleanup.md): make the maps again from what will be kept before deleting the rest.
+- [operation-delivered-folder-hides-paused-remake](operation-delivered-folder-hides-paused-remake.md): a delivery says nothing about scratch; paused work holds itself with `HOLD.md` before anything is cleaned.
 - [operation-message-to-workflow-agent-duplicates](operation-message-to-workflow-agent-duplicates.md): a message to an agent inside a running workflow starts a second copy that writes the same files.
 - [operation-substance-painter-by-script](operation-substance-painter-by-script.md): only for a project that still uses it: check job, project, resources and channels of the open session, never the state kept from the last one.
 

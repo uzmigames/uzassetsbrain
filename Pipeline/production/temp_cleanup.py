@@ -8,8 +8,14 @@ Scans every Creatures/<Family>/<Name>/Temp/ and the project _tmp/. A file stays 
   - in a creature's Temp/ only, a text record (briefs, reports, prompts, logs, scripts) of at most 1 MiB younger than
     --keep-text-days (default 7). A record worth more than that is moved to the creature's Docs/ by whoever wrote it.
 Everything else is deleted, text in _tmp/ included, then empty folders are removed. Dry run by default; --apply deletes.
+The previews of UzCatalog (Pipeline/panel/cache/glb) go with it: every change of a source makes a new one under a new key and
+nothing took the old one away (nearly 100 GB in four days). One stays while the list of the catalogue or last.json names
+it, or while it is younger than 6 hours; it is built again on demand.
 The session hook (occurrences.py hook) names what has expired, so the cleanup does not depend on anybody's memory.
 Use --protect-root for active work whose copied files retain old source mtimes.
+Paused work protects itself: a file HOLD.md in a Temp/ (first line: why and since when) keeps that whole folder out of the
+plan, however old it is; held() tells every session what is held and how big it is. Final/ proves nothing about Temp/: a remake
+that was paused lies only there. --creature plans those creatures alone, without _tmp/ and the previews.
 
   python Pipeline/production/temp_cleanup.py [--creature Creatures/<Family>/<Name>] [--keep-hours 24] [--keep-text-days 7] [--apply]
 """
@@ -18,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,6 +34,10 @@ ROOT = occurrences.ROOT
 TEXT = {'.md', '.json', '.jsonl', '.txt', '.log', '.py', '.sh', '.ps1', '.csv', '.yaml', '.yml', '.toml'}
 TEXT_LIMIT = 1024 * 1024
 TEXT_DAYS = 7
+HOLD = 'HOLD.md'
+CACHE = 'Pipeline/panel/cache'
+PREVIEW_HOURS = 6
+KEY = re.compile(r'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])')   # what portal.py calls the preview of an exact set of files
 REMIND_FILES, REMIND_BYTES = 50, 100 * 1024 * 1024   # less than this is not worth a reminder on every prompt
 
 
@@ -103,6 +114,34 @@ def plan(folder, keep, cutoff, protect_roots=(), text_cutoff=None):
     return doomed
 
 
+def old_previews(root, now, protect_roots=()):
+    """(path, size) of every preview that UzCatalog no longer names, with its maps and logs, and of the lists that a stopped
+    portal.py left half written. Without a readable list nothing is judged, so nothing goes."""
+    cache = root / CACHE
+    try:
+        lists = [(cache / name).read_text(encoding='utf8') for name in ('catalog.json', 'glb/last.json')]
+        for text in lists:
+            json.loads(text)
+    except (OSError, ValueError):
+        return []
+    named = set(KEY.findall(' '.join(lists)))
+    if not named or inside_protection(cache / 'glb', protect_roots):
+        return []
+    cutoff, doomed = (now - timedelta(hours=PREVIEW_HOURS)).timestamp(), []
+    for folder in (cache, cache / 'glb', cache / 'glb/maps'):
+        if not folder.is_dir():
+            continue
+        for entry in os.scandir(folder):
+            key = KEY.match(entry.name)
+            left = folder == cache and re.fullmatch(r'catalog\.\d+\.tmp', entry.name)
+            if not entry.is_file(follow_symlinks=False) or not (left or folder != cache and key and key.group() not in named):
+                continue
+            info = entry.stat(follow_symlinks=False)
+            if info.st_mtime < cutoff:
+                doomed.append((Path(entry.path), info.st_size))
+    return doomed
+
+
 def prune_empty(folder, protect_roots=()):
     visited = []
     for base, dirs, _ in os.walk(folder):
@@ -119,16 +158,44 @@ def prune_empty(folder, protect_roots=()):
             pass
 
 
-def run(creatures, keep_hours, apply, root=ROOT, protect_roots=(), keep_text_days=TEXT_DAYS):
+def hold_reason(folder):
+    """The first line of HOLD.md in this folder, None without the file. A file that is empty or cannot be read holds as well."""
+    note = folder / HOLD
+    if not note.is_file():
+        return None
+    try:
+        lines = note.read_text(encoding='utf-8-sig', errors='replace').split('\n')
+    except OSError:
+        lines = []
+    return next((line.strip(' #\r') for line in lines if line.strip(' #\r')), 'no reason written')
+
+
+def held(creatures, root=ROOT):
+    """One line that names every held Temp/ with its size and reason, else None. Read only."""
+    found = []
+    for creature in creatures:
+        reason = hold_reason(creature / 'Temp')
+        if reason is not None:
+            size = sum(s for _, s in plan(creature / 'Temp', set(), datetime.max.replace(tzinfo=timezone.utc)))
+            found.append(f'{(creature / "Temp").relative_to(root).as_posix()} {size / 1024 ** 3:.1f} GB ({reason})')
+    return 'SCRATCH HELD (HOLD.md, the cleanup leaves it alone): ' + '; '.join(found) if found else None
+
+
+def run(creatures, keep_hours, apply, root=ROOT, protect_roots=(), keep_text_days=TEXT_DAYS, shared=True):
+    """shared: also _tmp/ and the previews of UzCatalog, which belong to no creature."""
     protect_roots = protection_roots(protect_roots, root)
     now = datetime.now(timezone.utc)
     cutoff, text_cutoff = now - timedelta(hours=keep_hours), now - timedelta(days=keep_text_days)
-    targets = [(c / 'Temp', protected(c), min(cutoff, text_cutoff)) for c in creatures if (c / 'Temp').is_dir()]
-    if (root / '_tmp').is_dir():
+    targets = [(c / 'Temp', protected(c), min(cutoff, text_cutoff)) for c in creatures
+               if (c / 'Temp').is_dir() and hold_reason(c / 'Temp') is None]
+    if shared and (root / '_tmp').is_dir():
         targets.append((root / '_tmp', set(), None))
+    work = [(folder, plan(folder, keep, cutoff, protect_roots, texts), len(keep)) for folder, keep, texts in targets]
+    previews = old_previews(root, now, protect_roots) if shared else []
+    if previews:
+        work.append((root / CACHE, previews, 0))
     report = []
-    for folder, keep, texts in targets:
-        doomed = plan(folder, keep, cutoff, protect_roots, texts)
+    for folder, doomed, kept in work:
         freed = 0
         for path, size in doomed:
             if apply:
@@ -137,9 +204,9 @@ def run(creatures, keep_hours, apply, root=ROOT, protect_roots=(), keep_text_day
                 except OSError:
                     continue
             freed += size
-        if apply:
+        if apply and folder != root / CACHE:
             prune_empty(folder, protect_roots)
-        report.append((folder.relative_to(root).as_posix(), len(doomed), freed, len(keep)))
+        report.append((folder.relative_to(root).as_posix(), len(doomed), freed, kept))
     return report
 
 
@@ -155,7 +222,7 @@ def expired():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--creature', action='append', help='limit to these creature folders (default: all)')
+    parser.add_argument('--creature', action='append', help='only the Temp/ of these creatures, without _tmp/ and the previews (default: everything)')
     parser.add_argument('--keep-hours', type=float, default=24.0)
     parser.add_argument('--keep-text-days', type=float, default=TEXT_DAYS, help="life of text records in a creature's Temp/")
     parser.add_argument('--apply', action='store_true', help='delete; without it only the plan is printed')
@@ -182,11 +249,14 @@ def main(argv=None):
                  'protected_roots': exclusions, 'status': 'started'}
         record.write_text(json.dumps(audit, indent=2), encoding='utf-8')
     total = 0
-    report = run(creatures, a.keep_hours, a.apply, protect_roots=roots, keep_text_days=a.keep_text_days)
+    report = run(creatures, a.keep_hours, a.apply, protect_roots=roots, keep_text_days=a.keep_text_days,
+                 shared=not a.creature)
     for folder, count, freed, kept in report:
         total += freed
         print(f'{"DELETED" if a.apply else "WOULD DELETE"} {folder}: {count} files, {freed / 1024 ** 3:.2f} GiB '
               f'(files of open occurrences kept: {kept})')
+    if line := held(creatures):
+        print(line)
     print(f'TOTAL {"freed" if a.apply else "to free"}: {total / 1024 ** 3:.2f} GiB')
     if record:
         audit.update(status='completed', report=report)

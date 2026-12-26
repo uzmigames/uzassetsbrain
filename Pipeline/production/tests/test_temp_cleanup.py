@@ -90,6 +90,72 @@ class TempCleanupCase(unittest.TestCase):
         self.assertIn('_tmp 50 files', line)
         self.assertNotIn('Creatures/F/N', line)
 
+    def previews(self, names, age_hours, listed='{"key": "' + 'a' * 40 + '"}'):
+        cache = self.base / temp_cleanup.CACHE
+        (cache / 'glb/maps').mkdir(parents=True, exist_ok=True)
+        (cache / 'catalog.json').write_text(listed)
+        (cache / 'glb/last.json').write_text('{"x": {"glb": "glb/' + 'b' * 40 + '.glb"}}')
+        (cache / 'glb/build.lock').write_text('')
+        when, out = time.time() - age_hours * 3600, {}
+        for name in names:
+            out[name] = cache / name
+            out[name].write_bytes(b'glb')
+        for path in (*out.values(), cache / 'glb/build.lock', cache / 'glb/last.json', cache / 'catalog.json'):
+            os.utime(path, (when, when))
+        return out
+
+    def test_previews_the_catalogue_no_longer_names_go_with_their_maps(self):
+        a, b, c = 'a' * 40, 'b' * 40, 'c' * 40
+        kept = [f'glb/{a}.glb', f'glb/{a}-LOD1.glb', f'glb/{b}.glb', f'glb/maps/{a}-12345678-ao.jpg']
+        gone = [f'glb/{c}.glb', f'glb/{c}.json', f'glb/{c}-LOD1.glb', f'glb/maps/{c}-12345678-ao.jpg', 'catalog.4612.tmp']
+        files = self.previews(kept + gone, 30)
+        self.run_cleanup(False)
+        self.assertTrue(all(f.exists() for f in files.values()))
+        self.run_cleanup(True)
+        self.assertEqual([n for n, f in files.items() if f.exists()], kept)
+        for name in ('catalog.json', 'glb/last.json', 'glb/build.lock'):
+            self.assertTrue((self.base / temp_cleanup.CACHE / name).exists(), name)
+
+    def test_a_fresh_preview_stays_and_without_a_readable_list_all_stay(self):
+        fresh = self.previews([f'glb/{"c" * 40}.glb'], 1)
+        self.run_cleanup(True)
+        self.assertTrue(all(f.exists() for f in fresh.values()))
+        for listed in ('{"half": ', '{}'):
+            old = self.previews([f'glb/{"d" * 40}.glb'], 30, listed)
+            if listed == '{}':
+                (self.base / temp_cleanup.CACHE / 'glb/last.json').write_text('{}')
+            self.run_cleanup(True)
+            self.assertTrue(all(f.exists() for f in old.values()), listed)
+
+    def test_one_creature_is_cleaned_without_the_shared_folders(self):
+        old, scratch = time.time() - 3 * 24 * 3600, self.base / '_tmp/agent/run.log'
+        scratch.parent.mkdir(parents=True)
+        scratch.write_bytes(b'log')
+        os.utime(scratch, (old, old))
+        preview = self.previews([f'glb/{"c" * 40}.glb'], 30)[f'glb/{"c" * 40}.glb']
+        report = temp_cleanup.run([self.creature], 24, True, root=self.base, shared=False)
+        self.assertEqual([r[0] for r in report], [self.temp.relative_to(self.base).as_posix()])
+        self.assertTrue(scratch.exists() and preview.exists())
+        self.assertFalse(self.files['old/sweep.blend'].exists())
+
+    def test_the_option_creature_leaves_the_shared_folders_out(self):
+        with mock.patch.object(temp_cleanup, 'run', return_value=[]) as run, mock.patch('builtins.print'), \
+                mock.patch.object(temp_cleanup.occurrences, 'creature_dir', return_value=self.creature):
+            temp_cleanup.main(['--creature', str(self.creature)])
+            temp_cleanup.main([])
+        self.assertEqual([c.kwargs['shared'] for c in run.call_args_list], [False, True])
+
+    def test_held_work_is_neither_deleted_nor_expired_and_is_named_with_its_size(self):
+        self.assertIsNone(temp_cleanup.held([self.creature], self.base))
+        for text, reason in (('# Paused by the owner\nmore', 'Paused by the owner'), ('', 'no reason written')):
+            (self.temp / 'HOLD.md').write_text(text)
+            old = time.time() - 30 * 24 * 3600
+            os.utime(self.temp / 'HOLD.md', (old, old))
+            self.assertEqual(self.run_cleanup(True), [])
+            self.assertTrue(all(f.exists() for f in self.files.values()))
+            line = temp_cleanup.held([self.creature], self.base)
+            self.assertIn('Creatures/Fam/Name/Temp 0.0 GB (' + reason + ')', line)
+
     def test_empty_folders_are_removed_after_apply(self):
         self.files['old/report.md'].unlink()
         (self.creature / 'Docs/occurrences.jsonl').unlink()
