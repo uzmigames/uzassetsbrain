@@ -24,13 +24,13 @@
    "scope": "the cut-out of the cells that the short cards use: no cell begins with a full row of hairs"
   },
   {
-   "check": "numeric",
+   "check": "manual-measurement",
    "cost": "cheap",
    "scope": "before a layer is blamed for a patch: its colour changed by a third, the same picture again, the share of pixels that changed"
   },
   {
    "check": "visual",
-   "cost": "moderate",
+   "cost": "medium",
    "scope": "hair and bare limb in one picture in the viewer the work is judged in, front, side and back, near and at game distance, in the paint the limb will really have; then the moments of the clips"
   }
  ],
