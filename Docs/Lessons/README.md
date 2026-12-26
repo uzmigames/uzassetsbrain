@@ -73,6 +73,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 ### References
 
 - [reference-outside-image-normalize-first](reference-outside-image-normalize-first.md): redraw an outside picture on the plain grey background, light and rest pose of the project before it becomes the concept.
+- [reference-like-x-starts-from-a-picture-of-x](reference-like-x-starts-from-a-picture-of-x.md): when the owner names a model, the first file of the work is a picture of it; write from the picture, not from memory.
 - [reference-apose-from-metahuman-base-renders](reference-apose-from-metahuman-base-renders.md): give the image model a render of the real base body and its skeleton as the pose; never an angle in words.
 - [production-run-current-stage-before-prerequisite-expansion](production-run-current-stage-before-prerequisite-expansion.md): references are made and reviewed before any 3D; a missing tool is built only as far as the current stage needs.
 - [props-from-photographs-of-real-objects](props-from-photographs-of-real-objects.md): ask for a museum photograph of a real, worn object with its dimensions, one object per picture, and take only the geometry.

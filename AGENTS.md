@@ -20,6 +20,7 @@ marks as theirs. If `python` itself is missing, nothing is installed yet: same f
 | A level, a dungeon, an open map | [Docs/Environment-Guide.md](Docs/Environment-Guide.md) | `environment-production` |
 | Pictures of a finished creature for a store | [Docs/Screenshots-Guide.md](Docs/Screenshots-Guide.md) | `creature-screenshots` |
 | Skin, eyes, legs, hands, hair of a near-human figure | [Docs/Near-Human-Guide.md](Docs/Near-Human-Guide.md) | `pbr-painting`, `professional-uv` |
+| Cloth that moves: a kilt, a skirt, a cape | [Docs/Cloth-Guide.md](Docs/Cloth-Guide.md) | `character-assembly` |
 | Player bodies and equipment | [Docs/Player-Character-Guide.md](Docs/Player-Character-Guide.md) (a design, not proven yet) | `character-assembly` |
 | Only an export, a conversion, a look at a file | no route: do it | |
 
