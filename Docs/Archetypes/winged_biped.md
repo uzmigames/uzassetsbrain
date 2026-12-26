@@ -4,6 +4,8 @@ Recipe `winged_biped` of `Pipeline/production/run.py` (`winged_humanoid` for an 
 
 1. **Wing.** The reference shows the skin without holes and without a torn edge. On the low every gap between two struts is one open sheet; holes and torn edge are an opacity map: [geometry-wing-is-one-sheet-per-gap](../Lessons/geometry-wing-is-one-sheet-per-gap.md).
 2. **Fold.** Write the folded pose as angles before the first weight; neighbouring rods keep their order: [rig-lay-the-wing-fold-out-as-angles-first](../Lessons/rig-lay-the-wing-fold-out-as-angles-first.md).
+   - The membrane moves as a taut skin that gives a few centimetres, not as soft cloth: [rig-wing-membrane-is-taut-cloth](../Lessons/rig-wing-membrane-is-taut-cloth.md).
+   - A wing of feathers cannot fold as one skin; it exists twice: [rig-feathered-wing-exists-twice](../Lessons/rig-feathered-wing-exists-twice.md).
 3. **Paint.**
    - A membrane needs high roughness, or it looks like plastic: [painting-wide-thin-sheet-is-rough](../Lessons/painting-wide-thin-sheet-is-rough.md).
    - Every sculpted scale has its own tone: [painting-one-tone-per-sculpted-scale](../Lessons/painting-one-tone-per-sculpted-scale.md); lips and furrows are found in metres: [painting-relief-by-real-size](../Lessons/painting-relief-by-real-size.md).

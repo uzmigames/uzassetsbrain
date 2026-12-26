@@ -18,7 +18,7 @@ description: Process for making and validating a professional UV of a low poly b
    piece.
 3. **Islands follow the construction** and the per-face region ID: sewing seams on cloth, plates and rims on armour, one shell per finger and hand, strips on belts. Oriented with their own up pointing up, packed **without rotation**, 40 px between
    islands at 4096.
-4. **One opaque 4K set per piece, UV in 0-1, no UDIM.** A second set only for another shader (hair with alpha, eyes) or a hero face declared in the brief. No extra set to reach a density number.
+4. **One opaque 4K set per piece, UV in 0-1, no UDIM.** A second set only for another shader (hair with alpha, eyes, the bare skin of a near-human) or a hero face declared in the brief. No extra set to reach a density number.
 5. **Gates and diagnostics are two things.** Gates: exact overlap, flips, zero area, bounds, measured padding, stretch. Diagnostics: density, occupancy, number of islands. For props and scenery the density is a rule of its own: at least 10 pixels a
    centimetre (`AGENTS.override.md` section 3).
 6. **Every check includes the picture of the layout and a checker on the low.** The numbers never replace that look.
@@ -39,6 +39,9 @@ A UV gate does not validate shape. Look at the high, the fitted high and the low
 - **List the layers of the high and find each one on the low:** folded collar or lapel, inner layer or underskirt, overlapping ruffles, sashes and ties, raised trims, frayed edges. Every opening of the low exists on the high. A single-shell low once
   passed every UV number after losing the lapel, the tie, the inner layer and a ruffle and gaining a side opening; two rounds of paint were lost on it. Card: [geometry-layers-before-uv](../../../Docs/Lessons/geometry-layers-before-uv.md).
 - **Distorted armholes, pinched folds, melted layers, missing thickness and wrong proportions** fail here, even with a valid topology. Correct the geometry where it was made, not with the UV or the normal map.
+- **A close look before the UV,** in clay with the edges drawn: an edge along every line where two materials meet, or the border is saw-toothed in every map (card [low-edges-where-materials-meet](../../../Docs/Lessons/low-edges-where-materials-meet.md)); joints and nails of the hands, open and
+  closed (card [low-hands-need-joints-and-nails](../../../Docs/Lessons/low-hands-need-joints-and-nails.md)); lids clear of the ball; whether the head will speak. After that the points are frozen.
+- **How few triangles can this part be reduced to?** Ask it first at every rough place: a part that stops early hides strands with tiny tunnels. Card [low-tiny-tunnels-stop-the-reduction](../../../Docs/Lessons/low-tiny-tunnels-stop-the-reduction.md).
 - **Counts:** fingers, toes, horns, straps, the same on the low as on the high (`python Pipeline/production/run.py count`).
 - **Real defects only.** Do not remesh a healthy low as a routine.
 - **Test for self-intersections explicitly.** Closed, manifold and without zero areas does not mean free of crossings. After any reconnection check the whole changed surface: protected points do not keep the faces between them valid. Card:

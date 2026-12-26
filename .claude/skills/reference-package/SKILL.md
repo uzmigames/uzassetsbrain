@@ -25,6 +25,8 @@ What the generator does not see it invents, and what the pictures say differentl
 
 - **Ask the owner once: is the equipment split from the body, or is it one model?** A monster that never undresses is one model. Hand items, saddles and tack are always separate.
 - **Decide the hair now.** Hair, beard, mane, tail tuft, fur or feathers made as cards or groom are left out of every generation view and are written in `Docs/hair.json` of the creature; a generator turned a mane and a tail into melted sheets. Only fixed, stylised, sculpted hair may be generated.
+- **Real references first** (30 minutes): photographs of the real animal, body, garment or thing, side, front and back, several individuals. Measure the ratios that carry the form, give them to the prompt, and measure the approved views against them. A drawn board can be wrong in
+  its heights: card [reference-heights-from-a-survey-before-the-fit](../../../Docs/Lessons/reference-heights-from-a-survey-before-the-fit.md).
 - Choose the size class (`AGENTS.override.md` section 3) and the archetype ([Docs/Archetypes/](../../../Docs/Archetypes/)).
 
 ## 2. The concept
@@ -47,7 +49,8 @@ Input: the approved concept (the authority for everything but the pose) and the 
 | Tails, serpents, tentacles, every chain of bones | straight and fully open, never curled or folded; the motion comes from the rig |
 | Many legs | every leg visible from root to tip; count them in the picture |
 
-- **Hands open:** fingers spread, background between every two of them, thumb clearly apart, never curled. Hands that touch come out as mittens.
+- **Hands open and seen from their edge** where the arms are lowered: the palm faces the thigh in every view. Front view: the thumb side; back view: the little-finger side; left and right views: the whole back of the hand with a gap between every two fingers. Never ask the front or
+  back view for gaps between the fingers: the picture model then turns the palm to the camera. Texts to copy: [Concept-Prompt-Base](../../../Docs/Concept-Prompt-Base.md), section 6; card [reference-hands-seen-from-the-edge](../../../Docs/Lessons/reference-hands-seen-from-the-edge.md).
 - **No hand item in the hand,** and nothing that crosses the body.
 - **A body that already exists** (a base the character will sit on) is the authority of the pose itself. Draw it in its rest pose, orthographic clay, from the front, back, both sides and three quarters, and give the matching render with every view. `python Pipeline/production/concept_rest.py --out DIR --character NAME --ref CONCEPT.png --rest-front F.png --rest-back B.png --rest-side S.png`
   makes three views that way. A pose described in words ("45 degrees") gave arms far above those of the base, and every sleeve and both hands paid for it. Card [reference-apose-from-metahuman-base-renders](../../../Docs/Lessons/reference-apose-from-metahuman-base-renders.md).
@@ -61,7 +64,7 @@ From the approved rest pose make the **left, back and right**, and, for people t
 - **Left and right are the creature's own.** Its left side is seen with the nose toward the viewer's left, its right side with the nose toward the viewer's right.
 - **A side is a true profile.** When a buckle or the breadth of the chest shows, it is an oblique view and a defect.
 - **What is not equal on both sides keeps its side.** No mirroring.
-- **Hands show opposite faces in opposite views:** if the front shows the backs of the hands (nails, knuckles), the back shows the palms, thumbs still on the same side. A back view with nails again is a copy of the front.
+- **Hands show opposite sides in opposite views:** the thumb edge in front, the little-finger edge behind. A back view with the thumb in front is a copy of the front. Nails are only on the back of the hand.
 - **Counts are the same in all four:** legs, fingers, horns, straps, tentacles. Say them in words in the text and count them in the picture. When a leg hides behind another, change that one place; the text alone does not make it visible.
 - Same height in the frame, same proportions. `python Pipeline/generation/measure_figure.py FRONT.png BACK.png` compares two figures by numbers.
 
@@ -69,10 +72,12 @@ From the approved rest pose make the **left, back and right**, and, for people t
 
 ## 5. The owner says yes, then clay
 
-The approved front, left, back and right go once more through GPT, each with its coloured view: an unpainted sculpture in one matte light grey, **the outline untouched**, every change of colour that stands for a form turned into relief, stains and shadows gone. A generator reads painted stripes and shadows as form; in clay it cannot.
+The approved front, left, back and right go once more through GPT, each with its coloured view: an unpainted sculpture in one matte light grey, **the outline untouched**, only the colour taken away, stains and shadows gone. A generator reads painted stripes and shadows as form; in clay it cannot. **Nothing is added or deepened:** asked for "deep and crisp", the picture model drew veins and ribs, and the generator cut them deeper still (card [reference-clay-view-only-takes-the-colour-away](../../../Docs/Lessons/reference-clay-view-only-takes-the-colour-away.md)).
 
 - Output `<Name>-03-Clay-{Front,Left,Back,Right}-v1.png`. The text that works, and the commands of the generation: [Pipeline/generation/local3d/README.md](../../../Pipeline/generation/local3d/README.md), "Make the high of a creature".
-- Lay the clay over the coloured view: the same outline, the same size in the frame, the same fingers.
+- Lay the clay over the coloured view: the same outline, the same size in the frame, the same fingers, the same depth.
+- **Before the generation, the plan of the parts:** the head always apart, then what is ornate, thin or small in the whole. Four views for each part from the approved ones, filling the frame, then clay; the owner sees them in one sheet, colour and clay, with the gain in pixels and the
+  minutes. A blown-up crop is too soft. Rule and checks: [Production-Spec](../../../Docs/Production-Spec.md), step 1b. This is not the parts sheet by game slot of the next section.
 - **Direct3D-V3 1.1 takes these four.** TRELLIS.2 takes one picture and comes second; a paid service comes last, and only when both were not enough. When a paid service is used, one picture at its highest resolution gave more than four at a lower one: card
   [generation-one-4k-view-beats-four-2k-views](../../../Docs/Lessons/generation-one-4k-view-beats-four-2k-views.md).
 - **The face gets few pixels** in a picture of the whole creature (about 110 across). It is the first place to look at in the high; the eyes become separate spheres anyway.

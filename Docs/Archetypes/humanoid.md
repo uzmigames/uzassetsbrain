@@ -7,13 +7,16 @@ A body with two arms and two legs: a monster made in one generation, a dressed c
    - The pose is given by a render of the real base body, never in words: [reference-apose-from-metahuman-base-renders](../Lessons/reference-apose-from-metahuman-base-renders.md).
    - Measure the proportions in the picture before generating: [generation-input-image-measured-proportion](../Lessons/generation-input-image-measured-proportion.md).
    - Cloth is shown plain and closed: [generation-meshy-plain-cloth-detail-in-paint](../Lessons/generation-meshy-plain-cloth-detail-in-paint.md).
-2. **High.** Hands open and spread, hair out, hand items apart. Eyes right after it; they sit deep: [fit-eyeball-deep-under-the-brow](../Lessons/fit-eyeball-deep-under-the-brow.md).
+   - Heights and girths come from a survey of real people: [reference-heights-from-a-survey-before-the-fit](../Lessons/reference-heights-from-a-survey-before-the-fit.md).
+   - Hands are seen from their edge: [reference-hands-seen-from-the-edge](../Lessons/reference-hands-seen-from-the-edge.md).
+2. **High.** Generated in the parts of the complexity analysis, the head apart; hands open, palm toward the thigh, hair out, hand items apart. Eyes right after it; they sit deep: [fit-eyeball-deep-under-the-brow](../Lessons/fit-eyeball-deep-under-the-brow.md).
 3. **Assembly of a dressed character.**
    - Rigid moves only, one transform per side of a pair: [fit-never-deform-cut-hidden](../Lessons/fit-never-deform-cut-hidden.md), [fit-instances-and-derived-cut-in-the-rigid-gate](../Lessons/fit-instances-and-derived-cut-in-the-rigid-gate.md).
    - The clothes are aligned as one stack, then the body is cut under the cloth: [fit-clothing-stack-cut-at-surface](../Lessons/fit-clothing-stack-cut-at-surface.md).
    - Judge beside the reference, then audit in flat colours: [assembly-placement-review-reference-side-by-side](../Lessons/assembly-placement-review-reference-side-by-side.md), [assembly-flat-colour-overlap-audit](../Lessons/assembly-flat-colour-overlap-audit.md).
    - Every ordered correction sits in a registered file: [assembly-owner-correction-must-be-registered](../Lessons/assembly-owner-correction-must-be-registered.md).
-4. **Low and UV.**
+4. **Low and UV.** Skin, eyes, legs, hands and hair of a near-human: [Near-Human-Guide](../Near-Human-Guide.md).
+   - Legs and hands bare beside photographs first: [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md); joints and nails: [low-hands-need-joints-and-nails](../Lessons/low-hands-need-joints-and-nails.md).
    - Look at the low in clay beside the high: [low-quadriflow-melts-stylized-features](../Lessons/low-quadriflow-melts-stylized-features.md).
    - Give the head more of the sheet than the limbs: [painting-texture-sets-by-anatomy](../Lessons/painting-texture-sets-by-anatomy.md).
    - With a MetaHuman as donor: [low-metahuman-conform-pose-fit](../Lessons/low-metahuman-conform-pose-fit.md), [low-metahuman-native-hands-from-template](../Lessons/low-metahuman-native-hands-from-template.md), [metahuman-neck-seam-weights](../Lessons/metahuman-neck-seam-weights.md), [engine-metahuman-fbx-import-layout](../Lessons/engine-metahuman-fbx-import-layout.md).
@@ -21,6 +24,8 @@ A body with two arms and two legs: a monster made in one generation, a dressed c
    - The solver scores what the gate scores: [rig-solver-measures-what-the-gate-measures](../Lessons/rig-solver-measures-what-the-gate-measures.md).
    - Pose through controls: [rig-control-rig-rigify-offset](../Lessons/rig-control-rig-rigify-offset.md); from a picture: `.claude/skills/pose-by-reference/SKILL.md`.
    - Hands: [rig-pose-coupled-converging-fingers](../Lessons/rig-pose-coupled-converging-fingers.md), [rig-hand-fanned-metacarpals](../Lessons/rig-hand-fanned-metacarpals.md), [rig-pose-exact-intersection-validation](../Lessons/rig-pose-exact-intersection-validation.md).
+   - The grip is measured for each item: [rig-grip-is-measured-per-item](../Lessons/rig-grip-is-measured-per-item.md); a long weapon is held from the chest: [animation-long-weapon-is-held-from-the-chest](../Lessons/animation-long-weapon-is-held-from-the-chest.md).
+   - Every pair of parts is measured in every clip: [animation-measure-every-pair-of-parts](../Lessons/animation-measure-every-pair-of-parts.md).
 6. **Engine.** The FBX is converted to centimetres on the exported copy: [export-skeletal-fbx-root-scale](../Lessons/export-skeletal-fbx-root-scale.md).
 
 ## Bare skeleton

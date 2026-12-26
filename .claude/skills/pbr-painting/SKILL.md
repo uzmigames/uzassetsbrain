@@ -8,7 +8,13 @@ description: Process for painting a game model from its accepted high and valida
 The paint is an editable stack of layers in **UzPainter**, driven by data files from the command line. It is never a flat fill, never a picture projected from the concept, and never a composite made in Blender. Exact values,
 recipes per material and the bake helpers are in [REFERENCE.md](REFERENCE.md). The house rules behind this skill are `AGENTS.override.md` section 3.
 
-**Time.** Bake 0.5 h expected, 1.5 h at most; paint 2 h expected, 4 h at most: one complete candidate and one targeted correction. Check one bake before a second full one. What is only seen in a close-up never blocks: write it
+**The paint is AAA, in 4K, and goes on until it stands beside the approved pieces.** At every round one sheet: concept, new paint, an approved piece of the same kind, same height and light. Name the three biggest differences, cure them, look again. Start from the layers of the approved piece
+and keep its structure: a photographic texture in colour, relief and shine and a grunge mask under every large material, 30 to 50 layers on it, its own wet and dry shine at the end. `python Pipeline/creature/paint_bar.py FOLDER` splits colour and roughness into bands of size. On seven approved
+creatures the middle band of the colour was 7.5 (a smooth shell) to 12.9 and that of the roughness 12.3 to 15.8; a refused flat one had 5.7 and 6.8. It finds flat paint and proves nothing else. Card [process-start-from-the-approved-piece](../../../Docs/Lessons/process-start-from-the-approved-piece.md).
+
+**Near-human skin has a route of its own,** and the advice of this skill about dirt, occlusion in the colour, photographs, grunge and change in the roughness does not hold for it: [Near-Human-Guide](../../../Docs/Near-Human-Guide.md), light first.
+
+**Time.** Bake 0.5 h expected, 1.5 h at most. Check one bake before a second full one. What is only seen in a close-up never blocks: write it
 down and go on. Two failures of the same kind change the technique, never a third patch of the same method.
 
 ## 1. Before the first layer
@@ -195,7 +201,7 @@ The failure that comes back most often is a paint that works technically and has
 
 ### Blending
 
-- **Fills blend in linear light:** a dark layer needs an opacity of 0.85 to 0.95 to read, a pale one 0.08 to 0.12.
+- **Fills blend in linear light:** a dark layer needs an opacity of 0.85 to 0.95 to read, a pale one 0.08 to 0.12. A mask tuned in a preview that blends in sRGB comes out up to 33 of 255 paler: work it out again for linear light.
 - **Blood, veins and copper over a pale base: opacity 1.0 and a mask that reaches 1.0.** At 0.94 the ivory below still turned the blood into matte pink; at 0.74 the veins vanished. The softness goes into a second, thicker and darker layer
   further in, not into the opacity.
 - **Worn edges on a dark material:** `Edges Uber` at 0.17 of a pale colour turns burnt bone khaki; 0.09 keeps it dark.
@@ -208,7 +214,7 @@ Sources of the method: [80.lv, Realistic Damage Texturing](https://80.lv/article
 
 ## 7. Creature flesh: the wet standard
 
-The default for every creature with flesh, skin, muscle, chitin or bone. A dry first pass looks simple and unreal; wet, dark and saturated is what reads as alive. A dry material in the concept is the exception, and the record says so.
+The default for every creature with flesh, skin, muscle, chitin or bone. A dry first pass looks simple and unreal; wet, dark and saturated is what reads as alive. A dry material in the concept is the exception, and the record says so. Clean near-human skin is the other one: [Near-Human-Guide](../../../Docs/Near-Human-Guide.md).
 
 - **Start from** [recipes/wet-flesh.json](recipes/wet-flesh.json) (regions Skin, Muscle, Carapace, Bone, Core) and from the materials of `SmartMaterials/`.
 - **What makes it wet and real:** flesh relief from a swatch of striated muscle, never a noisy skin swatch (it reads as tree bark); a dark saturated red base; a violet shift in the occlusion (`Occlusion Strong`); veins (`veiny`, `veins`); a wet

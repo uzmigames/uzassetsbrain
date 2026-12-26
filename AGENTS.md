@@ -19,6 +19,7 @@ marks as theirs. If `python` itself is missing, nothing is installed yet: same f
 | Props, furniture, rocks | [Docs/Props-Guide.md](Docs/Props-Guide.md), [local3d](Pipeline/generation/local3d/README.md) | `environment-production` |
 | A level, a dungeon, an open map | [Docs/Environment-Guide.md](Docs/Environment-Guide.md) | `environment-production` |
 | Pictures of a finished creature for a store | [Docs/Screenshots-Guide.md](Docs/Screenshots-Guide.md) | `creature-screenshots` |
+| Skin, eyes, legs, hands, hair of a near-human figure | [Docs/Near-Human-Guide.md](Docs/Near-Human-Guide.md) | `pbr-painting`, `professional-uv` |
 | Player bodies and equipment | [Docs/Player-Character-Guide.md](Docs/Player-Character-Guide.md) (a design, not proven yet) | `character-assembly` |
 | Only an export, a conversion, a look at a file | no route: do it | |
 

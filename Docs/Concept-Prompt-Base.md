@@ -55,6 +55,7 @@ Attach the picture of an approved member of the family for the finish and the pa
 - **Say what to take from an attached picture and what not to copy.** Otherwise the body, the pose or the clothing comes along.
 - **Name garments by their real type and cut.** "A gown grown from wing membrane" was refused: clothes that do not exist.
 - **Give one shape** to the tip of a tail and to the edge of a wing ("flat spade-shaped tip", "clean scallops, not torn").
+- **Measures as ratios,** taken from real references before the prompt: "the head from poll to lip is two fifths of the height at the withers", not "a noble head".
 - **State counts in words** ("EXACTLY SIX, in three pairs") and count them in the result: six tentacles were asked for, five came.
 - **One glow only,** with its place named.
 - **The hand item stays apart from the body:** it becomes a separate piece in 3D.
@@ -91,3 +92,23 @@ Tool, model, settings; input pictures; size of the output
 - [ ] Every garment can be named and could be sewn
 - [ ] Hand item whole and apart from the body
 - [ ] Plain background, no effects, one glow at most
+
+## 6. Hands in the A-pose views
+
+Copy the block of the view into its prompt, whole. Never ask the front or back view for "a gap between every finger" or "spread fingers": that is what makes the picture model open the hand flat toward the camera.
+
+```text
+FRONT VIEW - HANDS: the palms face the thighs, so the camera sees each hand FROM ITS THUMB EDGE, narrow. The thumb is nearest to the camera and points down; the index finger is right behind it; the other fingers are mostly hidden behind the index finger. Fingers long, relaxed, slightly bent, not a fist. Do NOT show the whole back of the hand, do NOT show the palm, do NOT fan the fingers out toward the camera.
+
+BACK VIEW - HANDS: the palms face the thighs, so the camera sees each hand FROM ITS LITTLE-FINGER EDGE, narrow. The little finger is nearest to the camera, the ring finger right behind it; the thumb is hidden on the far side. Fingers long, relaxed, slightly bent, not a fist. Do NOT show the whole palm, do NOT show the whole back of the hand, do NOT fan the fingers out, no thumb in front.
+
+SIDE VIEW - HAND: the palm faces the thigh, so the camera sees the WHOLE BACK of the hand. Exactly five fingers: four side by side with a clear gap between every two, and the thumb on the side toward the front of the body.
+```
+
+## 7. The clay views
+
+The clay view takes the colour away and nothing else. Never "sculpted deep and crisp", "every muscle", "raised veins": the generator cuts what it is shown deeper still. Lay each clay view beside its colour view before a generation. The whole text: [local3d](../Pipeline/generation/local3d/README.md), "Make the high of a creature". Its core:
+
+```text
+TASK: take only the COLOUR away. The very same object in one single matte clay, a neutral MEDIUM GREY without any colour. The form stays exactly as deep, as soft and as calm as the picture shows it: nothing deeper, nothing sharper, nothing added; no rib, vein, furrow or line that the picture does not show.
+```

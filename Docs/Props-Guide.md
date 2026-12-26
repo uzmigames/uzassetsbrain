@@ -6,7 +6,7 @@ How a prop or a scenery piece goes from a picture to files for any engine. The l
 | | |
 |---|---|
 | **Objective** | realistic props in one style, geometry from the generator, paint always ours |
-| **A new piece** | is made by TRELLIS.2 on your own computer, one picture per piece ([local3d](../Pipeline/generation/local3d/README.md)); what is square or repeats is built by script |
+| **A new piece** | is made by Direct3D-V3 1.1 on your own computer, each piece from its own pictures ([local3d](../Pipeline/generation/local3d/README.md)); what is square or repeats is built by script |
 | **Trigger** | a room or a region needs an object that the stone kit cannot build |
 | **Evidence** | the picture and its prompt record, `layout.png`, the pictures of `prop_look.py`, `preview.png` beside the photograph |
 | **Done when** | `Props/<Name>/Final/` is complete, its picture was judged beside the photograph, and it is in the catalogue |
@@ -26,6 +26,8 @@ What turns the result from toy to real is the brief, not the generator:
 | - | true dimensions written out (bars as thin as a smith makes them) and a list of what is forbidden: fat bevels, oversized rivets, decorative spikes, perfect symmetry |
 
 The rest of the brief serves the generator: plain light grey ground, long lens, 12 to 15 degrees down, front and one side visible, the object whole, one connected body, no fire and no glow.
+
+When the piece also gets its left, back and right side, that three-quarter picture stays the one for the owner and for the look; the four for the generator are straight views from the height of the object. From one picture taken from above a well came out leaning by 10.9 degrees.
 
 **The pictures are shown to the owner before anything is generated.** Lesson: [props from photographs of real objects](Lessons/props-from-photographs-of-real-objects.md).
 

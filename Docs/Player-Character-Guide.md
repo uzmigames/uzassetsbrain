@@ -45,6 +45,8 @@ The **kit** is the neutral source: mesh (FBX), shapes, maps (PNG) and one `kit.j
 - The body always has smooth, opaque coverage; there is never a nude body in the game or in a store.
 - What does not fit the common mesh (tusks, horns, a tail) is a separate piece with a slot of its own.
 - The quality of each body comes from a high of its own: one generation per sex and race, the common mesh wrapped onto it, the detail baked.
+- **Skin, eyes, legs, hands and hair:** [Near-Human-Guide.md](Near-Human-Guide.md). Legs and hands of a base body pass their look beside photographs before anything is built on it.
+- **The form is your own.** Proportions and faces come from your own concept and a survey of real people, never from the character you use as the bar for skin and light, not even as numbers.
 - **Heroic by posture, face and silhouette on an athletic base,** not by bulk: the same base is worn by every NPC.
 
 ## 3. Equipment that follows the body

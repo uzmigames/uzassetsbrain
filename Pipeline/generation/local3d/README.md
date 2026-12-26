@@ -45,11 +45,11 @@ charge, commercial use allowed, not for military use; its notice is owed by who 
 ## Make the high of a creature
 
 1. **Four views** by GPT, in the rest pose, approved by the owner: front, left, back, right, each a true side of the same posed creature and named by its own left and right. No hair, no hand item, hands
-   open with background between the fingers. The script brings them to one scale.
-2. **The same four in clay,** again by GPT: one matte grey, the outline untouched, every colour change turned into form. A text that works, given together with the coloured view:
+   open with the palm toward the thigh, the gaps between the fingers seen in the side views. The script brings them to one scale.
+2. **The same four in clay,** again by GPT: one matte grey, the outline untouched, only the colour taken away. A text that works, given together with the coloured view:
 
    > Turn this picture into an unpainted clay sculpture of exactly the same creature. Keep the outline, the pose, the proportions, the camera and the size in the frame pixel for pixel. One matte light-grey clay everywhere, no colour, no
-   > texture, no pattern. Every change of colour that stands for a change of form (scale, strap, scar, muscle) becomes sculpted relief; paint, stains and shadows disappear. Soft even studio light, plain light background, no
+   > texture, no pattern. The form stays exactly as deep, as soft and as calm as the picture shows it: nothing deeper, nothing sharper, nothing added, no rib, vein, furrow or line that the picture does not show. Paint, stains and shadows disappear. Soft even studio light, plain light background, no
    > ground shadow, nothing added.
 
 3. **Generate and clean,** in Git Bash from the root of the repository:
@@ -62,6 +62,8 @@ $P Pipeline/generation/local3d/clean.py --resolution 1536 --triangles 3000000 "$
 
    The first writes `<picture>-direct.glb`, geometry only and not decimated, and `times.json`; the second `<picture>-direct-clean.npz`, one closed surface with Z up. Measured on a humanoid of 2 to 3 m: 1323 s, 9.60 million triangles raw,
    2.66 million cleaned.
+   **A body that is longer than tall:** set `fov` of the four-view conditioning in `local3d.py` to 4 in place of 20, or the hind legs come out thin and off the ground. After every generation from four views run
+   `$P Pipeline/generation/local3d/view_check.py RAW.glb FRONT.png BACK.png LEFT.png`; card [generation-long-body-perspective-shrinks-hind-legs](../../../Docs/Lessons/generation-long-body-perspective-shrinks-hind-legs.md).
 4. **Look at the whole and up close,** in this order: face, eyes, ears, hands, hooves, back, tail. In a picture of the whole creature the face is only about 110 pixels wide, so it is the weakest place.
 
 | What is wrong | Cure |

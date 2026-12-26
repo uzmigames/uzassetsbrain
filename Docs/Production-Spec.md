@@ -6,7 +6,7 @@ The route of every new model. The house rules (`AGENTS.override.md`) hold the re
 
 | Route | When | Construction |
 |---|---|---|
-| **C, closed creature** | monsters and NPCs that are never split in the game (the default) | ONE whole-character generation; one mesh through the whole chain |
+| **C, closed creature** | monsters and NPCs that are never split in the game (the default) | generated in the parts of the complexity analysis, the head always apart, joined on the high (step 1b); one mesh through the whole chain |
 | **P, player equipment** | equipment that players put on | one common body for every race and sex, equipment made once on it, one final mesh: [Player-Character-Guide.md](Player-Character-Guide.md). A design that still waits for its first experiment |
 
 At the start of a new character ask the owner: is the equipment split, or is it one model? Always separate, whatever the answer: hand items (weapons, shields, staffs, books), saddles and tack, and hair made as cards or groom,
@@ -17,12 +17,23 @@ which is never in the high.
 The runner registers each stage: `python Pipeline/production/run.py init "Creatures/<Family>/<Name>" --recipe <archetype> --piece 00-Body:body:<objects> --ref canonical=<picture>`, then `next`, `submit`, `review`, `accept`; `run.py --help` explains
 them. Take the recipe of the archetype as it is.
 
+0. **Real references** (30 min). Photographs of the real animal, body, garment or thing, side, front and back, several individuals; for a creature that does not exist, part by part (a bat for the wing, a goat for the leg). The ratios that carry the form are measured as a
+   range, go into the prompt, and the approved views and the high are measured against them. Outside the range is corrected or said to be on purpose. For study only: note source and licence, no photograph becomes a texture.
 1. **References** (45 min). Skill `reference-package`. The concept in the project standard (light-grey ground, soft light), then the rest pose from front, back, left and right, every picture by GPT. The owner approves them. The
-   four approved views go once more through GPT as unpainted clay with the same outline: these are what the generator reads.
+   four approved views go once more through GPT as unpainted clay with the same outline, only the colour taken away, nothing added or deepened: these are what the generator reads.
    **Pre-high** (15 min at most, beside the approval): the volumes of the creature at true size in simple shapes with flat colours, `Docs/sketch/sketch.glb`, shown in UzCatalog until the high replaces it. No review; the high never
    waits for it and is never made from it.
-2. **High** (30 min). One generation of the whole character by Direct3D-V3 1.1 from the four clay views; TRELLIS.2 when that is not enough; a paid service only after both. The high never saves triangles; hands open, background
-   between every finger. A small fault is cut off by script. [Commands](../Pipeline/generation/local3d/README.md).
+1b. **Complexity analysis and plan of the parts** (30 min, then the pictures of the parts), always, before any generation. Per region: its pixels in the view of the whole, its detail, its pixels in a frame of its own, the decision, the cut, the minutes.
+   - The head is always apart; then what is ornate, thin or small: wings, outfit, collar, boots, hands, tail. A part that gains nothing stays with its neighbour. Every visible place belongs to a part.
+   - Cuts where the seam is hidden (collar, belt, cuff, boot top), along the construction, with an overlap.
+   - Four views for each part by GPT from the approved ones, filling the frame, without a new design; then clay. Check them against the whole and each other: same stance, one height for every edge in all four, nails only on the back of the hand.
+   - The owner sees one sheet before the first generation: the whole with a coloured frame per part, below one row per part, four sides in colour and four in clay, with gain and minutes.
+2. **High** (about 22 min of the graphics card per part). The hardest part first and alone, then the others, by Direct3D-V3 1.1 from the four clay views; TRELLIS.2 when that is not enough; a paid service only after both. The high never saves triangles; hands open,
+   the palm toward the thigh. A small fault is cut off by script. [Commands](../Pipeline/generation/local3d/README.md).
+   **Fitting beside it, on the processor:** each part is looked at in clay beside its own picture, also from above, from below and in slices, and laid on its neighbours in the minute it is cleaned: move, rotation, one uniform scale, cutting what is hidden. A mismatch is
+   told in centimetres before the next part is generated.
+   **Legs, always:** `python Pipeline/generation/local3d/view_check.py RAW.glb FRONT.png BACK.png LEFT.png` measures each pair of legs and the feet; a body that fails does not go on. Human legs and hands: bare clay beside photographs ([Near-Human-Guide](Near-Human-Guide.md), section 4).
+   **Joined** into one closed mesh when all parts are fitted; every seam looked at up close, the outline laid over the approved views (over 2 % off is corrected). Nothing after the high starts before the high is good: no paint saves a soft one.
    **Eyes, always:** before regions and low, look at both eyes up close and set one separate sphere in each socket (`Pipeline/creature/eyes_blender.py`).
    **Gate G1:** one reviewer at full view against the references, the automatic counts, the eyes up close.
 
@@ -31,10 +42,11 @@ them. Take the recipe of the archetype as it is.
 3. **Region ID on the high** (20 min). Region labels by creases and construction, one material per region; the producer looks at the lit ID. The construction owns the labels: a contract of features from the reference, barriers at
    the creases kept through every change, thin features from explicit lists of faces; a colour picture only proposes a region's material.
 4. **Low and LODs** (20 min). Voxel retopology or `geometry.simplify` of UzToolbox. The counts are kept on the low; the changes between LODs are looked at. Budgets: `AGENTS.override.md` section 3.
+   **A close look before the UV:** edges along every border of two materials, hands open and closed, lids, whether the head will speak. After it the points are frozen: rig, clips and paint stand on them.
 5. **UV** (20 min). Skill `professional-uv`. Split by object, never by face; within an object, seams on the borders of the regions, then per material: construction panels, repair of folds, normalising, packing, validation. All on
    the one sheet of the texture set. The producer looks at the picture of the layout.
 6. **Bake** (15 min). Fixed cage, no misses.
-7. **Paint** (45 to 90 min). Skill `pbr-painting`. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
+7. **Paint** (no limit of time or rounds: it ends beside the approved pieces). Skill `pbr-painting`; near-human skin by the [Near-Human-Guide](Near-Human-Guide.md), light first. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
    BaseColor and the lit PBR at game framing. The baked ID must equal the labels of the high; tints never flatten roughness or variation.
    **Steps 7, 8 and the clips of step 9 run at the same time:** the rig starts when the low and its UV pass, the clips start when the rig is ready, both while the paint is being made.
    **Fur or feathers** are a step beside these, by an agent of its own from the minute the low passes: cards or groom per region, pictures with and without it, cheaper levels, tried on the clips. Decided with the references and
@@ -44,6 +56,9 @@ them. Take the recipe of the archetype as it is.
 9. **Clips and engine** (clips beside the paint; engine 20 min).
    - **The set, all in place, with speeds and turn rates declared:** idle, walk, walk_backward, walk_turn_left/right, run, run_turn_left/right, turn_left/right, jump_start/loop/land, swim_idle, swim_forward, swim_turn_left/right,
      sleep_enter/loop/exit, attacks, flinches, hit_reaction, knockdowns, death.
+   - **The walk first and alone,** from a body of the same kind (a slender humanoid from captured human motion, a heavy biped from a heavy biped), looked at in consecutive frames beside that start and accepted. Then idle and run; then the groups (attacks, breaks, passages,
+     reactions) in parallel, by one brief and one shared library. A changed idle, walk or run means that the passages are made again.
+   - **A clip is accepted** from pictures that half a figure fills, front, back and both sides, with every pair of parts measured, the turn of every bone compared from frame to frame, and the grip measured for each item.
    - **Variety where the player looks at the same thing again and again:** at least four idle breaks (stretch, look, sniff, roar) and five attacks or more. Locomotion has one standard clip each.
    - **One death, well made:** animated from the blow to the body at rest, no ragdoll. A big, heavy creature (from about 3.5 m) collapses in the centre: the legs go out from under it and the mass comes straight down where it stood,
      never over to a side.
@@ -54,10 +69,11 @@ them. Take the recipe of the archetype as it is.
      is one performance written for its shots, never game clips glued together.
    - **The package in Unreal, by one command:** `Pipeline/engine/ue_creature_live.py` imports, makes sockets, the physics asset, the Control Rig and the Animation Blueprint, and tries them live; `ue_gait_live.py` measures the changes
      of gait.
+   - **Weapons, saddle, hair and cloth go up with the creature,** each on its socket with its levels, maps and material. Read the list from `Final/` before and after the upload. Unreal always holds the newest `Final/`, under the same asset names.
    - **Gate G2:** the automatic checks and the producer's look at the frames from the engine at game framing.
 10. **`Final/`.** FBX low and high, hair, PBR textures, sounds, the paint project, the Blender assembly of a model with several parts, the UzEngine set when it is wanted: `engine_export_stage.py` into the creature's `Temp/`, then
     `final_delivery_stage.py --deliver <that>/deliver --creature <creature> --final`. It is made as soon as low, paint, rig and clips are ready and does not wait for the engine. Then `python Pipeline/panel/portal.py --build` and a look:
-    UzCatalog must show `finished`. `preview.png`, the render of the painted model, goes to the root of its folder.
+    UzCatalog must show `finished`; look at every level of detail there, the item in the hand first. `preview.png`, the render of the painted model, goes to the root of its folder.
 11. **Close the project.** `Docs/<Name>-Learnings.md`; what has value in `Temp/` moves to `Docs/`; `Temp/` is deleted; a lesson for other models becomes a card in [Lessons/](Lessons/README.md).
 
 ## 3. Gates and reviews
@@ -66,6 +82,7 @@ them. Take the recipe of the archetype as it is.
 - **Only two reasons fail:** it breaks the next stage, or at game distance it is not the creature of the concept. The rest is one line in the occurrence register. A failure orders one repair (three points at most, 30 minutes) and
   the repaired version goes on. The runner does this by itself (`lean_review.py`).
 - **The regions and the low start while the high is being reviewed.**
+- **Table of faults** before the owner looks and before `Final/`: the dressed figure up close in some 45 fixed places, with paint and in clay, once more without hair and wings. Place, fault, cause, cure, state. What is seen at game framing is cured, the rest stays with its reason.
 - **A gate that fails twice changes the technique,** it does not restart the creature.
 
 ## 4. Roles
@@ -77,4 +94,4 @@ them. Take the recipe of the archetype as it is.
 
 ## 5. Scaling
 
-Several creatures at a time only after the first one has gone the whole way to the engine on this computer. No tool-building during a creature: a problem of a tool is written down and fixed afterwards, with a test.
+Several creatures at a time only after the first one has gone the whole way to the engine on this computer. The creature never waits for a tool: a step that is needed a second time becomes an operation of the toolbox, with a test, built beside it.

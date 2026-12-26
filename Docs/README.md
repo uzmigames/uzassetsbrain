@@ -6,6 +6,7 @@
 | know how a piece goes from its source to the delivery | [Pipeline-Guide.md](Pipeline-Guide.md) |
 | make a prop | [Props-Guide.md](Props-Guide.md) |
 | make a level, a dungeon, an open map | [Environment-Guide.md](Environment-Guide.md) |
+| make skin, eyes, legs, hands and hair of a near-human figure | [Near-Human-Guide.md](Near-Human-Guide.md) |
 | photograph a finished creature | [Screenshots-Guide.md](Screenshots-Guide.md) |
 | make player bodies and equipment (a design, not proven yet) | [Player-Character-Guide.md](Player-Character-Guide.md) |
 | write the text for a concept or a view | [Concept-Prompt-Base.md](Concept-Prompt-Base.md), [References-3D-Normalizer.md](References-3D-Normalizer.md) |

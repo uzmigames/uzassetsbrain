@@ -13,9 +13,9 @@ How a piece moves, which tool each step uses, what must be true before the next 
 
 | Piece | Source | Way |
 |---|---|---|
-| Closed creature (its equipment never comes off) | one generation from four clay views | sections 2 to 6, [Pipeline/creature/README.md](../Pipeline/creature/README.md) |
+| Closed creature (its equipment never comes off) | its parts, the head always apart, each from four clay views | sections 2 to 6, [Pipeline/creature/README.md](../Pipeline/creature/README.md) |
 | Character with separate equipment, hand items | one generation per part | section 3 first, then each part like a creature |
-| Prop, scenery | one picture, TRELLIS.2 | [Props-Guide.md](Props-Guide.md) |
+| Prop, scenery | its own pictures, Direct3D-V3 1.1 | [Props-Guide.md](Props-Guide.md) |
 | Level, open map | reuse, script, few generations | [Environment-Guide.md](Environment-Guide.md) |
 
 ## 2. The chain and what each step must prove
@@ -24,7 +24,7 @@ How a piece moves, which tool each step uses, what must be true before the next 
 
 | Step | True before the next one starts | Tools | Skill |
 |---|---|---|---|
-| Pictures | the owner has approved them; four true views of one pose; hands open; no hair that will be cards | `Pipeline/generation/generators_3d.py gpt-image`, `Pipeline/generation/reference_views_board.py` | [reference-package](../.claude/skills/reference-package/SKILL.md) |
+| Pictures | the owner has approved them; four true views of one pose, measured against real references; hands open; no hair that will be cards | `Pipeline/generation/generators_3d.py gpt-image`, `Pipeline/generation/reference_views_board.py` | [reference-package](../.claude/skills/reference-package/SKILL.md) |
 | High | the creature of the concept at full view; counts of fingers, toes, horns, straps; both eyes set as spheres | `Pipeline/generation/local3d/local3d.py`, `clean.py`; `Pipeline/creature/eyes_blender.py` | [README of the generator](../Pipeline/generation/local3d/README.md) |
 | Assembly (separate parts only) | rigid moves only; covered body cut; overlap audit; the whole high accepted once | `Pipeline/assembly/`, `Pipeline/qa/assembly_overlap_audit.py` | [character-assembly](../.claude/skills/character-assembly/SKILL.md) |
 | Region ID on the high | one material per region, borders on creases, looked at in light | `Pipeline/creature/regions.sh`, `thickness_blender.py` | [pbr-painting](../.claude/skills/pbr-painting/SKILL.md) |

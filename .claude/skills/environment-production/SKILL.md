@@ -25,14 +25,15 @@ No runner, recipe or panel: a place has no `production.json`. One look per step,
 3. **The list of pieces, sorted three ways:** what a kit or `SmartMaterials/` already has; what a script builds (square, repeating, small and many); what is generated (grown, broken, bent).
 4. **The pre-high:** the whole place as a sketch in UzCatalog before the first high. Every piece a stand-in of its true size in flat colours, laid out as it will be, houses with
    their rooms and animals included; afterwards each piece is replaced there by its newest state until the finished one (`Pipeline/panel/level_scene.py --sketched`).
-5. **The pictures to the owner in one message.** Nothing is generated before the yes. The generator is **TRELLIS.2 on your own computer**: no credits, geometry only.
+5. **The pictures to the owner in one message.** Nothing is generated before the yes. The generator is **Direct3D-V3 1.1 on your own computer**, then TRELLIS.2, a paid service last: no credits, geometry only.
 
 ## 3. Pieces
 
 1. **One picture per piece** by GPT (`Pipeline/environment/props/pictures.py`), `Concept/Props/<Name>.png`: the object alone, whole, on a plain light ground, filling the frame. With several substances also `<Name>-ID.png`, the
    same picture with one flat colour each (`pictures.py --id`).
+   A thing that does not look alike from all sides gets the other three as well, `<Name>-left.png`, `-back.png`, `-right.png`; then all four are level, straight views, the front too.
 2. Its line in `Project/props_tables.py` (size in metres, quarter turns, substances), then `PROPS_HOME=Environments/<Name> python Pipeline/generation/local3d/make_props.py <Prop> ...`: high, low, UV, substances.
-   Look at its pictures from four sides: is the form right, does it stand **level**, does the front look to -Y? A wrong form is generated again (`--again`) from a clearer picture; a wrong size or turn is a number and `--high`.
+   Look at its pictures from four sides: is the form right, does it stand **level**, does the front look to -Y? A wrong form is generated again (`--again`) from clearer pictures, or by TRELLIS.2 (`--again --trellis`); a wrong size or turn is a number and `--high`.
 3. Stand-in paint at once, called a stand-in: the place is laid out and lit with it while the final paint is made.
 4. **Before the first bake,** all pieces in one go: the substances from two sides (`areas.py`), the flat colours on the raw high beside its picture (`try_paint.py`). A mistake found here costs seconds.
 5. **One group at a time, from its pictures to `Finished`:** the groups are the table `PACKS`; the next one, its generation included, starts when every piece of the one before is finished, looked at in UzCatalog and committed.

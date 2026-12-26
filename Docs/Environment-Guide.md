@@ -40,7 +40,7 @@ Each step ends with something that is looked at. A step that fails is fixed befo
 |---|---|---|---|
 | 1 | **Concept** | a few images of the place from the game camera, made by GPT like every picture ("Concept pictures" below); the owner picks one | the chosen image and its prompt |
 | 2 | **Numbers of the game** | write them down before the first stone: camera angle and distance, party size, width of a road and of a door, step between levels, size of the boss floor | a table in the plan document |
-| 3 | **Kit of stones** | a few dozen pieces with worn edges, several variants of each; large natural pieces with TRELLIS.2 on your own computer, one picture per piece, like the props ("Pieces and props" below); every piece in metres | the kit in clay |
+| 3 | **Kit of stones** | a few dozen pieces with worn edges, several variants of each; large natural pieces with Direct3D-V3 1.1 on your own computer, like the props ("Pieces and props" below); every piece in metres | the kit in clay |
 | 4 | **Block standard** | grid, heights, and two or three kinds of doorway (sockets). Two blocks join when their sockets meet at the same point and level, are of the same kind and face each other | the table in the plan document |
 | 5 | **The road** | the rooms in order, each with a level, a size and **one thing that happens there**; a main road, branches with a reward at the end | the table of rooms and a map with heights |
 | 6 | **Blocks** | one function per room, written with the grammar. Walls tall on the sides far from the camera, low on the near sides | grey preview from the game camera |
@@ -120,7 +120,7 @@ Lesson: [light is measured, and it is islands](Lessons/level-light-is-measured-i
 | **Script** | what is square or repeats, and what is small and many | wall sections, gate leaves; boulders, slabs, grass, twigs |
 | **Generator** | what is grown, broken or bent | trees, cliffs, bones, a wagon, statues |
 
-**The generator is TRELLIS.2 on your own computer.** It costs no credits, so each piece gets a picture and a generation of its own, with the whole detail for itself. How to install it, its limits and its
+**The generator is Direct3D-V3 1.1 on your own computer,** then TRELLIS.2, a paid service last. It costs no credits, so each piece gets its own pictures and a generation of its own, with the whole detail for itself. On broken stone and bark look at the surface first: TRELLIS.2 was the sharper one there (`--again --trellis`). How to install it, its limits and its
 faults: [local3d](../Pipeline/generation/local3d/README.md).
 
 **Before it, the pre-high:** the whole place stands in UzCatalog as a sketch before the first high, each piece a stand-in of its true size in flat colours, the houses with their rooms, the animals. The owner
@@ -129,8 +129,9 @@ judges the composition before the graphics card has worked an hour, and every pi
 **The order that costs least:**
 
 1. One picture per piece by GPT (`pictures.py`), the object alone and whole on plain light ground, shown to the owner. Nothing is generated before the yes; geometry only.
+   After it GPT makes the other sides of a thing that does not look alike from all of them; then all four are straight, level views ([local3d](../Pipeline/generation/local3d/README.md), "Make a prop").
 2. Its line in `props_tables.py`, then `make_props.py NAME ...`: high in metres, front to -Y, low with one UV island per physical part, substances. One command, about 10 minutes a piece, half of it on the graphics card.
-3. **Look at the form from four sides.** The generator invents what the picture does not show: a bent axle, a leg too many. Generate it again from a clearer picture, or build it by script. It must also **stand level**
+3. **Look at the form from four sides.** The generator invents what the picture does not show: a bent axle, a leg too many. Generate it again from clearer pictures, or build it by script. It must also **stand level**
    (`TURN` in the table), and what a house is built of must have its module along every axis (`FIT`): the table's line sets only one measure, and beams came twice as thick as asked.
 4. Stand-in paint on the vertices, called a stand-in: the place is laid out and lit with it while the rest is made.
 5. **Two looks before the first bake,** all pieces in one go: the substances from two sides (`areas.py`), the flat colours on the raw high beside the picture (`try_paint.py`, ten seconds for three pieces). Found after the

@@ -89,7 +89,7 @@ Only for characters whose equipment is a piece of its own.
 
 - One fixed person per sex and race as the presentation model; keep face, hair, proportions and traits over all sets. NPCs need not share that face.
 - The base for 3D has as little clothing as possible, plain and opaque: fitted shorts, and a simple top on women. Neutral, technical, adult, never sexualised. Say where the coverage hides anatomy.
-- Arms away from the torso, open hands, spread fingers, legs slightly apart, every extremity visible.
+- Arms away from the torso, open hands with the palm toward the thigh, legs slightly apart, every extremity visible over the four views.
 - Keep the base, the studies of face and colour, and the dressed character as separate pictures.
 - A comparison of heights is **one** picture of all bodies on one ground line; it is the exception to "one subject per picture". Heights the owner has not fixed are marked as proposals; a picture gives no metres.
 
@@ -109,7 +109,7 @@ Only for characters whose equipment is a piece of its own.
 ## 5. POSE BY BODY
 
 ### Humanoid, biped
-A-pose with **low** arms: relaxed, clear of the torso, palms toward the thighs, legs slightly apart, weight balanced, spine neutral, head to the front. Not an open 45-degree A-pose, not a T-pose. Fingers open and spread, background between them. A real asymmetry of the design stays. The picture to follow for the pose is a render of the base the character will
+A-pose with **low** arms: relaxed, clear of the torso, palms toward the thighs, legs slightly apart, weight balanced, spine neutral, head to the front. Not an open 45-degree A-pose, not a T-pose. Hands open and relaxed, the palm toward the thigh: front and back show them from their edge, the side views show the gaps between the fingers. A real asymmetry of the design stays. The picture to follow for the pose is a render of the base the character will
 use; words alone give another angle each time.
 
 For a rig base: no accessories, no belt, no armour, no weapon. That applies only to anatomy that will be visible or needed; what is always covered is left out and named.
