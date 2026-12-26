@@ -211,6 +211,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-relief-of-skin-by-size](painting-relief-of-skin-by-size.md): small relief of 1 to 4 mm falls between the high and the pores; measure it as a band of its own and do not deepen the pores instead.
 - [review-paint-never-changes-who-it-is](review-paint-never-changes-who-it-is.md): detail may change, but what is wider than 4 mm in the colour of a face stays; show the whole face beside the last one first.
 - [painting-smooth-animal-relief-of-skin-left-out](painting-smooth-animal-relief-of-skin-left-out.md): veins, bone edges and tendons of a short-haired animal are drawn by named courses in space; "comes later" goes into the plan of the later stage.
+- [painting-coat-counted-from-landmarks](painting-coat-counted-from-landmarks.md): the coat of a smooth animal is one colour field counted from landmarks; mane, tail and feet are dyed against it and measured.
 
 ### Hair, fur, feathers
 
