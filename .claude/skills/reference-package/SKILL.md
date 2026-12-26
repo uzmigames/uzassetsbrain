@@ -43,13 +43,13 @@ Input: the approved concept (the authority for everything but the pose) and the 
 
 | Body | Rest pose |
 |---|---|
-| Humanoid | low-arm A-pose: arms low and clear of the torso, palms toward the thighs, legs slightly apart, head to the front. Not a 45-degree A, not a T |
+| Humanoid | the rest pose of the engine's own mannequin, to the degree: elbows bent 39, forearms 40 degrees forward, palms inward and down, every finger free. Not a straight arm beside the body, not a 45-degree A, not a T |
 | Quadruped | natural stance, four legs planted and apart, head level, tail straight back |
 | Winged | wings open far enough to show root, bones and membrane, never crossing the body |
 | Tails, serpents, tentacles, every chain of bones | straight and fully open, never curled or folded; the motion comes from the rig |
 | Many legs | every leg visible from root to tip; count them in the picture |
 
-- **Hands open and seen from their edge** where the arms are lowered: the palm faces the thigh in every view. Front view: the thumb side; back view: the little-finger side; left and right views: the whole back of the hand with a gap between every two fingers. Never ask the front or
+- **The pose is traced, never described:** the first input of every rest view is a render of a body that stands in the engine's own rest pose, seen from the same side; the block of the view goes into the text whole. Never ask the front or
   back view for gaps between the fingers: the picture model then turns the palm to the camera. Texts to copy: [Concept-Prompt-Base](../../../Docs/Concept-Prompt-Base.md), section 6; card [reference-hands-seen-from-the-edge](../../../Docs/Lessons/reference-hands-seen-from-the-edge.md).
 - **No hand item in the hand,** and nothing that crosses the body.
 - **A body that already exists** (a base the character will sit on) is the authority of the pose itself. Draw it in its rest pose, orthographic clay, from the front, back, both sides and three quarters, and give the matching render with every view. `python Pipeline/production/concept_rest.py --out DIR --character NAME --ref CONCEPT.png --rest-front F.png --rest-back B.png --rest-side S.png`

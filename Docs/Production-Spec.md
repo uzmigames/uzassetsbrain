@@ -19,7 +19,7 @@ them. Take the recipe of the archetype as it is.
 
 0. **Real references** (30 min). Photographs of the real animal, body, garment or thing, side, front and back, several individuals; for a creature that does not exist, part by part (a bat for the wing, a goat for the leg). The ratios that carry the form are measured as a
    range, go into the prompt, and the approved views and the high are measured against them. Outside the range is corrected or said to be on purpose. For study only: note source and licence, no photograph becomes a texture.
-1. **References** (45 min). Skill `reference-package`. The concept in the project standard (light-grey ground, soft light), then the rest pose from front, back, left and right, every picture by GPT. The owner approves them. The
+1. **References** (45 min). Skill `reference-package`. The concept in the project standard (light-grey ground, soft light), then the rest pose from front, back, left and right, every picture by GPT; for a humanoid it is the rest pose of the engine's own mannequin, traced from a pose render ([section 6](Concept-Prompt-Base.md)). The owner approves them. The
    four approved views go once more through GPT as unpainted clay with the same outline, only the colour taken away, nothing added or deepened: these are what the generator reads.
    **Pre-high** (15 min at most, beside the approval): the volumes of the creature at true size in simple shapes with flat colours, `Docs/sketch/sketch.glb`, shown in UzCatalog until the high replaces it. No review; the high never
    waits for it and is never made from it.
@@ -28,8 +28,8 @@ them. Take the recipe of the archetype as it is.
    - Cuts where the seam is hidden (collar, belt, cuff, boot top), along the construction, with an overlap.
    - Four views for each part by GPT from the approved ones, filling the frame, without a new design; then clay. Check them against the whole and each other: same stance, one height for every edge in all four, nails only on the back of the hand.
    - The owner sees one sheet before the first generation: the whole with a coloured frame per part, below one row per part, four sides in colour and four in clay, with gain and minutes.
-2. **High** (about 22 min of the graphics card per part). The hardest part first and alone, then the others, by Direct3D-V3 1.1 from the four clay views; TRELLIS.2 when that is not enough; a paid service only after both. The high never saves triangles; hands open,
-   the palm toward the thigh. A small fault is cut off by script. [Commands](../Pipeline/generation/local3d/README.md).
+2. **High** (about 22 min of the graphics card per part). The hardest part first and alone, then the others, by Direct3D-V3 1.1 from the four clay views; TRELLIS.2 when that is not enough; a paid service only after both. The high never saves triangles; arms and hands
+   in the rest pose of the engine's own mannequin, every finger free. A small fault is cut off by script. [Commands](../Pipeline/generation/local3d/README.md).
    **Fitting beside it, on the processor:** each part is looked at in clay beside its own picture, also from above, from below and in slices, and laid on its neighbours in the minute it is cleaned: move, rotation, one uniform scale, cutting what is hidden. A mismatch is
    told in centimetres before the next part is generated.
    **Legs, always:** `python Pipeline/generation/local3d/view_check.py RAW.glb FRONT.png BACK.png LEFT.png` measures each pair of legs and the feet; a body that fails does not go on. Human legs and hands: bare clay beside photographs ([Near-Human-Guide](Near-Human-Guide.md), section 4).

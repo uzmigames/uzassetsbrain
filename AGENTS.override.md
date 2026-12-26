@@ -70,7 +70,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **Images are always made by GPT, never by a 3D service:** the local 9Router (`python Pipeline/generation/generators_3d.py gpt-image`) or the image tool of Codex (`Pipeline/mcp/codex_run.py --image-gen`), both on the owner's
   own ChatGPT account. When both are down, wait and say so; the owner may also bring pictures of their own.
 - **Count the construction on the high AND on the low:** fingers, toes, horns, straps, measured by slices (`run.py count`). A count that drops fails; a normal map never gives back a merged silhouette. Hands go to
-  generation open, the palm toward the thigh: front and back views show them from their edge, and the gaps between the fingers are asked for and counted in the side views only. Digit counts of creatures are a design choice, not a defect.
+  generation in the rest pose of the engine's own mannequin, every finger free: elbows bent, forearms forward, palms inward and down (`Docs/Concept-Prompt-Base.md`, section 6). Digit counts of creatures are a design choice, not a defect.
 - **Legs and hands of a near-human are judged bare, in clay, beside photographs,** before the UV, by somebody who did not make them. Numbers alone never pass them: `Docs/Near-Human-Guide.md`, section 4.
 - **The reference is a guide, not a checklist.** Silhouette, proportions, face, main pieces and material match it; ornament may differ when it looks good. Before a piece is made again: is it broken? is it seen at game framing? does it stop the next stage?
   Three times no, and it stays.
@@ -82,7 +82,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **Eyes are separate spheres, placed by us,** right after the high and before the low, on every model: `Pipeline/creature/eyes_blender.py`. Look at both eyes up close: same height and size, set under the lids, both alive.
   A bad eye is cured with the sphere, not with another generation. The lids of a near-human are built new and clear the ball in every look of the clips. They have their own islands and material and turn on their own bones; look at them again on the painted model and in the clips.
 - **Tails, wings, serpent bodies and every chain of bones** are built straight and fully open in the rest pose, never curled or folded; motion comes from the rig.
-- **References:** plain light-grey ground, soft neutral light, orthographic-like camera, low-arm A-pose. An outside picture is the source of identity and is made again in this standard.
+- **References:** plain light-grey ground, soft neutral light, orthographic-like camera, the rest pose of the engine's own mannequin from a pose render, never an A-pose from memory. An outside picture is the source of identity and is made again in this standard.
 - **Hand items:** origin at the centre of the grip, +Z (Blender) toward the working end, front -Y, metres. Head items: origin at the centre of the headband, at the equipped size. A cape is a shoulder piece and a panel that
   hangs from it.
 - **Plants have leaves and flowers and are made once for every engine:** mesh, sheet of leaves, levels of detail and wind weights (0 at the root) go to any engine alike; in Unreal heavy vegetation goes through Foliage or

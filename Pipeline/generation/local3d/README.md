@@ -44,8 +44,8 @@ charge, commercial use allowed, not for military use; its notice is owed by who 
 
 ## Make the high of a creature
 
-1. **Four views** by GPT, in the rest pose, approved by the owner: front, left, back, right, each a true side of the same posed creature and named by its own left and right. No hair, no hand item, hands
-   open with the palm toward the thigh, the gaps between the fingers seen in the side views. The script brings them to one scale.
+1. **Four views** by GPT, in the rest pose, approved by the owner: front, left, back, right, each a true side of the same posed creature and named by its own left and right. No hair, no hand item, a humanoid
+   in the rest pose of the engine's own mannequin, every finger free. The script brings them to one scale.
 2. **The same four in clay,** again by GPT: one matte grey, the outline untouched, only the colour taken away. A text that works, given together with the coloured view:
 
    > Turn this picture into an unpainted clay sculpture of exactly the same creature. Keep the outline, the pose, the proportions, the camera and the size in the frame pixel for pixel. One matte light-grey clay everywhere, no colour, no

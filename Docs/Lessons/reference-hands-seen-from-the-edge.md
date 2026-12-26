@@ -2,7 +2,7 @@
 {
  "schema": 2,
  "id": "reference-hands-seen-from-the-edge",
- "title": "Hands drawn like a fan in the front and back views come out turned: with lowered arms the front shows the thumb side",
+ "title": "The A-pose is the rest pose of the engine's own mannequin, traced from a render: straight arms and turned hands cannot be rigged",
  "stages": [
   "references",
   "generation"
@@ -16,30 +16,32 @@
   {
    "check": "manual-measurement",
    "cost": "cheap",
-   "scope": "before any picture is sent: a script reads the text; it refuses a front or back view without its block of the hands, or one that asks for finger tips apart, gaps or a fan"
+   "scope": "before any picture is sent: a script reads the text; it refuses a front, back or side view without the block of the engine's rest pose, or one that asks for finger tips apart, gaps or a fan"
   },
   {
    "check": "visual",
    "cost": "cheap",
-   "scope": "front view: thumb nearest, the other fingers behind it; back view: little finger nearest; side views: the whole back of the hand, a gap between every two fingers"
+   "scope": "every view laid over the pose render at one scale: arms, hands, each finger, legs; the skeleton measured against the one of the engine, 3 degrees at most"
   }
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
 }
 LESSON_JSON_END -->
-# Hands drawn like a fan in the front and back views come out turned: with lowered arms the front shows the thumb side
+# The A-pose is the rest pose of the engine's own mannequin, traced from a render: straight arms and turned hands cannot be rigged
 
-**Symptom.** The front and back views showed the whole back of the hand, opened like a fan. The generated hands were turned out of the A-pose by about 60 degrees.
+**Symptom.** Three times the hands of the references came out wrong: opened like a fan, then narrow and seen from the edge with the fingers hidden. The last time the arms hung straight beside the body as well, and the front view alone did not show it.
 
-**Cause.** Our own text. "A gap between every finger", asked of the front view, makes the picture model turn the palm to the camera, because only so the gaps can be seen.
+**Cause.** The pose was described from memory, and the description was itself wrong ("the palm faces the thigh, front shows the thumb edge"). It was written down as a rule, a program then enforced it, and nobody had read the pose from the engine. A render of a body in the right pose lay in the project the whole time; only its hands were cut out and set on wrong arms.
 
-**Fix.** With lowered arms the palm faces the thigh in every view. Front: the thumb side. Back: the little-finger side. Left and right: the whole back of the hand with gaps; the fingers are counted there. The generator has to get the side views too, or it merges fingers it only sees from their edge.
+**The pose, read from the mesh of the engine's mannequin.** Arms 36 degrees out in the front view; elbows bent 39; forearms 40 degrees forward; palms inward and 49 degrees down; fingers 6 to 8 degrees apart and bent 15 to 21; the thumb 26 degrees from the index finger; thighs 3 degrees out; feet turned out 6.
 
-**If the high is already made.** Cut both hands under a wrap or cuff and turn them as rigid pieces (59.75 and 63.5 degrees there); the cuff hides the cut. No second generation needed.
+**Fix.** The render of a real body in that pose is the first input of every view and the authority of the pose; the second picture gives the look only, and the text says that its pose is wrong. The block of the view ([Concept-Prompt-Base](../Concept-Prompt-Base.md), section 6) goes into the text whole. The first picture made this way had arms, thumbs and all fingers on the render; the legs still followed the second picture. What ended it: the guide got the BUILD of the figure too (the body made thinner per bone, no angle touched), so that the picture is traced and not adapted, and the wrongly posed hands were painted out of the second picture. A wrong pose in any input picture comes back in the result.
 
-**It came back.** The rule and the text to copy were written down, and the next figure was asked for again with "all finger tips apart", from an input picture whose hands were already open. The front and the back then showed the same hand: the whole back of it, thumb toward the body, which no real hand can do. The look counted five fingers and passed it. Two things cure it: the program that sends pictures refuses such a text, and a render of a real body in the rest pose, both hands enlarged, goes along as the guide. In the look, lay front and back side by side: they must show opposite edges.
+**Check.** Lay every view over the pose render at one scale. Always make the side view: only it shows that the forearm comes forward. A standard of a tool is read from the tool, with numbers, before a rule about it is written.
+
+**If a high was already made with turned hands.** Cut both hands under a wrap or cuff and turn them as rigid pieces; the cuff hides the cut. Straight forearms are not cured that way: go back to the views.

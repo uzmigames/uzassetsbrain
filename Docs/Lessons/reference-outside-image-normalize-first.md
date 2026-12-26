@@ -35,7 +35,7 @@ LESSON_JSON_END -->
 **Fix.**
 1. Keep the outside image unchanged in `Concept/source/`.
 2. Make the canonical picture again in the project standard ([References-3D-Normalizer](../References-3D-Normalizer.md)): plain uniform light-grey background, soft neutral light with gentle fill, minimal contact shadow, level orthographic-like camera. Design, style and proportions stay.
-3. Every brief quotes that standard and shows the low-arm rest pose as a picture. It never gives an angle in words.
+3. Every brief quotes that standard and shows the rest pose of the engine's own mannequin as a picture. It never gives an angle in words.
 4. A declared style, such as stylized, is written in the contract and drops only the words of the standard that contradict it; background, light, camera and pose stay.
 
 **Check.** Before a view is shown, put it beside an accepted reference of another project.

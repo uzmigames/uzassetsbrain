@@ -93,16 +93,21 @@ Tool, model, settings; input pictures; size of the output
 - [ ] Hand item whole and apart from the body
 - [ ] Plain background, no effects, one glow at most
 
-## 6. Hands in the A-pose views
+## 6. The rest pose of a humanoid: Unreal's own, always
 
-Copy the block of the view into its prompt, whole. Never ask the front or back view for "a gap between every finger" or "spread fingers": that is what makes the picture model open the hand flat toward the camera.
+The A-pose of every humanoid is the reference pose of the engine's own mannequin, not an A-pose in general: the fingers are rigged and every clip is retargeted from it. It is never described from memory. Two things go into every request of a rest view, front, back or side:
+
+1. **The pose render of that view** as the first input picture: a body of your own that stands in that pose, measured against the skeleton of the engine's mannequin, 3 degrees off at most.
+2. **The block of the view** below, whole.
+
+What a picture made from words gets wrong: straight arms beside the body. In the real pose the elbow is bent 39 degrees and the forearm comes 40 degrees forward; the palm looks 49 degrees down from the horizontal; neighbouring fingers stand 6 to 8 degrees apart and are bent 15 to 21, the thumb 26 degrees from the index finger. A front view hides the forward part, so the side view is always made and always looked at.
 
 ```text
-FRONT VIEW - HANDS: the palms face the thighs, so the camera sees each hand FROM ITS THUMB EDGE, narrow. The thumb is nearest to the camera and points down; the index finger is right behind it; the other fingers are mostly hidden behind the index finger. Fingers long, relaxed, slightly bent, not a fist. Do NOT show the whole back of the hand, do NOT show the palm, do NOT fan the fingers out toward the camera.
+FRONT VIEW - ARMS AND HANDS: the standard rest pose of Unreal Engine's mannequin, exactly as in the pose render. The arms stand 36 degrees out from the body. The elbows are bent 40 degrees, so both forearms come FORWARD, toward the camera, and look shortened. The palms look inward and down. Each hand is seen over its index-finger side, with part of its back: the thumb hangs straight down on the side of the body, with a wide open arch between it and the index finger; index, middle, ring and little finger are lightly curled and stand stepped one beside the other, all four of them visible. Not a fist, not a flat hand, no palm toward the camera, no fingers melted together.
 
-BACK VIEW - HANDS: the palms face the thighs, so the camera sees each hand FROM ITS LITTLE-FINGER EDGE, narrow. The little finger is nearest to the camera, the ring finger right behind it; the thumb is hidden on the far side. Fingers long, relaxed, slightly bent, not a fist. Do NOT show the whole palm, do NOT show the whole back of the hand, do NOT fan the fingers out, no thumb in front.
+BACK VIEW - ARMS AND HANDS: the standard rest pose of Unreal Engine's mannequin, exactly as in the pose render. The arms stand 36 degrees out from the body. The elbows are bent 40 degrees, so both forearms go FORWARD, away from the camera, and look shortened. The palms look inward and down. Each hand is seen over its little-finger side: the little finger is nearest, ring, middle and index finger stand stepped behind it, lightly curled; the thumb hangs down on the side of the body, seen past the hand. Not a fist, not a flat hand, no palm toward the camera, no fingers melted together.
 
-SIDE VIEW - HAND: the palm faces the thigh, so the camera sees the WHOLE BACK of the hand. Exactly five fingers: four side by side with a clear gap between every two, and the thumb on the side toward the front of the body.
+SIDE VIEW - ARMS AND HANDS: the standard rest pose of Unreal Engine's mannequin, exactly as in the pose render. The upper arm hangs down; the elbow is bent 40 degrees, so the forearm goes FORWARD and the hand is in front of the hip, not beside the thigh. The camera sees the back of the hand: four lightly curled fingers side by side with a clear gap between every two, the thumb under them on the far side. The fingers are counted here.
 ```
 
 ## 7. The clay views

@@ -9,7 +9,7 @@ A body with two arms and two legs: a monster (one closed mesh, its high generate
    - Cloth is shown plain and closed: [generation-meshy-plain-cloth-detail-in-paint](../Lessons/generation-meshy-plain-cloth-detail-in-paint.md).
    - Heights and girths come from a survey of real people: [reference-heights-from-a-survey-before-the-fit](../Lessons/reference-heights-from-a-survey-before-the-fit.md).
    - Hands are seen from their edge: [reference-hands-seen-from-the-edge](../Lessons/reference-hands-seen-from-the-edge.md).
-2. **High.** Generated in the parts of the complexity analysis, the head apart; hands open, palm toward the thigh, hair out, hand items apart. Eyes right after it; they sit deep: [fit-eyeball-deep-under-the-brow](../Lessons/fit-eyeball-deep-under-the-brow.md).
+2. **High.** Generated in the parts of the complexity analysis, the head apart; arms and hands in the rest pose of the engine's own mannequin ([texts and numbers](../Concept-Prompt-Base.md), section 6), hair out, hand items apart. Eyes right after it; they sit deep: [fit-eyeball-deep-under-the-brow](../Lessons/fit-eyeball-deep-under-the-brow.md).
 3. **Assembly of a dressed character.**
    - Rigid moves only, one transform per side of a pair: [fit-never-deform-cut-hidden](../Lessons/fit-never-deform-cut-hidden.md), [fit-instances-and-derived-cut-in-the-rigid-gate](../Lessons/fit-instances-and-derived-cut-in-the-rigid-gate.md).
    - The clothes are aligned as one stack, then the body is cut under the cloth: [fit-clothing-stack-cut-at-surface](../Lessons/fit-clothing-stack-cut-at-surface.md).

@@ -78,7 +78,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [production-run-current-stage-before-prerequisite-expansion](production-run-current-stage-before-prerequisite-expansion.md): references are made and reviewed before any 3D; a missing tool is built only as far as the current stage needs.
 - [props-from-photographs-of-real-objects](props-from-photographs-of-real-objects.md): ask for a museum photograph of a real, worn object with its dimensions, one object per picture, and take only the geometry.
 - [reference-clay-view-only-takes-the-colour-away](reference-clay-view-only-takes-the-colour-away.md): ask for clay that only loses its colour; "deep and crisp" in the prompt is cut deeper still by the generator.
-- [reference-hands-seen-from-the-edge](reference-hands-seen-from-the-edge.md): in front and back views of an A-pose show the hand from its edge; ask for gaps between the fingers only in the side views.
+- [reference-hands-seen-from-the-edge](reference-hands-seen-from-the-edge.md): the A-pose is the rest pose of the engine's own mannequin, traced from a render of a body that stands in it; never from memory, never straight arms.
 - [reference-heights-from-a-survey-before-the-fit](reference-heights-from-a-survey-before-the-fit.md): check the heights and girths of a drawn figure against a survey of real people before fitting a mesh to it.
 
 ### Generation
