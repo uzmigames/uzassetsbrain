@@ -1,0 +1,47 @@
+<!-- LESSON_JSON_BEGIN
+{
+ "schema": 2,
+ "id": "owner-verdict-needs-a-fair-view",
+ "title": "Before a verdict is asked, look at the piece as the owner's window shows it: the newest state, its best light, nothing half made in sight",
+ "stages": [
+  "process",
+  "operation"
+ ],
+ "archetypes": [],
+ "cause": "confirmed",
+ "fix": "pending",
+ "checks": [
+  {
+   "check": "visual",
+   "cost": "cheap",
+   "scope": "a picture of the entry as the open window draws it, with the same program, light and camera, before the question is sent"
+  },
+  {
+   "check": "visual",
+   "cost": "cheap",
+   "scope": "the time in the name of the entry is read before a fault is named or cured"
+  }
+ ],
+ "rule": null,
+ "sources": [],
+ "recurrences": 3,
+ "status": "active",
+ "author": "UzAssetsBrain",
+ "date": "2026-12-26"
+}
+LESSON_JSON_END -->
+# Before a verdict is asked, look at the piece as the owner's window shows it: the newest state, its best light, nothing half made in sight
+
+**Symptom, four times in two days.**
+- The owner was asked about a new face and opened it as a whole figure under a hard lamp, and refused it. The portrait light lay ready in another folder.
+- Eyes and skin were judged, and cured, from an entry that was hours old. It had been pinned to a checked build, and nobody saw any more that it was old.
+- A new version of the viewer was reported as done. The owner's window still ran the old program: models reach an open window by themselves, a new program does not.
+- A variant was put on the list before anybody had opened it, and the window could not open it.
+
+**Cause.** Whoever asked had looked at the files, not at what the owner sees.
+
+**Fix.**
+1. Look at the very file that is listed, in the program and the light the owner has.
+2. Put the camera on the piece. Name what is a stand-in, in the same line.
+3. A piece in work has two entries, the checked one and the newest usable one, both with their time in the name.
+4. When a new program is accepted, say in the same report what it brings and ask for the restart.

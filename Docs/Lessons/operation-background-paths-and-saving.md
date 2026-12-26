@@ -27,15 +27,16 @@
 LESSON_JSON_END -->
 # Operation: absolute paths, paths edited in Python, a checked file after every export
 
-**Symptom.** Three small failures that each cost rework:
+**Symptom.** Four small failures that each cost rework:
 
 | Failure | Cause | Prevention |
 |---|---|---|
 | A background render of Blender written to `C:/` | a relative path resolved outside the folder of the job | always an absolute path in `--out` |
 | The masks of one piece written into another | a path swapped with `sed` failed on the backslashes | edit paths with Python; check which project is the target before writing |
+| `bash script.sh`, started by a Windows program, ran in WSL or not at all | Windows finds its own `bash.exe` before the one of Git | name the full path of Git's `bin/bash.exe` |
 | An empty GLB | a hidden object with the same name was exported | select the visible object by prefix and check the file size |
 
-**Cause.** In each case the command reported success, and nobody looked at the file.
+**Cause.** The command reported success, or failed far from its cause, and nobody looked at the file.
 
 **Fix.** The prevention column.
 

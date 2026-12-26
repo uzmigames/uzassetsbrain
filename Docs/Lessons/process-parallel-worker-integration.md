@@ -33,4 +33,6 @@ LESSON_JSON_END -->
 
 **Fix.** Each worker owns the files of its module and hands back the exact lines for the shared ones; the coordinator applies them, runs the affected tests and one full suite, and commits code, shared lines and documents as one unit. Before it hands back, a worker runs `git status --ignored` on the folders of its tests and adds by force the files they read. No worker gets a prompt that allows destructive git.
 
+**Several sessions in one folder.** A commit built with an index of its own had read its tree before another session's commit came in, and undid that commit in the history. Commit with `git commit -m "..." -- <paths>` and look at `git show --stat HEAD` afterwards.
+
 **Check.** The full suite on the main branch after each merge.

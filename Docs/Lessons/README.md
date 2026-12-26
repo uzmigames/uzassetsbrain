@@ -76,6 +76,9 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [reference-apose-from-metahuman-base-renders](reference-apose-from-metahuman-base-renders.md): give the image model a render of the real base body and its skeleton as the pose; never an angle in words.
 - [production-run-current-stage-before-prerequisite-expansion](production-run-current-stage-before-prerequisite-expansion.md): references are made and reviewed before any 3D; a missing tool is built only as far as the current stage needs.
 - [props-from-photographs-of-real-objects](props-from-photographs-of-real-objects.md): ask for a museum photograph of a real, worn object with its dimensions, one object per picture, and take only the geometry.
+- [reference-clay-view-only-takes-the-colour-away](reference-clay-view-only-takes-the-colour-away.md): ask for clay that only loses its colour; "deep and crisp" in the prompt is cut deeper still by the generator.
+- [reference-hands-seen-from-the-edge](reference-hands-seen-from-the-edge.md): in front and back views of an A-pose show the hand from its edge; ask for gaps between the fingers only in the side views.
+- [reference-heights-from-a-survey-before-the-fit](reference-heights-from-a-survey-before-the-fit.md): check the heights and girths of a drawn figure against a survey of real people before fitting a mesh to it.
 
 ### Generation
 
@@ -90,6 +93,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-regional-skull-swap](geometry-regional-skull-swap.md): generate one bad region again by itself, fit it on what both share and join it with a boolean, not with boxes.
 - [geometry-ringed-body-by-construction](geometry-ringed-body-by-construction.md): keep the head of the generation and build the rings, plates and hooks that repeat.
 - [props-square-by-script-grown-by-generator](props-square-by-script-grown-by-generator.md): walls, gates and everything that repeats are built by script; generate only what is grown, broken or bent.
+- [generation-complexity-analysis-splits-the-high](generation-complexity-analysis-splits-the-high.md): a generator shares its detail over the picture; count the pixels of each region and give the head and what is ornate a generation of its own.
+- [generation-long-body-perspective-shrinks-hind-legs](generation-long-body-perspective-shrinks-hind-legs.md): a long body from four flat views needs a camera of about 4 degrees; measure every pair of legs before anything is built on the body.
 
 ### Regions
 
@@ -110,6 +115,10 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-parametric-shell-construction](geometry-parametric-shell-construction.md): zip the borders of a cap by length, run bands on a field, and rest the rim on the whole support.
 - [geometry-snapshot-semantic-lineage](geometry-snapshot-semantic-lineage.md): before freezing a border, trace where its points came from; the frozen part may be the fault.
 - [gate-no-paint-on-failed-geometry](gate-no-paint-on-failed-geometry.md): no paint before geometry and fit have passed; a failed gate sends the piece back to the stage that caused it.
+- [geometry-cloth-is-a-piece-of-its-own](geometry-cloth-is-a-piece-of-its-own.md): decide with the references that hanging cloth is a piece of its own; a skirt fused with the legs fails in every group of clips.
+- [body-legs-and-hands-before-uv](body-legs-and-hands-before-uv.md): good weights, clean clips and a close outline do not say whether a leg is a leg; lay the bare clay beside a photograph.
+- [geometry-bigger-form-needs-a-new-mesh](geometry-bigger-form-needs-a-new-mesh.md): moving the points of a low makes no new ones; a volume that was never modelled needs a new mesh, UV and pattern.
+- [geometry-body-openings-from-the-mesh-own-faces](geometry-body-openings-from-the-mesh-own-faces.md): bring the small faces of the mesh to where the opening goes before hollowing it; no rim, no floor.
 
 ### Fit and coverage
 
@@ -122,6 +131,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-instances-and-derived-cut-in-the-rigid-gate](fit-instances-and-derived-cut-in-the-rigid-gate.md): a pair gets one rigid transform per side; a covered cut is proved by a map back to the source faces.
 - [fit-invalid-when-support-changes](fit-invalid-when-support-changes.md): when the piece underneath changes, every fit that rests on it is open again.
 - [fit-placed-blend-outside-scene-reads-identity](fit-placed-blend-outside-scene-reads-identity.md): link an object to a scene before saving or reading its place, or its matrix reads as identity and the gate passes for nothing.
+- [fit-lids-clear-the-eyeball-in-every-look](fit-lids-clear-the-eyeball-in-every-look.md): build the lids new and clear of the ball in every look the clips use, before the UV.
 
 ### Assembled high
 
@@ -149,7 +159,9 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [bmesh-vert-separate-rips-given-edges](bmesh-vert-separate-rips-given-edges.md): pass an empty list to `vert_separate`; every edge you name is ripped open.
 - [painting-texture-sets-by-anatomy](painting-texture-sets-by-anatomy.md): measure pixels per centimetre by region, and give more of the sheet to what is looked at.
 - [props-look-at-substance-and-parts](props-look-at-substance-and-parts.md): numbers pass while meat is labelled as wood; look at three pictures of every prop of a batch.
-- [hair-cards-after-the-high](hair-cards-after-the-high.md): keep hair out of the views; make it afterwards from guide curves, cards and an atlas of strands.
+- [low-tiny-tunnels-stop-the-reduction](low-tiny-tunnels-stop-the-reduction.md): reduce a rough part as far as it goes; if it stops early, cut the strands with tiny tunnels out of the high.
+- [low-edges-where-materials-meet](low-edges-where-materials-meet.md): draw the line between two materials first; the low, the ID and the texture sheets follow it.
+- [low-hands-need-joints-and-nails](low-hands-need-joints-and-nails.md): three rings at every finger joint and nails as plates of their own; look at the closed fist before the UV.
 
 ### Bake
 
@@ -188,6 +200,20 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-projection-end-faces-spine](painting-projection-end-faces-spine.md): a side projection smears on end faces; blend to a second axis or use triplanar.
 - [painting-texels-projection-resolution](painting-texels-projection-resolution.md): more pixels do not repair a bad UV; measure texels per detail at the delivery size.
 - [painting-variant-is-a-recoloured-stack](painting-variant-is-a-recoloured-stack.md): a colour variant repaints the layers with other swatches; a tint over the finished map looks like a tint.
+- [painting-every-mask-before-the-first-export](painting-every-mask-before-the-first-export.md): count the masks before the paint and the regions after it; an interrupted run still delivers maps.
+- [painting-bristle-is-long-and-has-no-outline](painting-bristle-is-long-and-has-no-outline.md): a painted tuft is at least ten times longer than wide, with a frayed end and no line round it.
+- [painting-concept-is-lit-the-map-is-not](painting-concept-is-lit-the-map-is-not.md): the concept is a lit picture; compare each part with it as a ratio to one large part, and look at the unlit map before correcting.
+- [painting-near-human-skin-zones-by-hue](painting-near-human-skin-zones-by-hue.md): ivory bone, red where blood is near, cold hollows; no occlusion and no dirt in the colour of such skin.
+- [painting-relief-of-skin-by-size](painting-relief-of-skin-by-size.md): small relief of 1 to 4 mm falls between the high and the pores; measure it as a band of its own and do not deepen the pores instead.
+- [review-paint-never-changes-who-it-is](review-paint-never-changes-who-it-is.md): detail may change, but what is wider than 4 mm in the colour of a face stays; show the whole face beside the last one first.
+
+### Hair, fur, feathers
+
+- [hair-cards-after-the-high](hair-cards-after-the-high.md): keep hair out of the views; make it afterwards from guide curves, cards and an atlas of strands.
+- [hair-cards-no-smoother-than-the-skin-under-them](hair-cards-no-smoother-than-the-skin-under-them.md): give cards the roughness of the paint under them or more; a flat card has no relief that breaks the light.
+- [hair-cap-lies-under-the-short-hairs](hair-cap-lies-under-the-short-hairs.md): lay the scalp cap about 0.25 mm over the skin, under every hair, and end it before horns.
+- [hair-falls-by-its-weight](hair-falls-by-its-weight.md): let every lock fall over head and body as a thin rod first; add the wave to the fallen line afterwards.
+- [hair-locks-roll-over-on-two-rails](hair-locks-roll-over-on-two-rails.md): give a simulated strip a third line of points above it and bind it softly to its neighbours, or it rolls over.
 
 ### Render and pictures
 
@@ -196,6 +222,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [render-orientation-between-engines](render-orientation-between-engines.md): the same HDRI is turned differently in two programs; calibrate with a grey card and a mirror sphere.
 - [render-actual-preset-snapshot](render-actual-preset-snapshot.md): save camera, floor, background and light, and read them back; the name of a preset proves nothing.
 - [video-measure-every-frame-for-jumps](video-measure-every-frame-for-jumps.md): one picture a second hides jumps; compare every frame with the one before, in blocks.
+- [render-light-for-skin-before-the-paint](render-light-for-skin-before-the-paint.md): large soft lamps, a fill, a warm bounce and light that spreads in the skin come before the first round of colour.
+- [render-time-of-a-frame-before-a-release](render-time-of-a-frame-before-a-release.md): tests with still pictures say nothing about speed; time a frame in motion before the release.
 
 ### Rig, pose and animation
 
@@ -220,6 +248,15 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-clip-ends-inherit-the-solved-pose](animation-clip-ends-inherit-the-solved-pose.md): clips that meet in a pose must also share the turn the solver chose there.
 - [animation-variety-comes-from-the-blow](animation-variety-comes-from-the-blow.md): several idles and attacks, each with its own reach, height and rhythm; locomotion can stay one clip each.
 - [animation-arachnid-with-a-sac](animation-arachnid-with-a-sac.md): with six legs round a sac, measure every leg against head and sac on every frame, and let the sac give way.
+- [rig-feathered-wing-exists-twice](rig-feathered-wing-exists-twice.md): a feathered wing cannot fold as one skin; build the shut wing as a shell of its own and swap.
+- [animation-long-weapon-is-held-from-the-chest](animation-long-weapon-is-held-from-the-chest.md): write the fist of a pole weapon in the frame of the chest, scan for the second hand, count the twist of both shoulders.
+- [rig-cloth-layers-are-bound-to-each-other](rig-cloth-layers-are-bound-to-each-other.md): hang the outer cloth layer on the inner one and let the play grow evenly downward; a solver without self-collision knows no layers.
+- [animation-chain-against-the-whole-body-between-frames](animation-chain-against-the-whole-body-between-frames.md): measure a loose chain against the skinned mesh of the finished build, also between two frames; capsules and single frames miss it.
+- [animation-joint-snaps-in-one-frame](animation-joint-snaps-in-one-frame.md): compare the turn of every bone, and the end of every strap, with the frames beside it; a snap stands alone, a blow does not.
+- [animation-knee-looks-where-the-foot-looks](animation-knee-looks-where-the-foot-looks.md): take the direction of the knee from the heading of the foot, not from joints that lie nearly on one line.
+- [animation-measure-every-pair-of-parts](animation-measure-every-pair-of-parts.md): middle lines of limbs prove nothing about wings, hair and cloth; measure all pairs and name the ones left out.
+- [rig-grip-is-measured-per-item](rig-grip-is-measured-per-item.md): close each finger on the handle until it touches, once per item; a variant with another weapon needs new hands.
+- [rig-wing-membrane-is-taut-cloth](rig-wing-membrane-is-taut-cloth.md): simulate the membrane as one tight sheet with 5 cm of play and little air; arm and fingers stay on the clip.
 
 ### Engine
 
@@ -254,6 +291,10 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [qa-proportions-measured-without-foreshortening](qa-proportions-measured-without-foreshortening.md): an oblique picture shortens fingers and jaws; measure in a straight view, as a ratio.
 - [qa-exclusive-regions-oriented-topology](qa-exclusive-regions-oriented-topology.md): each vertex belongs to exactly one region, and "nothing else changed" is proved in both directions.
 - [bmesh-merged-objects-need-index-update](bmesh-merged-objects-need-index-update.md): update the vertex indices after merging meshes, or the count of parts is wrong.
+- [qa-outline-from-a-colour-mask-fill-the-holes](qa-outline-from-a-colour-mask-fill-the-holes.md): fill the holes of a figure mask before measuring its outline; grey parts inside have the colour of the ground.
+- [review-near-human-beside-a-reference-human](review-near-human-beside-a-reference-human.md): put a reference human into the sheet of the first round; the rules for hide and leather make human skin dirty.
+- [review-form-change-seen-on-the-whole-figure](review-form-change-seen-on-the-whole-figure.md): "cured" means gone in the finished build, close, on both sides and in motion; a smaller number is only "better".
+- [owner-verdict-needs-a-fair-view](owner-verdict-needs-a-fair-view.md): newest file, newest program, right light, camera on the piece; only then the question, and nothing is listed that was not seen open.
 
 ### Process
 
@@ -264,6 +305,9 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-adoption-slice-reopen-flat-order](process-adoption-slice-reopen-flat-order.md): compare the status before and after a recipe change; only what depends on it may open again.
 - [process-decision-evidence-hash-basis](process-decision-evidence-hash-basis.md): say what a hash was taken of, the file or its content.
 - [process-parallel-worker-integration](process-parallel-worker-integration.md): each worker owns its files and one merges the shared ones; look for test files that git ignores.
+- [process-early-compaction-costs-tokens](process-early-compaction-costs-tokens.md): do not compact agents early unless the context left after a compaction is far below the window; measure on the transcripts.
+- [process-no-work-ahead-on-a-stand-in](process-no-work-ahead-on-a-stand-in.md): find the step that everything else waits for and see it running before any work on a stand-in.
+- [process-start-from-the-approved-piece](process-start-from-the-approved-piece.md): name the approved piece in the brief, keep its structure, make one before many, and lay the result beside it.
 
 ### Operation
 

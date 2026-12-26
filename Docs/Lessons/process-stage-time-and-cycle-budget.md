@@ -34,4 +34,6 @@ LESSON_JSON_END -->
 
 **Check.** `run.py status --times` at every report.
 
+**Changed since.** The box holds for diagnosis, low, UV and bake, not for the paint: a paint that was closed by its time and passed the numbers was refused as flat. It ends when it stands beside the approved pieces ([process-start-from-the-approved-piece](process-start-from-the-approved-piece.md)).
+
 **Limit.** The runner does not close an open attempt when its time is over; whoever coordinates has to.

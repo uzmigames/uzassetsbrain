@@ -20,7 +20,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-22"
@@ -37,5 +37,7 @@ LESSON_JSON_END -->
 **The wrong turn.** "It belongs to the test level, not to the asset." The same frame with `r.SkylightIntensityMultiplier 0` is dark red, which proves the light and does not clear the paint: a game has a sky too.
 
 **Check.** A Movie Render Queue job with one console variable changed takes about 20 s. Change one at a time: reflections off lowered the blue and did not remove it, which alone would have pointed at the wrong cause.
+
+**Again, on wings.** Dark angular spots looked like broken normals. The normals were turned right and nothing changed. The same place as finished picture, paint alone, occlusion alone and suspected faces in one colour, side by side, left two real tears of the design and one shadow. It saves the repair of something that is whole.
 
 **For the review.** A head that fills the front view hides the rest of the body. Such a creature needs, from the start, one close frame of the mouth (open and closed) and side or rear three-quarter frames of the poses that move hips and tail.

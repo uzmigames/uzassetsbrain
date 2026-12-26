@@ -56,4 +56,6 @@ Tools: `Pipeline/generation/quadruped_hair.py`, `hair_cards_blender.py`, `hair_a
 
 **Check.** 0 triangle contacts; lengths against the reference; the alpha render in four views plus root closes beside the reference with hair.
 
+**Head hair of a near-human** needs narrower cards in bundles: [Near-Human-Guide, section 5](../Near-Human-Guide.md#5-head-hair).
+
 **Limit.** The numbers are for one quadruped 1.88 m high.

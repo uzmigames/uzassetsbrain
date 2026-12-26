@@ -35,4 +35,6 @@ LESSON_JSON_END -->
 
 **Fix.** Ask for a museum photograph of a full-size object, 600 years old, with true dimensions written out and a list of what is forbidden: fat bevels, oversized rivets, decorative spikes, perfect symmetry. One object per picture, alone on a plain light ground and filling the frame. From the concept take stone, age and mood, never its drawing style. No texture from the generator.
 
+**When the generator gets four sides,** they are straight views from the height of the object, the front too. A three-quarter front contradicts the sides, and from one picture taken from above a well came out leaning by 10.9 degrees.
+
 **Check.** Would a viewer take the picture for a photograph? If not, do not spend the generation.
