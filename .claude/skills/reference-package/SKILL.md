@@ -15,7 +15,7 @@ What the generator does not see it invents, and what the pictures say differentl
 - **Every picture is made by GPT, never by a 3D service.** Two ways, both on the owner's own ChatGPT account:
   - one picture: `python Pipeline/generation/generators_3d.py gpt-image [--ref A.png --ref B.png] --prompt-file P.txt --out DIR [--aspect 1:1|2:3|3:2]` (the local 9Router); the picture is `DIR/image-0.png`, its record lies beside it;
   - a whole package in one session: `python Pipeline/mcp/codex_run.py --scope <Concept folder> --prompt BRIEF.md --image A.png --image-gen --reference-prep --timeout-min N`.
-  - Both down: wait and say so. The owner may also bring pictures of their own.
+  - Both down: use the paid way the owner has already allowed (the rules of the project name it, its command and its limit) and report what it cost; without such a permission, say so at once and name the ways out. The owner may also bring pictures of their own.
 - **One picture per generation, one correction per view.** The failed first one stays as `<name>-attempt1.png`; there is no third.
 - **Work in parallel where nothing depends on anything:** the concept, then the front of the rest pose, one after the other; from there all other views at once, one session per picture, and the views of the parts, one session per part. Two sessions never write the same file.
 - **Look at every saved picture yourself** against the brief and beside its neighbours, before you show it.
