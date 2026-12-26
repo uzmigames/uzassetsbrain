@@ -66,6 +66,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | the choice per joint in rig/weights.json (failing_poses, excess, smoothed_baseline) against the range-of-motion report for every pose of that joint | [rig-solver-measures-what-the-gate-measures](../Lessons/rig-solver-measures-what-the-gate-measures.md) |
 | cheap | measure | how far the middle of each field leaves its place, by clip | [rig-wing-membrane-is-taut-cloth](../Lessons/rig-wing-membrane-is-taut-cloth.md) |
 | cheap | measure | real mesh islands, anatomical labels and weight groups counted apart | [skeleton-regional-generation-and-articulation](../Lessons/skeleton-regional-generation-and-articulation.md) |
+| cheap | measure | error of every landmark in the frozen camera after the transfer, beside the pose before | [rig-pose-partial-transfer-reopens-landmarks](../Lessons/rig-pose-partial-transfer-reopens-landmarks.md) |
 | medium | by eye | front close-ups of the idle breaks and the turns in place, and a camera that follows the body for the falls (hexapod_anim_review_blender.py) | [animation-arachnid-with-a-sac](../Lessons/animation-arachnid-with-a-sac.md) |
 | medium | by eye | the last pose from above: limbs half bent, chains lying, nothing held in the air | [animation-falls-are-baked-physics](../Lessons/animation-falls-are-baked-physics.md) |
 | medium | by eye | strip of consecutive frames, half a figure large, round the blow | [animation-joint-snaps-in-one-frame](../Lessons/animation-joint-snaps-in-one-frame.md) |
@@ -88,4 +89,5 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | medium | measure | depth of the legs inside the body per clip (limb_contacts.py), refused over 0.8 % of the height beyond the rest pose | [rig-ribs-and-upper-limbs-keep-their-own-bone](../Lessons/rig-ribs-and-upper-limbs-keep-their-own-bone.md) |
 | medium | by eye | wing blow, jump and run in consecutive frames | [rig-wing-membrane-is-taut-cloth](../Lessons/rig-wing-membrane-is-taut-cloth.md) |
 | medium | by eye | isolated hands, feet and skull against the references, and their movement, before UV and painting | [skeleton-regional-generation-and-articulation](../Lessons/skeleton-regional-generation-and-articulation.md) |
+| medium | measure | crossing triangles of the posed mesh for every pair, left and right, with the pairs written down | [rig-pose-partial-transfer-reopens-landmarks](../Lessons/rig-pose-partial-transfer-reopens-landmarks.md) |
 | expensive | measure | triangle against triangle for all pairs of parts on the whole dressed figure, with the solved cloth | [animation-measure-every-pair-of-parts](../Lessons/animation-measure-every-pair-of-parts.md) |

@@ -42,4 +42,4 @@ LESSON_JSON_END -->
 
 **What misled us.** A grey veil came from the light and not from the paint: surroundings mirrored whole by leather and wings, and a glow added once for every lamp. Grey hair came from a white shine. Each was found by switching one thing off at a time ([engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md)).
 
-**Consequence.** Paint tuned under a hard lamp has to be set again.
+**Consequence.** Paint tuned under a hard lamp has to be set again: there the base went cooler and the skin a little shinier.

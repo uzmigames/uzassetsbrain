@@ -48,3 +48,7 @@ LESSON_JSON_END -->
 - Darkness is not modelled: it comes from how much sky each point sees.
 
 **Mind the neighbours.** A mask taken from "what moves with the ear" softened the ear that had been accepted. Take a mask by place, and lay accepted parts beside their last state after every stroke.
+
+**A disc round the ear.** The shape that makes an ear larger also moves about 11 x 10 cm of the head round it, and left an edge at temple, nape and jaw. What marks the ear alone is the shape that turns it off the head. The close pictures had been accepted: a close picture cannot show a fault that begins outside its frame.
+
+**Lips** need three things, not one: height of the red, roundness between line and border, and a small fold under the border. A swelling alone gives a soft belly without an edge.

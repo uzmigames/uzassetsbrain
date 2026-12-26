@@ -32,6 +32,10 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **Paid generation waits for the owner's yes,** and so does every 3D generation: the pictures it starts from are approved first. Extras that were not ordered (variants, sets) are proposed, not made.
 - **Ask the owner only what is the owner's:** at the start of a new character, whether its equipment is split from the body or the model is one piece (hand items, saddles and tack are always separate); the pictures; the
   money. Production choices are the producer's.
+- **Go on or start again: the producer decides it, unasked.** One written question: "if everything that is left goes well, does this piece reach the bar the owner named?" The bare piece lies beside that bar, not only beside its own picture.
+  - **When:** the high in clay, before low and UV; the first whole paint; before every long or costly step; after two corrections of the same defect; whenever the owner says "not near".
+  - **No, or only by hiding it under the next stage:** go back at once to the stage where the defect was born. Remake the smallest part that cures it, keep what is good, pause what is built on the bad part. Hours already spent are no argument.
+  - **Start again with something changed:** other pictures, other regions, another technique, the riskiest step first as a small test. The version before stays until the new one is better. The owner is told in one line, not asked.
 - **Do exactly what is ordered,** in its natural order. No detours into unordered tools, audits or other creatures.
 - **Each order gets an agent of its own,** with a short brief: the result, the approved piece it starts from, its files, what is out of scope, the rules of its stage. One agent, one step; the next step gets a new agent, not an old one with a full context. The
   session that talks with the owner coordinates, looks at the results and reports. One worker per creature: `python Pipeline/panel/now.py` and its newest files first.
@@ -96,6 +100,8 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **The low is looked at up close before its UV,** in clay with its edges drawn: an edge along every line where two materials meet, joints and nails of the hands, lids, whether the head will speak. After that its points are frozen.
 - **The paint is AAA, 4096 in work and in delivery, and flat is a failure.** At every round one sheet with the concept, the new paint and an approved piece, same height and light: name the three biggest differences, cure them, look again.
   `python Pipeline/creature/paint_bar.py FOLDER` finds a flat one; it does not prove a good one.
+  **An approved piece is one that the owner has named as good,** one for skin and hide, one for a real animal, and so on. Keep the list where the rules of your project stand and ask for it again now and then: a piece that was the bar can age, and it leaves the list
+  although its numbers stay good.
 - **Skin near the human has a route of its own:** its own sheet, zones by hue, no occlusion or dirt in the colour, the light set before the paint, a reference human in every sheet (`Docs/Near-Human-Guide.md`).
 - **A paint order never changes who the character is.** The whole face beside the version the owner saw last is the first picture of every round.
 - **Paint from an ID, never from projected reference colours.** The ID is made of regions on the high (normal angles and creases; the construction owns the labels, a colour picture only proposes a region's material), baked by

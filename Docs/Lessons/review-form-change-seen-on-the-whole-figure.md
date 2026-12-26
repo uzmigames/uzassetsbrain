@@ -47,4 +47,6 @@ LESSON_JSON_END -->
 - A fault is `cured` only when somebody else has seen the place in the finished build, on both sides, at rest and in motion. Before that it is `better`.
 - Write who accepted a thing and from what. The coordinator's yes lets the work go on; it is not the owner's.
 
+**Places that are forgotten.** What lies under something else (cloth under leaves, cloth under a belt) is checked as an order of layers: what may lie on top, everywhere. Hands, elbows and nails belong to the table too, also when another worker has them.
+
 **Lumps have a cause.** There a script had pressed the skin 8 to 10 mm behind the leather wherever the two touched. Find it before anything is smoothed.

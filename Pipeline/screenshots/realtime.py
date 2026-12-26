@@ -111,7 +111,7 @@ def kind_of(mesh):
         return 'crust'
     if name.startswith('Creature'):
         return 'model'
-    return {'Lava': 'melt', 'Stand-in': 'standin', 'Sparks': 'ember', 'Flakes': 'ash'}.get(name, 'prop')
+    return {'Lava': 'melt', 'Stand-in': 'standin', 'Leaf': 'standin', 'Sparks': 'ember', 'Flakes': 'ash'}.get(name, 'prop')
 
 
 class Pieces:

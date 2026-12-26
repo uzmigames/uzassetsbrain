@@ -95,6 +95,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [props-square-by-script-grown-by-generator](props-square-by-script-grown-by-generator.md): walls, gates and everything that repeats are built by script; generate only what is grown, broken or bent.
 - [generation-complexity-analysis-splits-the-high](generation-complexity-analysis-splits-the-high.md): a generator shares its detail over the picture; count the pixels of each region and give the head and what is ornate a generation of its own.
 - [generation-long-body-perspective-shrinks-hind-legs](generation-long-body-perspective-shrinks-hind-legs.md): a long body from four flat views needs a camera of about 4 degrees; measure every pair of legs before anything is built on the body.
+- [geometry-whole-body-in-one-generation-is-too-plain](geometry-whole-body-in-one-generation-is-too-plain.md): a large body needs generations by region like its head; judge the bare high beside the piece the owner named as the bar, not only beside its picture.
 
 ### Regions
 
@@ -206,6 +207,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-near-human-skin-zones-by-hue](painting-near-human-skin-zones-by-hue.md): ivory bone, red where blood is near, cold hollows; no occlusion and no dirt in the colour of such skin.
 - [painting-relief-of-skin-by-size](painting-relief-of-skin-by-size.md): small relief of 1 to 4 mm falls between the high and the pores; measure it as a band of its own and do not deepen the pores instead.
 - [review-paint-never-changes-who-it-is](review-paint-never-changes-who-it-is.md): detail may change, but what is wider than 4 mm in the colour of a face stays; show the whole face beside the last one first.
+- [painting-smooth-animal-relief-of-skin-left-out](painting-smooth-animal-relief-of-skin-left-out.md): veins, bone edges and tendons of a short-haired animal are drawn by named courses in space; "comes later" goes into the plan of the later stage.
 
 ### Hair, fur, feathers
 
@@ -257,6 +259,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-measure-every-pair-of-parts](animation-measure-every-pair-of-parts.md): middle lines of limbs prove nothing about wings, hair and cloth; measure all pairs and name the ones left out.
 - [rig-grip-is-measured-per-item](rig-grip-is-measured-per-item.md): close each finger on the handle until it touches, once per item; a variant with another weapon needs new hands.
 - [rig-wing-membrane-is-taut-cloth](rig-wing-membrane-is-taut-cloth.md): simulate the membrane as one tight sheet with 5 cm of play and little air; arm and fingers stay on the clip.
+- [rig-pose-partial-transfer-reopens-landmarks](rig-pose-partial-transfer-reopens-landmarks.md): after copying one limb between poses, check all landmarks again; grip, depth and elbow are solved together.
 
 ### Engine
 
@@ -308,6 +311,9 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-early-compaction-costs-tokens](process-early-compaction-costs-tokens.md): do not compact agents early unless the context left after a compaction is far below the window; measure on the transcripts.
 - [process-no-work-ahead-on-a-stand-in](process-no-work-ahead-on-a-stand-in.md): find the step that everything else waits for and see it running before any work on a stand-in.
 - [process-start-from-the-approved-piece](process-start-from-the-approved-piece.md): name the approved piece in the brief, keep its structure, make one before many, and lay the result beside it.
+- [process-a-document-is-rewritten-from-the-route](process-a-document-is-rewritten-from-the-route.md): write down the route of today first, compare every chapter with it, and rewrite what rests on the old one.
+- [live-entry-stands-still-when-agents-must-remember](live-entry-stands-still-when-agents-must-remember.md): give the putting together of many pieces to one script that watches, not to the memory of every worker.
+- [owner-directed-stage-continuation](owner-directed-stage-continuation.md): the newest word of the owner on scope wins; record it as their decision, never as a passed review.
 
 ### Operation
 
@@ -316,6 +322,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [operation-background-paths-and-saving](operation-background-paths-and-saving.md): absolute paths, and a look at the file after every export that runs without a window.
 - [operation-recovery-before-cleanup](operation-recovery-before-cleanup.md): make the maps again from what will be kept before deleting the rest.
 - [operation-message-to-workflow-agent-duplicates](operation-message-to-workflow-agent-duplicates.md): a message to an agent inside a running workflow starts a second copy that writes the same files.
+- [operation-substance-painter-by-script](operation-substance-painter-by-script.md): only for a project that still uses it: check job, project, resources and channels of the open session, never the state kept from the last one.
 
 ### Tooling
 

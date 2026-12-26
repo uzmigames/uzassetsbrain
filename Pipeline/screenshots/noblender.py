@@ -106,16 +106,22 @@ class Thing(dict):
     def __init__(self, name, data):
         super().__init__()
         self.name, self.data, self.parent, self.piece = name, data, None, None
-        self._at, self._turn, self.scale = Vector(), Euler(), (1., 1., 1.)
+        self._at, self._turn, self.scale, self._whole = Vector(), Euler(), (1., 1., 1.), None
 
     location = property(lambda s: s._at, lambda s, v: setattr(s, '_at', Vector(v)))
     rotation_euler = property(lambda s: s._turn, lambda s, v: setattr(s, '_turn', Euler(v)))
 
     @property
     def matrix_world(self):
+        if self._whole is not None:
+            return self._whole
         m = np.eye(4)
         m[:3, :3], m[:3, 3] = self._turn.to_matrix().m * np.asarray(self.scale), self._at.v
         return m
+
+    @matrix_world.setter
+    def matrix_world(self, m):
+        self._whole = np.array(m, 'f8')
 
 
 class Quiet:

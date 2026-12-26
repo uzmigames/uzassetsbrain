@@ -40,6 +40,6 @@ LESSON_JSON_END -->
 
 **Second cause.** The hips hung 2 to 3 cm too low, so the idle was a squat of 30 degrees.
 
-**Fix.** The direction of the knee at rest is the heading of the foot, made square to the leg. An elbow gets its hinge from the mesh or from what the limb carries. Clips that exist are put right by one operation over all of them.
+**Fix.** The direction of the knee at rest is the heading of the foot, made square to the leg. An elbow gets its hinge from the mesh or from what the limb carries. Clips that exist are put right by one operation over all of them; a foot that hangs on the calf (swimming, lying) goes round with it, and the hips come up only as far as both legs reach.
 
 **Limit.** After this cure every number was good, and the legs were refused all the same: the mesh had no knee and no calf. Good numbers of a movement say nothing about the form: [body-legs-and-hands-before-uv](body-legs-and-hands-before-uv.md).

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stage import DARK, ROOT, Stage, set_file, shots_wanted   # noqa: E402
+from stage import DARK, MAPS, ROOT, Stage, set_file, shots_wanted   # noqa: E402
 
 FORMAT = 'uz.photo-set/1'
 COLOURS = {'white': (.96, .93, .90), 'cold': (.58, .70, .88), 'sky': (.7, .8, 1.), 'warm': (1., .36, .10), 'fire': (1., .42, .13), 'lava': (1., .26, .06), 'amber': (1., .60, .30)}
@@ -27,6 +27,26 @@ def read_plan(file):
 
 def colour(c):
     return COLOURS[c] if isinstance(c, str) else tuple(c)
+
+
+def cast_of(plan):
+    """The models of the set by their names in the pictures (`who`): '' is the one the set belongs to, the others are in `cast`."""
+    return {'': {'model': plan['model'], **plan['creature']}, **plan.get('cast', {})}
+
+
+def worn(c):
+    """How Stage.creature takes one of them: its clip file, and the rest by name. All paths lie in the folder of its model."""
+    base = f'Creatures/{c["model"]}'
+    maps = f'{base}/{c["maps"]}'
+    if 'own_maps' in c:                                   # a colour of its own: the pictures that differ
+        if gone := [v for v in c['own_maps'].values() if not (ROOT / base / v).is_file()]:
+            raise SystemExit(f'{base} has no {", ".join(gone)}: name in own_maps only what this colour has of its own')
+        maps = {**{k: maps.format(k) for k in MAPS}, **{k: f'{base}/{v}' for k, v in c['own_maps'].items()}}
+    more = {k: c[k] for k in ('wet', 'flesh', 'glow', 'inside', 'skin_from') if k in c}
+    if 'fur' in c:
+        tint = json.loads((ROOT / base / 'Docs/hair.json').read_text(encoding='utf8')).get('tint', {})
+        more['fur'] = {'strands': f'{base}/{c["fur"]}', 'tint': c.get('fur_tint', tint)}
+    return f'{base}/{c["clips"]}', {'maps': maps, 'tools': {k: f'{base}/{v}' for k, v in c.get('tools', {}).items()}, **more}
 
 
 def heading(camera, at, turn):
@@ -56,6 +76,16 @@ class Set:
             for k, (x, y, r, *drops) in enumerate(self.of('blood', [])):
                 st.blood(x, y, r, seed=k, drops=int(drops[0]) if drops else 60)
             return
+        if g['kind'] == 'earth':
+            st.earth(count={'draft': 1100, 'set': 700, 'full': 2600}[self.how], steps=[s for o in bodies for s in st.touching(o, radius=g.get('foot', .055))],
+                     standing=[(*c['at'], 1.35 * c.get('scale', 1)) for c in self.standing],
+                     **{k: g[k] for k in ('half', 'texture', 'tile', 'uneven', 'marks', 'hills') if k in g})
+            for k, s in enumerate(self.of('straw', [])):
+                st.straw(s['count'], s['at'], s['radius'], seed=12 + k, **{k: s[k] for k in ('long', 'thick', 'heap') if k in s})
+            x, y, z = self.shot['camera']['at']
+            for k, s in enumerate(self.of('grass', [])):
+                st.grass(s['count'], s['at'], s['radius'], seed=31 + k, lens=(x, y) if z < 1.3 else None, share=1. if self.how == 'full' else .3, **{k: s[k] for k in ('high', 'wide', 'clump', 'eared', 'trod', 'keep') if k in s})
+            return
         flat = g.get('stand', .50)
         st.ground(stream=[tuple(p) for p in g['stream']], open_cracks=g.get('cracks', .35), count={'draft': 800, 'set': 800, 'full': 2200}[self.how],
                   standing=[] if 'lift' in self.shot else [(*c['at'], flat * c.get('scale', 1)) for c in self.standing], steps=[s for o in bodies for s in st.touching(o)])
@@ -78,6 +108,9 @@ class Set:
 
     def furnish(self):
         st, plan, shot = self.st, self.plan, self.shot
+        st.group('House')
+        for h in self.of('houses', []):
+            st.house(h['what'], *h.get('at', (0, 0)), h.get('turn', 0), h.get('z', 0), set(h.get('without', [])), h.get('tone', 1.))
         without, free = set(shot.get('without', [])), lambda x, y: all(math.hypot(x - a, y - b) > r + .5 for a, b, r in self.clear)
         for group, pieces in plan.get('pieces', {}).items():
             st.group(group)
@@ -90,6 +123,8 @@ class Set:
         st.group('Iron')
         for x, y, z, turn, *size in self.of('hooks', []):
             st.hook(x, y, z, turn, *size)
+        for x, y, z, *turn in self.of('lanterns', []):
+            st.lantern(x, y, z, *turn)
         for x, y, r in self.of('coals', []):
             st.coals(x, y, r, z=st.ground_at(x, y))
         st.group('Pieces')
@@ -113,12 +148,13 @@ class Set:
 
     def creatures(self):
         """Those on the ground, before it is made: the crust takes the print of their feet."""
-        st, c, base = self.st, self.plan['creature'], f'Creatures/{self.plan["model"]}'
+        st, cast = self.st, cast_of(self.plan)
         st.group('Creatures')
-        st.creature(f'{base}/{c["clips"]}', f'{base}/{c["maps"]}', tools={k: f'{base}/{v}' for k, v in c.get('tools', {}).items()},
-                    **{k: c[k] for k in ('wet', 'flesh', 'glow', 'inside', 'skin_from') if k in c})
+        for who in dict.fromkeys(x.get('who', '') for x in self.shot['creatures']):
+            clips, more = worn(cast[who])
+            st.creature(clips, who=who, **more)
         eye = self.shot['camera']['at']
-        return [st.stand(x['clip'], x['frame'], *x['at'], heading(eye, x['at'], x['turn'])[1], x.get('scale', 1), glow=x.get('glow', 1)) for x in self.standing]
+        return [st.stand(x['clip'], x['frame'], *x['at'], heading(eye, x['at'], x['turn'])[1], x.get('scale', 1), glow=x.get('glow', 1), who=x.get('who', '')) for x in self.standing]
 
     def settle(self, bodies):
         """Down to the ground they stand on, or up in the air."""
@@ -136,7 +172,7 @@ class Set:
         for c in self.shot['creatures']:
             if 'on' in c:
                 facing = tuple(c['facing']) if 'facing' in c else heading(self.shot['camera']['at'], c['near'], c['turn'])[0]
-                self.st.perch([self.named[c['on']]], c['clip'], c['frame'], tuple(c['near']), facing, up=tuple(c.get('up', (0, 0, 1))), scale=c.get('scale', 1), glow=c.get('glow', 1), **c.get('search', {}))
+                self.st.perch([self.named[c['on']]], c['clip'], c['frame'], tuple(c['near']), facing, up=tuple(c.get('up', (0, 0, 1))), scale=c.get('scale', 1), glow=c.get('glow', 1), who=c.get('who', ''), **c.get('search', {}))
 
     # ---- air and light
 

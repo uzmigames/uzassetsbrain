@@ -155,6 +155,10 @@ work on the open package only.
 | Posts, a drum or a wall crumpled in the low, though the high is good | they are hollow with a skin inside, and half of the triangles go there ([lesson](Lessons/generation-local-mesh-is-hollow-inside.md)) | the name in `HOLLOWS`: solid everywhere but round the points named (the shaft of a well, a bucket) |
 | A hole in the side of a low that is whole in the high | the form reached the edge of the grid it is computed on, and the surface stays open there | cured in `prop_high.py`: three cells at every side of the grid are kept empty. To find one, count the edges with a single face: a closed prop has none |
 | A line straight across a leg or a post, with other wood above and below it | where a brace meets the leg the form is no bar any more, and the way of the grain falls back on that of the whole region | cured in `paint.py`: such a point goes on as the nearest sure one of its region. To see it, look at one leg with `rule_view.py` |
+| Wood like corduroy, in patches, on short logs or a pile | a short log has no clear long side, so the way of the grain was guessed face by face | give the ways by hand (the logs lie along y, the posts stand); a sawn end gets rings round its heart, seen in the colour and only a little in the relief |
+| Grain across a post, a rung or the rim of a wheel, found only after the paint | a short or bent part falls back on its neighbour | before the paint of every wooden piece one picture with a colour for each direction, from five sides; what is wrong is set right by hand |
+| Upright stripes across the top of a wheel's rim | the rust of the tyre was drawn running down, and a wheel turns | on a piece whose iron turns the rust lies round the iron, not under it |
+| Fine lines across a post, seen in the relief and not in the colour | the grid of the generator cuts a slanting post into steps, and the bake keeps every step | average the high only along the post, so that its corners stay; averaging in every direction broke up thin rails. Take out the faces it crushes: a point without a normal stops the bake |
 | Outlines with corners: rope, buckets, round stones | too few triangles: edges of 6 to 19 cm | `TRIS` in `props_tables.py` so that an edge is about 3 cm where the form is round; a well went from 24,000 to 40,000 and only then had round hoops |
 
 **A sheet of 4096 is not yet a sharp paint.** A paint exported at 4096 looks like one of 2048 when its masks were computed at 2048 and its photographs laid at 512, and when many flat colours, one on the other, bury the
@@ -243,6 +247,9 @@ the edge. A player in it walks up what rises 0.75 m in a metre, falls from any h
 - **Roads** are looked for on the finished blocks, over flat ground and ramps, and join a road that is already there; a deck where there is water or nothing. Mountains keep away from places.
 - **Along a road a thing is placed by metres from its start and metres from its middle:** when the road moves, its lamps and walls move with it.
 - **Plants** are real blades and leaves or cards, made once for every engine; in Unreal heavy vegetation goes through Foliage or PCG, never as single actors (`AGENTS.override.md` section 2). Scripts: `Pipeline/environment/foliage/README.md`.
+  A generator makes a good trunk and no usable leaf: the trunk stays as generated, everything thin is grown from sheets that all plants of a biome share, and a species is one entry with numbers in the recipe book. Look at plants in the running
+  game, not in pictures of the editor: those have neither wind nor the temporal filter, and far grass looks like noise in them. On an RTX 4090 at 1920 x 1080 the plants of a meadow with the edge of a wood took 1.6 to 3.4 ms a frame, shadows
+  included; a weaker card has not been measured.
 
 ## Mistakes already paid for
 

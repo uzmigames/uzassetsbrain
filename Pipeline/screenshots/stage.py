@@ -10,6 +10,7 @@ import math
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import bpy
 import numpy as np
@@ -158,6 +159,7 @@ FIRE = tuple((x, (r, g * 1.6, b * 2.4)) for x, (r, g, b) in MELT)               
 # hardly any from the camera; colour only where something burns; black corners.
 DARK = dict(lamps={'key': .34, 'rim': .62, 'edge': .55, 'fill': .12}, exposure=-.15, saturation=.86, vignette=.62, look='AgX - High Contrast')
 ASH = (.125, .115, .112)
+MAPS = {'BaseColor': 'color', 'Normal': 'normal', 'ORM': 'data', 'Emissive': 'color'}
 
 
 class Stage:
@@ -170,6 +172,7 @@ class Stage:
         self.scene = bpy.context.scene
         self.meshes, self.height, self.thick = {}, None, 0.
         self.show = None                 # collection new objects go to
+        self.cast, self.open_ = {}, None
         self.say('stage', environment)
 
     @staticmethod
@@ -214,11 +217,21 @@ class Stage:
         else:
             mesh.attributes.new(name, 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', values.ravel())
 
+    def made(self, what):
+        """The file of a piece: its delivered model, else its stand-in in the kit. `what` may name another place: 'Dungeon/Sconce'."""
+        place, _, name = what.rpartition('/')
+        env = ROOT / 'Environments' / place if place else self.env
+        name = name.removeprefix('SM_Prop_')
+        final = env / f'Props/{name}/Final/SM_{name}.glb'
+        if final.is_file():
+            return final
+        kits = [env / k / f'{name if name.startswith("SM_") else f"SM_Prop_{name}"}.npz' for k in ('Project/arena/kit', 'Project/kit', 'Project/level/catalog')]
+        return next((k for k in kits if k.is_file()), kits[1])
+
     def stone(self, name):
         """A stone of the kit in its full resolution; its mask (cavity, edge, heat) goes along."""
         if name not in self.meshes:
-            file = self.env / 'Project/kit' / f'{name}.npz'
-            d = np.load(file)
+            d = np.load(self.made(name))
             m = self.mesh(name, d['v'], d['f'], d['n'])
             self.paint(m, 'mask', d['c'])
             m.materials.append(self.rock('basalt' if any(w in name for w in ('Basalt', 'Rock', 'Gravel')) else 'stone'))
@@ -255,10 +268,11 @@ class Stage:
         key = f'prop {name} {tone} {heat}'
         if key in self.meshes:
             return self.meshes[key]
-        final = self.env / f'Props/{name}/Final/SM_{name}.glb'
-        if final.is_file():
+        file = self.made(name)
+        final = file.suffix == '.glb'
+        if final:
             before = set(bpy.data.objects)
-            bpy.ops.import_scene.gltf(filepath=str(final))
+            bpy.ops.import_scene.gltf(filepath=str(file))
             new = [o for o in bpy.data.objects if o not in before]
             body = next(o for o in new if o.type == 'MESH')
             m = body.data.copy()
@@ -267,7 +281,7 @@ class Stage:
                 bpy.data.objects.remove(o)
         else:
             self.say('stand-in paint:', name)
-            d = np.load(self.env / f'Project/kit/SM_Prop_{name}.npz')
+            d = np.load(file)
             m = self.mesh(name, d['v'], d['f'], d['n'])
             for k, v in (('colour', d['c']), ('rough', d['uv1'][:, 0]), ('metal', d['uv1'][:, 1]), ('open', d['uv2'][:, 0]), ('heat', d['uv2'][:, 1] * heat)):
                 self.paint(m, k, v)
@@ -275,7 +289,7 @@ class Stage:
         if tone != 1:
             for i, slot in enumerate(m.materials):
                 m.materials[i] = self.toned(slot, tone)
-        if heat != 1 and final.is_file():
+        if heat != 1 and final:
             for slot in m.materials:
                 for node in [x for x in slot.node_tree.nodes if x.type == 'BSDF_PRINCIPLED']:
                     node.inputs['Emission Strength'].default_value *= heat
@@ -315,6 +329,39 @@ class Stage:
         o.rotation_euler = Euler([math.radians(a) for a in (*tilt, yaw)])
         o.scale = (scale,) * 3
         return o
+
+    def house(self, name, x=0., y=0., turn=0., z=0., without=(), tone=1.):
+        """A building of the biome as its level has it, piece by piece (Project/level/catalog/houses.json). Its walls and its roof are
+        seen and throw shadows, but the lamps that are counted from the camera shine through them: on a stage they are open there."""
+        plan = json.loads((self.env / 'Project/level/catalog/houses.json').read_text(encoding='utf8'))
+        c, s, count = math.cos(math.radians(turn)), math.sin(math.radians(turn)), 0
+        base = np.array([(c, -s, 0, x), (s, c, 0, y), (0, 0, 1, z), (0, 0, 0, 1)])
+        for p in plan['blocks'][name]['placements']:
+            what = p['mesh'].removeprefix('SM_Prop_')
+            if what in without:
+                continue
+            w, i, j, k = np.array(p['rot']) / np.linalg.norm(p['rot'])
+            m = np.eye(4)
+            m[:3, :3] = np.array([(1 - 2 * (j * j + k * k), 2 * (i * j - k * w), 2 * (i * k + j * w)), (2 * (i * j + k * w), 1 - 2 * (i * i + k * k), 2 * (j * k - i * w)),
+                                  (2 * (i * k - j * w), 2 * (j * k + i * w), 1 - 2 * (i * i + j * j))]) * np.array(p['scale'])
+            m[:3, 3] = p['loc']
+            o = self.add(what, self.prop(what, tone))
+            o.matrix_world = Matrix((base @ m).tolist())
+            o['shell'] = True
+            count += 1
+        self.say(name, count, 'pieces')
+
+    def through(self, o):
+        """The house does not stop this lamp."""
+        if self.open_ is None:
+            self.open_ = bpy.data.collections.new('The house')
+            for p in self.scene.objects:
+                if p.get('shell'):
+                    self.open_.objects.link(p)
+            for p in self.open_.collection_objects:
+                p.light_linking.link_state = 'EXCLUDE'
+        if len(self.open_.objects):
+            o.light_linking.blocker_collection = self.open_
 
     def scatter(self, names, count, where, scale=(.5, 1.2), keep_off=(), seed=3, sink=.25):
         """Loose stones: `where(rng)` gives a place, `keep_off` are (x, y, radius) left free."""
@@ -462,6 +509,48 @@ class Stage:
         c, d = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         self.add('Hook', self.iron('Hook', v @ np.array(((c, d, 0), (-d, c, 0), (0, 0, 1))) + (x, y, z), f))
         self.chain(x, y, z + size * .72 + r - .03, top)
+
+    def lantern(self, x, y, z, yaw=0., wide=.17, high=.30):
+        """An iron lantern with a burning candle, its foot at z; open between its bars. Its light is one of the `fires` of the set."""
+        c, d, half = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), wide / 2
+        turned = lambda v: np.asarray(v, 'f8') @ np.array(((c, d, 0), (-d, c, 0), (0, 0, 1))) + (x, y, z)   # noqa: E731
+        v, f = [], []
+
+        def put(part):
+            f.append(part[1] + sum(map(len, v)))
+            v.append(part[0])
+
+        def frustum(low, top, a, b, sides=4):
+            ring = np.linspace(0, 2 * np.pi, sides, endpoint=False) + np.pi / 4
+            p = np.concatenate([np.stack([np.cos(ring) * r * 2 ** .5, np.sin(ring) * r * 2 ** .5, np.full(sides, h)], 1) for r, h in ((a, low), (b, top))] + [[(0, 0, low)], [(0, 0, top)]])
+            i, k = np.arange(sides), np.roll(np.arange(sides), -1)
+            return p, np.concatenate([np.stack([i, k, k + sides], 1), np.stack([i, k + sides, i + sides], 1), np.stack([k, i, np.full(sides, 2 * sides)], 1), np.stack([i + sides, k + sides, np.full(sides, 2 * sides + 1)], 1)])
+        for low, top, a, b in ((0, .012, 1.12, 1.12), (.012, .024, 1, .96), (high - .022, high - .010, 1.02, 1.02), (high - .010, high + .062, 1.16, .34), (high + .062, high + .082, .30, .30), (high + .082, high + .094, .42, .20)):
+            put(frustum(low, top, a * half, b * half))
+        for k in range(4):                                   # the corners, and two thin bars on each side
+            a, b = np.array(((-1, -1), (1, -1), (1, 1), (-1, 1)))[k] * half * .94, np.array(((1, -1), (1, 1), (-1, 1), (-1, -1)))[k] * half * .94
+            put(self.quads(*self.tube(np.stack([np.r_[a, .012], np.r_[a, high - .012]]), .0052, 6)))
+            for s in (1 / 3, 2 / 3):
+                p = a + (b - a) * s
+                put(self.quads(*self.tube(np.stack([np.r_[p, .012], np.r_[p, high - .012]]), .0021, 5)))
+        ring = np.linspace(0, 2 * np.pi, 20, endpoint=False)
+        put(self.quads(*self.tube(np.stack([np.cos(ring) * .026, np.zeros(20), np.sin(ring) * .026 + high + .114], 1), .0032, 6, closed=True)))
+        m = self.iron('Lantern', turned(np.concatenate(v)), np.concatenate(f), seed=int(abs(x * 100)) % 97)
+        m.polygons.foreach_set('use_smooth', np.zeros(len(m.polygons), bool))
+        self.add('Lantern', m)
+        t = np.linspace(0, 1, 9)
+        wax = self.quads(*self.tube(np.stack([0 * t, 0 * t, .024 + t * .085], 1), np.interp(t, (0, .9, 1), (.021, .019, .012)), 14))
+        self.add('Candle', self.painted('Candle', turned(wax[0]), wax[1], (.80, .70, .52), .45, heat=np.repeat(np.interp(t, (.4, 1), (0, .52)), 14)))
+        fire = self.quads(*self.tube(np.stack([.004 * t ** 2, .003 * t ** 2, .112 + t * .058], 1), np.array((.0, .55, .85, 1, .92, .72, .46, .2, 0)) * .0095 + 1e-4, 10))
+        m = self.mesh('Flames', turned(fire[0]), fire[1])
+        self.paint(m, 'heat', np.repeat(np.interp(t, (0, .25, .8, 1), (.62, .93, 1, .8)), 10))
+        m.materials.append(self.ember())
+        self.add('Flames', m).visible_shadow = False
+
+    @staticmethod
+    def quads(v, f):
+        """The same surface in triangles."""
+        return v, np.concatenate([f[:, [0, 1, 2]], f[:, [0, 2, 3]]])
 
     def hang(self, mesh, x, y, z, yaw=0., scale=1., top=8.5, tilt=(0., 0.), turned=False):
         """A piece on a chain, its lowest point at z. `turned`: head down."""
@@ -648,6 +737,82 @@ class Stage:
         self.say('ground', f'{len(quads):,} faces')
         return self.add('Ground', m)
 
+    def earth(self, half=9., count=2200, texture='ground_mud', tile=.95, uneven=1., steps=(), marks=240, seed=11, hills=(), standing=()):
+        """Trodden earth with the prints of `steps`, (x, y, radius) pressed in by those who stand there, and `marks` older ones. `hills`: (x, y, radius, height).
+        `standing`: (x, y, radius) level at height 0, where a model stands: it is posed on a plane."""
+        line = np.sinh(np.linspace(-1, 1, count) * 2.4) / math.sinh(2.4) * half
+        x, y = (a.astype('f4') for a in np.meshgrid(line, line, indexing='xy'))
+        h = (fbm(x * .3, y * .3, seed, 4) * .035 + fbm(x * 1.9, y * 1.9, seed + 5, 5) * .013) * uneven
+        relief, apart = self.sample(self.swatches / f'{texture}_height.png', x / tile, y / tile, 4), np.gradient(line).astype('f4')
+        relief = (relief - .5) * .020 * np.clip(.008 / np.maximum.outer(apart, apart), 0, 1)
+        for a, b, r, high in hills:
+            h += high * np.exp(-((x - a) ** 2 + (y - b) ** 2) / r ** 2).astype('f4')
+        for a, b, r in standing:
+            h *= smooth(r, r + 1.1, np.hypot(x - a, y - b)).astype('f4')
+        h += relief
+        rng = np.random.default_rng(seed)
+        old = [(*rng.normal(0, half * .3, 2), rng.uniform(.040, .058), rng.uniform(.15, .5)) for _ in range(marks)]
+        for a, b, r, deep in old + [(*s, 0.) for s in steps]:                # 0: a foot stands in it now, on its floor at height 0
+            i, j = (slice(*np.searchsorted(line, (k - 3.2 * r, k + 3.2 * r))) for k in (a, b))
+            d = np.hypot(x[j, i] - a, y[j, i] - b)
+            rim, inside = .16 * r * np.exp(-((d - 1.5 * r) / (.42 * r)) ** 2), 1 - smooth(.75 * r, 1.2 * r, d)
+            h[j, i] = h[j, i] + deep * (rim - .40 * r * inside) if deep else (h[j, i] + rim) * (1 - inside) + .002 * inside
+        i = np.arange(count * count, dtype='i4').reshape(count, count)
+        quads = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
+        m = self.mesh('Ground', np.stack([x, y, h], -1).reshape(-1, 3), quads)
+        self.paint(m, 'damp', np.clip(.5 + .8 * fbm(x * .7, y * .7, seed + 50, 4) - h * 22, 0, 1).ravel())
+        m.materials.append(self.soil(texture, tile))
+        self.line, self.height = line, h
+        self.say('earth', f'{len(quads):,} faces')
+        return self.add('Ground', m)
+
+    def soil(self, texture, tile):
+        def build(n):
+            at = n('ShaderNodeSeparateXYZ', {0: n('ShaderNodeTexCoord').outputs['Object']}).outputs
+            uv = n('ShaderNodeCombineXYZ', {0: n.math('DIVIDE', at[0], tile), 1: n.math('DIVIDE', at[1], tile)}).outputs[0]
+            where = n('ShaderNodeTexCoord').outputs['Object']
+            broad = n('ShaderNodeTexNoise', {'Vector': where, 'Scale': .9, 'Detail': 5.}).outputs[0]
+            fine = n('ShaderNodeTexNoise', {'Vector': where, 'Scale': 240., 'Detail': 8., 'Roughness': .7}).outputs[0]
+            damp = n.span(n('ShaderNodeAttribute', attribute_name='damp').outputs['Fac'], .45, .95)
+            shade = n.math('MULTIPLY', n.math('MULTIPLY_ADD', broad, .7, .34), n.span(damp, 0., 1., 1., .55))
+            c = n.mix(1., n.image(self.swatches / f'{texture}_tile.png', uv), n('ShaderNodeCombineColor', {k: shade for k in range(3)}).outputs[0], 'MULTIPLY')
+            rough = n.math('MULTIPLY', n.image(self.swatches / f'{texture}_rough.png', uv, data=True), n.span(damp, 0., 1., 1., .72))
+            low = n('ShaderNodeBump', {'Strength': .8, 'Distance': .014, 'Height': n.image(self.swatches / f'{texture}_height.png', uv, data=True)})
+            bump = n('ShaderNodeBump', {'Strength': n.span(damp, 0., 1., .5, .15), 'Distance': .0016, 'Height': fine, 'Normal': low})
+            return n('ShaderNodeBsdfPrincipled', {'Base Color': c, 'Roughness': rough, 'Normal': bump}).outputs[0]
+        return material(f'Crust {texture}', build)
+
+    def grounds_at(self, x, y):
+        """The height of the ground under many points."""
+        i, j = (np.clip(np.searchsorted(self.line, k), 0, len(self.line) - 1) for k in (x, y))
+        return self.height[j, i]
+
+    def straw(self, count, middle, radius, long=(.10, .42), thick=(.0011, .0023), heap=.02, seed=12):
+        """Loose straw over an oval (`radius`: along x, along y), denser in patches and towards its middle; `heap`: how high its stalks lie on each other there."""
+        rng, sides, steps = np.random.default_rng(seed), 3, 5
+        p = np.empty((0, 2))
+        while len(p) < count:
+            a, d = rng.uniform(0, 6.283, count), rng.random(count) ** .62
+            q = np.stack([np.cos(a) * d * radius[0], np.sin(a) * d * radius[1]], 1) + middle
+            p = np.concatenate([p, q[rng.random(count) < np.clip(.42 + .9 * fbm(q[:, 0] * 1.1, q[:, 1] * 1.1, seed, 4), .04, 1) * (1.15 - d)]])
+        p = p[:count]
+        t, a = np.linspace(-.5, .5, steps), rng.uniform(0, 6.283, count)
+        size, bend = rng.uniform(*long, count), rng.normal(0, .22, count)
+        along, across = np.stack([np.cos(a), np.sin(a)], 1), np.stack([-np.sin(a), np.cos(a)], 1)
+        way = p[:, None] + (t[None, :, None] * along[:, None] + (t ** 2)[None, :, None] * across[:, None] * bend[:, None, None]) * size[:, None, None]
+        near = np.clip(1 - np.linalg.norm((p - middle) / radius, axis=1), 0, 1)
+        r = rng.uniform(*thick, count)
+        up = self.grounds_at(way[..., 0], way[..., 1]) + (r + heap * near * rng.random(count) ** 1.6)[:, None] + np.abs(rng.normal(0, .05, count))[:, None] * (t + .5)[None] ** 2 * size[:, None]
+        ring = np.linspace(0, 2 * np.pi, sides, endpoint=False)
+        v = np.concatenate([way, up[..., None]], 2)[:, :, None] + r[:, None, None, None] * (np.cos(ring)[None, None, :, None] * np.concatenate([across, np.zeros((count, 1))], 1)[:, None, None]
+                                                                                           + np.sin(ring)[None, None, :, None] * np.array((0, 0, 1.)))
+        i = np.arange(steps * sides).reshape(steps, sides)
+        one = np.stack([i[:-1], np.roll(i[:-1], -1, 1), np.roll(i[1:], -1, 1), i[1:]], -1).reshape(-1, 4)
+        kinds = np.array([(.60, .50, .31), (.52, .41, .25), (.40, .32, .22), (.45, .41, .33)])
+        colour = kinds[rng.choice(4, count, p=(.4, .3, .18, .12))] * rng.uniform(.7, 1.08, (count, 1))
+        m = self.painted('Straw', v.reshape(-1, 3), (one[None] + (np.arange(count) * steps * sides)[:, None, None]).reshape(-1, 4), np.repeat(colour, steps * sides, 0), .55)
+        return self.add('Straw', m)
+
     @staticmethod
     def sample(path, u, v, coarser=1):
         """A tiling grey picture read at many points, first made `coarser` times smaller."""
@@ -720,24 +885,112 @@ class Stage:
 
     # ---- the model
 
-    def creature(self, blend, maps, wet=.25, flesh=.3, glow=1.7, inside=.012, tools=None, skin_from=0.):
+    def grass(self, count, at, radius, high=(.10, .34), wide=(.0022, .0046), clump=13, eared=.03, trod=(), keep=(), lens=None, seed=31, share=1.):
+        """Grass over an oval, in tufts, blade by blade. `trod`: ways (x0, y0, x1, y1, half width) where feet keep it short and thin, down to the bare
+        earth; `keep`: boxes (x0, y0, x1, y1) where none grows, such as a house; `lens`: (x, y) of a low camera, with nothing right before it. `eared`: how many of the tufts have stems with an ear.
+        `share`: a part of the blades, each as much wider, for a set that has to be light."""
+        rng, steps = np.random.default_rng(seed), 5
+        want, tufts, short = int(count * share / clump), np.empty((0, 2)), np.empty(0)
+        for _ in range(400):
+            a, d = rng.uniform(0, 6.283, want * 2), rng.random(want * 2) ** .5
+            p = np.stack([np.cos(a) * d * radius[0], np.sin(a) * d * radius[1]], 1) + at
+            worn = np.zeros(len(p))
+            for x0, y0, x1, y1, w in trod:
+                way = np.array((x1 - x0, y1 - y0), 'f8')
+                along = np.clip(((p - (x0, y0)) @ way) / (way @ way), 0, 1)
+                off = np.linalg.norm(p - (x0, y0) - along[:, None] * way, axis=1) + .55 * w * fbm(p[:, 0] * .9, p[:, 1] * .9, seed + 3, 4)
+                worn = np.maximum(worn, 1 - smooth(.55 * w, 1.45 * w, off))
+            likely = np.clip(.62 + 1.1 * fbm(p[:, 0] * .7, p[:, 1] * .7, seed, 4), .12, 1) * (1 - .985 * worn ** .6) * (1 - smooth(.86, 1., d))
+            for x0, y0, x1, y1 in keep:
+                likely[(p[:, 0] > x0) & (p[:, 0] < x1) & (p[:, 1] > y0) & (p[:, 1] < y1)] = 0
+            if lens is not None:
+                likely[np.hypot(*(p - lens).T) < 1.1] = 0
+            ok = rng.random(len(p)) < likely
+            tufts, short = np.concatenate([tufts, p[ok]]), np.concatenate([short, worn[ok]])
+            if len(tufts) >= want:
+                break
+        tufts, short = tufts[:want], short[:want]
+        n = len(tufts)
+        tall = rng.uniform(*high, n) * (1 - .72 * short) * np.clip(1 + .9 * fbm(tufts[:, 0] * .5, tufts[:, 1] * .5, seed + 9, 3), .55, 1.5)
+        of = np.repeat(np.arange(n), clump)
+        t = np.linspace(0, 1, steps)
+        turn, out = rng.uniform(0, 6.283, len(of)), rng.random(len(of)) ** .7
+        lean = np.stack([np.cos(turn), np.sin(turn)], 1)
+        long = tall[of] * rng.uniform(.55, 1.12, len(of))
+        root = tufts[of] + lean * (out * (.014 + .16 * tall[of]))[:, None]
+        fall = out * rng.uniform(.25, 1.05, len(of)) + .06                    # how far it bends over, more where it stands outside
+        angle = fall[:, None] * t[None] ** 1.25 * 1.55
+        ds = long[:, None] / (steps - 1)
+        flat, up = (np.concatenate([np.zeros((len(of), 1)), np.cumsum(f((angle[:, 1:] + angle[:, :-1]) / 2) * ds, 1)], 1) for f in (np.sin, np.cos))
+        path = np.concatenate([root[:, None] + lean[:, None] * flat[:, :, None], (self.grounds_at(root[:, 0], root[:, 1])[:, None] - .006 + up)[:, :, None]], 2)
+        twist = turn + np.pi / 2 + rng.normal(0, .5, len(of))
+        side = np.stack([np.cos(twist), np.sin(twist), np.zeros(len(of))], 1)
+        far = np.linalg.norm(tufts[of], axis=1)
+        half = rng.uniform(*wide, len(of)) / share ** .6 * (1 + np.clip(far - 15, 0, 12) * .10)
+        half = half[:, None] * np.interp(t, (0, .25, .6, 1), (.62, 1, .86, .06))[None]
+        v = np.stack([path - side[:, None] * half[:, :, None], path + side[:, None] * half[:, :, None]], 2)
+        i = np.arange(steps * 2).reshape(steps, 2)
+        one = np.stack([i[:-1, 0], i[:-1, 1], i[1:, 1], i[1:, 0]], -1)
+        f = (one[None] + (np.arange(len(of)) * steps * 2)[:, None, None]).reshape(-1, 4)
+        kinds = np.array([(.27, .33, .17), (.34, .38, .19), (.43, .42, .24), (.52, .46, .29)])            # fresh, light, yellowing, dry
+        dry = np.clip(.42 + 1.2 * fbm(tufts[:, 0] * .8, tufts[:, 1] * .8, seed + 20, 3), 0, 1)[of] + rng.normal(0, .22, len(of)) + .35 * short[of]
+        k = np.clip(dry, 0, .999) * 3
+        c = kinds[k.astype(int)] * (1 - k % 1)[:, None] + kinds[k.astype(int) + 1] * (k % 1)[:, None]
+        c = c * rng.uniform(.75, 1.12, (len(of), 1))
+        c = c[:, None] * np.interp(t, (0, .35, 1), (.42, .85, 1.1))[None, :, None] + np.clip(dry - .5, 0, .5)[:, None, None] * (t ** 3)[None, :, None] * np.array((.22, .10, .02))
+        m = self.painted('Grass', v.reshape(-1, 3), f, np.repeat(np.clip(c, 0, 1).reshape(-1, 3), 2, 0), .5)
+        m.materials[0] = material('Leaf', self.leaf)
+        self.add('Grass', m)
+        # the stems with an ear: a round stalk that swells near its top
+        stems = tufts[(rng.random(n) < eared) & (short < .3)]
+        if len(stems):
+            n, t, ring = len(stems), np.array((0, .4, .72, .80, .84, .90, .96, 1.)), np.linspace(0, 2 * np.pi, 4, endpoint=False)
+            thick = np.array((.0013, .0011, .0009, .0009, .0036, .0044, .0032, .0006)) * share ** -.4
+            turn, long, bend = rng.uniform(0, 6.283, n), high[1] * rng.uniform(1.25, 2.1, n), rng.uniform(.05, .34, n)
+            lean = np.stack([np.cos(turn), np.sin(turn)], 1)
+            way = np.concatenate([stems[:, None] + lean[:, None] * (bend * long)[:, None, None] * (t ** 2.2)[None, :, None], (self.grounds_at(stems[:, 0], stems[:, 1])[:, None] + long[:, None] * t[None] * (1 - .25 * bend[:, None] * t[None]))[:, :, None]], 2)
+            v = way[:, :, None] + np.stack([np.cos(ring), np.sin(ring), 0 * ring], 1)[None, None] * thick[None, :, None, None]
+            i = np.arange(len(t) * 4).reshape(len(t), 4)
+            one = np.stack([i[:-1], np.roll(i[:-1], -1, 1), np.roll(i[1:], -1, 1), i[1:]], -1).reshape(-1, 4)
+            c = np.array([(.46, .42, .26), (.55, .47, .30)])[(t > .8).astype(int)][None, :, None] * rng.uniform(.75, 1.1, (n, 1, 1, 1))
+            self.add('Ears', self.painted('Ears', v.reshape(-1, 3), (one[None] + (np.arange(n) * len(t) * 4)[:, None, None]).reshape(-1, 4), np.broadcast_to(c, v.shape).reshape(-1, 3), .7))
+        self.say('grass', f'{len(of):,} blades, {len(stems):,} ears')
+
+    @staticmethod
+    def leaf(n):
+        """A blade: its colour per vertex, and light from behind comes through it."""
+        c = n('ShaderNodeGamma', {0: n('ShaderNodeAttribute', attribute_name='colour').outputs['Color'], 1: 2.2}).outputs[0]
+        solid = n('ShaderNodeBsdfPrincipled', {'Base Color': c, 'Roughness': n('ShaderNodeAttribute', attribute_name='rough').outputs['Fac']}).outputs[0]
+        return n('ShaderNodeMixShader', {0: .38, 1: solid, 2: n('ShaderNodeBsdfTranslucent', {'Color': c}).outputs[0]}).outputs[0]
+
+    @staticmethod
+    def wears(maps):
+        """{kind: file} of the pictures of a model, as far as it has them. `maps`: a path with {} for the kind, or a path for each kind."""
+        files = maps if isinstance(maps, dict) else {k: maps.format(k) for k in MAPS}
+        return {k: ROOT / files[k] for k in MAPS if k in files and (ROOT / files[k]).is_file()}
+
+    def creature(self, blend, maps, wet=.25, flesh=.3, glow=1.7, inside=.012, tools=None, skin_from=0., fur=None, who=''):
         """The model as it is delivered: the mesh and rig of its clip file, its own maps, nothing else. `maps`: a path with {} for
         BaseColor, Normal, ORM and Emissive. `tools`: what it holds, {object of the clip file: its maps}. `skin_from`: how bright a
-        colour has to be to count as flesh, where the model also wears leather or cloth."""
+        colour has to be to count as flesh, where the model also wears leather or cloth. `fur`: {strands: its file, tint: {group: factor}}.
+        `who`: its name where several models stand in one set."""
         with bpy.data.libraries.load(str(ROOT / blend)) as (have, want):
             want.objects, want.actions = have.objects, have.actions
-        self.rig = next(o for o in want.objects if o and o.type == 'ARMATURE')
-        self.body = max((o for o in want.objects if o and o.type == 'MESH'), key=lambda o: len(o.data.vertices))
+            called = list(have.objects), list(have.actions)
+        objects = {k: o for k, o in zip(called[0], want.objects) if o}        # by the names of the file: a second model brings the same ones
+        self.rig = next(o for o in objects.values() if o.type == 'ARMATURE')
+        self.body = max((o for o in objects.values() if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
         hidden = bpy.data.collections.new('Posing')
         self.scene.collection.children.link(hidden)
-        self.tools = [next(o for o in want.objects if o and o.name == k) for k in tools or {}]
+        self.tools = [objects[k] for k in tools or {}]
         for o in (self.rig, self.body, *self.tools):
             hidden.objects.link(o)
             o.hide_render = True
         self.maps_used, self.skin_from = {}, skin_from       # by the name of the material
 
         def build(n, maps):
-            read = lambda kind, data=False: n.image(ROOT / maps.format(kind), data=data)   # noqa: E731
+            have = self.wears(maps)
+            read = lambda kind, data=False: n.image(have[kind], data=data)   # noqa: E731
             colour, orm = read('BaseColor'), n.parts(read('ORM', True))
             _, rich, bright = n('ShaderNodeSeparateColor', {0: colour}, mode='HSV').outputs
             skin = n.span(rich, .18, .42)                     # flesh is coloured, crust and horn are grey
@@ -751,42 +1004,96 @@ class Stage:
                 'Base Color': c, 'Roughness': orm[1], 'Metallic': orm[2], 'Normal': normal,
                 'Subsurface Weight': n.math('MULTIPLY', skin, flesh), 'Subsurface Radius': (1., .32, .2), 'Subsurface Scale': inside,
                 'Coat Weight': n.math('MULTIPLY', skin, wet), 'Coat Roughness': .16, 'Coat Normal': normal,
-                'Emission Color': read('Emissive'), 'Emission Strength': n.math('MULTIPLY', heart, glow)})
+                **({'Emission Color': read('Emissive'), 'Emission Strength': n.math('MULTIPLY', heart, glow)} if 'Emissive' in have else {})})
             return node.outputs[0]
         self.skins = []
         for name, own in (('Creature', maps), *((f'Creature {k}', v) for k, v in (tools or {}).items())):
+            name = f'{name} {who}'.strip()
             self.skins.append(material(name, lambda n, own=own: build(n, own)))
-            self.maps_used[name] = [(ROOT / own.format(k), kind) for k, kind in (('BaseColor', 'color'), ('Normal', 'normal'), ('ORM', 'data'), ('Emissive', 'color'))]
+            self.maps_used[name] = [(f, MAPS[k]) for k, f in self.wears(own).items()]
+        self.cast[who] = SimpleNamespace(rig=self.rig, body=self.body, tools=self.tools, skins=self.skins, clips=dict(zip(called[1], want.actions)), fur=None)
+        if fur:
+            self.cast[who].fur = self.strands(fur, self.wears(maps)['BaseColor'])
         return self
 
-    def pose(self, clip, frame, part=0):
+    def strands(self, fur, colour):
+        """The hair of a model: its strands at rest, each with the bones of the skin it grows from and the painted colour there."""
+        s, m, rig = np.load(ROOT / fur['strands']), self.body.data, self.rig
+        rest, tris = np.empty(len(m.vertices) * 3, 'f4'), np.empty(len(m.polygons) * 3, 'i4')
+        m.vertices.foreach_get('co', rest)
+        m.polygons.foreach_get('vertices', tris)
+        rest, corner = rest.reshape(-1, 3), tris.reshape(-1, 3)[s['face']]
+        off = s['co'][s['offset'][:-1]] - (rest[corner] * s['bary'][:, :, None]).sum(1)
+        shift = np.median(off, 0)                                 # the rig stands beside the place where the hair was made
+        if np.abs(off - shift).max() > .005:
+            raise SystemExit(f'{fur["strands"]}: these strands do not belong to this mesh')
+        bones = {b.name: k for k, b in enumerate(rig.data.bones)}
+        group, weight = {g.index: bones[g.name] for g in self.body.vertex_groups if g.name in bones}, np.zeros((len(rest), len(bones)), 'f4')
+        for v in m.vertices:
+            for g in v.groups:
+                if g.group in group:
+                    weight[v.index, group[g.group]] = g.weight
+        weight /= np.maximum(weight.sum(1, keepdims=True), 1e-9)
+        im = bpy.data.images.load(str(colour), check_existing=True)
+        px = np.empty(im.size[0] * im.size[1] * 4, 'f4')
+        im.pixels.foreach_get(px)
+        u, v = s['root_uv'].T
+        c = px.reshape(im.size[1], im.size[0], 4)[(v * im.size[1]).astype('i4').clip(0, im.size[1] - 1), (u * im.size[0]).astype('i4').clip(0, im.size[0] - 1), :3]
+        c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+        c = c * np.array([np.broadcast_to(fur.get('tint', {}).get(str(g), 1.), 3) for g in s['groups']])[s['group']]
+        self.say(Path(fur['strands']).name, f'{len(c):,} strands')
+        return SimpleNamespace(co=s['co'] - shift, radius=s['radius'], size=np.diff(s['offset']), weight=(weight[corner] * s['bary'][:, :, None]).sum(1), colour=np.c_[c, np.ones(len(c))].astype('f4'))
+
+    def hair(self, name, who):
+        """The strands of a model in the pose its rig has now: each goes with the skin at its root."""
+        m, f = self.cast[who], self.cast[who].fur
+        bones = np.array([m.rig.matrix_world @ m.rig.pose.bones[b.name].matrix @ b.matrix_local.inverted() for b in m.rig.data.bones], 'f4')
+        turn = (f.weight @ bones.reshape(len(bones), 16)).reshape(-1, 4, 4)[np.repeat(np.arange(len(f.size)), f.size)]
+        c = bpy.data.hair_curves.new(name)
+        c.add_curves(f.size.tolist())
+        c.attributes['position'].data.foreach_set('vector', ((turn[:, :3, :3] @ f.co[:, :, None])[..., 0] + turn[:, :3, 3]).astype('f4').ravel())
+        c.attributes.new('radius', 'FLOAT', 'POINT').data.foreach_set('value', f.radius)
+        c.attributes.new('root_colour', 'FLOAT_COLOR', 'CURVE').data.foreach_set('color', f.colour.ravel())
+
+        def build(n):
+            along = n.span(n('ShaderNodeHairInfo').outputs['Intercept'], 0., 1., .52, .95, 'LINEAR')      # darker where it lies deep
+            shade = n('ShaderNodeVectorMath', {0: n('ShaderNodeAttribute', attribute_name='root_colour').outputs['Color'], 1: n('ShaderNodeCombineXYZ', {k: along for k in range(3)})}, operation='MULTIPLY').outputs[0]
+            node = n('ShaderNodeBsdfHairPrincipled', {'Color': shade, 'Roughness': .5, 'Radial Roughness': .55, 'Random Roughness': .2})
+            return node.outputs[0]
+        c.materials.append(material('Fur', build))
+        return c
+
+    def pose(self, clip, frame, part=0, who=''):
         """The points of the model in one frame of one of its clips, at the origin, looking towards -Y. `part`: 0 the body, then its tools."""
-        action = bpy.data.actions[clip]
-        data = self.rig.animation_data or self.rig.animation_data_create()
+        model = self.cast[who]
+        action = model.clips[clip]
+        data = model.rig.animation_data or model.rig.animation_data_create()
         data.action = action
         if hasattr(data, 'action_slot') and action.slots:
             data.action_slot = action.slots[0]
         self.scene.frame_set(int(frame), subframe=frame % 1)
-        body = (self.body, *self.tools)[part]
+        body = (model.body, *model.tools)[part]
         seen = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
         m = bpy.data.meshes.new_from_object(seen)
         m.transform(seen.matrix_world)
         m.materials.clear()
-        m.materials.append(self.skins[part])
+        m.materials.append(model.skins[part])
         m.name = f'{clip}@{frame}'
         return m
 
-    def stand(self, clip, frame, x=0., y=0., yaw=0., scale=1., z=0., glow=1.):
-        o = self.add(f'{clip}@{frame}', self.pose(clip, frame))
+    def stand(self, clip, frame, x=0., y=0., yaw=0., scale=1., z=0., glow=1., who=''):
+        o, model = self.add(f'{clip}@{frame}', self.pose(clip, frame, who=who)), self.cast[who]
         o.location, o.rotation_euler, o.scale = (x, y, z), Euler((0, 0, math.radians(yaw))), (scale,) * 3
         o['glow'] = float(glow)
-        for k in range(len(self.tools)):
-            t = self.add(f'{clip}@{frame} {self.tools[k].name}', self.pose(clip, frame, k + 1))
+        for k, tool in enumerate(model.tools):
+            t = self.add(f'{clip}@{frame} {tool.name}', self.pose(clip, frame, k + 1, who))
             t.parent, t['glow'] = o, float(glow)
+        if model.fur:
+            self.add(f'{clip}@{frame} fur', self.hair(f'{clip}@{frame} fur', who)).parent = o
         bpy.context.view_layer.update()
         return o
 
-    def perch(self, on, clip, frame, near, facing, reach=.5, up=(0, 0, 1), scale=1., glow=1., tries=500, sink=.004, seed=1, steepest=35.):
+    def perch(self, on, clip, frame, near, facing, reach=.5, up=(0, 0, 1), scale=1., glow=1., tries=500, sink=.004, seed=1, steepest=35., who=''):
         """Stands the model on whatever `on` is (objects of the set): looks round `near` for the place where its claws all find
         ground, and leans it with that ground. `facing`: the direction its head points to; `up`: away from the surface, so a wall
         is climbed with a level one. The pose itself is never changed. Says how far the worst claw is from the surface."""
@@ -800,7 +1107,7 @@ class Stage:
             f = np.empty(len(o.data.loop_triangles) * 3, 'i4')
             o.data.loop_triangles.foreach_get('vertices', f)
             trees.append(BVHTree.FromPolygons((v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]).tolist(), f.reshape(-1, 3).tolist()))
-        mesh = self.pose(clip, frame)
+        mesh = self.pose(clip, frame, who=who)
         v = np.empty(len(mesh.vertices) * 3, 'f4')
         mesh.vertices.foreach_get('co', v)
         v = v.reshape(-1, 3) * scale
@@ -966,6 +1273,7 @@ class Stage:
             at = Vector(target) + Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * far
             o = self.lamp(name, at, target, size, power, colour, *(own or [spread]))
             o.data.volume_factor, o.visible_volume_scatter = haze, haze > 0        # the first is for the catalogue, Cycles knows only the second
+            self.through(o)
 
     def footlights(self, target, camera, rows, haze=0.):
         """The lights at the edge of a stage: low on the ground before the model, shining up at it. Each: degrees round from the camera,
@@ -976,6 +1284,7 @@ class Stage:
             x, y = target[0] + math.cos(a) * far, target[1] + math.sin(a) * far
             o = self.lamp('Footlight', (x, y, self.ground_at(x, y) + size * .6), target, size, power, colour, 95)
             o.data.volume_factor, o.visible_volume_scatter = haze, haze > 0
+            self.through(o)
 
     def camera(self, at, target, lens=50., stop=8., focus=None, roll=0., shift=(0., 0.)):
         d = bpy.data.cameras.new('Camera')
@@ -1007,6 +1316,7 @@ class Stage:
         c.use_denoising, c.denoiser, c.denoising_use_gpu, c.denoising_input_passes, c.denoising_prefilter = True, 'OPENIMAGEDENOISE', True, 'RGB_ALBEDO_NORMAL', 'ACCURATE'
         c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.volume_bounces = 8, 4, 4, 6, 1
         c.sample_clamp_indirect, c.use_light_tree, c.caustics_reflective, c.caustics_refractive = 6., True, False, False
+        s.cycles_curves.shape = 'RIBBONS'
         s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = width, height, 100
         s.view_settings.view_transform = 'AgX'
         s.view_settings.look = mood['look']

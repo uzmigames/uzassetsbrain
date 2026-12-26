@@ -34,4 +34,4 @@ LESSON_JSON_END -->
 
 **Cause.** The low had been reduced without an edge along that line, and the ID of the high was torn there too. When skin got a sheet of its own, whole faces went to one sheet or the other. No paint repairs that: the border of two sheets can only lie on an edge.
 
-**Fix.** The line is drawn first; the low, the ID and the sheets follow it, with a border that has thickness. On a finished model: cut the faces along the line with new points on edges only, so that the surface does not move, and lay a rolled border over it (there 4 mm wide, 1.7 mm high).
+**Fix.** The line is drawn first; the low, the ID and the sheets follow it, with a border that has thickness. On a finished model: cut the faces along the line with new points on edges only, so that the surface does not move, and lay a rolled border over it (there 4 mm wide, 1.7 mm high). Where the upper material has relief of its own along the line, it already reads as an edge and is left.

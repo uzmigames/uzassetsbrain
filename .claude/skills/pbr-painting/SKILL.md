@@ -8,7 +8,7 @@ description: Process for painting a game model from its accepted high and valida
 The paint is an editable stack of layers in **UzPainter**, driven by data files from the command line. It is never a flat fill, never a picture projected from the concept, and never a composite made in Blender. Exact values,
 recipes per material and the bake helpers are in [REFERENCE.md](REFERENCE.md). The house rules behind this skill are `AGENTS.override.md` section 3.
 
-**The paint is AAA, in 4K, and goes on until it stands beside the approved pieces.** At every round one sheet: concept, new paint, an approved piece of the same kind, same height and light. Name the three biggest differences, cure them, look again. Start from the layers of the approved piece
+**The paint is AAA, in 4K, and goes on until it stands beside the approved pieces.** At every round one sheet: concept, new paint, an approved piece of the same kind (one the owner has named as good; numbers do not put a piece on that list), same height and light. Name the three biggest differences, cure them, look again. Start from the layers of the approved piece
 and keep its structure: a photographic texture in colour, relief and shine and a grunge mask under every large material, 30 to 50 layers on it, its own wet and dry shine at the end. `python Pipeline/creature/paint_bar.py FOLDER` splits colour and roughness into bands of size. On seven approved
 creatures the middle band of the colour was 7.5 (a smooth shell) to 12.9 and that of the roughness 12.3 to 15.8; a refused flat one had 5.7 and 6.8. It finds flat paint and proves nothing else. Card [process-start-from-the-approved-piece](../../../Docs/Lessons/process-start-from-the-approved-piece.md).
 

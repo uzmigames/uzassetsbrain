@@ -41,7 +41,7 @@ LESSON_JSON_END -->
 **Cause.** Whoever asked had looked at the files, not at what the owner sees.
 
 **Fix.**
-1. Look at the very file that is listed, in the program and the light the owner has.
+1. Look at the very file that is listed, in the program and the light the owner has. A portrait light is tuned for its skin: the one of a pale face turned a tanned one orange and flat.
 2. Put the camera on the piece. Name what is a stand-in, in the same line.
 3. A piece in work has two entries, the checked one and the newest usable one, both with their time in the name.
 4. When a new program is accepted, say in the same report what it brings and ask for the restart.

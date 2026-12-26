@@ -112,7 +112,11 @@ It is JSON because a set is data; what needs a program is the same for all creat
 | `creature` | `clips` and `maps` (`{}` stands for BaseColor, Normal ...), from the creature's folder; `tools`: object name and maps of each hand item; `wet`, `flesh`, `glow`, `inside` (metres of light inside the flesh); `skin_from`: colours darker than this are stone or iron and get no light inside |
 | `size` | how big the creature is: 1 for a small one (about a metre), 4 for one of three to four metres. Moves stones and sparks away from it |
 | `room` | how far from the middle the camera of the tab may go |
-| `ground` | `kind` `crust` (with `stream`, `cracks`, `stand`) or `floor` (paved, `half` = half its side) |
+| `ground` | `kind` `crust` (with `stream`, `cracks`, `stand`), `floor` (paved, `half` = half its side) or `earth` (trodden earth with hoof prints: `texture` from the swatches of the environment, `half`, `foot` = radius of a print, `marks` = old prints, `hills` = `[x, y, radius, height]`) |
+| `straw`, `grass` | only on `earth`; lists of ovals: `at`, `radius`, `count` (stalks, blades). Straw: `heap`. Grass: `high` (lowest, highest), `wide`, `clump` (blades in a tuft), `eared`, `trod` = ways `[x0, y0, x1, y1, half width]` where feet keep it short, `keep` = boxes without grass, such as a house |
+| `houses`, `lanterns` | a building of the biome as its level has it (`what` = a block of `Project/level/catalog/houses.json`, `at`, `turn`, `z`, `tone`, `without` = pieces left out); lanterns with a candle, `[x, y, z, turn]`, whose light stands in `fires` |
+| `cast` | other models in the same set, by name: `model` and the fields of `creature`; `own_maps` for a colour of its own. A creature of a picture says `who` it is; without it, it is the model of the set |
+| `fur` (in `creature` or `cast`) | the strands of its groom (`Docs/sources/groom/lod0.npz`); the tint comes from `Docs/hair.json`, `fur_tint` overrides it. They must lie on the mesh of the clips, which is checked |
 | `walls` | walls of stone blocks: `from`, `to`, `height`, `low` |
 | `pieces` | groups of named pieces. Each: `what` (a prop, or `SM_...` for a stone of the kit), `at`, `turn`, `scale`, `sink` or `z`, `tilt`, `tone`, `heat`. `hang`: height of its lower end, on a chain; `head_down`; `candles`: watts of its flames; `flames`: open fire on it, beds of `[x, y, z, width, depth, height, how many tongues]` in metres of the piece as it is made (their light is a lamp of `fires`, best with the name of the piece: then it goes where the piece goes); `may_go`: left out when a creature stands there |
 | `hooks`, `coals`, `blood` | `[x, y, height, turn]`, `[x, y, radius]`, `[x, y, radius, drops]` |
@@ -190,12 +194,26 @@ Colours have names: `white`, `cold`, `sky`, `warm`, `fire`, `lava`, `amber`; or 
 
 - **Props that are not finished yet** come with a stand-in paint on their vertices. `prop()` takes the delivered one by itself
   as soon as `Environments/<Map>/Props/<Name>/Final/` exists; the sets have to be laid out again to show it.
-- **Two grounds only:** `crust` with its lava, and the paved `floor`. A biome of grass, snow or sand needs a ground of its own in `stage.py`. The rest of it (props, perch, lamps, camera, air, picture) does not
+- **Three grounds:** `crust` with its lava, the paved `floor`, and `earth` with straw and grass. Snow or sand needs a ground of its own in `stage.py`. The rest of it (props, perch, lamps, camera, air, picture) does not
   depend on the biome.
 - **The light of `compose.py` is the live one,** a little softer than that of a final picture. `photograph.py --set` in Blender gives the measured light.
-- **A creature with fur or cloth** has not been tried.
+- **A creature with cloth** has not been tried.
 - **`compose.py` does not know `on`** (a creature that stands on a piece): those pictures need the older way, `photograph.py --set` in Blender.
 - The tab does not appear for a creature that is not finished, whose biome has no map, or that has no `scene.json` with a set made.
+
+## Animals together, with fur, in a building
+
+**Pictures for a post or a store always come from a `scene.json` with its own light, path-traced at the end,** never from the viewer's mode Render: such pictures were refused. `Pipeline/screenshots/outdoors.py` (props, houses and creatures in one
+scene for the mode Render, stills and films) is for looking, not for a post.
+
+- **A house stands on the stage as the level has it.** The lamps counted from the camera (`lights`, `footlights`) pass through its walls and roof; the lamps of the place (`lamps`: the moon, `fires`: the lanterns) are stopped by them, which gives
+  the beams through the gaps of the boards.
+- **Leave out what is a stand-in,** and measure afterwards what the rest stands on: with the floor of a barn left out, its posts hung 4 cm above the earth.
+- **What is seen through a gate is part of the set.** Mud up to an empty fog was refused. What stood it: a field with a trodden way that fades from mud to turf to tall tufts, a fence, an old tree and the rise of a hill in the mist, with the moon
+  behind them, so that they stand as shadows. Straw is heaped at the feet of the posts.
+- **Grass is blades, not cards,** in tufts, one patch for each distance: about 650,000 blades in the final picture and three tenths of them, each wider, in the catalogue. Light from behind comes through a blade in Blender; in the catalogue it does not.
+- **Flakes** of ash are black dots against a bright door: none there.
+- **Two animals near each other:** compute the distance between their real meshes for every picture, also to house and props.
 
 ## In the catalogue
 

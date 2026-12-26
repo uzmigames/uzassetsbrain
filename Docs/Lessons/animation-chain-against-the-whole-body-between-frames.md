@@ -37,6 +37,6 @@ LESSON_JSON_END -->
 
 **Fix.** Work on the finished file. The rope keeps its way of the clip, the skinned mesh pushes it out through its thickness, and the chain gets four keys a frame. Nothing else changes, first and last frame stay. The worst place went from 53 to about 10 mm.
 
-**What did not work.** Letting the rope run through the whole clip as free physics with the clip as its goal: it caught on a leg or a wing and was dragged up to a metre away.
+**What did not work.** Letting the rope run through the whole clip as free physics with the clip as its goal: it caught on a leg or a wing and was dragged up to a metre away. In a solver of your own a push must not give speed, and the smallest way out is searched for each place by itself.
 
 **Check.** Whatever a check leaves out (a pair, frames, a part) is written beside its result. "Clean" without that was read as "clean everywhere".

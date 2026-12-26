@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE))
 import noblender   # noqa: E402
 noblender.install()
 import change   # noqa: E402
+import outdoors   # noqa: E402
 import photograph   # noqa: E402
 import realtime   # noqa: E402
 import stage   # noqa: E402
@@ -75,7 +76,7 @@ class Sketch(stage.Stage):
         self.env = stage.ROOT / 'Environments' / environment
         self.textures, self.swatches = self.env / 'Project/textures', self.env / 'Concept/Swatches'
         self.scene, self.meshes, self.height, self.thick = self, self.kit.setdefault(environment, {}), None, 0.
-        self.things, self.lamps, self.bodies, self.melt, self.grid = [], [], [], None, None
+        self.things, self.lamps, self.bodies, self.melt, self.grid, self.models = [], [], [], None, None, {}
         self.piece, self.tag = None, None
 
     @staticmethod
@@ -102,21 +103,20 @@ class Sketch(stage.Stage):
         new = name not in self.meshes
         m = super().stone(name)
         if new:
-            m.source = self.env / 'Project/kit' / f'{name}.npz'
+            m.source = self.made(name)
         return m
 
     def prop(self, name, tone=1., heat=1.):
         key = f'prop {name} {tone} {heat}'
         if key not in self.meshes:
-            final = self.env / f'Props/{name}/Final/SM_{name}.glb'
-            if final.is_file():
+            final, called = self.made(name), name.replace('/', '-').replace(' ', '')
+            if final.suffix == '.glb':
                 v, n, uv, f, maps, glow = glb(final)
-                m = Mesh(name, v, f, n, uv)
+                m = Mesh(called, v, f, n, uv)
                 m.materials.append(Paint(f'Prop {name}', maps=maps, glow=glow * heat, tone=tone))
             else:
-                final = self.env / f'Project/kit/SM_Prop_{name}.npz'
                 d = np.load(final)
-                m = Mesh(name if heat == 1 else f'{name}-{heat:g}', d['v'], d['f'], d['n'])
+                m = Mesh(called if heat == 1 else f'{called}-{heat:g}', d['v'], d['f'], d['n'])
                 for k, x in (('colour', d['c']), ('rough', d['uv1'][:, 0]), ('metal', d['uv1'][:, 1]), ('open', d['uv2'][:, 0]), ('heat', d['uv2'][:, 1] * heat)):
                     self.paint(m, k, x)
                 m.materials.append(Paint('Stand-in', tone=tone))
@@ -179,10 +179,13 @@ class Sketch(stage.Stage):
 
     # ---- the model: the viewer has its mesh, its bones and its clips
 
-    def creature(self, blend, maps, wet=.25, flesh=.3, glow=1.7, inside=.012, tools=None, skin_from=0.):
-        self.model = {'maps': maps, 'tools': tools or {}, 'skin_from': skin_from}
+    def creature(self, blend, maps, wet=.25, flesh=.3, glow=1.7, inside=.012, tools=None, skin_from=0., fur=None, who=''):
+        self.models[who] = {'maps': maps, 'tools': tools or {}, 'skin_from': skin_from}
 
-    def stand(self, clip, frame, x=0., y=0., yaw=0., scale=1., z=0., glow=1.):
+    def through(self, o):
+        pass                                      # the viewer knows a house by its parts
+
+    def stand(self, clip, frame, x=0., y=0., yaw=0., scale=1., z=0., glow=1., who=''):
         return Thing(clip, Mesh(clip, np.zeros((0, 3)), np.zeros((0, 3), 'i4')))
 
     def perch(self, on, clip, frame, near, facing, **more):
@@ -292,16 +295,17 @@ def shared(m, kind, prefix):
     return file
 
 
-def tiles(st, prefix):
-    """The tiling pictures of the biome with their slopes, and how steep the white of each is."""
-    folder, note = SETS / 'textures', SETS / 'textures' / f'{prefix}-steep.json'
-    files = {t: folder / f'{prefix}-{t}-relief.png' for t in ('stone', 'crust')} | {'grain': folder / 'grain.png'}
-    sources = [st.swatches / f'{t}_{k}.png' for t in ('stone', 'crust') for k in ('height', 'rough')]
+def tiles(st, prefix, of):
+    """The tiling pictures of the biome with their slopes, and how steep the white of each is. `of`: which swatch is the stone and which the crust."""
+    plain = of == {'stone': 'stone', 'crust': 'crust'}
+    folder, note = SETS / 'textures', SETS / 'textures' / (f'{prefix}-steep.json' if plain else f'{prefix}-{of["crust"]}-steep.json')
+    files = {t: folder / f'{prefix}-{of[t]}-relief.png' for t in ('stone', 'crust')} | {'grain': folder / 'grain.png'}
+    sources = [st.swatches / f'{of[t]}_{k}.png' for t in ('stone', 'crust') for k in ('height', 'rough')]
     if not all(f.is_file() for f in files.values()) or not fresh(note, *sources):
         read = lambda p: st.sample_whole(p)   # noqa: E731
         steep = {}
         for t in ('stone', 'crust'):
-            px, steep[t] = realtime.relief(read(st.swatches / f'{t}_height.png'), read(st.swatches / f'{t}_rough.png'))
+            px, steep[t] = realtime.relief(read(st.swatches / f'{of[t]}_height.png'), read(st.swatches / f'{of[t]}_rough.png'))
             realtime.png(files[t], px)
         px, steep['grain'] = realtime.relief(realtime.grain())
         realtime.png(files['grain'], px)
@@ -316,6 +320,20 @@ def whole(path):
 
 
 Sketch.sample_whole = staticmethod(whole)
+
+
+def hair_of(glb_file, name):
+    """The colours of the strands that a preview carries, as a file; None: it has no fur."""
+    g = outdoors.Glb(glb_file)
+    m = next((m for m in g.doc['materials'] if m['name'] == 'Hair'), None)
+    if m is None:
+        return None
+    image = g.doc['images'][g.doc['textures'][m['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]
+    to, data = SETS / 'textures' / f'{name}-hair.png', bytes(g.view(image['bufferView']))
+    if not (to.is_file() and to.read_bytes() == data):
+        to.parent.mkdir(parents=True, exist_ok=True)
+        to.write_bytes(data)
+    return to
 
 
 def compose(plan, shot, file):
@@ -350,9 +368,11 @@ def compose(plan, shot, file):
             return out
         if kind in ('rock', 'crust'):
             which = 'stone' if kind == 'rock' else 'crust'
-            return [texture(st.swatches / f'{which}_tile.png', 'color'), texture(relief[which], 'data'), texture(st.textures / 'T_Stone_ORMH.png', 'data')]
+            broad = st.textures / 'T_Stone_ORMH.png'
+            return [texture(st.swatches / f'{swatch[which]}_tile.png', 'color'), texture(relief[which], 'data')] + ([texture(broad, 'data')] if broad.is_file() else [])
         return []
-    relief, steep = tiles(st, prefix)
+    swatch = {'stone': next(k for k in ('stone', 'stone_field') if (st.swatches / f'{k}_tile.png').is_file()), 'crust': {**plan['ground'], **shot.get('ground', {})}.get('texture', 'ground_mud' if plan['ground']['kind'] == 'earth' else 'crust')}
+    relief, steep = tiles(st, prefix, swatch)
     meshes, index, parts, of, blocks, place = [], {}, [], [], {}, 0
 
     def block(name, data):
@@ -367,9 +387,10 @@ def compose(plan, shot, file):
             o.piece = layout.near(None, *m.v[:, :2].mean(0))
         name = m.materials[0].name
         kind = 'prop' if name.startswith('Prop ') else realtime.kind_of(m)
-        if id(m) not in index:
-            index[id(m)] = len(meshes)
-            row = {'name': m.name, 'kind': kind if kind != 'rock' else name.lower(), 'maps': maps_of(m, kind)}
+        shell = 'shell' in o                    # of a house: the lamps counted from the camera shine through it
+        if (id(m), shell) not in index:
+            index[id(m), shell] = len(meshes)
+            row = {'name': m.name, 'kind': kind if kind != 'rock' else name.lower(), 'maps': maps_of(m, kind)} | ({'shell': True} if shell else {})
             if m.source:
                 row['file'] = shared(m, kind, prefix).relative_to(stage.ROOT).as_posix()
             else:
@@ -380,7 +401,7 @@ def compose(plan, shot, file):
             meshes.append(row)
         paint = m.materials[0]
         parts.append(np.concatenate([o.matrix_world[:3].ravel(), (paint.get('tone', 1.), 1., zlib.crc32(f'{o.name}{k}'.encode()) % 997 / 997, paint.get('glow', 0.))]))
-        of.append((index[id(m)], -1 if o.piece is None else o.piece))
+        of.append((index[id(m), shell], -1 if o.piece is None else o.piece))
     block('parts', np.array(parts, '<f4').tobytes())
     block('of', np.array(of, '<i4').tobytes())
     block('height', (st.height if st.height is not None else np.zeros((2, 2))).astype('<f4').tobytes())
@@ -389,7 +410,21 @@ def compose(plan, shot, file):
         if l['kind'] == 'fires':
             l['piece'] = layout.near(l['name'], *l['at'][:2])
     base, camera = f'Creatures/{plan["model"]}/', shot['camera']
-    skin = lambda path: [texture(stage.ROOT / path.format(k), use) for k, use in KINDS]   # noqa: E731
+
+    def skin(maps):
+        have = st.wears(maps)
+        return [texture(have[k], use) if k in have else -1 for k, use in KINDS]
+    cast, seen, models = photograph.cast_of(plan), list(st.models), []
+    library = outdoors.library() if len(seen) > 1 or cast[seen[0]]['model'] != plan['model'] or 'fur' in cast[seen[0]] else {}
+    for who in seen:
+        m, c = st.models[who], cast[who]
+        row = {'maps': skin(m['maps']), 'tools': {k: skin(v) for k, v in m['tools'].items()}, 'skin_from': m['skin_from']}
+        if library:
+            preview = Path(library[c['model'], c.get('variant', '')])
+            row['glb'] = preview.relative_to(stage.ROOT).as_posix()
+            if hair := hair_of(preview, f'{c["model"].split("/")[1]}{c.get("variant", "")}'.replace(' ', '')):
+                row['tools']['Hair'] = [texture(hair, 'color'), -1, -1, -1]
+        models.append(row)
     lights = {k: [*v[:5], list(photograph.colour(v[5])), *v[6:]] for k, v in {**plan.get('lights', {}), **shot['lights']}.items() if v}
     header = {
         'format': 'uz.set/3', 'name': shot['name'], 'title': shot['title'], 'made': time.time(), 'plan': f'{base}Screenshots/scene.json',
@@ -397,10 +432,9 @@ def compose(plan, shot, file):
         'finish': {'exposure': shot.get('exposure', 0.) + mood['exposure'], 'saturation': mood['saturation'], 'vignette': mood['vignette'], 'bloom': .3, 'fog': st.thick},
         'mood': mood['lamps'], 'reach': plan.get('reach', 1.7), 'haze': plan.get('haze', 1.), 'sky': st.sky, 'steep': steep, 'cube': {'side': 48, 'low': -10, 'span': 16},
         'melt': {'near': -1, 'far': -1, 'glow': st.melt[0] if st.melt else 0, 'level': -60}, 'grain': texture(relief['grain'], 'data'),
-        'model': {'maps': skin(st.model['maps']), 'tools': {k: skin(v) for k, v in st.model['tools'].items()}, 'skin_from': st.model['skin_from']},
-        'creatures': shot['creatures'], 'lift': shot.get('lift', 0), 'pitch': shot.get('pitch', 0), 'floor': plan['ground']['kind'] == 'floor', 'line': [float(x) for x in st.line],
+        'models': models, 'creatures': [{**c, 'model': seen.index(c.get('who', ''))} for c in shot['creatures']], 'lift': shot.get('lift', 0), 'pitch': shot.get('pitch', 0), 'floor': plan['ground']['kind'] == 'floor', 'line': [float(x) for x in st.line],
         'lamps': [{**l, 'haze': l.volume_factor} for l in st.lamps], 'lights': lights, 'footlights': [[*r[:4], list(photograph.colour(r[4]))] for r in layout.of('footlights', [])],
-        'pieces': layout.pieces, 'left': change.left_out(plan, shot), 'props': sorted(p.stem.removeprefix('SM_Prop_') for p in (st.env / 'Project/kit').glob('SM_Prop_*.npz')),
+        'pieces': layout.pieces, 'left': change.left_out(plan, shot), 'props': sorted({p.stem.removeprefix('SM_Prop_') for p in (st.env / 'Project/kit').glob('SM_Prop_*.npz')} | {p.parents[1].name for p in st.env.glob('Props/*/Final/SM_*.glb')}),
         'meshes': meshes, 'textures': textures, 'blocks': {k: [at, len(d)] for k, (at, d) in blocks.items()}}
     head = json.dumps(header).encode()
     head += b' ' * (-(12 + len(head)) % 16)

@@ -41,6 +41,7 @@ LESSON_JSON_END -->
 - *Height.* On the generated board, and so on the mesh, the middle of the kneecap lay at .612 m of 1.80; on real men of that size it lies at .503 (ANSUR II). The skeleton had its joint right, at .524. Paint, creases and bends follow the joint.
 - *Axis.* The widths of the board had been laid round another stance. The ankle stood 3 cm inside the line hip to knee, so the shin bent inward under a calf that stayed outside.
 - *Girth.* The board had a calf of 47 cm on a narrow knee.
+- The same table showed navel and seat 6 cm too high and the arms 4 to 5 cm short.
 
 **Fix, being tried.** Stance first (three joints on one line, bones as long as before), then the form as radius round that line, moved height by height to the landmarks of the skeleton, then the muscles as bellies from origin to end. Strokes of 1 to 5 mm on a smooth tube did not make a muscle, they made scratches.
 
