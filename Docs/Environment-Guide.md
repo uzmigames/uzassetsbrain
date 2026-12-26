@@ -130,7 +130,7 @@ judges the composition before the graphics card has worked an hour, and every pi
 
 **What made the sketch of a large building pass** (a castle of 58 rooms, about 7,700 placed pieces, accepted at once; the version before it, 26 rooms and plain boxes for furniture, was called too simple):
 - **The map is one table** (rooms with their box, floor and height; passages with their place and width). Walls, doors, roofs, drawing and checks are all built from it, so more rooms are more lines.
-- **A thing without a picture gets its own shape,** not a box: some 80 pieces of furniture from boxes, turned bodies and rods in one file. A picture that exists is cut out and given depth instead.
+- **A thing without a picture gets its own shape,** not a box: some 80 pieces of furniture from boxes, turned bodies and rods in one file. A picture is cut out and given depth only for what is seen from the front, against a wall or hanging (cabinets, mirrors, banners, tombstones); a bed, a table or a chair cut from its picture is a solid block when the rooms are seen from above, and keeps its own shape. Check: all stand-ins drawn on one sheet from half above, before the place is built.
 - **Rooms are furnished twice:** the few things that tell what the room is, by hand; then a list per room that fills every free stretch of wall and leaves out doors, stairs and what already stands.
 - **Three views in the viewer:** whole; opened like a doll's house (no roofs, no chandeliers, all walls cut to one even height of about 10 m); what lies under the ground. Without the cut nobody sees the rooms.
 - **A stand-in that looks like a mistake is left out:** cut-out rock slabs against a cliff read as pieces that hang there. The colours are a little lighter than the pictures, because the studio throws no light back between walls.
@@ -139,6 +139,7 @@ judges the composition before the graphics card has worked an hour, and every pi
 **The order that costs least:**
 
 1. One picture per piece by GPT (`pictures.py`), the object alone and whole on plain light ground, shown to the owner. Nothing is generated before the yes; geometry only.
+   Look at the image mode of every file that comes back: some come cut out, with an alpha channel, and look black with a glow. They are laid on the plain light grey of the others by script, not paid for twice. The words name what must not be there: "curtain in the wind" brought its whole window; "only the curtain and its rod, no window, no wall" is asked for from the start.
    After it GPT makes the other sides of a thing that does not look alike from all of them; then all four are straight, level views ([local3d](../Pipeline/generation/local3d/README.md), "Make a prop").
 2. Its line in `props_tables.py`, then `make_props.py NAME ...`: high in metres, front to -Y, low with one UV island per physical part, substances. One command, about 10 minutes a piece, half of it on the graphics card.
 3. **Look at the form from four sides.** The generator invents what the picture does not show: a bent axle, a leg too many. Generate it again from clearer pictures, or build it by script. It must also **stand level**
