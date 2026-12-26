@@ -8,7 +8,7 @@
  ],
  "archetypes": [],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "confirmed",
  "checks": [
   {
    "check": "manual-measurement",
@@ -30,6 +30,6 @@ LESSON_JSON_END -->
 
 **Cause.** The text said "realistic" and "AAA" and described only the animal. Nobody laid the result beside the approved creatures; the picture model filled the gap with the usual fantasy illustration.
 
-**Fix.** The text names the style as things that can be seen: heavy bones and broad joints, folds of hide, chipped and irregular plates, coarse hair that hangs by its weight, muted colours with one accent. It also names what is wrong: drawn outlines, flame hair, silky shine, regular pattern. The next picture came out near the approved pieces; the owner had not judged it yet when this was written.
+**Fix.** The text names the style as things that can be seen: heavy bones and broad joints, folds of hide, chipped and irregular plates, coarse hair that hangs by its weight, muted colours with one accent. It also names what is wrong: drawn outlines, flame hair, silky shine, regular pattern. The next picture was accepted by the owner at once. It started from the refused one as input: "keep the identity, it is wrong in style", then the list. The tack made after it on the accepted picture, with the same words for wear and weight, matched it at the first try.
 
 **Check.** The first concept beside two approved previews, before anybody sees it.
