@@ -15,6 +15,8 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | milliseconds of a frame in the real window with a clip playing, whole figure and close | [render-time-of-a-frame-before-a-release](../Lessons/render-time-of-a-frame-before-a-release.md) |
 | cheap | measure | the test asserts that no window is visible and that the foreground window is not its own | [toolbox-headless-tests](../Lessons/toolbox-headless-tests.md) |
 | cheap | measure | time of one job on a grid of 32,768 triangles, through the service and direct | [tooling-json-depth-bound-linear-scan](../Lessons/tooling-json-depth-bound-linear-scan.md) |
+| cheap | measure | the tests that send an entry of every kind through the same function | [tooling-one-function-for-every-tab](../Lessons/tooling-one-function-for-every-tab.md) |
+| cheap | by eye | a new function of the viewer: one entry of every tab opened, and a file changed under each while the window is open | [tooling-one-function-for-every-tab](../Lessons/tooling-one-function-for-every-tab.md) |
 | medium | measure | the full test suite on the main branch after every merge; git status --ignored in the worker's folder before it hands back | [process-parallel-worker-integration](../Lessons/process-parallel-worker-integration.md) |
 | medium | measure | other models drawn by the old and the new program, compared pixel by pixel | [render-time-of-a-frame-before-a-release](../Lessons/render-time-of-a-frame-before-a-release.md) |
 | medium | measure | the test suite run in parallel with other builds | [test-deadline-races-under-load](../Lessons/test-deadline-races-under-load.md) |

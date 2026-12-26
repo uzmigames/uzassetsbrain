@@ -334,3 +334,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [toolbox-headless-tests](toolbox-headless-tests.md): tools and tests never open a window; a picture they cannot take is marked as pending.
 - [test-deadline-races-under-load](test-deadline-races-under-load.md): count a deadline from the event that was seen, not from the start of the test.
 - [tooling-json-depth-bound-linear-scan](tooling-json-depth-bound-linear-scan.md): refuse deep JSON with one scan of the text; a parse callback was 44 times slower.
+- [tooling-one-function-for-every-tab](tooling-one-function-for-every-tab.md): players and creatures go through the same code; a new function is looked at in every tab.
