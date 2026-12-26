@@ -281,6 +281,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [level-written-room-measured-for-the-party](level-written-room-measured-for-the-party.md): write the sizes a party needs first, build the rooms from a table and let a script walk them.
 - [level-light-is-measured-islands](level-light-is-measured-islands.md): measure the brightness of the reference pictures; weak fill, separate fires, one light on the hero.
 - [level-hide-what-covers-the-hero](level-hide-what-covers-the-hero.md): what is built over a road vanishes whole; what stands in front of the hero opens as a hole.
+- [level-touching-is-not-standing](level-touching-is-not-standing.md): ask whether the foot stands, the door leads somewhere and the room is closed; a chain of touching pieces answers none of them.
 
 ### Export
 
@@ -291,6 +292,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-round-trip-normals-microfaces](export-round-trip-normals-microfaces.md): import the export again; tiny faces and normals change on the way.
 - [export-skeletal-fbx-root-scale](export-skeletal-fbx-root-scale.md): a skeletal FBX in metres gives Unreal a root scaled 100; convert units on the exported copy.
 - [export-clip-keeps-the-place-of-the-clip-before](export-clip-keeps-the-place-of-the-clip-before.md): clear the pose before every clip, or one without pelvis keys takes the place of the last.
+- [export-shut-lips-share-the-nearest-point](export-shut-lips-share-the-nearest-point.md): weights taken from the nearest point glue lips and lids that are shut at rest; carry them corner by corner and count the bridging triangles.
 - [fbx-geometry-probe-disable-texture-search](fbx-geometry-probe-disable-texture-search.md): switch the image search off when an FBX is read only for its geometry.
 
 ### Review and QA
