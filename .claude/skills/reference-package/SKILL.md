@@ -33,6 +33,7 @@ What the generator does not see it invents, and what the pictures say differentl
 
 - Text: [Docs/Concept-Prompt-Base.md](../../../Docs/Concept-Prompt-Base.md); the art direction and the long rules: [Docs/References-3D-Normalizer.md](../../../Docs/References-3D-Normalizer.md). Output `<Name>-01-Front-v1.png` (or `-01-ThreeQuarter-`).
 - **Standard of every picture:** plain uniform light-grey ground, soft neutral studio light with gentle fill, hardly any contact shadow, level orthographic-like camera, one subject, whole, with margin.
+- **Before it is shown, lay it beside the previews of two approved pieces:** weight of the bones, wear, saturation, hair, horn. Card [reference-concept-beside-the-approved-pieces](../../../Docs/Lessons/reference-concept-beside-the-approved-pieces.md).
 - An older approved design is made again from its own text, not designed anew.
 - **An outside picture** (a friend's, a client's, from the internet) is the source of the identity, never the reference itself. Keep it unchanged, and make the concept from it in the standard above: its design, style and proportions, not its background, light or pose. Card
   [reference-outside-image-normalize-first](../../../Docs/Lessons/reference-outside-image-normalize-first.md).

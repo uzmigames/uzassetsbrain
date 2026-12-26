@@ -1,0 +1,35 @@
+<!-- LESSON_JSON_BEGIN
+{
+ "schema": 2,
+ "id": "reference-concept-beside-the-approved-pieces",
+ "title": "A concept made from words alone leaves the art style: lay it beside two approved pieces before it is shown",
+ "stages": [
+  "references"
+ ],
+ "archetypes": [],
+ "cause": "confirmed",
+ "fix": "pending",
+ "checks": [
+  {
+   "check": "manual-measurement",
+   "cost": "cheap",
+   "scope": "before a concept is shown: beside the previews of two approved pieces, compare weight of the bones, wear of the surface, saturation, hair and horn"
+  }
+ ],
+ "rule": null,
+ "sources": [],
+ "recurrences": 1,
+ "status": "active",
+ "author": "UzAssetsBrain",
+ "date": "2026-12-26"
+}
+LESSON_JSON_END -->
+# A concept made from words alone leaves the art style: lay it beside two approved pieces before it is shown
+
+**Symptom.** Three concepts of a fantasy mount were shown one after the other. The owner said that they were out of the art style: slim and smooth, equal scales with drawn edges, saturated clean colours, hair in flame shapes, polished horns.
+
+**Cause.** The text said "realistic" and "AAA" and described only the animal. Nobody laid the result beside the approved creatures; the picture model filled the gap with the usual fantasy illustration.
+
+**Fix.** The text names the style as things that can be seen: heavy bones and broad joints, folds of hide, chipped and irregular plates, coarse hair that hangs by its weight, muted colours with one accent. It also names what is wrong: drawn outlines, flame hair, silky shine, regular pattern. The next picture came out near the approved pieces; the owner had not judged it yet when this was written.
+
+**Check.** The first concept beside two approved previews, before anybody sees it.

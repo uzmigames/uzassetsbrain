@@ -317,6 +317,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-decision-evidence-hash-basis](process-decision-evidence-hash-basis.md): say what a hash was taken of, the file or its content.
 - [process-parallel-worker-integration](process-parallel-worker-integration.md): each worker owns its files and one merges the shared ones; look for test files that git ignores.
 - [process-early-compaction-costs-tokens](process-early-compaction-costs-tokens.md): do not compact agents early unless the context left after a compaction is far below the window; measure on the transcripts.
+- [reference-concept-beside-the-approved-pieces](reference-concept-beside-the-approved-pieces.md): name the style as visible things and compare weight, wear, saturation, hair and horn with two approved pieces.
 - [process-a-permission-given-twice-is-a-standing-one](process-a-permission-given-twice-is-a-standing-one.md): the second yes to the same kind of spending becomes a rule with a limit; act inside it and report the cost.
 - [process-no-work-ahead-on-a-stand-in](process-no-work-ahead-on-a-stand-in.md): find the step that everything else waits for and see it running before any work on a stand-in.
 - [process-start-from-the-approved-piece](process-start-from-the-approved-piece.md): name the approved piece in the brief, keep its structure, make one before many, and lay the result beside it.
