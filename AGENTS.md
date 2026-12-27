@@ -46,7 +46,7 @@ One folder each in `.claude/skills/`. Claude Code loads them by itself, Codex fr
 
 | Tool | What for | Where |
 |---|---|---|
-| UzToolbox | meshes: measure, simplify, LOD, bake, weights, export | `Toolbox/out/Release/UzAsset3D.exe operations` lists everything |
+| UzToolbox | meshes: measure, simplify, LOD, bake, weights, export | `Toolbox/out/fbx/Release/UzAsset3D.exe operations` lists everything |
 | UzPainter | UV, bake, masks, paint, maps, without a window | `Tools/uzpainter/zig-out/bin/UzPainter.exe --help` |
 | UzCatalog | the viewer the owner looks at | `Toolbox/out/catalog/Release/UzCatalog.exe` |
 | Scripts | one folder per stage | [Pipeline/README.md](Pipeline/README.md); find one: `python Pipeline/catalog/catalog.py search WORDS` |
