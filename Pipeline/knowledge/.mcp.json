@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "knowledge": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server.py"],
+      "env": { "UZ_KNOWLEDGE_HOME": "${CLAUDE_PLUGIN_DATA}", "PYTHONUTF8": "1" }
+    }
+  }
+}

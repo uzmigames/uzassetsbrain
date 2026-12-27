@@ -1,0 +1,9 @@
+{
+  "name": "uz-knowledge",
+  "description": "Lessons, guides and checks for making game assets with AI agents: references, 3D generation, UV, bake, painting, hair, cloth, rig, animation, engine. Searched on your own computer, renewed by itself.",
+  "author": { "name": "Uzmi Games" },
+  "homepage": "https://github.com/uzmigames/uzassetsbrain",
+  "repository": "https://github.com/uzmigames/uzassetsbrain",
+  "license": "Apache-2.0",
+  "keywords": ["gamedev", "3d", "rigging", "texturing", "animation", "unreal"]
+}

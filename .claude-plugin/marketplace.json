@@ -1,0 +1,12 @@
+{
+  "name": "uzassetsbrain",
+  "description": "What Uzmi Games learned about making game assets with AI agents, as a search for your agent",
+  "owner": { "name": "Uzmi Games" },
+  "plugins": [
+    {
+      "name": "uz-knowledge",
+      "source": "./Pipeline/knowledge",
+      "description": "Lessons, guides and checks for making game assets with AI agents: references, 3D generation, UV, bake, painting, hair, cloth, rig, animation, engine. Searched on your own computer, renewed by itself."
+    }
+  ]
+}

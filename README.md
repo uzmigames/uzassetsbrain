@@ -29,6 +29,17 @@ You need Windows 10 or 11 and a graphics card with DirectX 12. The generators th
 
 *Em português:* o guia passo a passo está em [Docs/Manual/Guia-de-Instalacao.md](Docs/Manual/Guia-de-Instalacao.md), e o livro da pipeline em [Docs/Manual/](Docs/Manual/README.md).
 
+### Only the knowledge, without the studio
+
+You have your own tools and want what was learned here: every lesson, guide and checklist, searched by your agent while you work. In Claude Code, with Python 3.11 or newer:
+
+```
+/plugin marketplace add uzmigames/uzassetsbrain
+/plugin install uz-knowledge@uzassetsbrain
+```
+
+It renews itself once a day and sends nothing out: [Pipeline/knowledge/](Pipeline/knowledge/README.md).
+
 ## How an asset is made
 
 | Step | Tool |

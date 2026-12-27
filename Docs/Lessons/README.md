@@ -5,7 +5,7 @@ One card per mistake that was really made and paid for. Each card says what was 
 ## How to use them
 
 - **Before a stage:** open the page of the stage in [`Docs/Gates/`](../Gates/) and run its checks, the cheap ones first. For a kind of piece (plate, cloth, strap, quadruped, serpent ...) read its page in [`Docs/Archetypes/`](../Archetypes/).
-- **When something looks wrong:** look for the symptom below, or search: `python Pipeline/catalog/catalog.py search TERMS --type lesson [--stage STAGE]`.
+- **When something looks wrong:** do not read this whole page; ask in English, the symptom and the probable cause in one line: `python Pipeline/knowledge/knowledge.py search "QUESTION"`, then `read ID` ([how it works](../../Pipeline/knowledge/README.md)).
 - **Numbers are examples.** A measure in a card belongs to the piece it was taken on. Take the method and measure your own piece.
 - **Read the state.** `cause: hypothesis` and `fix: pending` in the head of a card mean what they say: the cause or the cure has not been proved.
 - **A card is not a rule.** The rules are in `AGENTS.override.md`; where the two differ, the rules win and the card is corrected.
@@ -384,3 +384,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-click-test-uses-mouse-time-and-saving](tooling-click-test-uses-mouse-time-and-saving.md): press at the reported place, frames that last, saving on; and see the test fail without the control.
 - [tooling-one-name-stands-once-in-a-list](tooling-one-name-stands-once-in-a-list.md): two rows of one name brought the open viewer down; the list keeps every name once, and the program bears a double one.
 - [tooling-build-that-stands-still-may-be-suspended](tooling-build-that-stands-still-may-be-suspended.md): no error, no processor time: look whether all threads of the compiler are suspended before waiting an hour or doubting the code.
+- [tooling-search-for-agents-is-tried-by-an-agent](tooling-search-for-agents-is-tried-by-an-agent.md): the query in the language of the cards, field names an agent guesses, the symptom behind every title; tried by a small model in an empty folder.
