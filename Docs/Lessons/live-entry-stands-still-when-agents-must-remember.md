@@ -9,7 +9,7 @@
  ],
  "archetypes": [],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
@@ -29,7 +29,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-27"
@@ -45,11 +45,15 @@ LESSON_JSON_END -->
 3. The command that shows an entry matched no name in the list, and said "shown".
 4. Seen again a day later on two pieces of horse armour: the list named a clay model for each, low and UV were done, and the owner still saw only the drawing. No step of the build wrote the clay
    model; making it was a command of its own that nobody ran. The list did not say that the file was missing, it quietly showed the step before.
+5. The same morning a new colour of a coat was a trial for an hour, five rounds long, and the owner asked where it was. The watcher knew the pieces of the main entry only, and the coordinator held
+   the trial back until the last round and the full-size maps.
 
 **Fix.**
 1. One file per creature names its pieces, where the newest state of each lies and the command that puts them together. A script watches the files and does the rest, and the label says what is new, what is still old and what is a trial.
 2. An export publishes what it has exported.
 3. A command that is given a name looks it up, and refuses one that is not there.
 4. The build of a piece writes, as its last step, the file that the list shows, and fails when it cannot.
+5. The watcher also names what it does not put in by itself: a row whose low is done without a model to show, a trial newer than its entry. A hook at the end of every turn reads the same list and
+   does not let the turn end silently. A first trial goes in marked as a trial.
 
-**Limit.** A watcher ends with the session that started it: the next one starts it again. Not proved yet over many days.
+**Limit.** A watcher ends with the session that started it: the next one starts it again. Not proved yet over many days. A new colour or variant is only watched once somebody has written its line into the list of trials.
