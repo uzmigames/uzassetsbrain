@@ -38,7 +38,7 @@ LESSON_JSON_END -->
 **Cause.** Without controls and limits any combination of rotations is accepted. Besides, when a skeleton is bound to Rigify, Rigify rolls the limb bones again (arms about 12°, legs 162-180° around the axis). Copying the `DEF-` bones directly would twist the mesh.
 
 **Fix.**
-- A Rigify control rig generated from a metarig that copies the bones exactly (`Pipeline/rig/build_controlrig.py`).
+- A Rigify control rig generated from a metarig that copies the bones exactly (`Pipeline/archive/blender/rig/build_controlrig.py`).
 - `EXP-<bone>` bones as children of the `DEF-` bones with the roll of the export skeleton; the skeleton copies the `EXP-`. The rest pose stays identical.
 - IK with a pole on arms and legs.
 - Fingers with a hinge limit on one axis (Limit Rotation works well on one or two axes, and badly on three).

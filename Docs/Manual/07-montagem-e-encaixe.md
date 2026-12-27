@@ -209,4 +209,4 @@ Com o primeiro candidato sem defeito que bloqueie, pare de ajustar e siga para o
 
 Checklist desta etapa: [Apêndice B, item B.7](B-checklists.md).
 
-Onde está o código: [`Pipeline/qa/gate_rigid_fit.py`](../../Pipeline/qa/gate_rigid_fit.py) · [`Pipeline/qa/assembly_overlap_audit.py`](../../Pipeline/qa/assembly_overlap_audit.py) · [`Pipeline/assembly/place_by_reference_views.py`](../../Pipeline/assembly/place_by_reference_views.py) · [`Pipeline/assembly/equip_pivot.py`](../../Pipeline/assembly/equip_pivot.py) · [`Pipeline/qa/covered_regions.py`](../../Pipeline/qa/covered_regions.py)
+Onde está o código: [`Pipeline/qa/gate_rigid_fit.py`](../../Pipeline/qa/gate_rigid_fit.py) · [`Pipeline/archive/blender/qa/assembly_overlap_audit.py`](../../Pipeline/archive/blender/qa/assembly_overlap_audit.py) · [`Pipeline/assembly/place_by_reference_views.py`](../../Pipeline/assembly/place_by_reference_views.py) · [`Pipeline/archive/blender/assembly/equip_pivot.py`](../../Pipeline/archive/blender/assembly/equip_pivot.py) · [`Pipeline/qa/covered_regions.py`](../../Pipeline/qa/covered_regions.py)

@@ -1,6 +1,6 @@
 """blender -b --factory-startup --python Pipeline/creature/finalize_blender.py -- PACKED.npz HIGH.blend HIGH_OBJECT LEGEND.json STAGE_DIR NAME MATERIAL VIEWS.json [SHIFT_Z] [TRIM.npz]
 Writes low/low.blend, low/report.json (fields of the automatic low/UV stage), low/id-map.png and the review images, then runs Pipeline/uv/validate_uv_mesh.py.
-PACKED.npz: co, tri, part, names, mat, uv, report (uz_uv.py). VIEWS.json: the table of bake_views_blender.py; its views with a centre are added to the turnaround. SHIFT_Z: metres the low moves up to lie on the high.
+PACKED.npz: co, tri, part, names, mat, uv, report (uz_uv.py). VIEWS.json: the table of check_views.py; its views with a centre are added to the turnaround. SHIFT_Z: metres the low moves up to lie on the high.
 TRIM.npz (co, tri, src): the high without loose hair strands no UV can open, its holes closed; src is the face of the high, -1 for a closing face. The two distances and the
 counts are then taken against it, and the report keeps, beside them, the same numbers against the full high and the area taken off."""
 import json, math, runpy, sys

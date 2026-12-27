@@ -1,6 +1,6 @@
 # Checks: bake
 
-`Pipeline/painting/bake_checks.py` judges the maps; `Pipeline/creature/bake_views_blender.py` shows low with normal beside the high.
+`Pipeline/painting/bake_checks.py` judges the maps; `Pipeline/creature/check_views.py` shows low with normal beside the high.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 

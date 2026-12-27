@@ -7,7 +7,7 @@ A rigid metal piece: shoulder pad, bracer, breastplate.
    - Write the calibrated views as JSON, without the perspective ones.
    - `Pipeline/assembly/place_by_reference_views.py` with `masks`, then `orient`, then `place`.
    - Depth comes from the bone: [fit-depth-measured-on-bone](../Lessons/fit-depth-measured-on-bone.md).
-3. **Construction.** `Pipeline/assembly/piece_world_ops.py world`; for a symmetric piece `mirror` at the middle ([geometry-mirror-the-good-half](../Lessons/geometry-mirror-the-good-half.md)); then `proportion`, only on a new piece. Shells built by script: [geometry-parametric-shell-construction](../Lessons/geometry-parametric-shell-construction.md).
+3. **Construction.** `Pipeline/archive/blender/assembly/piece_world_ops.py world`; for a symmetric piece `mirror` at the middle ([geometry-mirror-the-good-half](../Lessons/geometry-mirror-the-good-half.md)); then `proportion`, only on a new piece. Shells built by script: [geometry-parametric-shell-construction](../Lessons/geometry-parametric-shell-construction.md).
 4. **Geometry check.** `Pipeline/render/render_ref_view_crops.py` and `board_ref_vs_render.py` in every view. The support is never deformed.
 5. **Low and UV.** Shoulder pads worked with a voxel of 0.8 mm, 3,000 triangles and 40 px/cm: `Pipeline/retopology/retopo_voxel_low.py`, `Pipeline/uv/uv_xatlas_charts.py` and `uv_xatlas_apply.py`, `uv_fold_repair_pack.py`, `normalize_uv_islands.py`, `validate_uv_mesh.py`. Procedure: `.claude/skills/professional-uv/SKILL.md`.
 6. **Bake.** `Pipeline/painting/bake_normal_pair.py`, with the raw map and its stages kept: [bake-raw-and-coverage-stages](../Lessons/bake-raw-and-coverage-stages.md).

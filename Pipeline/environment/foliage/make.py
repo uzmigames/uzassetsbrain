@@ -19,7 +19,6 @@ from sheet import recipes
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 QUIET = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
 FIELDS = ('v', 'n', 'uv', 'grey', 'sway', 'leaf', 'f', 'm')
 
@@ -59,7 +58,7 @@ def main():
         for name, count, size, took in pool.map(one, [(path, n) for n in names]):
             print(f'{name:18} triangles {count}  metres {size}  {took} s', flush=True)
     if '--no-fbx' not in sys.argv:
-        r = subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(HERE / 'fbx_blender.py'), '--', str(Path(book.OUT).parents[1] / 'Project'), str(Path(book.OUT).parent), *names],
+        r = subprocess.run([sys.executable, str(HERE / 'to_fbx.py'), str(Path(book.OUT).parents[1] / 'Project'), str(Path(book.OUT).parent), *names],
                            capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=QUIET)
         if r.returncode:
             raise SystemExit(r.stdout[-1500:] + r.stderr[-1500:])

@@ -40,7 +40,7 @@ LESSON_JSON_END -->
 **Cause.** The material was given on the **low** by boxes of height and distance. The reduced low fuses cloth, lashing and post into one surface, and one triangle crosses all three. A box round the post on the high failed as well: the generated post is not a centred box.
 
 **Fix.**
-1. **Thickness on the high.** For each vertex a ray goes inward along the normal, and the distance to the next surface is the thickness (`Pipeline/creature/thickness_blender.py`, `Pipeline/painting/high_thickness_map.py`). Here: cloth under 2.2 mm, hinges and bars 6-15 mm, the solid post with its lashing over 15 mm.
+1. **Thickness on the high.** For each vertex a ray goes inward along the normal, and the distance to the next surface is the thickness (`Pipeline/creature/thickness_blender.py`, `Pipeline/archive/blender/painting/high_thickness_map.py`). Here: cloth under 2.2 mm, hinges and bars 6-15 mm, the solid post with its lashing over 15 mm.
 2. **Label on the high.** Cloth = thin; leather = the solid stretch in the band of the lashing, plus the grip; iron = the rest. A small island surrounded by one label takes that label.
 3. **Bake the ID** from the colours of the high and split it into masks by the colours measured in the baked map, not by those of the script: a colour-space conversion may have changed them.
 

@@ -9,7 +9,7 @@ Measured beside Blender on the same pair: normal p95 0.009-0.019 degrees apart, 
 
 1. Blender headless: the low (the low_uv stage's low/low.blend: exactly one mesh, `<Name>_Low`, one material named the
    texture set; any other mesh in the file is refused, a co-located copy once darkened a Blender AO) as
-   {out}/export/<Name>_Low.fbx for UzPainter (Pipeline/retopology/part_low_export_fbx_blender.py) and both meshes as glTF
+   {out}/export/<Name>_Low.fbx for UzPainter (Pipeline/creature/low_fbx.py) and both meshes as glTF
    in world metres for the toolbox ({out}/work/low.glb, {out}/work/high.glb: Y up, normals, TEXCOORD_0). The high copy
    (never the source file) gets one material per region-ID material of the regions stage (labels.npy: the material of
    every high face; legend.json + spec.json: their names, as region_low_uv_stage.py names them), so the toolbox ID map is
@@ -50,7 +50,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'Pipeline/painting'))
 BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 TOOLBOX = ROOT / 'Toolbox/out/Release/UzAsset3D.exe'
-LOW_FBX = ROOT / 'Pipeline/retopology/part_low_export_fbx_blender.py'
+LOW_FBX = ROOT / 'Pipeline/creature/low_fbx.py'
 REVIEW = ROOT / 'Pipeline/painting/bake_review_blender.py'
 CHECKED = ('Normal', 'AO', 'WorldNormal', 'Position', 'Curvature', 'Thickness')   # must vary
 PRESENT = ('ID', 'Miss')        # ID is checked against its legend; Miss is empty on a clean bake
@@ -443,7 +443,7 @@ def run(a):
 
     started = time.time()
     fbx = export_dir / f'{name}_Low.fbx'
-    run_fbx = blender(['--python', str(LOW_FBX), '--', '--low', str(low), '--out', str(fbx)], 900)
+    run_fbx = subprocess.run([sys.executable, str(LOW_FBX), str(low), str(fbx)], capture_output=True, text=True, timeout=900)
     config = work / 'glb-config.json'
     config.write_text(json.dumps({'low_blend': str(low), 'high_blend': str(high), 'high_object': a.high_object,
                                   'set': texture_set, 'low_glb': str(work / 'low.glb'), 'high_glb': str(work / 'high.glb'),
@@ -454,7 +454,7 @@ def run(a):
     run_glb = blender(['--python', str(Path(__file__).resolve()), '--', '--blender-glb', str(config)], 1200)
     report['timings_s']['export_s'] = round(time.time() - started, 1)
     if run_fbx.returncode or not fbx.is_file():
-        report['failures'].append(f'low FBX export exit {run_fbx.returncode}: {run_fbx.stdout[-400:]}')
+        report['failures'].append(f'low FBX export exit {run_fbx.returncode}: {(run_fbx.stdout + run_fbx.stderr)[-400:]}')
     if run_glb.returncode or not (work / 'glb-receipt.json').is_file():
         report['failures'].append(f'GLB export exit {run_glb.returncode}: {(run_glb.stdout + run_glb.stderr)[-600:]}')
     if report['failures']:

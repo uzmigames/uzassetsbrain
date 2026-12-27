@@ -5,10 +5,11 @@ else in the folder "swatches" of the material (README.md, "The swatches").
 material.json stays the source: UzPainter has no smart material format yet, and a .uzp cannot be inserted into another project.
 Layer calls are those of the accepted creature paints (paint.py, REGION). A mask UzPainter does not have is left out and written down with its layer, which stays black; nothing takes its place.
 A mask the creature supplies (slot) is a black mask with no effect on a layer named "[slot key] Label"."""
-import argparse, json, os, shutil, subprocess
+import argparse, json, os, shutil, subprocess, sys
 from pathlib import Path
 import make_index
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; EXE = str(ROOT / 'Tools/uzpainter/zig-out/bin/UzPainter.exe'); BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'; CATALOG = ROOT / 'Toolbox/out/catalog/Release/UzCatalog.exe'; BALL = json.loads((HERE / '_ball/ball.json').read_text())
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'Pipeline/panel')); import glb_preview  # noqa: E402
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; EXE = str(ROOT / 'Tools/uzpainter/zig-out/bin/UzPainter.exe'); CATALOG = ROOT / 'Toolbox/out/catalog/Release/UzCatalog.exe'; BALL = json.loads((HERE / '_ball/ball.json').read_text())
 u = lambda p: Path(p).resolve().as_posix()
 CODE = r'''
 import json, os, time
@@ -108,10 +109,9 @@ def build(name, folder=None):
     if p.returncode or not line: raise SystemExit(f'{name} FAILED {p.returncode} ' + json.dumps({k: reply.get(k) for k in ('status', 'error', 'stderr')}, indent=1)[:4000])
     r = json.loads(line[6:]); (d / 'uzp-report.json').write_text(json.dumps({'tool': 'UzPainter, evaluator profile uzp-production-1', 'size': size, **{k: r[k] for k in ('layers', 'left_out')}}, indent=1) + '\n', encoding='utf8')
     maps = {'Body': {k.lower(): u(out / f'{k}.png') for k in ('BaseColor', 'Normal', 'ORM', 'AO') + (('Emissive',) if any('emissive' in l for l in M['layers']) else ())}}; glb = d / f'{name}.glb'
-    for cmd in ([BLENDER, '-b', '--factory-startup', '--python-exit-code', '1', '--python', str(ROOT / 'Pipeline/panel/glb_preview_blender.py'), '--', '--blend', str(HERE / '_ball/Ball.glb'), '--out', str(glb), '--maps', json.dumps(maps), '--texture-size', str(size)],
-                [str(CATALOG), '--screenshot', str(d / 'preview.png'), '--model', str(glb), '--size', '1200x1200']):
-        p = subprocess.run(cmd, **quiet)
-        if p.returncode: raise SystemExit(f'{name} FAILED {Path(cmd[0]).name} ' + (p.stdout + p.stderr)[-2500:])
+    glb_preview.make(HERE / '_ball/Ball.glb', glb, maps)
+    p = subprocess.run([str(CATALOG), '--screenshot', str(d / 'preview.png'), '--model', str(glb), '--size', '1200x1200'], **quiet)
+    if p.returncode: raise SystemExit(f'{name} FAILED {CATALOG.name} ' + (p.stdout + p.stderr)[-2500:])
     glb.with_suffix('.json').unlink(missing_ok=True)  # the exporter's own note, of no use here
     print(f'{name}: {len(r["layers"])} layers, {uzp.stat().st_size / 1e6:.1f} MB, left out:', [x['layer'] + ': ' + x['reason'] for x in r['left_out']], flush=True)
 

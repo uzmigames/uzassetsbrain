@@ -36,7 +36,7 @@ blender -b PIECE.blend --python Pipeline/painting/bake_normal_pair.py -- --high 
 
 **Masks high to low in Blender:** Cycles, 1 sample, `bake(type='EMIT', use_selected_to_active=True)`, the same distances, Non-Color image at the final size, one per material; the label's material emits white and the others black, or an Attribute node feeds weights per vertex.
 
-- **Stitches:** baked from sparse curves with margin 0. With 16 px of margin each white hit grew and the stitches merged into a stripe. `Pipeline/painting/bake_garment_edge_masks.py`; values that worked on a garment: 10 mm from the edge, radius 0.65 mm, one stitch every 8 mm, 4 mm
+- **Stitches:** baked from sparse curves with margin 0. With 16 px of margin each white hit grew and the stitches merged into a stripe. `Pipeline/archive/blender/painting/bake_garment_edge_masks.py`; values that worked on a garment: 10 mm from the edge, radius 0.65 mm, one stitch every 8 mm, 4 mm
   long, with jitter and gaps. Look at the stitches in a render, not only at the success of the bake.
 - **Earth at a hem:** `Pipeline/painting/bake_garment_contact_mask.py`, by the distance to the chosen lower edges times noise on the 3D position, which avoids an even gradient by height.
 - **Collections switched off** in the view layer hide the high from a selected-to-active AO bake: switch them on first (`garment_blender_io.py extract` does).

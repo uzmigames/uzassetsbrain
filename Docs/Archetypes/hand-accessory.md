@@ -2,7 +2,7 @@
 
 Staff, wand, book, lantern, weapon, shield. Always a piece of its own.
 
-1. **Size and pivot.** Measure after every import or change of source: [export-physical-scale-of-source](../Lessons/export-physical-scale-of-source.md). The delivery has its origin at the centre of the grip and its axis toward the working end, so that it fits any hand: [export-grip-pivot](../Lessons/export-grip-pivot.md), `Pipeline/assembly/equip_pivot.py`.
+1. **Size and pivot.** Measure after every import or change of source: [export-physical-scale-of-source](../Lessons/export-physical-scale-of-source.md). The delivery has its origin at the centre of the grip and its axis toward the working end, so that it fits any hand: [export-grip-pivot](../Lessons/export-grip-pivot.md), `Pipeline/archive/blender/assembly/equip_pivot.py`.
 2. **Shape.**
    - Name the layer of an opening before closing it: [geometry-openings-per-layer](../Lessons/geometry-openings-per-layer.md).
    - Trace where a border came from before freezing it: [geometry-snapshot-semantic-lineage](../Lessons/geometry-snapshot-semantic-lineage.md).

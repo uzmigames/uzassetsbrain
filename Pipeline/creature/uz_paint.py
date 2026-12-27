@@ -385,6 +385,20 @@ def turn(name, work, wait=3600):
         place.close()
 
 
+@contextlib.contextmanager
+def card_and_place(name, work):
+    """The turn of the graphics card, then a painter place, for one run of UzPainter; both go back the moment it ends. Always in this order: two programs
+    that take them crosswise would wait for each other."""
+    sys.path.append(str(ROOT / 'Pipeline/render'))
+    import gpu_turn
+    gpu_turn.take()
+    try:
+        with turn(name, work):
+            yield
+    finally:
+        gpu_turn.give()
+
+
 def main():
     """One step inside the UzPainter adapter: argv is this file, WORKDIR, STEP, regions."""
     step(sys.argv[1], sys.argv[2], sys.argv[3:])

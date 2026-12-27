@@ -83,7 +83,7 @@ report, found = crossings(None, weld(points)[triangles], {"tunic": faces_a, "tro
 `report` gives the count and the depth of each pair, `found["rest"]["tunic", "trousers"]` the crossing faces of both, which are then coloured and looked at from outside, front and back. A clone that does not have `Pipeline/rig/contacts.py` yet, or that wants the pictures of the hot spots made by themselves, still uses the older script:
 
 ```
-$UZ_BLENDER -b --factory-startup --python Pipeline/qa/assembly_overlap_audit.py -- --blend SCENE.blend --out DIR [--closes 2] [--min-pairs 20] [--save-coloured]
+$UZ_BLENDER -b --factory-startup --python Pipeline/archive/blender/qa/assembly_overlap_audit.py -- --blend SCENE.blend --out DIR [--closes 2] [--min-pairs 20] [--save-coloured]
 ```
 
 Both count the exact crossings per pair of neighbours (tunic and trousers, cape and tunic, hat and head, sleeves and hands, boots and trousers); the older script also draws each hot spot from outside, front and back. Correct every crossing that shows, every part that pokes out, every old cut and every open edge. Ends that are meant to
@@ -107,7 +107,7 @@ fold cut on a copy of the tunic, it sat.
 Before any low, UV, bake or paint of a character with separate pieces the whole assembly of the original highs is accepted once:
 
 - sizes in metres; every matrix a translation, a rotation and a positive uniform scale; the sources untouched and separate; a list of sources, sizes, sides, slots and attachments;
-- `$UZ_BLENDER -b --factory-startup --python-exit-code 1 --python Pipeline/assembly/assembled_high_blender.py -- --manifest manifest.json --output NEW_DIRECTORY` draws the six fixed views from the manifest and refuses a matrix that is not a similarity;
+- `python Pipeline/assembly/assembled_high.py --manifest manifest.json --output NEW_DIRECTORY` draws the six fixed views from the manifest and refuses a matrix that is not a similarity;
 - per piece and per view: complete, silhouette, proportion, shape kept, coverage, fit. A fault of a source still blocks.
 
 Then the high is no longer adjusted: retopology and UV per piece (skill [professional-uv](../professional-uv/SKILL.md)), the bake, the comparison of low with normal map against the high, the paint (skill [pbr-painting](../pbr-painting/SKILL.md)), and each finished piece goes back into a new
@@ -143,7 +143,7 @@ On a generated head the eyes are two separate spheres set right after the high: 
 A generator fuses everything into one surface. When one part is bad (a skull like a doll's) and the rest is good:
 
 1. **Generate only that part** from a crop of its isolated picture, with the clothes masked to the grey ground. Output read-only.
-2. **Fit it:** `Pipeline/assembly/swap_fused_part.py dump` writes both meshes, then `Pipeline/assembly/fit_part_icp.py --base --part --out --params`: a sphere through the vault gives the first scale and place, then a trimmed ICP over the points above `icp_zmin`. Jaw and neck have another design and would pull the fit. RMS of
+2. **Fit it:** `Pipeline/archive/blender/assembly/swap_fused_part.py dump` writes both meshes, then `Pipeline/assembly/fit_part_icp.py --base --part --out --params`: a sphere through the vault gives the first scale and place, then a trimmed ICP over the points above `icp_zmin`. Jaw and neck have another design and would pull the fit. RMS of
    3 to 5 mm is good.
 3. **Exchange it:** `swap_fused_part.py swap` cuts the old part away with rounded, slightly noisy cutters, keeps the overlap (the old spine up to the new skull), closes and relaxes the cut, throws loose fragments away.
 4. **Look at it in clay** from the front, three quarters, side, back, back three quarters and below. Low, UV, bake and paint are made again: a change of shape invalidates them.

@@ -34,7 +34,7 @@ LESSON_JSON_END -->
 
 **Cause.** The unwrap and the planes of the buckle did not follow the construction measured on the high.
 
-**Fix.** A parametric low measured on the high (`Pipeline/retopology/belt_low_parametric.py`): the band's UV unrolled by construction; no section inside a hole cell; the buckle with fitted front and back planes (a generator tilts the buckle); strap edges measured per section; the tip from the high's surfaces (the outline of the outer face underestimated its height) with a raised underside.
+**Fix.** A parametric low measured on the high (`Pipeline/archive/blender/retopology/belt_low_parametric.py`): the band's UV unrolled by construction; no section inside a hole cell; the buckle with fitted front and back planes (a generator tilts the buckle); strap edges measured per section; the tip from the high's surfaces (the outline of the outer face underestimated its height) with a raised underside.
 
 **Check.** Strap, holes, buckle front and back, tip and underside against the high; checker; RAW bake with no repair on used surface.
 

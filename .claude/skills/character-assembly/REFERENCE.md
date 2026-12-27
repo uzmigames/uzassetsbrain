@@ -36,7 +36,7 @@ body (`--fix-y`; card [fit-depth-measured-on-bone](../../../Docs/Lessons/fit-dep
 
 ## Clearance and crossings
 
-- Measure on the **evaluated** mesh in world space. Signed distance along the normal of the body (BVH, about 14,000 samples a piece) is an indicator, not a proof of collision; the exact triangle crossing is the proof: `Pipeline/qa/assembly_overlap_audit.py`, and `Pipeline/qa/intersection_exact.py` for doubtful pairs.
+- Measure on the **evaluated** mesh in world space. Signed distance along the normal of the body (BVH, about 14,000 samples a piece) is an indicator, not a proof of collision; the exact triangle crossing is the proof: `Pipeline/archive/blender/qa/assembly_overlap_audit.py`, and `Pipeline/qa/intersection_exact.py` for doubtful pairs.
 - Name what the number covers. Penetration inside a covered region is not a fault of the fit. Card [fit-clearance-penetration-scope](../../../Docs/Lessons/fit-clearance-penetration-scope.md).
 - A new candidate is guarded against the contacts of the present version, not of an older, worse one.
 - Fixed regions in a proof have closed borders and do not overlap: an open mask of the hands once counted 1,448 moved vertices of the feet as hands. Give the counts per region and the total apart.

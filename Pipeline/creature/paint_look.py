@@ -1,19 +1,19 @@
-"""python Pipeline/creature/paint_look.py WORKDIR [--size 1300] [--final] [VIEW ...]: renders the exported maps of the open paint attempt on the low into WORKDIR/work/look.
-lane.json (uz_paint.py) also gives low (low.blend) and views (table of paint_views_blender.py). --final renders every view and writes the pictures of the
+"""python Pipeline/creature/paint_look.py WORKDIR [--size 1300] [--final] [VIEW ...]: pictures of the exported maps of the open paint attempt on the low, drawn by UzCatalog without a window, into WORKDIR/work/look.
+lane.json (uz_paint.py) also gives low (low.blend; a .uzsource or an .fbx of low_fbx.py is read faster) and views (table of check_views.py). --final draws every view and writes the pictures of the
 attempt: review/board-overview.png (lit), review/basecolor-overview.png (unlit) and the close views."""
-import argparse, json, os, shutil, subprocess, sys
+import argparse, json, shutil, sys, tempfile
 from pathlib import Path
 from PIL import Image
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
-sys.path.insert(0, str(HERE)); from sheet import sheet
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE)); import check_views, low_fbx; from sheet import sheet
 
 
 def render(low, maps, table, out, size, views=()):
-    env = {k: v for k, v in os.environ.items() if k != 'PYTHONPATH'}
-    r = subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(HERE / 'paint_views_blender.py'), '--', '--low', str(low), '--maps', str(maps), '--table', str(table), '--out', str(out),
-                        '--size', str(size), *(['--views', *views] if views else [])], env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS | subprocess.CREATE_NO_WINDOW)
-    if r.returncode: raise SystemExit((r.stdout + r.stderr)[-2000:])
-    print(*[x for x in r.stdout.splitlines() if x.startswith(('RENDER', 'DEVICE'))], sep='\n')
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out, prefix='.low-') as work:
+        model = Path(low)
+        if model.suffix.lower() != '.fbx': model = Path(work) / 'low.fbx'; low_fbx.low(low, model)
+        print(*[f'RENDER {name}' for name in check_views.painted(model, maps, table, out, size, views)], sep='\n')
 
 
 if __name__ == '__main__':

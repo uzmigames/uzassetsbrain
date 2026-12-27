@@ -33,6 +33,6 @@ LESSON_JSON_END -->
 
 **Cause.** The fit script wrote the placed object with `bpy.data.libraries.write` without linking it to a scene. Blender does not evaluate `matrix_world` for an object outside every scene, so it reads back as identity. The gate then compared identity against identity and passed whatever placement was saved, and the assembly would have placed every piece at its raw coordinates.
 
-**Fix.** Link the placed object to a scene before writing it. `Pipeline/qa/gate_rigid_fit.py` and `Pipeline/assembly/assembled_high_blender.py` now link an object without a scene and update the view layer before they read its matrix.
+**Fix.** Link the placed object to a scene before writing it. `Pipeline/qa/gate_rigid_fit.py` and `Pipeline/assembly/assembled_high.py` now link an object without a scene and update the view layer before they read its matrix.
 
 **Check.** Open the `placed.blend` headless and print `users_scene`, `matrix_world` and `matrix_basis` before trusting a verdict of any other tool that reads `matrix_world`.

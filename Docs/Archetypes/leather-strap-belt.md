@@ -3,7 +3,7 @@
 1. **Support.** Take the approved garment and body, and write down which files they are: when they change, the strap is fitted again: [fit-invalid-when-support-changes](../Lessons/fit-invalid-when-support-changes.md).
 2. **Geometry.**
    - Plain strap: `Pipeline/retopology/strap_band_builder.py`, a constant section without twist, with a UV in straight strips: [geometry-clean-leather-strap](../Lessons/geometry-clean-leather-strap.md).
-   - Belt with holes and buckle: a low built from measures (`Pipeline/retopology/belt_low_parametric.py`): [low-belt-parametric-construction](../Lessons/low-belt-parametric-construction.md).
+   - Belt with holes and buckle: a low built from measures (`Pipeline/archive/blender/retopology/belt_low_parametric.py`): [low-belt-parametric-construction](../Lessons/low-belt-parametric-construction.md).
    - A loop with points taken out starts again at the gap: [geometry-filtered-loop-order](../Lessons/geometry-filtered-loop-order.md).
 3. **Central piece** (gem, buckle). It keeps its approved UV and paint and only changes place; the strap passes under it. Look at the joint in close-up, with the checker and with the paint.
 4. **Paint.**

@@ -2,7 +2,7 @@
 
 blender -b WORK.blend --python Pipeline/render/render_fidelity_sets.py -- --cams CAMS.json --only a,b --normals SLOT=PNG,... --out DIR --tag T
     [--hv HIGH.npy] [--high 00-Corpo-High] [--low 00-Corpo-Low] [--samples 64] [--json OUT.json] [--modes H,LN,L] [--gpu]
-Same as Pipeline/render/render_fidelity_pairs.py: blender_render_standard.apply(Render-Comparison-Standard.json),
+Same as Pipeline/archive/blender/render/render_fidelity_pairs.py: blender_render_standard.apply(Render-Comparison-Standard.json),
 neutral grey Principled (linear 0.18, roughness 0.5) on high / low+normal / low, MAE over the union of the two exact
 Workbench silhouettes (flat, transparent film), MAE inside both, p95 and silhouette IoU. Differences from that tool:
 per-material-slot normal maps (the body has three texture sets) and cameras given explicitly (ortho or perspective).

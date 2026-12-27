@@ -100,7 +100,7 @@
      "attempts": 2,
      "expected_min": 20,
      "tools": [
-      "Pipeline/creature/eyes_blender.py",
+      "Pipeline/creature/eyes.py",
       "Pipeline/creature/regions.sh",
       "Pipeline/creature/map_labels.py",
       "Pipeline/creature/label_views.py",
@@ -108,7 +108,7 @@
      ],
      "instructions": [
       "Commands: Pipeline/creature/README.md. Method: .claude/skills/pbr-painting/SKILL.md, Procedure 1. The ID is made of regions on the high; a view decides which material a region gets, never where a border lies",
-      "First the eyes: look at both up close and set one sphere in each socket (Pipeline/creature/eyes_blender.py), the body untouched",
+      "First the eyes: look at both up close and set one sphere in each socket (Pipeline/creature/eyes.py), the body untouched",
       "Creases, relief, thickness and the pieces of the mesh own the borders; thin parts (teeth, nails, eyes, buckles, rivets) come from explicit face lists; no colour vote. One material per region",
       "Write {out}/regions: legend.json, spec.json, views/ and cameras.json, id-views/, labels.npy, regions.npy, labels-report.json and labels-<view>.png with map_labels.py and label_views.py, every path relative to the repository",
       "Look at the lit ID: every material where the references show it, borders in the creases, the counts right. A wrong region is cured in the label data and the labels run again; the geometry of {in:source.high} is never changed"

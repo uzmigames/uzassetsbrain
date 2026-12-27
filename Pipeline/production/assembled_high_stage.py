@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from Pipeline.production.run import Production, BLENDER, run_bounded, sha256
+from Pipeline.production.run import Production, run_bounded, sha256
 
 
 def validate_composite_instances(production, part):
@@ -67,7 +67,7 @@ def validate_sources(production, manifest):
         source = Path(part['source']).resolve()
         registered = {Path(ROOT / artifact['path']).resolve(): artifact['sha256']
                       for files in state['artifacts'].values() for artifact in files
-                      if artifact['path'].endswith('.blend')}
+                      if artifact['path'].endswith(('.blend', '.uzsource'))}
         if source not in registered or sha256(source) != registered[source] or part['sha256'] != registered[source]:
             raise ValueError('Unregistered or changed high source: ' + part['id'])
         if part['source_status'] != 'pass':
@@ -101,9 +101,7 @@ def main(argv=None):
     remaining = (datetime.fromisoformat(state['deadline']) - datetime.now(timezone.utc)).total_seconds()
     if remaining <= 0:
         raise ValueError('Assembled-high deadline exhausted')
-    command = [BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python',
-               str(ROOT / 'Pipeline/assembly/assembled_high_blender.py'), '--',
-               '--manifest', str(manifest_path), '--output', str(out)]
+    command = [sys.executable, str(ROOT / 'Pipeline/assembly/assembled_high.py'), '--manifest', str(manifest_path), '--output', str(out), '--blend']
     code, seconds, timed_out = run_bounded(command, os.environ.copy(), out / 'assembly-render.log', min(remaining, 600))
     production.can(piece, 'assembled_high')
     validate_sources(production, manifest)

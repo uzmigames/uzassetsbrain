@@ -38,6 +38,6 @@ LESSON_JSON_END -->
 
 **Cause.** The generator does not guarantee symmetry.
 
-**Fix.** Cut the piece at the symmetry plane and mirror the good half with `Pipeline/assembly/piece_world_ops.py mirror`. Then apply the per-axis proportion computed in the views with `proportion`. This is for a new piece, never for deforming an approved one.
+**Fix.** Cut the piece at the symmetry plane and mirror the good half with `Pipeline/archive/blender/assembly/piece_world_ops.py mirror`. Then apply the per-axis proportion computed in the views with `proportion`. This is for a new piece, never for deforming an approved one.
 
 **Check.** The y0 plane sits at the apex, where the surface is tangent to it; away from it the seam becomes a hard corner. Look at the seam in a close-up and at the silhouette in the calibrated views.

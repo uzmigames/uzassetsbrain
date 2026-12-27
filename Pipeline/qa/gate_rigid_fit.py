@@ -18,7 +18,7 @@ A composite source (one object per component, e.g. Chest__000 + Gloves__000/001)
 --source-object name: every source mesh object is then judged against the placed object of the same name, each by its
 own similarity; both files must hold the same objects with the same vertex counts.
 The one owner-authorized deformation (AGENTS.override.md, MetaHuman-derived humanoids: arm-bearing garments conformed
-to the MetaHuman arms by Pipeline/rig/garment_conform_mh_blender.py) is checked instead when conform.json sits beside
+to the MetaHuman arms by Pipeline/archive/blender/rig/garment_conform_mh_blender.py) is checked instead when conform.json sits beside
 the placed blend: {"schema": "garment-conform-fit-v1", "base": BASE.blend, "base_object": NAME, "base_verdict":
 RIGID-VERDICT.json, "report": CONFORM-REPORT.json, "garment": NAME, "owner_quote": "..."}. BASE is this piece's earlier
 accepted fit endpoint and BASE's verdict must be a rigid pass of this very --source; the report must pass and name BASE

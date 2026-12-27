@@ -55,7 +55,7 @@ A UV gate does not validate shape. Look at the high, the fitted high and the low
 |---|---|
 | Closed creature | `Pipeline/creature/simplify.py`, which keeps the border of every physical part; then `slivers.py` and `check_low.py` |
 | Garment | a smooth low, never a plain decimation of the high (section 5) |
-| Belt, buckle, keeper, strap, armour | built by parameters (`Pipeline/retopology/belt_low_parametric.py`, `buckle_frame.py`, `strap_band_builder.py`, `strap_tongue.py`, `pauldron_shell.py`), never voxel and decimation of a fused front: a belt decimated as one solid came out with shards and closed holes, twice |
+| Belt, buckle, keeper, strap, armour | built by parameters (`Pipeline/archive/blender/retopology/belt_low_parametric.py`, `buckle_frame.py`, `strap_band_builder.py`, `strap_tongue.py`, `pauldron_shell.py`), never voxel and decimation of a fused front: a belt decimated as one solid came out with shards and closed holes, twice |
 | Organic, noisy high | `Pipeline/retopology/retopo_voxel_low.py`: voxel remesh, corrective smoothing, collapse, shrinkwrap. Direct decimation inherits the creases of the high and every UV folds on them |
 | Rigid piece with fused submillimetre passages | voxel about 1.5 mm, split non-manifold edges and fans, triangulate, collapse, project back on the high by at most 3 mm; the distance to the high is measured (0.18 mm median, 0.69 p99 and 2.0 at most on a good one) |
 
@@ -131,7 +131,7 @@ For every garment and cloth piece (trousers, tunic, robe, sleeves, cape, hood, h
 - **Seams of a sewn garment:** centre back, both sides, a ring at the waist hidden under the belt.
 - **The grain follows the construction,** checked with U and V stripes on the surface; it follows drape and folds, not Z everywhere. A rotation of 90 degrees swaps warp and weft.
 - **A hidden layer is never removed by the share of rays that escape:** slits open.
-- **Radial grid** (`Pipeline/retopology/retopo_radial_grid.py`) gives quads with loops for a garment that bends, but samples one outer shell per ring: overlapping layers need their own shells, and the nearly flat strip over the shoulder has to be bridged by hand
+- **Radial grid** (`Pipeline/archive/blender/retopology/retopo_radial_grid.py`) gives quads with loops for a garment that bends, but samples one outer shell per ring: overlapping layers need their own shells, and the nearly flat strip over the shoulder has to be bridged by hand
   onto the high.
 
 Card: [uv-garment-sewing-pattern-not-chart-soup](../../../Docs/Lessons/uv-garment-sewing-pattern-not-chart-soup.md).
@@ -143,9 +143,9 @@ Card: [uv-garment-sewing-pattern-not-chart-soup](../../../Docs/Lessons/uv-garmen
   52 islands, p99 1.08.
 - **A profile that changes along its length** shears in a layout by formula: use ANGLE_BASED and SLIM there. Card [uv-variable-profile-slim](../../../Docs/Lessons/uv-variable-profile-slim.md). Panels that hang side by side share the heights of their rows. Card
   [low-shared-lines-per-panel](../../../Docs/Lessons/low-shared-lines-per-panel.md).
-- **Wrapped sash with knot and tails:** `Pipeline/uv/uv_ring_garment_seams.py`: the ring outer and inner by the smoothed radial normal, cut at 0, 90, 180 and -90 degrees; the knot in two charts; the two sides of the tails told apart by thickness. A voxel low fuses the
+- **Wrapped sash with knot and tails:** `Pipeline/archive/blender/uv/uv_ring_garment_seams.py`: the ring outer and inner by the smoothed radial normal, cut at 0, 90, 180 and -90 degrees; the knot in two charts; the two sides of the tails told apart by thickness. A voxel low fuses the
   folded layers of thin tails and no cut brings them under p90 1.8: rebuild the tails as clean cloth first.
-- **Tube (bracer, greave, cuff):** `Pipeline/uv/uv_tube_seams.py`: outer and inner shell, cuts along the axis on the side that faces the body; straps that close a loop get their own disk cuts. Good: 17 to 49 islands, p90 1.16 to 1.21; xatlas gave 105 to 112.
+- **Tube (bracer, greave, cuff):** `Pipeline/archive/blender/uv/uv_tube_seams.py`: outer and inner shell, cuts along the axis on the side that faces the body; straps that close a loop get their own disk cuts. Good: 17 to 49 islands, p90 1.16 to 1.21; xatlas gave 105 to 112.
 - **Fused stylised head:** `Pipeline/uv/uv_crease_regions.py` finds face, ears, neck and each lock by the creases, `uv_region_unwrap.py` gives one upright island per region.
 - **Whole skeleton in one fused surface** (200 bones and more): the one case where about 1,200 islands are inherent. Voxel low (1.2 mm at 1.80 m), then `uv_xatlas_apply.py export`, `uv_xatlas_charts.py`, `uv_xatlas_apply.py apply`, and the chain from the repair on.
   Panels by axis gave 2,150, geodesic charts 1,455, Smart UV 3,766. Occupancy ends near a third because of the margins; write it down and do not shrink the gap. Pitfalls of xatlas: [REFERENCE](REFERENCE.md#xatlas).

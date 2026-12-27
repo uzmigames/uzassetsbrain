@@ -1,6 +1,6 @@
 # Checks: generation
 
-`Pipeline/generation/measure_figure.py` measures the figure, `Pipeline/creature/eyes_blender.py` sets the eyes after the high is accepted.
+`Pipeline/generation/measure_figure.py` measures the figure, `Pipeline/creature/eyes.py` sets the eyes after the high is accepted.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 

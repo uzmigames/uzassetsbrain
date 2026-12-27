@@ -1,6 +1,6 @@
 # Checks: assembled high
 
-`Pipeline/assembly/assembled_high_blender.py` puts the pieces together, `Pipeline/qa/assembly_overlap_audit.py` compares neighbours.
+`Pipeline/assembly/assembled_high.py` puts the pieces together, `Pipeline/archive/blender/qa/assembly_overlap_audit.py` compares neighbours.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 
@@ -12,4 +12,4 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | open each fit/placed.blend headless: the object must be in a scene, or matrix_world must equal matrix_basis for an unparented object | [fit-placed-blend-outside-scene-reads-identity](../Lessons/fit-placed-blend-outside-scene-reads-identity.md) |
 | cheap | by eye | the bare high beside the piece the owner named as the bar, same view and light, head and body apart, before low, UV, bake or paint | [geometry-whole-body-in-one-generation-is-too-plain](../Lessons/geometry-whole-body-in-one-generation-is-too-plain.md) |
 | cheap | by eye | every pair of joined parts in clay with light from the side: no groove at the flank, no leg like a pipe | [geometry-whole-body-in-one-generation-is-too-plain](../Lessons/geometry-whole-body-in-one-generation-is-too-plain.md) |
-| medium | measure | Pipeline/qa/assembly_overlap_audit.py on the one scene holding every placed piece: exact triangle intersections per neighbouring pair (overlaps.json) | [assembly-flat-colour-overlap-audit](../Lessons/assembly-flat-colour-overlap-audit.md) |
+| medium | measure | Pipeline/archive/blender/qa/assembly_overlap_audit.py on the one scene holding every placed piece: exact triangle intersections per neighbouring pair (overlaps.json) | [assembly-flat-colour-overlap-audit](../Lessons/assembly-flat-colour-overlap-audit.md) |

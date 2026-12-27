@@ -1,42 +1,52 @@
-"""Render an exported pose GLB for its review: the reference camera view plus front, 3/4, side, back.
+"""Pictures of an exported pose for its review: the reference camera view plus front, 3/4, side, back.
 
-  blender -b --factory-startup --python Pipeline/rig/render_pose_views.py -- POSE.glb OUTDIR [CAMERA.json] [samples]
+  python Pipeline/rig/render_pose_views.py POSE.glb OUTDIR [CAMERA.json] [samples]
 
-Every reviewer judges the same exported candidate, so the views come from the GLB, not from the producer's working blend.
+Every reviewer judges the same exported candidate, so the views come from the GLB, not from the producer's working scene; a .uzsource or .blend is taken too.
 CAMERA.json is the camera fitted to the reference (matrix_world, ORTHO with ortho_scale or PERSP with lens_mm/sensor_width_mm,
 resolution "res" or "resolution"); it renders ref.png at the reference framing. The four orbit views are orthographic, 2.25 m
-tall, aimed at 0.98 m. Light and colour: Render-Comparison-Standard.json -> ref_match (the same preset as every piece).
+tall, aimed at 0.98 m. Light and colour: the dome of `geometry.picture` of UzToolbox, the same for every piece; samples is the finer edge, 2 by default.
 """
-import bpy, json, os, sys
-from mathutils import Matrix, Vector
+import json
+import sys
+from pathlib import Path
 
-a = sys.argv[sys.argv.index("--") + 1:]
-glb, out = os.path.abspath(a[0]), os.path.abspath(a[1]); cam_json = a[2] if len(a) > 2 and a[2].endswith(".json") else None
-spp = int(a[-1]) if a[-1].isdigit() else 32; os.makedirs(out, exist_ok=True)
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")).replace("\\", "/") + "/"
-sys.path.insert(0, ROOT + "Pipeline/render"); import blender_render_standard as RS
+import numpy as np
 
-for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-bpy.ops.import_scene.gltf(filepath=glb)
-sc = bpy.context.scene; RS.apply(ROOT + "Pipeline/render/Render-Comparison-Standard.json", sc, preset="ref_match")
-sc.cycles.samples = spp; sc.cycles.device = "CPU"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scene'))
+import fbx  # noqa: E402
+import glb  # noqa: E402
+import toolbox  # noqa: E402
 
-
-def shoot(name, cam, res):
-    sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = res; sc.render.resolution_percentage = 100
-    sc.render.filepath = os.path.join(out, name + ".png"); bpy.ops.render.render(write_still=True)
+ORBIT = {'front': (0, -1, .05), 'three-quarter': (.62, -.78, .08), 'side': (1, 0, .05), 'back': (0, 1, .05)}
 
 
-if cam_json:
-    d = json.load(open(cam_json)); c = bpy.data.objects.new("ref", bpy.data.cameras.new("ref")); sc.collection.objects.link(c)
-    c.matrix_world = Matrix(d["matrix_world"]); c.data.clip_end = 30
-    if d.get("type", "ORTHO") == "ORTHO": c.data.type = "ORTHO"; c.data.ortho_scale = d["ortho_scale"]
-    else: c.data.lens = d["lens_mm"]; c.data.sensor_width = d.get("sensor_width_mm", 36.0); c.data.sensor_fit = d.get("sensor_fit", "AUTO")
-    sh = d.get("shift", [0, 0]); c.data.shift_x, c.data.shift_y = sh
-    shoot("ref", c, d.get("res") or d.get("resolution"))
-for name, v in (("front", (0, -1, 0.05)), ("three-quarter", (0.62, -0.78, 0.08)), ("side", (1, 0, 0.05)), ("back", (0, 1, 0.05))):
-    c = bpy.data.objects.new(name, bpy.data.cameras.new(name)); sc.collection.objects.link(c); dv = Vector(v).normalized()
-    c.location = Vector((0, 0, 0.98)) + dv * 6; c.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler()
-    c.data.type = "ORTHO"; c.data.ortho_scale = 2.25; c.data.clip_end = 30
-    shoot(name, c, (768, 1152))
-print("POSE_VIEWS_DONE", out)
+def fitted(path):
+    """The camera of the reference in the words of geometry.picture."""
+    d = json.loads(Path(path).read_text(encoding='utf-8'))
+    out = {'matrix': np.array(d['matrix_world'], float).ravel().tolist(), 'size': d.get('res') or d.get('resolution'), 'shift': d.get('shift', [0, 0])}
+    if d.get('type', 'ORTHO') == 'ORTHO':
+        return {**out, 'width': d['ortho_scale']}
+    return {**out, 'lens': d['lens_mm'], 'sensor': d.get('sensor_width_mm', 36.), 'fit': {'AUTO': 'auto', 'HORIZONTAL': 'width', 'VERTICAL': 'height'}[d.get('sensor_fit', 'AUTO')]}
+
+
+def orbit():
+    aim = np.array([0, 0, .98])
+    return {name: {'eye': (aim + np.array(v) / np.linalg.norm(v) * 6).tolist(), 'target': aim.tolist(), 'width': 2.25, 'size': [768, 1152]} for name, v in ORBIT.items()}
+
+
+def main(pose, out, *more):
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    cameras = {**({'ref': fitted(more[0])} if more and more[0].endswith('.json') else {}), **orbit()}
+    samples = more[-1] if more and more[-1].isdigit() else '2'
+    with toolbox.working(out / 'views') as work:
+        scene = glb.read(pose, work) if Path(pose).suffix.lower() == '.glb' else fbx.load(pose, work)
+        folder, _ = toolbox.call('geometry.picture', work, '', '--painted', '--cut-out', '--samples', samples, input=scene, cameras={'cameras': cameras})
+        for name in cameras:
+            (folder / f'{name}.png').replace(out / f'{name}.png')
+    print('POSE_VIEWS_DONE', out)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])

@@ -33,7 +33,7 @@ LESSON_JSON_END -->
 
 **Cause.** A 1.5 mm voxel fuses the folded layers of thin tails and the threads of a fringe into one irregular block. No unwrap brings the construction back.
 
-**What did not converge.** xatlas (cost ignored), Smart UV (fragments), k-means, tube and strip cuts, smoothing, tails decimated from the high (holes), a finer voxel (faceted), automatic alpha cards (opaque). The sash itself, in strips with half-plane cuts, works well (`Pipeline/uv/uv_ring_garment_seams.py`).
+**What did not converge.** xatlas (cost ignored), Smart UV (fragments), k-means, tube and strip cuts, smoothing, tails decimated from the high (holes), a finer voxel (faceted), automatic alpha cards (opaque). The sash itself, in strips with half-plane cuts, works well (`Pipeline/archive/blender/uv/uv_ring_garment_seams.py`).
 
 **Fix.** Build a thin tail as clean cloth (a sheet with thickness) and a fringe as hand-placed cards, instead of insisting on the voxel low.
 

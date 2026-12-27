@@ -193,7 +193,7 @@ class PartChainFixture(unittest.TestCase):
         for name, entry in split['texture_sets'].items():
             self.assertTrue(entry['floor_met'], json.dumps({'sets': split['texture_sets'], 'capped': split['capped_sets'],
                                                             'split': split['split_sets']}))
-        blender('--python', str(ROOT / 'Pipeline/painting/part_bake_sets_blender.py'), '--', '--low', str(d / 'low/low.blend'),
+        blender('--python', str(ROOT / 'Pipeline/archive/blender/painting/part_bake_sets_blender.py'), '--', '--low', str(d / 'low/low.blend'),
                 '--spec', str(d / 'spec.json'), '--out', str(d / 'bake'), '--resolution', '256', '--ao-samples', '4', '--batch', '1',
                 '--device', 'cpu')
         bake = json.loads((d / 'bake/bake-report.json').read_text(encoding='utf-8'))

@@ -55,7 +55,7 @@ LESSON_JSON_END -->
 1. **Stack.** Apply the rigid fit of the assembly to the whole stack. The centre line stays within ±5 mm of the body at every height and the tunic is untouched.
 2. **Shoulder pads.** Make the mask of the pad's material in the reference (front, back, side) and optimize position, rotation and uniform scale of each pad by the overlap (IoU) of the projected silhouette from the reference cameras: 0.83 → 0.86 on one side, 0.69 → 0.83 with scale 1.075 on the other. A pad that a view does not show takes its depth and tilt from its twin.
 3. **Equipped body.** Start from the complete body. Cut only what lies beyond the first wall of the stack, flush with its inner wall (1.5 mm), and remove what no camera sees in any of the test poses (six here). One pose revealed 647 faces that a cut judged at rest alone would have deleted. Cutting 6 mm inward left rib tips in view in the lapel gap.
-4. **Items.** Place each item by its grip relative to the hand bone (`Pipeline/rig/pose_to_controls.py`, `matrix_local_in_bone`).
+4. **Items.** Place each item by its grip relative to the hand bone (`Pipeline/archive/blender/rig/pose_to_controls.py`, `matrix_local_in_bone`).
 5. **Torso.** Zero the flexion of spine_01-03 (−10.5°) and keep the world orientation of head and clavicles. The lean became −1.7° and hands and items read the same in the reference view.
 
 **Check.** Rest views and the posed views beside the reference, three-quarter, side and back; exact intersection of hands against items and items against clothing 0.

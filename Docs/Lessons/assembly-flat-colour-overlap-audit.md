@@ -16,7 +16,7 @@
   {
    "check": "manual-measurement",
    "cost": "medium",
-   "scope": "Pipeline/qa/assembly_overlap_audit.py on the one scene holding every placed piece: exact triangle intersections per neighbouring pair (overlaps.json)"
+   "scope": "Pipeline/archive/blender/qa/assembly_overlap_audit.py on the one scene holding every placed piece: exact triangle intersections per neighbouring pair (overlaps.json)"
   },
   {
    "check": "visual",
@@ -38,8 +38,8 @@ LESSON_JSON_END -->
 
 **Cause.** Each fit was judged in its own scene against whatever support existed when it was made: the pants against the tunic without the cape, the tunic's covered cut against an earlier cape, the cape against a tunic that a later correction changed. No scene ever held all the final placements, and the review boards showed every piece in the same grey clay, so a crossing between two layers did not read.
 
-**Fix.** Before the review of the assembled high, and after any fit that changes a layer others touch: one scene with every placed piece, one flat solid colour per part (Workbench), `Pipeline/qa/assembly_overlap_audit.py` per neighbouring pair, hotspot closes from outside, front and back, then correct every visible crossing, poke-through, stale cut and exposed boundary. An inner layer loses only the faces that poke out of the layer above it, recomputed from the original sources against the final placements on derived copies. Nothing is deformed. The coloured views and closes are the review evidence.
+**Fix.** Before the review of the assembled high, and after any fit that changes a layer others touch: one scene with every placed piece, one flat solid colour per part (Workbench), `Pipeline/archive/blender/qa/assembly_overlap_audit.py` per neighbouring pair, hotspot closes from outside, front and back, then correct every visible crossing, poke-through, stale cut and exposed boundary. An inner layer loses only the faces that poke out of the layer above it, recomputed from the original sources against the final placements on derived copies. Nothing is deformed. The coloured views and closes are the review evidence.
 
-**Check.** `blender -b --factory-startup --python Pipeline/qa/assembly_overlap_audit.py -- --blend SCENE --out DIR`, then the coloured closes.
+**Check.** `blender -b --factory-startup --python Pipeline/archive/blender/qa/assembly_overlap_audit.py -- --blend SCENE --out DIR`, then the coloured closes.
 
 **Limit.** The audit is evidence, not a verdict; it reads a saved scene and changes nothing.

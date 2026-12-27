@@ -12,8 +12,8 @@ creature's `Temp/`.
 
 | Step | Command | Data |
 |---|---|---|
-| Eyes: one separate sphere in each socket of the high, before everything else | `B Pipeline/creature/eyes_blender.py -- HIGH.glb OUT.glb PICKS.json VIEW_DIR` | `PICKS.json`: radius, how far it stands out, two pixels |
-| High as arrays | `B Pipeline/creature/glb2npz.py -- IN.glb OUT.npz HEIGHT_M` | |
+| Eyes: one separate sphere in each socket of the high, before everything else | `B Pipeline/creature/eyes.py -- HIGH.glb OUT.glb PICKS.json VIEW_DIR` | `PICKS.json`: radius, how far it stands out, two pixels |
+| High as arrays | `B Pipeline/archive/blender/creature/glb2npz.py -- IN.glb OUT.npz HEIGHT_M` | |
 | Thickness per face (for the labels) | `B Pipeline/creature/thickness_blender.py -- MESH.npz OUT.npz` | |
 | Labels on the registered high, ID views, report | `bash Pipeline/creature/regions.sh HIGH.blend BUILD.npz BUILD_LABELS.npy "dx,dy,dz" SETDIR OUT` | `legend.json`, `views.json` in SETDIR |
 | Low | `PYTHONPATH=Tools/uv-relax-lib python Pipeline/creature/simplify.py PARTS.npz LOW.npz TRIS [MAX_EDGE_M]` | parts, optional weight |

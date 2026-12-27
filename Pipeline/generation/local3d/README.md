@@ -69,7 +69,7 @@ $P Pipeline/generation/local3d/clean.py --resolution 1536 --triangles 3000000 "$
 | What is wrong | Cure |
 |---|---|
 | Something small too much, such as a hook on the cheek | cut it off by script. `--again 1` (another starting number) is a new throw for the whole body: once it took the hooks away and gave torn ears, a beak and no tail |
-| Eyes small or shut | none here: separate spheres go into the sockets (`Pipeline/creature/eyes_blender.py`) |
+| Eyes small or shut | none here: separate spheres go into the sockets (`Pipeline/creature/eyes.py`) |
 | A wrong form that the views do show | `--again 1`, once |
 | A wrong form that the views do not show, or show differently from each other | a clearer view |
 | Still not enough | TRELLIS.2 from the front picture (`--models trellis`, without the other sides); after that Meshy, the credits told to the owner first |

@@ -407,9 +407,10 @@ def run_source(a, out, piece, production, st, item, images, repair=None, supplem
     imported_path = out / 'high/import-report.json'
     if not imported_path.exists():
         remaining = (datetime.fromisoformat(st['deadline']) - datetime.now(timezone.utc)).total_seconds()
+        # the whole time left of the attempt: the import draws its views on the card and may have to wait for its turn there
         code, seconds, timed_out = run_bounded(
             [BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(script), '--', *args],
-            os.environ.copy(), out / 'high-import.log', min(remaining, 300))
+            os.environ.copy(), out / 'high-import.log', remaining)
         report['import_seconds'] = seconds
         if code or timed_out:
             raise RuntimeError(f'High import failed: exit {code}, timeout {timed_out}; see high-import.log')

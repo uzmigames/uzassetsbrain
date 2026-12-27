@@ -1,6 +1,6 @@
 # Checks: painting
 
-`Pipeline/qa/gate_prepaint.py` is run before the paint, `Pipeline/creature/paint_views_blender.py` and `Pipeline/creature/paint_look.py` show the result.
+`Pipeline/qa/gate_prepaint.py` is run before the paint, `Pipeline/archive/blender/creature/paint_views_blender.py` and `Pipeline/creature/paint_look.py` show the result.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 

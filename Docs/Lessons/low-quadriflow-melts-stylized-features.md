@@ -37,7 +37,7 @@ LESSON_JSON_END -->
 
 **Cause.** Voxel remesh plus QuadriFlow at a game budget (16k-20k triangles for a head) drops features that are small against its quads; `--preserve-sharp` and more faces did not bring them back. The review board showed only unlabelled checker views, so nobody saw the melted face.
 
-**Fix.** `Pipeline/retopology/part_low_uv_blender.py --method voxel-decimate --voxel 0.0015 --unwrap xatlas --pack-margin 0.005`, then `Pipeline/retopology/low_drop_zero_uv.py` (collapses the zero-UV slivers and removes loose flecks). The head at 19,938 triangles: high-to-low p95 0.46 mm, ears and face kept.
+**Fix.** `Pipeline/retopology/part_low_uv_blender.py --method voxel-decimate --voxel 0.0015 --unwrap xatlas --pack-margin 0.005`, then `Pipeline/archive/blender/retopology/low_drop_zero_uv.py` (collapses the zero-UV slivers and removes loose flecks). The head at 19,938 triangles: high-to-low p95 0.46 mm, ears and face kept.
 
 **Check.** Judge a low against its high in clay at game framing before submitting it; a passing distance can hide a lost ear.
 

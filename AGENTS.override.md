@@ -79,7 +79,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **Creatures with fur or feathers get real fur: cards or groom,** chosen per region by length and cost: long hair that breaks the outline first, a short coat only where it is seen. The painted coat stays underneath and
   must stand by itself. Good at game framing: the outline is broken by hair, it lies in the direction of the coat, takes its colour from the skin under it, shows no bald gap and no card edge. It has cheaper levels, and is a
   step of its own beside paint and rig, written in the creature's `Docs/hair.json`.
-- **Eyes are separate spheres, placed by us,** right after the high and before the low, on every model: `Pipeline/creature/eyes_blender.py`. Look at both eyes up close: same height and size, set under the lids, both alive.
+- **Eyes are separate spheres, placed by us,** right after the high and before the low, on every model: `Pipeline/creature/eyes.py`. Look at both eyes up close: same height and size, set under the lids, both alive.
   A bad eye is cured with the sphere, not with another generation. The lids of a near-human are built new and clear the ball in every look of the clips. They have their own islands and material and turn on their own bones; look at them again on the painted model and in the clips.
 - **Tails, wings, serpent bodies and every chain of bones** are built straight and fully open in the rest pose, never curled or folded; motion comes from the rig.
 - **References:** plain light-grey ground, soft neutral light, orthographic-like camera, the rest pose of the engine's own mannequin from a pose render, never an A-pose from memory. An outside picture is the source of identity and is made again in this standard.

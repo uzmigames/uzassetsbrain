@@ -13,14 +13,14 @@ Expected: 1 hour, at most 3; two attempts. A flaw that is seen only up close is 
 
 ## Main rule: pose through the control rig
 
-- Every pose is made and changed on the **Rigify control rig** (`Pipeline/rig/build_controlrig.py`), never by turning the export bones. Direct turning twists bones and flips hands. Card [rig-control-rig-rigify-offset](../../../Docs/Lessons/rig-control-rig-rigify-offset.md).
-- A solver in numpy finds the **targets**: camera, body, where the hand and the item go. The result enters the controls through `Pipeline/rig/pose_to_controls.py`; hand and fingers are finished on the controls (IK with a pole, finger hinge).
-- Before the control rig: `Pipeline/rig/fix_dip_roll.py` turns the last bone of each finger into the plane in which the finger bends, or the tip bends sideways.
+- Every pose is made and changed on the **Rigify control rig** (`Pipeline/archive/blender/rig/build_controlrig.py`), never by turning the export bones. Direct turning twists bones and flips hands. Card [rig-control-rig-rigify-offset](../../../Docs/Lessons/rig-control-rig-rigify-offset.md).
+- A solver in numpy finds the **targets**: camera, body, where the hand and the item go. The result enters the controls through `Pipeline/archive/blender/rig/pose_to_controls.py`; hand and fingers are finished on the controls (IK with a pole, finger hinge).
+- Before the control rig: `Pipeline/archive/blender/rig/fix_dip_roll.py` turns the last bone of each finger into the plane in which the finger bends, or the tip bends sideways.
 
 ## Producer and reviewers
 
 - One agent poses. Another one, who did not, looks at the exported GLB in the same views beside the picture and says `pass` or a numbered list of differences. The producer does not define the measuring rule; the reviewer does not produce angles.
-- **The views come from the export, not from the working file:** `$UZ_BLENDER -b --factory-startup --python Pipeline/rig/render_pose_views.py -- POSE.glb DIR CAMERA.json` draws `ref.png` through the fitted camera, and the front, three quarters, side and back. The GLB comes from `Pipeline/rig/export_pose_glb.py`.
+- **The views come from the export, not from the working file:** `python Pipeline/rig/render_pose_views.py POSE.glb DIR CAMERA.json` draws `ref.png` through the fitted camera, and the front, three quarters, side and back. The GLB comes from `Pipeline/archive/blender/rig/export_pose_glb.py`.
 - When two answers contradict each other ("the hand higher", "the hand lower"), decide with the 50 % overlay of picture and candidate through the fitted camera.
 
 ## Procedure

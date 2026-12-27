@@ -44,4 +44,4 @@ LESSON_JSON_END -->
 
 **Check.** Judge an eye in the three-quarter and side closes, never only from the front.
 
-**Limit.** The numbers belong to one head. `Pipeline/creature/eyes_blender.py` places the spheres of a creature in the sockets of its high.
+**Limit.** The numbers belong to one head. `Pipeline/creature/eyes.py` places the spheres of a creature in the sockets of its high.

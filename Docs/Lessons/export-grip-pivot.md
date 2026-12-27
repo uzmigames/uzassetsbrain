@@ -42,7 +42,7 @@ LESSON_JSON_END -->
 - *Hand:* origin at the grip centre, on the piece's axis, and the axis along +Z Blender / +Y glTF toward the working end. A staff: the middle of its grip. A short wand: the middle of the handle. A book: 1 cm inside the spine, at half height, standing upright.
 - *Head:* the equipped size already applied, and the origin at the centre of the opening, where a hat rests on the head.
 - *All:* front at −Y Blender / +Z glTF and identity transform.
-- Each change makes a new version by a rigid move (shape, UV, normals and texture identical), with [equip_pivot.py](../../Pipeline/assembly/equip_pivot.py).
+- Each change makes a new version by a rigid move (shape, UV, normals and texture identical), with [equip_pivot.py](../../Pipeline/archive/blender/assembly/equip_pivot.py).
 
 **Check.** The per-corner normals still agree with the faces as in the version before; the marker at the origin falls in the middle of the grip; each item goes in with `t` = palm point and `q` = hand orientation.
 

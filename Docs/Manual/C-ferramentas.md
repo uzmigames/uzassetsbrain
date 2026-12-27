@@ -19,7 +19,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`generation/generators_3d.py`](../../Pipeline/generation/generators_3d.py) | Cliente dos geradores: imagens pelo GPT (`gpt-image`), saldo e geração paga. |
 | [`generation/local3d/local3d.py`](../../Pipeline/generation/local3d/local3d.py) | Gera o high sem janela no Direct3D-V3, a partir de quatro vistas, ou no TRELLIS.2, a partir de uma; respeita a placa de vídeo e a memória. |
 | [`generation/local3d/clean.py`](../../Pipeline/generation/local3d/clean.py) | Fecha a malha que saiu do gerador local e reduz o que é repetido. |
-| [`creature/eyes_blender.py`](../../Pipeline/creature/eyes_blender.py) | Põe as duas esferas dos olhos nas órbitas do high, como objetos separados. |
+| [`creature/eyes.py`](../../Pipeline/creature/eyes.py) | Põe as duas esferas dos olhos nas órbitas do high, como objetos separados. |
 | [`generation/reference_views_board.py`](../../Pipeline/generation/reference_views_board.py) | Monta a prancha de vistas do pacote de referências: recorte, mesma altura de figura, pés na mesma linha, fundo único, sem redesenho; grava a origem de cada vista. |
 | [`generation/measure_figure.py`](../../Pipeline/generation/measure_figure.py) | Proporções de uma figura de corpo inteiro numa imagem de referência, antes da geração. |
 | [`production/concept_rest.py`](../../Pipeline/production/concept_rest.py), `concept_regions.py`, `reference_gate.py` | Pose de descanso e regiões a partir do conceito; conferência do pacote antes da geração. |
@@ -36,21 +36,21 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`creature/thickness_blender.py`](../../Pipeline/creature/thickness_blender.py), `meshlib.py` | Espessura e abertura de cada face, para separar peça fina; as contas de malha comuns às regiões. |
 | [`generation/part_views_blender.py`](../../Pipeline/generation/part_views_blender.py) | Vistas em clay de um high por câmeras ortográficas conhecidas: a base sobre a qual as vistas de ID são pintadas. |
 | [`generation/part_id_labels_blender.py`](../../Pipeline/generation/part_id_labels_blender.py) | Rotula o high por material: regiões pelas dobras, voto das vistas de ID, listas de faces explícitas. |
-| [`painting/high_part_labels.py`](../../Pipeline/painting/high_part_labels.py), `high_depth_labels.py`, `high_thickness_map.py` | Rótulos de peças e materiais no high (por parte, por profundidade, por espessura) e bake do rótulo na UV do low. |
+| [`archive/blender/painting/high_part_labels.py`](../../Pipeline/archive/blender/painting/high_part_labels.py), `high_depth_labels.py`, `high_thickness_map.py` | Rótulos de peças e materiais no high (por parte, por profundidade, por espessura) e bake do rótulo na UV do low. |
 
 ## C.3 Montagem e encaixe (Capítulo 7)
 
 | Ferramenta | O que faz |
 |---|---|
-| [`assembly/assembled_high_blender.py`](../../Pipeline/assembly/assembled_high_blender.py) | Monta, a partir de um manifesto, a prévia dos highs em escala de metros, sem encaixe nem edição de geometria, e renderiza as vistas da revisão da montagem. |
-| [`assembly/piece_world_ops.py`](../../Pipeline/assembly/piece_world_ops.py) | Operações de construção de uma peça rígida em coordenadas de mundo: colocar, espelhar a metade boa, medir. |
+| [`archive/blender/assembly/assembled_high_blender.py`](../../Pipeline/assembly/assembled_high.py) | Monta, a partir de um manifesto, a prévia dos highs em escala de metros, sem encaixe nem edição de geometria, e renderiza as vistas da revisão da montagem. |
+| [`archive/blender/assembly/piece_world_ops.py`](../../Pipeline/archive/blender/assembly/piece_world_ops.py) | Operações de construção de uma peça rígida em coordenadas de mundo: colocar, espelhar a metade boa, medir. |
 | [`assembly/place_by_reference_views.py`](../../Pipeline/assembly/place_by_reference_views.py) | Coloca uma peça rígida pelas vistas calibradas da referência: máscara de material na foto, busca de orientação, comparação da silhueta. |
 | [`assembly/fit_rigid_clearance.py`](../../Pipeline/assembly/fit_rigid_clearance.py), `rigid_equipment_fit_blender.py`, `pivot_strap_clearance.py` | Assentam uma peça rígida (ombreira, braçal, casca de armadura) no corpo com folga mínima, por transformação rígida. |
 | [`assembly/fit_part_icp.py`](../../Pipeline/assembly/fit_part_icp.py), `swap_fused_part.py` | Encaixam uma parte substituta, como um crânio novo, e a trocam numa malha fundida. |
-| [`assembly/equip_pivot.py`](../../Pipeline/assembly/equip_pivot.py) | Origem do equipamento: itens de mão no centro da empunhadura, itens de cabeça no centro da abertura; movimento rígido, versão nova. |
-| [`assembly/pose_reference.py`](../../Pipeline/assembly/pose_reference.py) | Lê uma pose ou colocação feita à mão pelo dono como referência para o agente. |
+| [`archive/blender/assembly/equip_pivot.py`](../../Pipeline/archive/blender/assembly/equip_pivot.py) | Origem do equipamento: itens de mão no centro da empunhadura, itens de cabeça no centro da abertura; movimento rígido, versão nova. |
+| [`archive/blender/assembly/pose_reference.py`](../../Pipeline/archive/blender/assembly/pose_reference.py) | Lê uma pose ou colocação feita à mão pelo dono como referência para o agente. |
 | [`qa/gate_rigid_fit.py`](../../Pipeline/qa/gate_rigid_fit.py) | Portão de encaixe rígido: a peça colocada tem de ser a fonte sob uma única transformação; um par usa uma por lado, e uma cópia cortada se prova pelo mapa de índices da fonte. |
-| [`qa/assembly_overlap_audit.py`](../../Pipeline/qa/assembly_overlap_audit.py) | Auditoria da montagem inteira com uma cor chapada por peça: conta os cruzamentos exatos por par vizinho e renderiza closes de cada foco; só lê a cena. |
+| [`archive/blender/qa/assembly_overlap_audit.py`](../../Pipeline/archive/blender/qa/assembly_overlap_audit.py) | Auditoria da montagem inteira com uma cor chapada por peça: conta os cruzamentos exatos por par vizinho e renderiza closes de cada foco; só lê a cena. |
 | [`qa/covered_regions.py`](../../Pipeline/qa/covered_regions.py) | Lista explícita das regiões cobertas do high, usada pelos portões de preservação e de pré-pintura. |
 
 ## C.4 Low poly (Capítulo 8)
@@ -62,17 +62,17 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`creature/finalize_blender.py`](../../Pipeline/creature/finalize_blender.py), `low_from_packed_blender.py` | Gravam o low final com relatório; fazem um low de trabalho para o rig começar antes da pintura. |
 | [`qa/construction_counts_blender.py`](../../Pipeline/qa/construction_counts_blender.py) | Conta dedos, chifres e tiras por fatias, no high e no low; é o que `run.py count` chama. |
 | [`retopology/retopo_voxel_low.py`](../../Pipeline/retopology/retopo_voxel_low.py) | Low para highs orgânicos ou ruidosos: voxel remesh, suavização corretiva, decimação, ajuste à superfície. |
-| [`retopology/retopo_extract_piece.py`](../../Pipeline/retopology/retopo_extract_piece.py) | Extrai uma peça encaixada da montagem para o arquivo de trabalho da peça. |
+| [`archive/blender/retopology/retopo_extract_piece.py`](../../Pipeline/archive/blender/retopology/retopo_extract_piece.py) | Extrai uma peça encaixada da montagem para o arquivo de trabalho da peça. |
 | [`retopology/part_low_uv_blender.py`](../../Pipeline/retopology/part_low_uv_blender.py), `part_low_uv_stage.py` | Low e UV de uma peça a partir do high: decimação, materiais pelas camadas de ID, cartas por material, teste exato de sobreposição, low triangulado. |
-| [`retopology/belt_low_parametric.py`](../../Pipeline/retopology/belt_low_parametric.py) | Low paramétrico de cinto ou tira com furos, ponta sobreposta, passador e fivela, medido no high. |
-| [`retopology/buckle_frame.py`](../../Pipeline/retopology/buckle_frame.py) | Moldura de fivela paramétrica (trilhos, barra central, pino), versões high e low. |
+| [`archive/blender/retopology/belt_low_parametric.py`](../../Pipeline/archive/blender/retopology/belt_low_parametric.py) | Low paramétrico de cinto ou tira com furos, ponta sobreposta, passador e fivela, medido no high. |
+| [`archive/blender/retopology/buckle_frame.py`](../../Pipeline/archive/blender/retopology/buckle_frame.py) | Moldura de fivela paramétrica (trilhos, barra central, pino), versões high e low. |
 | [`retopology/strap_band_builder.py`](../../Pipeline/retopology/strap_band_builder.py), `strap_tongue.py` | Tiras de couro em V e língua de tira, por varredura de uma seção medida. |
 | [`retopology/pauldron_parametric.py`](../../Pipeline/retopology/pauldron_parametric.py), `pauldron_shell.py` | Ombreira sobre o suporte (cúpula, lâminas) ou como casca única ajustada à silhueta da referência. |
-| [`retopology/retopo_digit_tubes.py`](../../Pipeline/retopology/retopo_digit_tubes.py) | Reconstrói dedos do low como tubos em anéis que seguem o high. |
-| [`retopology/retopo_quadriflow.py`](../../Pipeline/retopology/retopo_quadriflow.py), `retopo_radial_grid.py` | Bases alternativas, só para experimento: a primeira falhou em túnica fina, a segunda perde camadas sobrepostas. |
-| [`retopology/retopo_review_render.py`](../../Pipeline/retopology/retopo_review_render.py) | Vistas de revisão do low: sólido com a malha visível, ao lado do high. |
+| [`archive/blender/retopology/retopo_digit_tubes.py`](../../Pipeline/archive/blender/retopology/retopo_digit_tubes.py) | Reconstrói dedos do low como tubos em anéis que seguem o high. |
+| [`archive/blender/retopology/retopo_quadriflow.py`](../../Pipeline/archive/blender/retopology/retopo_quadriflow.py), `retopo_radial_grid.py` | Bases alternativas, só para experimento: a primeira falhou em túnica fina, a segunda perde camadas sobrepostas. |
+| [`archive/blender/retopology/retopo_review_render.py`](../../Pipeline/archive/blender/retopology/retopo_review_render.py) | Vistas de revisão do low: sólido com a malha visível, ao lado do high. |
 | [`qa/gate_preservation.py`](../../Pipeline/qa/gate_preservation.py) | Portão de preservação do high no low, somente leitura, com tolerâncias congeladas. |
-| [`render/render_fidelity_pairs.py`](../../Pipeline/render/render_fidelity_pairs.py), `render_fidelity_sets.py` | Low com o normal aplicado contra o high: pares de render e números. |
+| [`archive/blender/render/render_fidelity_pairs.py`](../../Pipeline/archive/blender/render/render_fidelity_pairs.py), `render_fidelity_sets.py` | Low com o normal aplicado contra o high: pares de render e números. |
 
 ## C.5 UV (Capítulo 9)
 
@@ -87,11 +87,11 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`uv/validate_uv_mesh.py`](../../Pipeline/uv/validate_uv_mesh.py) | Auditoria independente da UV: distorção, densidade, sobreposição exata (com faces vizinhas), ilhas, margem. |
 | [`uv/uv_crease_regions.py`](../../Pipeline/uv/uv_crease_regions.py), `uv_region_unwrap.py`, `uv_strict_regions_blender.py` | Regiões de construção pelas dobras e uma ilha por região. |
 | [`uv/uv_organic_charts.py`](../../Pipeline/uv/uv_organic_charts.py), `uv_xatlas_charts.py`, `uv_xatlas_apply.py` | Cartas orgânicas (ossos, corpos) e a cadeia xatlas (exportar triângulos, parametrizar, aplicar). |
-| [`uv/uv_tube_seams.py`](../../Pipeline/uv/uv_tube_seams.py), `uv_ring_garment_seams.py` | Costuras de construção para peças tubulares (braçais) e peças em anel (faixa, cinto de tecido). |
+| [`archive/blender/uv/uv_tube_seams.py`](../../Pipeline/archive/blender/uv/uv_tube_seams.py), `uv_ring_garment_seams.py` | Costuras de construção para peças tubulares (braçais) e peças em anel (faixa, cinto de tecido). |
 | [`uv/uv_bijective_relax.py`](../../Pipeline/uv/uv_bijective_relax.py) | Relaxa uma carta de UV sem deixar nenhum triângulo virar; usado para abrir uma ilha por componente. |
 | [`uv/uv_weld_micro.py`](../../Pipeline/uv/uv_weld_micro.py), `uv_pack_new_islands.py`, `uv_free_space_pack.py`, `uv_tight_islands.py` | Funde micro-ilhas, empacota ilhas novas na densidade da folha, usa o espaço livre sem mover as existentes e lista ilhas próximas demais. |
 | [`uv/uv_split_texture_sets.py`](../../Pipeline/uv/uv_split_texture_sets.py), `uv_join_texture_sets.py` | Divide um low em objetos por texture set (ilhas inteiras) e junta de volta. |
-| [`uv/retopo_uv_unwrap.py`](../../Pipeline/uv/retopo_uv_unwrap.py) | Desdobra o low pelas costuras marcadas, com medidas de validação e vistas com checker. |
+| [`archive/blender/uv/retopo_uv_unwrap.py`](../../Pipeline/archive/blender/uv/retopo_uv_unwrap.py) | Desdobra o low pelas costuras marcadas, com medidas de validação e vistas com checker. |
 | [`retopology/region_low_uv_stage.py`](../../Pipeline/retopology/region_low_uv_stage.py) | Etapa de low e UV da rota C sem o UzPainter: low por voxel, material de cada face pelo ID do high e UV por construção, num texture set. |
 | [`qa/gate_prepaint.py`](../../Pipeline/qa/gate_prepaint.py), `texture_sets.py` | Portão de pré-pintura: audita low, UV e mapas bakeados, e libera ou bloqueia a pintura; divisão em texture sets sem alterar a UV. |
 
@@ -101,10 +101,10 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 |---|---|
 | [`creature/bake_stage.py`](../../Pipeline/creature/bake_stage.py) | Etapa de bake da rota C no UzPainter, a partir de um arquivo da criatura: os sete mapas, a comparação do low com o high e o piso de acertos. |
 | [`creature/uz_bake.py`](../../Pipeline/creature/uz_bake.py), `uz_compose.py` | As duas partes dela: um passe de bake para cada distância de raio e a junção deles, texel por texel. |
-| [`creature/high_fbx_blender.py`](../../Pipeline/creature/high_fbx_blender.py), `bake_views_blender.py` | O high aceito em FBX, um material por região; low e high no mesmo clay, lado a lado. |
+| [`archive/blender/creature/high_fbx_blender.py`](../../Pipeline/creature/high_fbx.py), `bake_views_blender.py` | O high aceito em FBX, um material por região; low e high no mesmo clay, lado a lado. |
 | [`painting/toolbox_bake_stage.py`](../../Pipeline/painting/toolbox_bake_stage.py) | O mesmo bake pelo UzToolbox. |
 | [`painting/bake_normal_pair.py`](../../Pipeline/painting/bake_normal_pair.py), `bake_ao_pair.py` | Bake do normal e do AO só de geometria, no Blender em segundo plano, com relatório e reparo rastreável. |
-| [`painting/part_bake_sets_blender.py`](../../Pipeline/painting/part_bake_sets_blender.py) | Normal e AO do high em cada conjunto de textura do low, no Blender, com gaiola e raio declarados. |
+| [`archive/blender/painting/part_bake_sets_blender.py`](../../Pipeline/archive/blender/painting/part_bake_sets_blender.py) | Normal e AO do high em cada conjunto de textura do low, no Blender, com gaiola e raio declarados. |
 
 ## C.7 Pintura e máscaras (Capítulo 11)
 
@@ -115,11 +115,11 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`creature/paint_look.py`](../../Pipeline/creature/paint_look.py), `paint_record.py` | Pranchas da pintura no Blender a partir dos mapas exportados; registro do que foi pintado, com os mapas medidos. |
 | [`creature/masklib.py`](../../Pipeline/creature/masklib.py) | Contas em 3D para máscaras de feição: ruído, transição, rachadura e árvore de veias. |
 | [`painting/painter_mcp_client.py`](../../Pipeline/painting/painter_mcp_client.py), `paint_spec.py` | A guarda da rota, que só deixa pintar uma criatura dentro da tentativa aberta no controlador, e o contrato da pintura. |
-| [`render/painted_board_blender.py`](../../Pipeline/render/painted_board_blender.py) | Prancha de revisão de uma criatura pintada a partir dos mapas exportados: iluminado, BaseColor sem luz e closes; cabelo com opacidade. |
+| [`archive/blender/render/painted_board_blender.py`](../../Pipeline/archive/blender/render/painted_board_blender.py) | Prancha de revisão de uma criatura pintada a partir dos mapas exportados: iluminado, BaseColor sem luz e closes; cabelo com opacidade. |
 | [`painting/garment_blender_io.py`](../../Pipeline/painting/garment_blender_io.py), `garment_material_masks.py` | Malha avaliada com UV e normais; máscaras de material em 3D para roupa, escritas na UV validada. |
 | [`painting/book_material_masks.py`](../../Pipeline/painting/book_material_masks.py), `bone_material_masks.py`, `iron_material_masks.py`, `leather_metal_masks.py`, `leather_distress_masks.py`, `strap_band_masks.py`, `part_masks.py` | Máscaras por família de material (livro, osso, ferro martelado, couro com metal, couro gasto, tira em V, por ID de parte). |
 | [`painting/normal_detail_masks.py`](../../Pipeline/painting/normal_detail_masks.py) | Máscaras de detalhe lidas do normal bakeado, mais a face interna de peças tubulares. |
-| [`painting/bake_garment_edge_masks.py`](../../Pipeline/painting/bake_garment_edge_masks.py), `bake_garment_contact_mask.py` | Costuras e faixa de borda em escala física; sujeira de contato por distância às bainhas. |
+| [`archive/blender/painting/bake_garment_edge_masks.py`](../../Pipeline/archive/blender/painting/bake_garment_edge_masks.py), `bake_garment_contact_mask.py` | Costuras e faixa de borda em escala física; sujeira de contato por distância às bainhas. |
 | [`painting/regularize_garment_hem.py`](../../Pipeline/painting/regularize_garment_hem.py), `regularize_garment_trim.py` | Guia suavizada da bainha e reconstrução do acabamento por painel, sem mexer na malha ou na UV. |
 | [`painting/dye_mask_pack.py`](../../Pipeline/painting/dye_mask_pack.py) | Máscara de tingimento para variantes de cor sobre a mesma UV. |
 
@@ -127,9 +127,9 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 
 | Ferramenta | O que faz |
 |---|---|
-| [`hair/groom_strands_blender.py`](../../Pipeline/hair/groom_strands_blender.py) | Groom: fios sobre a superfície, a partir de um arquivo de configuração, exportados em Alembic. |
-| [`generation/hair_cards_blender.py`](../../Pipeline/generation/hair_cards_blender.py) | Cards de cabelo a partir das curvas, juntados ao low como material próprio; corte por contato com o osso e renders de revisão. |
-| [`generation/hair_atlas_blender.py`](../../Pipeline/generation/hair_atlas_blender.py) | Atlas de fios renderizado de fios reais: cor, opacidade e gradiente raiz-ponta em colunas. |
+| [`archive/blender/hair/groom_strands_blender.py`](../../Pipeline/archive/blender/hair/groom_strands_blender.py) | Groom: fios sobre a superfície, a partir de um arquivo de configuração, exportados em Alembic. |
+| [`archive/blender/generation/hair_cards_blender.py`](../../Pipeline/archive/blender/generation/hair_cards_blender.py) | Cards de cabelo a partir das curvas, juntados ao low como material próprio; corte por contato com o osso e renders de revisão. |
+| [`archive/blender/generation/hair_atlas_blender.py`](../../Pipeline/archive/blender/generation/hair_atlas_blender.py) | Atlas de fios renderizado de fios reais: cor, opacidade e gradiente raiz-ponta em colunas. |
 | [`generation/quadruped_hair.py`](../../Pipeline/generation/quadruped_hair.py) | Curvas-guia do cabelo de um quadrúpede lidas do high (nuca, cernelha, base da cauda, patas): crina, topete, cauda e tufos, com semente fixa. |
 | [`panel/hair_mesh.py`](../../Pipeline/panel/hair_mesh.py), `card_mesh.py` | Mostram o groom e os cards no UzCatalog, no modelo e nos clipes. |
 
@@ -143,11 +143,11 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py), `chain_quadruped_rig_blender.py`, `chain_quadruped_skeleton.py` | Rig do quadrúpede com cadeias: mede o esqueleto no low, calcula os pesos (até 8 por vértice) e roda as nove poses de amplitude. |
 | [`rig/dome_quadruped_rig_stage.py`](../../Pipeline/rig/dome_quadruped_rig_stage.py), `tailed_biped_rig_stage.py`, `winged_biped_rig_stage.py`, `hexapod_rig_stage.py`, `serpent_rig_stage.py`, `hooked_serpent_rig_stage.py` | O mesmo para quadrúpede pesado, bípede com cauda, bípede com asas, criatura de seis pernas, serpente e serpente com ganchos. |
 | [`rig/geodesic_labels.py`](../../Pipeline/rig/geodesic_labels.py), `lbs_weights.py`, `joint_transition_weights.py`, `rigid_plates.py` | Superfície dividida por osso, pesos, transição nas juntas e placas que se movem inteiras. |
-| [`rig/build_controlrig.py`](../../Pipeline/rig/build_controlrig.py), `pose_to_controls.py` | Control rig Rigify sobre o esqueleto de exportação; carga de uma pose nos controles. |
+| [`archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py), `pose_to_controls.py` | Control rig Rigify sobre o esqueleto de exportação; carga de uma pose nos controles. |
 | [`rig/grip_anat.py`](../../Pipeline/rig/grip_anat.py) | Pega anatômica: punho em volta do cabo, com palma e falanges apoiadas. |
 | [`rig/rom_gate.py`](../../Pipeline/rig/rom_gate.py), `quadruped_rom_blender.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
 | [`rig/fit_pose_to_high.py`](../../Pipeline/rig/fit_pose_to_high.py), `export_pose_glb.py`, `render_pose_views.py` | Pose a partir de uma referência; exportação dela e vistas para a revisão. |
-| [`rig/fbx_check.py`](../../Pipeline/rig/fbx_check.py) | Exporta e reimporta o FBX com os ajustes da Unreal para conferir ossos e pesos. |
+| [`archive/blender/rig/fbx_check.py`](../../Pipeline/archive/blender/rig/fbx_check.py) | Exporta e reimporta o FBX com os ajustes da Unreal para conferir ossos e pesos. |
 
 ## C.10 Animação (Capítulo 14)
 
@@ -199,7 +199,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | Ferramenta | O que faz |
 |---|---|
 | [`render/blender_render_standard.py`](../../Pipeline/render/blender_render_standard.py) | Aplica o padrão de comparação (e o `ref_match`) numa cena de trabalho do Blender. |
-| [`render/make_studio_hdri.py`](../../Pipeline/render/make_studio_hdri.py) | Gera o HDRI de estúdio (EXR equirretangular, linear). |
+| [`archive/blender/render/make_studio_hdri.py`](../../Pipeline/archive/blender/render/make_studio_hdri.py) | Gera o HDRI de estúdio (EXR equirretangular, linear). |
 | [`render/render_ref_view_crops.py`](../../Pipeline/render/render_ref_view_crops.py) | Renderiza a cena pelas câmeras ortográficas calibradas das vistas da referência, recortando a peça. |
 | [`render/board_ref_vs_render.py`](../../Pipeline/render/board_ref_vs_render.py), `render_reference_board.py` | Monta a prancha: referência em cima, render da mesma vista embaixo, com medida de tom e saturação; pares de detalhe sem alterar cor nem perspectiva. |
 | [`render/render_pbr_asset.py`](../../Pipeline/render/render_pbr_asset.py) | Recarrega os mapas exportados da pintura numa cena de revisão e renderiza no Cycles. |

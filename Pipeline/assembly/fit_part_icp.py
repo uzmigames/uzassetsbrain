@@ -1,6 +1,6 @@
 """Fit a replacement part (e.g. a new Meshy skull) onto the part it replaces in a fused base mesh: similarity
 transform (scale, rotation, translation) by vault-sphere initialisation + trimmed symmetric ICP. System Python
-(numpy/scipy); the meshes come from `swap_fused_part.py dump`.
+(numpy/scipy); the meshes come from `Pipeline/archive/blender/assembly/swap_fused_part.py dump`.
 
   python Pipeline/assembly/fit_part_icp.py --base base_mesh.npz --part part_mesh.npz --out fit.npz
       --params '{"base_box": [[-0.12, -1, 1.575], [0.12, 1, 9]], "cap": 0.07, "icp_zmin": 1.64}'

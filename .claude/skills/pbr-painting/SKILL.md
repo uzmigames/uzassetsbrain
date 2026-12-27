@@ -109,7 +109,7 @@ If the ID of a painted project has to be repaired, name the repaired copy as `id
 - Give a labelled high a new file name for each version, so that no program bakes an older one from its cache.
 - Card: [painting-material-mask-from-high-thickness](../../../Docs/Lessons/painting-material-mask-from-high-thickness.md).
 
-**Metal on a high that is one fused surface** has no ID and irregular relief. Describe the parts in 3D (`Pipeline/painting/high_part_labels.py`): buckle bars as polylines (a vertex within the axis tolerance **and** with its normal
+**Metal on a high that is one fused surface** has no ID and irregular relief. Describe the parts in 3D (`Pipeline/archive/blender/painting/high_part_labels.py`): buckle bars as polylines (a vertex within the axis tolerance **and** with its normal
 pointing away from the axis, which leaves out the strap under the bar), rivets as domes (a sphere fitted to the top, shell only). Look at it up close with one colour per label: a dome found by height alone leaves a skirt of metal on
 the strap.
 
@@ -125,7 +125,7 @@ for bands and trims, and for any UV with many islands. UzPainter then receives p
 | Tool | For |
 |---|---|
 | `UzPainter.exe masks LOW --recipe masks.json --out DIR` | any mesh: way along a part (`along`), distance to parts (`near`), worn rims (`rim`), noise, relief of the high, cracks (`cells`), vessels (`veins`), eyes (`around`); sizes in centimetres |
-| `Pipeline/painting/feature_masks_blender.py -- SPEC.json` | height bands, slabs, noise, spots, crack lines, material slots and their combinations; its report marks a mask that is empty or full |
+| `Pipeline/archive/blender/painting/feature_masks_blender.py -- SPEC.json` | height bands, slabs, noise, spots, crack lines, material slots and their combinations; its report marks a mask that is empty or full |
 | `Pipeline/painting/garment_blender_io.py`, `garment_material_masks.py` | garments: weave pores, threads, fading, stains, bands, trims, hem, fraying, cavities ([REFERENCE](REFERENCE.md#cloth-the-3d-mask-method)) |
 | `Pipeline/painting/leather_metal_masks.py`, `normal_detail_masks.py` | leather with metal: stitches, furrows, rolled edges, holes, crackle, patina |
 | `Pipeline/painting/bone_material_masks.py`, `book_material_masks.py` | bone; bound books |
