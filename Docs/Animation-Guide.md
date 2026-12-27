@@ -126,3 +126,11 @@ Flinches are many because each side has its own. This repository asks for more v
 - **The order of the joints in a blow** is known to one frame (1/30 s), over all attacks together, not for each weapon.
 - Hands, faces, cloth, hair and the way over the ground were not measured. Nor was what makes a clip beautiful.
 - The kind of a clip was taken from its name; some are filed wrong, which is why percentiles over kinds of creature are used and not means.
+
+## 9. How this page is proved, and grows
+
+A blind test, no result yet. One clip of ours stands among three studio clips of the same kind, drawn by lot, as the same plain figure of eighteen joints, unmarked. A judge says which one is ours and which is the best.
+
+- **Who makes the clip sees none of the others** and works with this page alone. What the maker had to know and did not find here is written down.
+- **Passed** when ours is picked out no more often than by chance (one in four) and is not named the worst. A handful of answers is a hint, not a proof; the count is given with the verdict.
+- **After each round** what ours lacked goes into this page as a number or a step, and the next round starts from it.
