@@ -1,7 +1,7 @@
 # How clips of a game creature are timed and spread
 
-State: **measured** on some fifty thousand moving clips of a finished action game (the AAA reference of this repository); **not yet proved:** the first clips made
-from it alone were picked out by every judge (section 10), and what they lacked is now in section 5. Only summed-up numbers are here, over many kinds of creature. No pose, key or curve of that game was taken, and none may be: clips are authored by us, on our own skeletons.
+State: **measured** on some fifty thousand moving clips of a finished action game (the AAA reference of this repository); **on the way to a proof:** the first clips
+made from it alone were picked out by every judge, the second ones by seven votes of twelve (section 10); what they lacked is in section 5. Only summed-up numbers are here, over many kinds of creature. No pose, key or curve of that game was taken, and none may be: clips are authored by us, on our own skeletons.
 
 What every creature needs and how clips connect: [Production-Spec.md](Production-Spec.md), step 9. Mistakes already paid for: the cards `animation-*` in [Lessons](Lessons/README.md). This page says **how long, how far and in which order**.
 
@@ -100,8 +100,9 @@ Measured after the first blind test, on the things its judges missed. Lengths in
 - **The hips are thrown into the blow, not carried through it.** They reach their top speed inside the blow. Hips that are fastest 0.2 s before the hand and at half this speed leave an arm that strikes alone.
 - The two arms do not do the same: they lie 0.31 of the body height away from being mirrored.
 
-**A hit, whole body:** hips 0.06 away from their place, farthest after 0.10 s; chest 0.10 after 0.10 s; head 0.20 after 0.13 s, one frame after the rest; the nearer hand 0.11 after 0.13 s. Hips have half of their way behind them in the first frame. The feet stay (0.00).
+**A hit, whole body:** hips 0.06 away from their place, farthest after 0.10 s; chest 0.10 after 0.10 s; head 0.20 after 0.13 s, one frame after the rest; the nearer hand 0.11 after 0.13 s. The feet stay (0.00).
 
+- **The first frame is the largest.** In one frame the hips have two thirds of their way behind them and the head 0.41 (0.23 / 0.41 / 0.69; man-sized kinds). A hit that swells over two or three equal steps was the mark by which ours was found.
 - **He bends over his hips, he is not pushed away.** Fifteen man-sized kinds, the hit that throws the body back: head 0.18 back, hips anywhere from 0.10 back to 0.10 forward, the middle at nothing. In the hit that folds him forward the head goes 0.11
   forward and the hips 0.02 back.
 - **The side in the name of a clip can be the way the body goes, not where the blow comes from.** Look at which way the head goes before two clips are compared.
@@ -120,7 +121,12 @@ Measured after the first blind test, on the things its judges missed. Lengths in
 | The body still moves after the landing | 0.62 s | 0.35 / 0.62 / 1.70 |
 | Nothing moves any more at the end of the clip | 0.27 s | 0.03 / 0.27 / 0.99 |
 
-- **He falls as fast as a thing that is let go, and lands in pieces:** hips, then head and hands, then feet. A body whose parts all arrive in one frame is a plank, whatever a solver says about it.
+- **He is thrown down, he does not drop.** Three of four man-sized kinds fall faster than a thing that is let go: the top speed of the hips is 1.26 times that of free fall (0.72 / 1.26 / 1.79) and the way down takes 0.6 of its time. A fall that obeys gravity is right and still
+  looks slow beside them. Two ways: hand the speed of the blow to the fall, or let the solver fall with one and a half times the gravity.
+- **Between blow and fall there is no pause.** The speed that the hit gave to the chest is the speed the fall begins with. An arched pose held for a fifth of a second before he goes down says that two clips were joined.
+- **He lands in pieces:** hips, then head and hands, then feet. A body whose parts all arrive in one frame is a plank, whatever a solver says about it.
+- **He does not come to rest tidily.** One rebound, then still; one knee or elbow bent. Limbs that creep into straight lines for a third of a second read as laid down.
+- **An arm in the air is not part of the trunk.** It stays behind the trunk, then drops faster and faster and slaps once.
 - **The clip ends a quarter of a second after the last motion.** The engine holds the last frame; a second of a still body in the clip is waste.
 
 **Told by the maker of the first clips, from mechanics** (not measured on that game):
@@ -128,6 +134,11 @@ Measured after the first blind test, on the things its judges missed. Lengths in
 - **Weight has its own clock.** Hips move only as fast as the feet push. A step of half a metre needs 0.4 to 0.6 s of falling into it. Test: weight plus acceleration points into the soles.
 - **Every part has its own key times.** Key frames shared by the whole body give a puppet, however good the poses are.
 - **Between wind-up and blow the parts disagree:** the hips already go forward while chest and arm still go back. That keeps the wind-up alive, not noise.
+- **Balance and throw are two things.** The push under the soles is the test for a guard, a step and a recovery. In a throw the body leaves its feet and the front foot catches it: there the foot has to land as the hips are fastest.
+- **Pace is a layer of its own.** Set the poses, then change the map of time; moving the keys to change the pace breaks the order of the parts.
+- **An upright trunk over sinking hips reads as a chair.** In a fall the hips tip back and turn on the way down.
+- **A solver with dead contacts gives a sack.** One push for the whole body at the landing, about a third of the speed of the fall, brings the rebound and throws the legs up.
+- **The fist of a man reaches about 15 to 20 metres a second** in a heavy blow; the bands do not catch an impossible one.
 - **The elbow leads, the forearm lags** and opens last; the free arm goes against the blow. After it the body sinks on for about 0.15 s, and the way back costs a step, not a slide.
 - **Muscles do not switch off:** in a death they fade over 0.3 to 0.7 s, arms first, then legs, then neck.
 
@@ -189,6 +200,15 @@ A blind test. One clip of ours stands among three studio clips of the same kind,
 | Round | Clips | Found | Place of ours among four |
 |---|---|---|---|
 | 1 | blow from above, hit from the front, death on the back; three judges, from stills and numbers | 9 of 9: **not passed** | blow 2, 4, 3; hit 4, 3, 3; death 3, 4, 4 |
+
+| 2 | the same three, made anew from section 5; nine judges with one row each, new studio clips for every judge | 6 of 9: blow 2 of 3, hit 1 of 3, death 3 of 3 | blow 2, 1, 3; hit 1, 3, 1; death 4, 3, 4 |
+| 2, in motion | the same, all on one mannequin of ours; the owner of the project | 1 of 3: the blow; "nearly at the level" | |
+
+**Not passed yet, and near:** by chance it would be three of twelve. In three votes ours was called the best of four. The death is what still gives it away, and always by the same thing: a fall at the pace of nature.
+
+- **Judge on a finished figure, in motion.** On eighteen sticks the owner could not judge at all; on a mannequin with a mesh he could at once. Lay every clip on the same mannequin by the same way, and leave out clips that do not sit well on it: a dead man who
+  floats a hand above the ground makes the other side look worse than it is.
+- **One judge, one row, one lot.** The guard from which every clip of ours starts names it as soon as somebody sees two rows.
 
 Round 1 had some of those marks, so its count is too hard on ours; its criticism held when it was measured: slow hips in the blow, a slow fall, a dead landing, a second of stillness at the end. Two things the judges asked for were not borne out: in a hit
 the hips are not driven far back and the feet do not step. And the row of the hit was unfair: ours went back, the studio clips beside it folded forward.
