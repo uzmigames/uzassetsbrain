@@ -6,6 +6,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | measure | every piece with a passed low (base, hair, saddle, armour, skin, garment, hand item) has LOD1 to LOD3 newer than that low, before its paint is called done | [low-one-lod-maker-per-level](../Lessons/low-one-lod-maker-per-level.md) |
 | cheap | measure | before opening an assembly attempt: for each correction ordered since the last accepted assembly, the piece, the registered fit attempt that carries it and its hash in assembly-manifest.json | [assembly-owner-correction-must-be-registered](../Lessons/assembly-owner-correction-must-be-registered.md) |
 | cheap | by eye | the state report lists the registered source of every piece and which ordered corrections are in and which are not | [assembly-owner-correction-must-be-registered](../Lessons/assembly-owner-correction-must-be-registered.md) |
 | cheap | measure | Compare the file/object/UVMap, transforms, triangulation and source of the bake/masks with the current round's dependencies. | [bake-invalid-when-mesh-or-uv-changes](../Lessons/bake-invalid-when-mesh-or-uv-changes.md) |

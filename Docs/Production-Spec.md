@@ -41,10 +41,14 @@ them. Take the recipe of the archetype as it is.
 
 3. **Region ID on the high** (20 min). Region labels by creases and construction, one material per region; the producer looks at the lit ID. The construction owns the labels: a contract of features from the reference, barriers at
    the creases kept through every change, thin features from explicit lists of faces; a colour picture only proposes a region's material.
-4. **Low and LODs** (20 min). Voxel retopology or `geometry.simplify` of UzToolbox. The counts are kept on the low; the changes between LODs are looked at. Budgets: `AGENTS.override.md` section 3.
+4. **Low** (20 min). Voxel retopology or `geometry.simplify` of UzToolbox. The counts are kept on the low. Budgets: `AGENTS.override.md` section 3.
    **A close look before the UV:** edges along every border of two materials, hands open and closed, lids, whether the head will speak. After it the points are frozen: rig, clips and paint stand on them.
 5. **UV** (20 min). Skill `professional-uv`. Split by object, never by face; within an object, seams on the borders of the regions, then per material: construction panels, repair of folds, normalising, packing, validation. All on
    the one sheet of the texture set. The producer looks at the picture of the layout.
+   **LODs, a step of its own, as soon as the low and its UV pass** (20 min; beside the bake, it holds nothing up). Every piece with a low gets its levels here and not at the delivery: the base, hair and fur, saddle, armour, skins,
+   garments, items in the hand. LOD1 to LOD3 are made from the frozen low: same UV, same materials, bones and weights when the rig is there. No maker wins on every level: name one per level
+   ([lesson](Lessons/low-one-lod-maker-per-level.md)). Every level keeps every counted part and shows all that LOD0 shows, and is looked at beside LOD0 at the size at which it takes over, and in motion once there are clips.
+   A changed low or a new round of hair makes its levels again. The catalogue shows the step between Low and Bake.
 6. **Bake** (15 min). Fixed cage, no misses.
 7. **Paint** (no limit of time or rounds: it ends beside the approved pieces). Skill `pbr-painting`; near-human skin by the [Near-Human-Guide](Near-Human-Guide.md), light first. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
    BaseColor and the lit PBR at game framing. The baked ID must equal the labels of the high; tints never flatten roughness or variation.
