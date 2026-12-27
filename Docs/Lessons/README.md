@@ -297,6 +297,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-straps-are-checked-against-the-cloth-under-them](rig-straps-are-checked-against-the-cloth-under-them.md): straps solved against the skin alone push the blanket through the leather; measure cloth against leather in every clip.
 - [animation-joint-snaps-in-one-frame](animation-joint-snaps-in-one-frame.md): compare the turn of every bone, and the end of every strap, with the frames beside it; a snap stands alone, a blow does not.
 - [animation-knee-looks-where-the-foot-looks](animation-knee-looks-where-the-foot-looks.md): take the direction of the knee from the heading of the foot, not from joints that lie nearly on one line.
+- [animation-measured-clips-are-looked-at-before-the-table](animation-measured-clips-are-looked-at-before-the-table.md): clips that hold only a difference halve the numbers; draw a dozen before a table is believed.
 - [animation-measure-every-pair-of-parts](animation-measure-every-pair-of-parts.md): middle lines of limbs prove nothing about wings, hair and cloth; measure all pairs and name the ones left out.
 - [rig-grip-is-measured-per-item](rig-grip-is-measured-per-item.md): close each finger on the handle until it touches, once per item; a variant with another weapon needs new hands.
 - [rig-wing-membrane-is-taut-cloth](rig-wing-membrane-is-taut-cloth.md): simulate the membrane as one tight sheet with 5 cm of play and little air; arm and fingers stay on the clip.
