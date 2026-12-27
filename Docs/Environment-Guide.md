@@ -133,6 +133,10 @@ judges the composition before the graphics card has worked an hour, and every pi
 - **A thing without a picture gets its own shape,** not a box: some 80 pieces of furniture from boxes, turned bodies and rods in one file. A picture is cut out and given depth only for what is seen from the front, against a wall or hanging (cabinets, mirrors, banners, tombstones); a bed, a table or a chair cut from its picture is a solid block when the rooms are seen from above, and keeps its own shape. Check: all stand-ins drawn on one sheet from half above, before the place is built.
 - **Rooms are furnished twice:** the few things that tell what the room is, by hand; then a list per room that fills every free stretch of wall and leaves out doors, stairs and what already stands.
 - **Three views in the viewer:** whole; opened like a doll's house (no roofs, no chandeliers, all walls cut to one even height of about 10 m); what lies under the ground. Without the cut nobody sees the rooms.
+- **Miniatures from one sheet are the best stand-ins,** once the pictures exist: twenty pieces cut out onto one plain sheet (5 by 4, wide gaps), one paid generation without texture, parted by the cell in which the
+  middle of each connected body lies, coloured from the sheet itself. 94 pieces came from five sheets, none missing or grown together. Each is set to its true size on every axis, which only a stand-in may be.
+  From one front picture the back is flat: what is seen from all sides (towers, pillars, bushes) is mirrored behind its front, set upright first; a table top or a figure is not. Run the check of supports again
+  afterwards: roofs of towers now lie behind their parapets, piers end in a point. Never the finished piece: that is made alone, on your own computer.
 - **A stand-in that looks like a mistake is left out:** cut-out rock slabs against a cliff read as pieces that hang there. The colours are a little lighter than the pictures, because the studio throws no light back between walls.
 - **The checks of [level-touching-is-not-standing](Lessons/level-touching-is-not-standing.md) with every build,** and a look at each room by itself before it is shown.
 
