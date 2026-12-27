@@ -27,7 +27,7 @@ What turns the result from toy to real is the brief, not the generator:
 
 The rest of the brief serves the generator: plain light grey ground, long lens, 12 to 15 degrees down, front and one side visible, the object whole, one connected body, no fire and no glow.
 
-When the piece also gets its left, back and right side, that three-quarter picture stays the one for the owner and for the look; the four for the generator are straight views from the height of the object. From one picture taken from above a well came out leaning by 10.9 degrees.
+When the piece also gets its left, back and right side, that three-quarter picture stays the one for the owner and for the look; the four for the generator are straight views from the height of the object. From one picture taken from above a well came out leaning by 10.9 degrees. Words such as "every opening is really open" also make the picture pierce walls that are closed (a tub, a chest, a coffin), so the text names which walls are closed as well as which openings are open. Look at each side for the ground showing through a closed wall before the 3D is made from it.
 
 **The pictures are shown to the owner before anything is generated.** Lesson: [props from photographs of real objects](Lessons/props-from-photographs-of-real-objects.md).
 
