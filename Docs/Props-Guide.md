@@ -13,7 +13,7 @@ How a prop or a scenery piece goes from a picture to files for any engine. The l
 
 ## 1. The photograph
 
-One picture per piece, by GPT. `pictures.py [Name ...]` writes `Concept/Props/<Name>.png` with a record of its prompt; `--id` makes the colour map from it: the same picture, each substance one flat colour. What the
+One picture per piece, by GPT; a large piece is divided first, one picture per part (`Pipeline/generation/local3d/scale_check.py`: at most 1.0 cm a pixel beside the player, 1.5 cm from afar). `pictures.py [Name ...]` writes `Concept/Props/<Name>.png` with a record of its prompt; `--id` makes the colour map from it: the same picture, each substance one flat colour. What the
 prompt says of each piece stands in the table `PICTURES`.
 
 What turns the result from toy to real is the brief, not the generator:

@@ -23,6 +23,7 @@ No runner, recipe or panel: a place has no `production.json`. One look per step,
 1. **Concept by GPT, never by a 3D service;** the owner picks. Say in one line what makes this biome different from the ones that exist.
 2. **Numbers of the game** in the plan document, `Environments/<Name>/Docs/`: camera, party, widths, heights.
 3. **The list of pieces, sorted three ways:** what a kit or `SmartMaterials/` already has; what a script builds (square, repeating, small and many); what is generated (grown, broken, bent).
+   Every generated piece passes `python Pipeline/generation/local3d/scale_check.py NAME=METRES[:far]` here, before its picture: what is too large for one generation is divided into parts at its own joints, one picture each.
 4. **The pre-high:** the whole place as a sketch in UzCatalog before the first high. Every piece a stand-in of its true size in flat colours, laid out as it will be, houses with
    their rooms and animals included; afterwards each piece is replaced there by its newest state until the finished one (`Pipeline/panel/level_scene.py --sketched`).
 5. **The pictures to the owner in one message.** Nothing is generated before the yes. The generator is **Direct3D-V3 1.1 on your own computer**, then TRELLIS.2, a paid service last: no credits, geometry only.
