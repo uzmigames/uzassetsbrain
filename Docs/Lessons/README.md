@@ -302,6 +302,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-measure-every-pair-of-parts](animation-measure-every-pair-of-parts.md): middle lines of limbs prove nothing about wings, hair and cloth; measure all pairs and name the ones left out.
 - [rig-grip-is-measured-per-item](rig-grip-is-measured-per-item.md): close each finger on the handle until it touches, once per item; a variant with another weapon needs new hands.
 - [rig-wing-membrane-is-taut-cloth](rig-wing-membrane-is-taut-cloth.md): simulate the membrane as one tight sheet with 5 cm of play and little air; arm and fingers stay on the clip.
+- [rig-clip-arrays-carry-their-bone-names](rig-clip-arrays-carry-their-bone-names.md): an accepted clip that looks broken in a new viewer was read in the wrong bone order; match by name, file by file.
 - [rig-pose-partial-transfer-reopens-landmarks](rig-pose-partial-transfer-reopens-landmarks.md): after copying one limb between poses, check all landmarks again; grip, depth and elbow are solved together.
 - [rig-stiff-pieces-get-one-weight-each](rig-stiff-pieces-get-one-weight-each.md): weights from the nearest skin bend iron and wood; one weight a piece, edges and depth measured together.
 
