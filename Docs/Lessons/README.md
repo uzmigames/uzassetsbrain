@@ -255,6 +255,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [render-time-of-a-frame-before-a-release](render-time-of-a-frame-before-a-release.md): tests with still pictures say nothing about speed; time a frame in motion before the release.
 - [render-test-of-the-tool-is-not-shown-as-the-work](render-test-of-the-tool-is-not-shown-as-the-work.md): a technical test in the gallery is judged as the work; a set in work stays out until its first picture stands beside the best earlier one.
 - [render-tone-each-sample-before-coverage](render-tone-each-sample-before-coverage.md): light hair against the light: film curve on each sample first, then coverage; look at it in motion.
+- [render-narrow-eye-light-and-missing-map-of-a-coat](render-narrow-eye-light-and-missing-map-of-a-coat.md): a narrow eye lamp gathers its watts on the head and burns it, one to two watts are enough; a coat with a map missing gets none and draws dark with glitter: check both before the paint is blamed.
 - [render-camera-square-to-a-hanging-cloth-hides-its-folds](render-camera-square-to-a-hanging-cloth-hides-its-folds.md): square to the cloth, soft folds vanish and a board looks folded by its shading: count and measure the folds, and add one low grazing view along the hem.
 
 ### Rig, pose and animation
