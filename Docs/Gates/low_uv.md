@@ -25,6 +25,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | triangle-level contacts between every hair card and the body: 0 | [hair-cards-after-the-high](../Lessons/hair-cards-after-the-high.md) |
 | cheap | measure | hair lengths and root positions against the reference with hair (height of the tail tip, mane, forelock, tufts) | [hair-cards-after-the-high](../Lessons/hair-cards-after-the-high.md) |
 | cheap | measure | high against low: parts without a partner 0, grooves lost 0, teeth lost 0, outer tips lost 0, largest visible distance under its limit | [low-count-parts-not-planes-on-a-lying-body](../Lessons/low-count-parts-not-planes-on-a-lying-body.md) |
+| cheap | measure | distance low to high over the points that a baked face uses, beside the same over all points; by part (p95, largest) before the low is changed | [low-distance-only-over-points-a-face-uses](../Lessons/low-distance-only-over-points-a-face-uses.md) |
 | cheap | by eye | every border of two materials up close, with paint and in clay with the edges drawn, before the UV | [low-edges-where-materials-meet](../Lessons/low-edges-where-materials-meet.md) |
 | cheap | by eye | the hand up close, open and closed round its item, clay and edges, before the points of the low are frozen | [low-hands-need-joints-and-nails](../Lessons/low-hands-need-joints-and-nails.md) |
 | cheap | measure | rings of points at every finger joint; triangles of each hand | [low-hands-need-joints-and-nails](../Lessons/low-hands-need-joints-and-nails.md) |

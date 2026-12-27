@@ -80,6 +80,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [reference-clay-view-only-takes-the-colour-away](reference-clay-view-only-takes-the-colour-away.md): ask for clay that only loses its colour; "deep and crisp" in the prompt is cut deeper still by the generator.
 - [reference-hands-seen-from-the-edge](reference-hands-seen-from-the-edge.md): the A-pose is the rest pose of the engine's own mannequin, traced from a render of a body that stands in it; never from memory, never straight arms.
 - [reference-heights-from-a-survey-before-the-fit](reference-heights-from-a-survey-before-the-fit.md): check the heights and girths of a drawn figure against a survey of real people before fitting a mesh to it.
+- [references-piece-that-seems-missing-is-looked-up-in-the-switches-first](references-piece-that-seems-missing-is-looked-up-in-the-switches-first.md): a scalloped collar that seemed not built was the rein with its cloth tongues, built by the script and switched off in that lane.
 
 ### Generation
 
@@ -127,6 +128,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [body-legs-and-hands-before-uv](body-legs-and-hands-before-uv.md): good weights, clean clips and a close outline do not say whether a leg is a leg; lay the bare clay beside a photograph.
 - [geometry-bigger-form-needs-a-new-mesh](geometry-bigger-form-needs-a-new-mesh.md): moving the points of a low makes no new ones; a volume that was never modelled needs a new mesh, UV and pattern.
 - [geometry-body-openings-from-the-mesh-own-faces](geometry-body-openings-from-the-mesh-own-faces.md): bring the small faces of the mesh to where the opening goes before hollowing it; no rim, no floor.
+- [cloth-cone-folds-need-a-wide-cut-and-bending-resistance](cloth-cone-folds-need-a-wide-cut-and-bending-resistance.md): a narrow cut and a limp cloth give shallow waves that die out upward: cut 60 to 70 % wide at the hem, few folds, resistance; after it every free edge has moved.
+- [geometry-band-offset-straight-down-from-a-steep-edge-is-squeezed](geometry-band-offset-straight-down-from-a-steep-edge-is-squeezed.md): a braid 9 mm wide, set 30 mm straight down from an arched top edge, was 1.5 mm wide where the arc falls steeply and baked as a dotted line of black specks.
 
 ### Fit and coverage
 
@@ -140,6 +143,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-invalid-when-support-changes](fit-invalid-when-support-changes.md): when the piece underneath changes, every fit that rests on it is open again.
 - [fit-placed-blend-outside-scene-reads-identity](fit-placed-blend-outside-scene-reads-identity.md): link an object to a scene before saving or reading its place, or its matrix reads as identity and the gate passes for nothing.
 - [fit-lids-clear-the-eyeball-in-every-look](fit-lids-clear-the-eyeball-in-every-look.md): build the lids new and clear of the ball in every look the clips use, before the UV.
+- [fit-surface-chart-from-an-older-body-folds-on-the-new-one](fit-surface-chart-from-an-older-body-folds-on-the-new-one.md): a chart of the head made on an older body folded over itself on the new one: the piece drawn through it was cut to rags and lay over the eye.
+- [fit-part-copied-without-its-carrier-floats](fit-part-copied-without-its-carrier-floats.md): ornaments copied from a bridle with a brow band hung 6.5 mm in the air on a halter without one; the count of pieces that hang together catches it.
 
 ### Assembled high
 
@@ -151,6 +156,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 - [low-bilateral-distance-regressions](low-bilateral-distance-regressions.md): measure high to low and low to high, and read p99 and the maximum; a better p95 can hide a worse tail.
 - [low-count-parts-not-planes-on-a-lying-body](low-count-parts-not-planes-on-a-lying-body.md): count a lying body by its parts, grooves, teeth and tips; horizontal cuts say nothing there.
+- [low-distance-only-over-points-a-face-uses](low-distance-only-over-points-a-face-uses.md): measure the low against the high only over points that a face uses, and by part before the low is changed; loose points of left-out parts made a p95 of 65 mm.
 - [low-shared-lines-per-panel](low-shared-lines-per-panel.md): the rows of a panel are chosen for all its columns together, or the edges zigzag.
 - [low-belt-parametric-construction](low-belt-parametric-construction.md): a belt low is built from measures, with its holes and its buckle, not reduced from the high.
 - [low-tails-and-fringes-voxel](low-tails-and-fringes-voxel.md): thin tails are built as clean cloth and fringe as cards; the voxel low does not get there.
@@ -183,6 +189,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [blender-gpu-factory-startup](blender-gpu-factory-startup.md): under `--factory-startup` Cycles falls back to the processor until the compute device type is set.
 - [preview-normal-map-colour-managed-reencode](preview-normal-map-colour-managed-reencode.md): scale normal maps outside Blender; inside, they go through the view transform and break up.
 - [props-colour-and-substance-before-the-bake](props-colour-and-substance-before-the-bake.md): try the colours on the raw high in ten seconds, before a batch is baked and painted.
+- [bake-low-under-half-the-thickness-meets-the-underside](bake-low-under-half-the-thickness-meets-the-underside.md): the baker takes the nearest skin; a chord of the low that sinks through half a thin cloth meets the underside and misses. Grid along the folds, the face lifted, and only then more points.
+- [bake-sculpted-weave-under-four-texels-reads-as-plaster](bake-sculpted-weave-under-four-texels-reads-as-plaster.md): a herringbone of 3.4 mm sculpted into the high was 3.5 texels a thread and came out as rough plaster; folds and seams carry the form, the weave comes from the material.
 
 ### Painting
 
@@ -244,6 +252,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [render-time-of-a-frame-before-a-release](render-time-of-a-frame-before-a-release.md): tests with still pictures say nothing about speed; time a frame in motion before the release.
 - [render-test-of-the-tool-is-not-shown-as-the-work](render-test-of-the-tool-is-not-shown-as-the-work.md): a technical test in the gallery is judged as the work; a set in work stays out until its first picture stands beside the best earlier one.
 - [render-tone-each-sample-before-coverage](render-tone-each-sample-before-coverage.md): light hair against the light: film curve on each sample first, then coverage; look at it in motion.
+- [render-camera-square-to-a-hanging-cloth-hides-its-folds](render-camera-square-to-a-hanging-cloth-hides-its-folds.md): square to the cloth, soft folds vanish and a board looks folded by its shading: count and measure the folds, and add one low grazing view along the hem.
 
 ### Rig, pose and animation
 
@@ -330,6 +339,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [review-near-human-beside-a-reference-human](review-near-human-beside-a-reference-human.md): put a reference human into the sheet of the first round; the rules for hide and leather make human skin dirty.
 - [review-form-change-seen-on-the-whole-figure](review-form-change-seen-on-the-whole-figure.md): "cured" means gone in the finished build, close, on both sides and in motion; a smaller number is only "better".
 - [owner-verdict-needs-a-fair-view](owner-verdict-needs-a-fair-view.md): newest file, newest program, right light, camera on the piece; only then the question, and nothing is listed that was not seen open.
+- [qa-two-measures-that-disagree-are-settled-by-a-third](qa-two-measures-that-disagree-are-settled-by-a-third.md): a quick painter showed skin through a cloth and the depth measure showed none: a render of low and high settled it. A depth that fails is asked where its deep points lie.
 
 ### Process
 
@@ -367,5 +377,5 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-json-depth-bound-linear-scan](tooling-json-depth-bound-linear-scan.md): refuse deep JSON with one scan of the text; a parse callback was 44 times slower.
 - [tooling-one-function-for-every-tab](tooling-one-function-for-every-tab.md): players and creatures go through the same code; a new function is looked at in every tab.
 - [tooling-click-test-uses-mouse-time-and-saving](tooling-click-test-uses-mouse-time-and-saving.md): press at the reported place, frames that last, saving on; and see the test fail without the control.
-- [tooling-build-that-stands-still-may-be-suspended](tooling-build-that-stands-still-may-be-suspended.md): no error, no processor time: look whether all threads of the compiler are suspended before waiting an hour or doubting the code.
 - [tooling-one-name-stands-once-in-a-list](tooling-one-name-stands-once-in-a-list.md): two rows of one name brought the open viewer down; the list keeps every name once, and the program bears a double one.
+- [tooling-build-that-stands-still-may-be-suspended](tooling-build-that-stands-still-may-be-suspended.md): no error, no processor time: look whether all threads of the compiler are suspended before waiting an hour or doubting the code.
