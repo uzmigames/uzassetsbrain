@@ -23,6 +23,7 @@ p.add_argument('meshes', nargs='+', type=Path)
 p.add_argument('--resolution', type=int, default=1024)
 p.add_argument('--triangles', type=int, default=2_000_000)
 p.add_argument('--smooth', type=int, default=3)
+p.add_argument('--closed', action='store_true', help='keeps the walls nobody sees: for a piece that is cut and joined afterwards. Taking them away opens the body, and the lids over the gaps stand across windows')
 p.add_argument('--fill', type=float, default=200., help='higher keeps openings open: at 20 the bore of a wheel hub got a lid')
 a = p.parse_args()
 a.meshes = [m.resolve() for m in a.meshes]
@@ -86,7 +87,8 @@ def clean(path):
     report = {'triangles': [before, whole, len(f)], **faults(f, len(v)), 'volume': abs(round(volume, 5)), 'card_gib': round(torch.cuda.max_memory_reserved() / 2 ** 30, 1)}
     torch.cuda.empty_cache()
     gpu_turn.give()                                                                  # what follows needs only the processor
-    v, f, _ = shell.outside(v.astype(float), f.astype(np.int64))
+    if not a.closed:
+        v, f, _ = shell.outside(v.astype(float), f.astype(np.int64))
     report.update(outside=len(f), seconds=round(time.time() - t))
     np.savez(path.with_name(path.stem + '-clean.npz'), v=v.astype(np.float32), f=f.astype(np.int32), report=json.dumps(report))
     print(path.stem, report, flush=True)

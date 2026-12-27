@@ -11,7 +11,7 @@
   "environment"
  ],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "visual",
@@ -35,9 +35,12 @@ its own; the pierced tracery of the back was filled; cloth and arms were smoothe
 **Cause.** The front picture hides how the parts behind it are joined, and the generator has to guess. Pictures taken exactly from the front are right for masonry that is cut to a module (walls, round towers), where only the front is kept. The same
 way of taking them had been used for the furniture too.
 
-**Fix, on trial.** Before the generation, sort the pieces: what keeps only its front needs one picture; what stands free on legs, or is open below or behind, gets its left side and its back as well, level and without perspective, and the right side as
+**Fix.** Before the generation, sort the pieces: what keeps only its front needs one picture; what stands free on legs, or is open below or behind, gets its left side and its back as well, level and without perspective, and the right side as
 the mirror image of the left when the piece is alike on both sides. The words for these pictures say how it is joined ("one rail on each side runs the whole way from the front leg to the back leg, no further feet"). One piece first.
 
 **Check.** The six sides named above, before the piece is praised or listed. A finding from this look is told to the owner with the piece, never as "almost nothing".
 
-**Limit.** Whether four pictures also keep small openings open is not known yet; four views have cost fine detail on whole creatures.
+**Seen working.** The same chair from four pictures, front, side, back and the mirrored side: four feet, both rails whole, cloth with folds and nails behind; accepted by the owner.
+
+**Limit.** Small openings of a carved top stayed closed by a thin skin with four pictures too. They were opened afterwards by the thickness of the body (where front and back lie closer than the frame is thick, it is an opening), not by the holes of the
+picture, whose edges came out ragged and beside the carving. Broad cloth on the seat stayed smooth; its fine folds belong to the paint.
