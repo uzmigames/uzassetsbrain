@@ -311,6 +311,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-blurred-coat-is-streaming-switched-off](engine-blurred-coat-is-streaming-switched-off.md): a blurred texture in a picture is streaming; load the mips before the shot.
 - [engine-hair-scatter-set-on-black-turns-pale-hair-black](engine-hair-scatter-set-on-black-turns-pale-hair-black.md): with the sky light off, what is pure black gets no lamp (lighting channels are lost when a Blueprint is built again); pale manes are lit as a matt surface, not by the hair model.
 - [engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md): a strange colour goes when one light goes: find which before repainting.
+- [low-level-matched-by-place-not-by-uv](low-level-matched-by-place-not-by-uv.md): lay a level on the finished model by place alone; hair and fringes may have got other UVs than their low.
 - [engine-python-has-no-numpy](engine-python-has-no-numpy.md): record inside Unreal as JSON and compute outside it.
 - [low-one-lod-maker-per-level](low-one-lod-maker-per-level.md): name one LOD maker per level instead of loosening the limit.
 - [level-written-room-measured-for-the-party](level-written-room-measured-for-the-party.md): write the sizes a party needs first, build the rooms from a table and let a script walk them.
