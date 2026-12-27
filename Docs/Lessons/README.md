@@ -234,6 +234,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [render-comparable-framing](render-comparable-framing.md): a smaller picture has fewer pixels, not less detail; compare crops at one scale.
 - [render-orientation-between-engines](render-orientation-between-engines.md): the same HDRI is turned differently in two programs; calibrate with a grey card and a mirror sphere.
 - [render-actual-preset-snapshot](render-actual-preset-snapshot.md): save camera, floor, background and light, and read them back; the name of a preset proves nothing.
+- [render-viewer-takes-a-light-shell-for-skin](render-viewer-takes-a-light-shell-for-skin.md): a viewer that finds skin by its warm light colour also finds ivory and painted shells; say it in the packed map, in the copy for that viewer.
 - [video-measure-every-frame-for-jumps](video-measure-every-frame-for-jumps.md): one picture a second hides jumps; compare every frame with the one before, in blocks.
 - [render-light-for-skin-before-the-paint](render-light-for-skin-before-the-paint.md): large soft lamps, a fill, a warm bounce and light that spreads in the skin come before the first round of colour.
 - [render-time-of-a-frame-before-a-release](render-time-of-a-frame-before-a-release.md): tests with still pictures say nothing about speed; time a frame in motion before the release.
@@ -241,7 +242,11 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Rig, pose and animation
 
+- [animation-foot-frame-comes-from-the-sole](animation-foot-frame-comes-from-the-sole.md): take the heading of a foot from the middle line of its sole; ankle and ball lie some degrees beside it, and the shoe stands crooked by as much.
+- [animation-soles-before-arms](animation-soles-before-arms.md): the step that puts the soles on the ground moves the hips; clear the arms from the body after it, never before.
+- [rig-frozen-mesh-keeps-its-own-bind-pose](rig-frozen-mesh-keeps-its-own-bind-pose.md): keep two poses in the rig, the one of the frozen mesh for binding and the standard one for resting, and never move the points to the second.
 - [rig-ribs-and-upper-limbs-keep-their-own-bone](rig-ribs-and-upper-limbs-keep-their-own-bone.md): ribs follow the trunk only, and upper arm and thigh own the skin of their column.
+- [rig-shells-that-touch-need-a-yielding-band](rig-shells-that-touch-need-a-yielding-band.md): where two rigid shells touch without cloth between them, blend a band of weights: 2.5 cm in most places, 9 cm between seat and thigh.
 - [rig-solver-measures-what-the-gate-measures](rig-solver-measures-what-the-gate-measures.md): a weight solver has to score with the poses, limits and unit of the gate that judges it.
 - [rig-bone-segmentation-by-crease](rig-bone-segmentation-by-crease.md): on a fused skeleton, walk from seeds along the surface and make concave creases expensive; the labels then meet at the joints.
 - [rig-control-rig-rigify-offset](rig-control-rig-rigify-offset.md): pose through controls with limits; copy Rigify through offset bones, because it rolls the limbs.
