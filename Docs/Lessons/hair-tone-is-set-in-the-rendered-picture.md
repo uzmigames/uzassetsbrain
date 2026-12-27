@@ -13,7 +13,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -35,3 +35,5 @@ its range moved together with the factor. The coloured shine of the strand lifts
 
 **Check.** Two boxes in the rendered picture, one on the hair and one on the skin beside it, median brightness of each, from behind and close, in every light; a coat passes when they agree in the light it is
 judged in and the other light is named with its number.
+
+**Where it ends.** For hair that is the coat grown long the factor was not the cure: set for one light it was wrong in the other on the next coat too. Such hair takes the light of the coat itself ([hair-grown-from-a-coat-is-lit-as-the-coat](hair-grown-from-a-coat-is-lit-as-the-coat.md)); the factor from the picture stays the way for hair that keeps the hair light.

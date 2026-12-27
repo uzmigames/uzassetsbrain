@@ -24,7 +24,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -39,3 +39,5 @@ LESSON_JSON_END -->
 **Fix.** 0.63 to 0.70 on the dark and golden cards.
 
 **What else made cards sit well on a body.** Every row of a card follows the skin under it and takes its weights, so it needs no bone of its own. The normals turn outward at both edges, so that a flat strip reads as domed. Root dark, tip light. The kind of card is chosen by the part of the body, not by the colour alone.
+
+**Seen again.** Cards with the plain lit material and exactly the roughness of the short coat under them (.46 to .48) still flashed as flat grey strokes on dark coats under a key lamp; at .9 they were as dark and even as the limb. On a flat card the roughness of the paint is the floor, not the goal ([hair-grown-from-a-coat-is-lit-as-the-coat](hair-grown-from-a-coat-is-lit-as-the-coat.md)).
