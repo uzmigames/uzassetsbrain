@@ -56,3 +56,8 @@ LESSON_JSON_END -->
 **Passages.** This does not take back `animation-passages-are-clips-not-blends`: that holds for a body that nobody steers. Under a player a passage is a short dressing that can be left at any moment.
 
 **Check.** Set the targets in seconds and degrees a second first, run them with scripted keys, and only then let someone play. Every ride of the clip test runs to the right and mirrored to the left, and both must give the same numbers. Then look at every consecutive frame of the change from straight into the turn: it is the first thing a player tries.
+
+**Three ways the measures lied (added after the second round).**
+- One ride per side compares two beats of the stride, not two sides: right and left then differ although the clips are mirrored. Ride each side at several phases of the stride and compare the worst.
+- The slide of a hoof is read at the skin of the sole while it stands. The bone above it rolls over the toe and reads several times too much.
+- One set of rider clips on several saddles is measured on every saddle as the game shows it, not solved anew for each. What goes into the leg is moved on the saddle's side, and the stirrup is placed by the top face of its tread: treads are of different thickness.
