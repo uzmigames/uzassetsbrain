@@ -32,8 +32,8 @@ The final pictures are path-traced in Blender, not taken in the engine. Say so w
 | `Pipeline/panel/portal.py`, `photographs` and `photograph` | puts the pictures into the list of the catalogue |
 
 ```bash
-# the sets and the quick pictures of the list; without names all of them (ten: about 15 seconds for the sets, as much for the pictures)
-Tools/mesh-venv/Scripts/python.exe Pipeline/screenshots/compose.py "<Family>/<Name>" [03-roar ...] [--sets | --previews]
+# the sets and the quick pictures of the list; without names all of them (ten: about 15 seconds for the sets, as much for the pictures), but it stops where pictures exist: --all draws them again
+Tools/mesh-venv/Scripts/python.exe Pipeline/screenshots/compose.py "<Family>/<Name>" [03-roar ...] [--sets | --previews] [--all]
 # looking without a window: the set alone; with --ui the whole tab, with --edit the controls and one piece chosen
 Toolbox/out/catalog/Release/UzCatalog.exe --model "<Family>/<Name>" --shot 03-roar [--ui] [--edit anvil] --size 1920x1080 --screenshot _tmp/shots/look.png
 # the final picture in 4K, only of a set that is ready
