@@ -130,6 +130,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-body-openings-from-the-mesh-own-faces](geometry-body-openings-from-the-mesh-own-faces.md): bring the small faces of the mesh to where the opening goes before hollowing it; no rim, no floor.
 - [cloth-cone-folds-need-a-wide-cut-and-bending-resistance](cloth-cone-folds-need-a-wide-cut-and-bending-resistance.md): a narrow cut and a limp cloth give shallow waves that die out upward: cut 60 to 70 % wide at the hem, few folds, resistance; after it every free edge has moved.
 - [geometry-band-offset-straight-down-from-a-steep-edge-is-squeezed](geometry-band-offset-straight-down-from-a-steep-edge-is-squeezed.md): a braid 9 mm wide, set 30 mm straight down from an arched top edge, was 1.5 mm wide where the arc falls steeply and baked as a dotted line of black specks.
+- [geometry-relief-of-ornament-is-measured-beside-the-picture-before-the-bake](geometry-relief-of-ornament-is-measured-beside-the-picture-before-the-bake.md): rims 4 mm high and a twig of 1 mm passed as form and looked like drawn-on sheet metal once painted; lay the bare clay beside the picture at one size and measure both.
+- [geometry-drape-is-smoothed-in-height-and-in-side-distance](geometry-drape-is-smoothed-in-height-and-in-side-distance.md): a flank plate kept a crease because only its side distance was smoothed, not the height; smooth both and walk the outline on the smoothed surface.
 
 ### Fit and coverage
 
