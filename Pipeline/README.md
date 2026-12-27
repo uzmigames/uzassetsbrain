@@ -20,6 +20,7 @@ The scripts of the pipeline, one folder per stage. How a piece moves through the
 | [qa/](qa/) | gates and the check that nothing was lost from high to low |
 | [panel/](panel/README.md) | what UzCatalog shows |
 | [collab/](collab/) | the locks between sessions that share one computer; a single session never has to think of them |
+| [knowledge/](knowledge/) | all lessons as one file, searched by words and by sense: `knowledge.py search "QUESTION"` |
 | [catalog/](catalog/), [mcp/](mcp/Environment.md), [maintenance/](maintenance/) | search of tools and lessons, bridges, check of links |
 
 **Rules.** A reusable script has no version in its name and takes piece and files as arguments; a script for one occasion stays in `_tmp/` or in the creature's folder. Comments, docstrings and messages are in English. A script that switches the
