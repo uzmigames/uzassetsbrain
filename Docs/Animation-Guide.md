@@ -77,7 +77,7 @@ The largest turn of a joint away from its own middle pose in the clip, in degree
 | Wing | 67 | 56 | 32 | 87 | 78 | 42 | 19 | 40 |
 
 - **There are two kinds of hits, and they are not to be mixed.** The whole-body hit (the column above) takes the hips 5 % of the height back and 3 % down. The other is only a jolt that the game lays over whatever plays: head 21 degrees,
-  neck 18, hips 3, shoulders 3, the rest nothing. In `clip_bands.py` it is `--clip NAME=hit_over`. Half of all hit clips are of this kind.
+  neck 18, hips 3, shoulders 3, the rest nothing. In `clip_bands.py` it is `--clip NAME=hit_over`. Four of ten hit clips are of this kind.
 - **The usual fault of a first own clip is hips that hardly turn.** Arms and legs move, the trunk is carried like a tray. Look at `turn_pelvis` first.
 - Nine of ten joints of the body move in every clip of combat and gait; in an idle eight of ten.
 - **How sharp a clip is:** its fastest moment against its mean speed. Run 1.3, walk 1.4, idle 1.6, attack 2.4, cast 2.6, death 3.5, knockdown 4.0. An attack under 1.9 is a swing without a blow.
