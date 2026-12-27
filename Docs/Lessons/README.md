@@ -356,3 +356,5 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [test-deadline-races-under-load](test-deadline-races-under-load.md): count a deadline from the event that was seen, not from the start of the test.
 - [tooling-json-depth-bound-linear-scan](tooling-json-depth-bound-linear-scan.md): refuse deep JSON with one scan of the text; a parse callback was 44 times slower.
 - [tooling-one-function-for-every-tab](tooling-one-function-for-every-tab.md): players and creatures go through the same code; a new function is looked at in every tab.
+- [tooling-click-test-uses-mouse-time-and-saving](tooling-click-test-uses-mouse-time-and-saving.md): press at the reported place, frames that last, saving on; and see the test fail without the control.
+- [tooling-build-that-stands-still-may-be-suspended](tooling-build-that-stands-still-may-be-suspended.md): no error, no processor time: look whether all threads of the compiler are suspended before waiting an hour or doubting the code.
