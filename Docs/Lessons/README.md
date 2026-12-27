@@ -225,6 +225,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-fringe-out-of-a-coat-needs-a-length-field](hair-fringe-out-of-a-coat-needs-a-length-field.md): no upper edge: length as a field that starts at the coat, thin hairs before the locks, cells without a full first row, a closed layer under the locks, the root in the colour of the painted limb taken darker; count before a layer is blamed for a patch.
 - [hair-cards-no-smoother-than-the-skin-under-them](hair-cards-no-smoother-than-the-skin-under-them.md): give cards the roughness of the paint under them or more; a flat card has no relief that breaks the light.
 - [hair-grown-from-a-coat-is-lit-as-the-coat](hair-grown-from-a-coat-is-lit-as-the-coat.md): hair that is the coat grown long gets the plain matt material and the mean colour of the coat; a ratio of hair to limb that moves with the light is two rules of light, and no dye cures it.
+- [hair-in-a-renderer-without-hair-light-looks-wet](hair-in-a-renderer-without-hair-light-looks-wet.md): the third map of hair is strand data, not roughness and metal; black hair needs less reflection, not only more roughness, or it turns from oil to clay.
 - [hair-tone-is-set-in-the-rendered-picture](hair-tone-is-set-in-the-rendered-picture.md): set the factor between hair and skin from the rendered picture, light by light; equal numbers in the maps are not equal tones.
 - [hair-cap-lies-under-the-short-hairs](hair-cap-lies-under-the-short-hairs.md): lay the scalp cap about 0.25 mm over the skin, under every hair, and end it before horns.
 - [hair-falls-by-its-weight](hair-falls-by-its-weight.md): let every lock fall over head and body as a thin rod first; add the wave to the fallen line afterwards.
@@ -268,6 +269,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-falls-are-baked-physics](animation-falls-are-baked-physics.md): author the blow, simulate the fall and bake it into the clip; a keyed dead body stays stiff.
 - [animation-limp-chain-is-a-rope](animation-limp-chain-is-a-rope.md): a limp chain is a rope with low friction lying on the skin, not a row of pendulums.
 - [animation-passages-are-clips-not-blends](animation-passages-are-clips-not-blends.md): starts, stops and changes of gait are clips of their own; blends carry on the inertia elsewhere.
+- [animation-ridden-mount-follows-the-code](animation-ridden-mount-follows-the-code.md): a steered body is moved by the code and dressed by the clips; controls are measured from the key to the effect.
 - [animation-clip-ends-inherit-the-solved-pose](animation-clip-ends-inherit-the-solved-pose.md): clips that meet in a pose must also share the turn the solver chose there.
 - [animation-variety-comes-from-the-blow](animation-variety-comes-from-the-blow.md): several idles and attacks, each with its own reach, height and rhythm; locomotion can stay one clip each.
 - [animation-arachnid-with-a-sac](animation-arachnid-with-a-sac.md): with six legs round a sac, measure every leg against head and sac on every frame, and let the sac give way.
