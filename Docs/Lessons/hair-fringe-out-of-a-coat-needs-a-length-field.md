@@ -42,6 +42,16 @@
    "check": "visual",
    "cost": "cheap",
    "scope": "one limb from two steps away in the picture it is judged in, beside a photograph of the real animal: the widest thing that reads as one lock, in millimetres by the scale of the picture; the amount of hair before its build"
+  },
+  {
+   "check": "manual-measurement",
+   "cost": "cheap",
+   "scope": "short hair made with a recipe of long hair, before any picture: per card its length over its width, its rows, the sharpest bend between two of its pieces and the number of bends over 25 degrees"
+  },
+  {
+   "check": "manual-measurement",
+   "cost": "cheap",
+   "scope": "after a change to the shared card tool: the accepted long hair made again with it is the same to the number (corners, UV, normals, shade)"
   }
  ],
  "rule": null,
@@ -80,6 +90,16 @@ LESSON_JSON_END -->
 - *Hedgehog.* A stand-off that grows to the tip pushes a short lock out level: its end sticks out sideways. The stand-off is limited by the way the hair has run (a slope), never given as a distance at the tip.
 - *Flecks and a row.* Thinned by chance, the first short hairs stand alone up the limb. A limit that moves from patch to patch keeps neighbours together. Where the long hair begins, hair from above must already hang over that place, or the first locks stand in a row.
 - *Eight bits.* A dye of linear .0017 lies on levels 3 to 9 of the picture: no room for a lighter and a darker hair in it. A black fringe is dyed near .015 and matt.
+
+**Third round: place, amount and tone were right, the hair itself was "short stiff ribbons in ragged clumps".** Three rounds of numbers had not cured it, so the technique changed: the fringe is made as a small tail, with the generator, the cells and the card recipe of the long hair that had been accepted. A recipe tuned on hair of a metre does not scale by itself. What differed, each counted before it was changed:
+- *Aspect.* A card of the tail is 50 times as long as wide, a card of the fringe was 8 times: a ribbon. The lines carry a factor for the width of their cards (3 mm on 10 cm).
+- *Rows.* A row every 4 cm gives a tail over 20 pieces and a hair of 10 cm three: it cannot curve, it kinks. A row every 8 mm.
+- *Stray.* A card strays from its line in a sine of one or two bends with a fixed reach: a soft wave on 20 rows, a zigzag on 5 to 10 (3 to 5 bends over 25 degrees in one card). Reach and number of bends shrink with the length of the line.
+- *Bundle.* The bundle of a line was six times as fat against its length as a lock of the tail: every lock a funnel.
+- *Closed cells.* The closed cell that a tail hides in its depth lies open in a thin fringe as a leaf. A fringe takes none.
+- *The root.* A card stood 3 mm over the skin from a fifth of its way on, with its root under the skin, and a line had to be over the skin at its second point: a corner at every root, 35 to 40 degrees in one piece. The height over the skin rises from the depth of the root at a low angle; hair comes out of a coat almost along it.
+- *Left over from the shape before.* A wedge that held the hair off the limb above the joint (it had opened the bell) made the first tuft stand off; lines that a floor had cut to nothing still carried cards, folded.
+- *Counted before any picture:* per card the sharpest bend between two pieces and the number of bends over 25 degrees, its length over its width and its rows; and the accepted long hair, made again with the changed tool, the same to the number.
 
 **Mind.** The same edge comes back wherever a layer or a recipe begins at one height; it did so twice in this work. A layer begins by a chance that falls off, never at a limit. Fullness and a soft beginning cost cards: the thin hairs are the larger half of them.
 
