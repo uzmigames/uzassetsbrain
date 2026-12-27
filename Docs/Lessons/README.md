@@ -270,6 +270,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-limp-chain-is-a-rope](animation-limp-chain-is-a-rope.md): a limp chain is a rope with low friction lying on the skin, not a row of pendulums.
 - [animation-passages-are-clips-not-blends](animation-passages-are-clips-not-blends.md): starts, stops and changes of gait are clips of their own; blends carry on the inertia elsewhere.
 - [animation-ridden-mount-follows-the-code](animation-ridden-mount-follows-the-code.md): a steered body is moved by the code and dressed by the clips; controls are measured from the key to the effect.
+- [animation-seated-figure-against-the-seat-surface](animation-seated-figure-against-the-seat-surface.md): a seat is judged by the surfaces of leg, saddle and strap in every clip; control returns when he sits or lands.
 - [animation-clip-ends-inherit-the-solved-pose](animation-clip-ends-inherit-the-solved-pose.md): clips that meet in a pose must also share the turn the solver chose there.
 - [animation-variety-comes-from-the-blow](animation-variety-comes-from-the-blow.md): several idles and attacks, each with its own reach, height and rhythm; locomotion can stay one clip each.
 - [animation-arachnid-with-a-sac](animation-arachnid-with-a-sac.md): with six legs round a sac, measure every leg against head and sac on every frame, and let the sac give way.
