@@ -74,13 +74,19 @@ placement the owner made by hand, and compares yours with it), `equip_pivot.py` 
 
 ## 6. The overlap audit
 
-Pieces that passed one by one can still cross when they meet. Put everything into one scene, one flat colour per part, and run
+Pieces that passed one by one can still cross when they meet. Put everything into one scene in metres and count the crossings of each pair of neighbours with UzToolbox, `geometry.crossings`. From Python it is `crossings()` of `Pipeline/rig/contacts.py`; one resting pose is a clip of one frame:
+
+```
+report, found = crossings(None, weld(points)[triangles], {"tunic": faces_a, "trousers": faces_b}, [("tunic", "trousers")], [("rest", [0], points[None])], WORK)
+```
+
+`report` gives the count and the depth of each pair, `found["rest"]["tunic", "trousers"]` the crossing faces of both, which are then coloured and looked at from outside, front and back. A clone that does not have `Pipeline/rig/contacts.py` yet, or that wants the pictures of the hot spots made by themselves, still uses the older script:
 
 ```
 $UZ_BLENDER -b --factory-startup --python Pipeline/qa/assembly_overlap_audit.py -- --blend SCENE.blend --out DIR [--closes 2] [--min-pairs 20] [--save-coloured]
 ```
 
-It counts the exact crossings per pair of neighbours (tunic and trousers, cape and tunic, hat and head, sleeves and hands, boots and trousers) and draws each hot spot from outside, front and back. Correct every crossing that shows, every part that pokes out, every old cut and every open edge. Ends that are meant to
+Both count the exact crossings per pair of neighbours (tunic and trousers, cape and tunic, hat and head, sleeves and hands, boots and trousers); the older script also draws each hot spot from outside, front and back. Correct every crossing that shows, every part that pokes out, every old cut and every open edge. Ends that are meant to
 go in (wrist in cuff, pin in cloth) cross by design and are judged in the picture. Card [assembly-flat-colour-overlap-audit](../../../Docs/Lessons/assembly-flat-colour-overlap-audit.md).
 
 **Cure a clash at the layer that causes it.** A hat lifted 45 mm to clear an eye sat perched on the head: lowered 19 mm, tilted 5 degrees back and scaled 0.97 it cleared the eye by 7 mm. A cape pushed 13 cm back by a high fold of the tunic hung behind the shoulders: scaled 0.95 onto the shoulders, with the hidden
