@@ -69,7 +69,7 @@ A character made with the runner is painted only inside its open paint attempt (
 - **Read the export receipt:** `uncertified` lists the layers painted by UzPainter's own rules.
 - **Isolate a layer** instead of guessing which one causes a defect: `UzPainter.exe maps PROJECT.uzp --out DIR --layer "Name"` gives one root layer alone, and `UzPainter.exe review` (section 9) says what covers what.
 
-Blender stays for the low, the bake checks and the pictures. `garment_material_masks.py composite` is a private check of a mask; do not iterate the paint in it and do not show it as paint.
+The low, the bake checks and the pictures are made by `Pipeline/creature/`, without Blender. `garment_material_masks.py composite` is a private check of a mask; do not iterate the paint in it and do not show it as paint.
 
 ## 3. The ID comes from the high
 
@@ -101,7 +101,7 @@ If the ID of a painted project has to be repaired, name the repaired copy as `id
 
 **Thickness finds where a layer begins and ends.** For every piece with overlapping layers (cloth over leather over iron, straps, ties, linings):
 
-- Measure on the high, per face, the distance to the next surface behind it (`Pipeline/creature/thickness_blender.py`). Cloth and loose leather are thin sheets; the structure is solid. Look at the map in bands at each junction, beside
+- Measure on the high, per face, the distance to the next surface behind it (`Pipeline/creature/thickness.py`). Cloth and loose leather are thin sheets; the structure is solid. Look at the map in bands at each junction, beside
   the reference, before choosing a threshold.
 - Never label material on the low with position boxes: a merged low gives leather on the iron and cloth cut diagonally.
 - Distance to an assumed shape (a box, a plane) does not work on a generated high: its pieces are neither straight nor centred.

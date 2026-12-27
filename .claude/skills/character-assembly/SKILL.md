@@ -1,6 +1,6 @@
 ---
 name: character-assembly
-description: Process for putting together in Blender a character that was generated as separate pieces (body, garments, armour, accessories, hand items), each with a scale of its own. Covers real scale and orientation, placing one part at a time with rigid moves only, seating armour and hanging items, cutting the covered body, the overlap audit, the review beside the reference, the assembled-high checkpoint, capes, eyeballs and the swap of one bad part of a fused mesh. Use when assembling, adjusting or reviewing a character of several parts, or when fitting a new piece to a body. A closed creature that is one generation does not need it.
+description: Process for putting together a character that was generated as separate pieces (body, garments, armour, accessories, hand items), each with a scale of its own. Covers real scale and orientation, placing one part at a time with rigid moves only, seating armour and hanging items, cutting the covered body, the overlap audit, the review beside the reference, the assembled-high checkpoint, capes, eyeballs and the swap of one bad part of a fused mesh. Use when assembling, adjusting or reviewing a character of several parts, or when fitting a new piece to a body. A closed creature that is one generation does not need it.
 ---
 
 # Assembling a character from separate parts
@@ -26,7 +26,7 @@ First ask whether an assembly is needed at all: a creature whose equipment never
 - **"Height" can be the wrong axis.** A book scaled by Z came out 93 cm tall; it needed its size per axis from the picture (24 x 17 x 6 cm), and a uniform scale from there.
 - **Clothes carry the volume of an invisible mannequin.** A tunic can be 71 cm deep on a body of 33 cm. That is a fault of the source: ask for the garment on the real body, from views made over the base, instead of squeezing it afterwards.
 - **Left and right are not equal,** and the inside of hats, bracers and belt loops is invented by the generator.
-- **Orientation:** the front of the picture is usually Blender -Y. Items drawn at three quarters arrive turned. For a hand compare the real palm, the back and the thumb with the frame of the body before placing or mirroring it; one hand needed a turn of 180 degrees round its long axis, which keeps left and right.
+- **Orientation:** the front of the picture is usually -Y (Z up). Items drawn at three quarters arrive turned. For a hand compare the real palm, the back and the thumb with the frame of the body before placing or mirroring it; one hand needed a turn of 180 degrees round its long axis, which keeps left and right.
 - **A shell can have ridges inside** that no real object has, and the bake carries them on. Look into the cavity before reducing it; a hollow is cut with a boolean on a derived high, and rims, crown, plates, rivets and a usable thickness stay. A cutter that is too large opens the crown.
 
 ## 3. Import and normalise
@@ -125,7 +125,7 @@ Each has its own views, cut from the A-pose views as worn. A straight bell took 
 
 ## 11. Eyeballs
 
-On a generated head the eyes are two separate spheres set right after the high: `Pipeline/creature/eyes_blender.py`. When they are placed by hand:
+On a generated head the eyes are two separate spheres set right after the high: `Pipeline/creature/eyes.py`. When they are placed by hand:
 
 - the eye line of a picture is the visible iris, **not the centre of the sphere**;
 - measure the underside of the brow, the edge of the cheek and the corners of the socket on the mesh; keep the radius of the source;

@@ -24,11 +24,15 @@ def sources():
 
 
 def turned(data, inside, home):
-    """The text of a skill as the project reads it: Docs/... that lies in this repository, and a script that lies only here, are named by their place in the project."""
+    """The text of a skill as the project reads it: Docs/... that lies in this repository, and a script that lies only here, are named by their place in the project; one that the project has archived, by its place there."""
     if b'\0' in data[:4096]:
         return data
     text = data.decode('utf8').replace('\r\n', '\n')
-    text = SCRIPT.sub(lambda m: f'{inside}/{m[1]}' if (ROOT / m[1]).exists() and not (home / m[1]).exists() else m[0], text)
+    def script(m):
+        archived = m[1].replace('Pipeline/', 'Pipeline/archive/blender/', 1)
+        return m[0] if (home / m[1]).exists() else archived if (home / archived).is_file() else f'{inside}/{m[1]}' if (ROOT / m[1]).exists() else m[0]
+
+    text = SCRIPT.sub(script, text)
     return DOCS.sub(lambda m: f'{m[1]}{inside}/Docs/{m[2]}' if (ROOT / 'Docs' / m[2].rstrip('.')).exists() else m[0], text).encode('utf8')
 
 

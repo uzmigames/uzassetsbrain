@@ -34,7 +34,7 @@ them. Take the recipe of the archetype as it is.
    told in centimetres before the next part is generated.
    **Legs, always:** `python Pipeline/generation/local3d/view_check.py RAW.glb FRONT.png BACK.png LEFT.png` measures each pair of legs and the feet; a body that fails does not go on. Human legs and hands: bare clay beside photographs ([Near-Human-Guide](Near-Human-Guide.md), section 4).
    **Joined** into one closed mesh when all parts are fitted; every seam looked at up close, the outline laid over the approved views (over 2 % off is corrected). Nothing after the high starts before the high is good: no paint saves a soft one.
-   **Eyes, always:** before regions and low, look at both eyes up close and set one separate sphere in each socket (`Pipeline/creature/eyes_blender.py`).
+   **Eyes, always:** before regions and low, look at both eyes up close and set one separate sphere in each socket (`Pipeline/creature/eyes.py`).
    **Gate G1:** one reviewer at full view against the references, the automatic counts, the eyes up close.
 
 **Steps 3 to 7 run from [Pipeline/creature/](../Pipeline/creature/README.md),** the same scripts for every creature. The creature's folder holds only its data.
