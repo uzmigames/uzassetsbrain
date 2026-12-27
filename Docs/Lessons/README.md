@@ -244,6 +244,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 - [animation-foot-frame-comes-from-the-sole](animation-foot-frame-comes-from-the-sole.md): take the heading of a foot from the middle line of its sole; ankle and ball lie some degrees beside it, and the shoe stands crooked by as much.
 - [animation-soles-before-arms](animation-soles-before-arms.md): the step that puts the soles on the ground moves the hips; clear the arms from the body after it, never before.
+- [animation-straight-leg-of-the-actor-bends-backward](animation-straight-leg-of-the-actor-bends-backward.md): the bend of the knee needs a side of its own where the leg of the actor is straight; measure also the stretches that no list shows.
 - [rig-frozen-mesh-keeps-its-own-bind-pose](rig-frozen-mesh-keeps-its-own-bind-pose.md): keep two poses in the rig, the one of the frozen mesh for binding and the standard one for resting, and never move the points to the second.
 - [rig-ribs-and-upper-limbs-keep-their-own-bone](rig-ribs-and-upper-limbs-keep-their-own-bone.md): ribs follow the trunk only, and upper arm and thigh own the skin of their column.
 - [rig-shells-that-touch-need-a-yielding-band](rig-shells-that-touch-need-a-yielding-band.md): where two rigid shells touch without cloth between them, blend a band of weights: 2.5 cm in most places, 9 cm between seat and thigh.
