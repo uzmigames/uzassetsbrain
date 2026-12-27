@@ -32,7 +32,7 @@ LESSON_JSON_END -->
 
 **Cause.** All clips were turned so that the hips look ahead on the first frame. That is right for walking. A fighter stands aslant to the one he hits, so his blow went 52 and 55 degrees beside the front.
 
-**Fix.** The clip is turned by the heading of the striking hand, seen from its shoulder, on the frame where it reaches farthest. The body keeps its slant, the root looks ahead.
+**Fix.** The clip is turned by the heading of the striking hand, seen from its shoulder, on the frame where it reaches farthest. The body keeps its slant. The root looks ahead for the whole clip: where it turned with the hips, a viewer that takes the turn of the root away showed the blow 49 degrees aside again. A dodge is set straight by the guard hand in the same way.
 
 **Check.** The heading of the blow is measured for every attack, and every attack is seen from the front as well as from the side: from the side alone a slanting punch only looks short.
 
