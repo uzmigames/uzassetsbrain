@@ -8,6 +8,7 @@
 | make a level, a dungeon, an open map | [Environment-Guide.md](Environment-Guide.md) |
 | make skin, eyes, legs, hands and hair of a near-human figure | [Near-Human-Guide.md](Near-Human-Guide.md) |
 | make cloth that moves and tears | [Cloth-Guide.md](Cloth-Guide.md) |
+| time an attack, a hit, a death, a gait | [Animation-Guide.md](Animation-Guide.md) |
 | photograph a finished creature | [Screenshots-Guide.md](Screenshots-Guide.md) |
 | make player bodies and equipment (a design, not proven yet) | [Player-Character-Guide.md](Player-Character-Guide.md) |
 | write the text for a concept or a view | [Concept-Prompt-Base.md](Concept-Prompt-Base.md), [References-3D-Normalizer.md](References-3D-Normalizer.md) |

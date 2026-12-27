@@ -26,6 +26,7 @@ falls, and only then keyed in Blender.
 |---|---|
 | `rom_gate.py`, `rom_reference.py`, `rom_reference_humanoid.json`, `rom_skin_metrics.py`, `rom_contacts.py` | range of motion: how much a skin stretches, folds or goes through itself, against limits measured on an approved rig |
 | `limb_contacts.py`, `mesh_crossings.py` | does a leg go into the head or the trunk, and how deep |
+| `clip_bands.py`, `clip_bands.json` | is a clip as long, as sharp and as wide as clips of a finished action game; `--show attack` gives the numbers before it is written ([guide](../../Docs/Animation-Guide.md)) |
 | `motion_continuity.py` | jerks, freezes and sliding feet inside a clip and from one clip to the next |
 | `limp_body.py`, `limp_rope.py`, `fall_quality.py` | falls as physics, tentacles as ropes, and whether the fall reads as weight and bones or as rubber |
 | `clip_pool.py` | the processes that author clips side by side, below normal priority |

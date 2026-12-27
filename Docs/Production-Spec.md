@@ -66,6 +66,7 @@ them. Take the recipe of the archetype as it is.
    - **Variety where the player looks at the same thing again and again:** at least four idle breaks (stretch, look, sniff, roar) and five attacks or more. Locomotion has one standard clip each.
    - **One death, well made:** animated from the blow to the body at rest, no ragdoll. A big, heavy creature (from about 3.5 m) collapses in the centre: the legs go out from under it and the mass comes straight down where it stood,
      never over to a side.
+   - **How long, how far, in which order:** the bands of [Animation-Guide.md](Animation-Guide.md), asked before a clip is written and measured after it (`Pipeline/rig/clip_bands.py`).
    - **How clips move:** a paw on the ground never slides, it waits for its own step. A knockdown is authored up to the blow, then simulated and baked (`limp_body.py`). Limp chains are ropes on the skin and the ground (`limp_rope.py`).
    - **How clips connect:** starts, stops and changes of gait are clips of their own (walk_start, run_start, walk_stop, run_stop, walk_to_run, run_to_walk; those that leave a loop in four versions, one per quarter of the stride), with
      the pose and the speed of the loop at each join. The Animation Blueprint cuts where two clips join and uses Dead Blending everywhere else. Refused: more than 1.0 m/s of speed difference at a join, a jolt away from a contact,
