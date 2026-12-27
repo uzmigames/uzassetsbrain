@@ -230,6 +230,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-cap-lies-under-the-short-hairs](hair-cap-lies-under-the-short-hairs.md): lay the scalp cap about 0.25 mm over the skin, under every hair, and end it before horns.
 - [hair-falls-by-its-weight](hair-falls-by-its-weight.md): let every lock fall over head and body as a thin rod first; add the wave to the fallen line afterwards.
 - [hair-locks-roll-over-on-two-rails](hair-locks-roll-over-on-two-rails.md): give a simulated strip a third line of points above it and bind it softly to its neighbours, or it rolls over.
+- [hair-measure-only-as-far-as-the-hair-reaches](hair-measure-only-as-far-as-the-hair-reaches.md): a band of bare skin wider than the hair judged hardly sees it; count as far as the hair goes, part by part, and let the picture judge.
 
 ### Render and pictures
 
