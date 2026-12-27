@@ -1,7 +1,7 @@
 # How clips of a game creature are timed and spread
 
-State: **measured** on some fifty thousand moving clips of a finished action game (the AAA reference of this repository); **not yet proved** on a set of clips made from it alone. Only summed-up numbers are
-here, over many kinds of creature. No pose, key or curve of that game was taken, and none may be: clips are authored by us, on our own skeletons.
+State: **measured** on some fifty thousand moving clips of a finished action game (the AAA reference of this repository); **not yet proved:** the first clips made
+from it alone were picked out by every judge (section 10), and what they lacked is now in section 5. Only summed-up numbers are here, over many kinds of creature. No pose, key or curve of that game was taken, and none may be: clips are authored by us, on our own skeletons.
 
 What every creature needs and how clips connect: [Production-Spec.md](Production-Spec.md), step 9. Mistakes already paid for: the cards `animation-*` in [Lessons](Lessons/README.md). This page says **how long, how far and in which order**.
 
@@ -62,13 +62,13 @@ Seconds; `at` is the share of the clip.
 
 ## 4. How far the joints turn
 
-The largest turn of a joint away from its own middle pose in the clip, in degrees, any body.
+The largest turn of a joint away from its own middle pose in the clip, in degrees, any body. Trunk and neck are the bend of the whole chain, so it does not matter whether a spine has two joints or five: share it out.
 
 | | Attack | Cast | Hit, whole body | Death | Knockdown | Idle | Walk | Run |
 |---|---|---|---|---|---|---|---|---|
 | Hips | 47 | 39 | 18 | 88 | 69 | 8 | 21 | 20 |
-| Spine | 31 | 27 | 16 | 37 | 38 | 7 | 16 | 17 |
-| Neck | 33 | 30 | 21 | 47 | 44 | 8 | 11 | 12 |
+| Trunk, chest against hips | 49 | 42 | 22 | 56 | 63 | 9 | 22 | 23 |
+| Neck, head against chest | 55 | 53 | 34 | 70 | 73 | 13 | 15 | 18 |
 | Head | 47 | 42 | 31 | 57 | 60 | 13 | 13 | 14 |
 | Shoulder | 81 | 70 | 36 | 96 | 90 | 15 | 30 | 35 |
 | Elbow | 67 | 62 | 26 | 70 | 72 | 12 | 23 | 29 |
@@ -76,13 +76,62 @@ The largest turn of a joint away from its own middle pose in the clip, in degree
 | Tail | 40 | 35 | 21 | 54 | 64 | 20 | 22 | 23 |
 | Wing | 67 | 56 | 32 | 87 | 78 | 42 | 19 | 40 |
 
-- **There are two kinds of hits, and they are not to be mixed.** The whole-body hit (the column above) takes the hips 5 % of the height back and 3 % down. The other is only a jolt that the game lays over whatever plays: head 21 degrees,
+- **There are two kinds of hits, and they are not to be mixed.** The whole-body hit (the column above) moves the hips by 5 % of the height along the way he looks and 3 % down. The other is only a jolt that the game lays over whatever plays: head 21 degrees,
   neck 18, hips 3, shoulders 3, the rest nothing. In `clip_bands.py` it is `--clip NAME=hit_over`. Four of ten hit clips are of this kind.
-- **The usual fault of a first own clip is hips that hardly turn.** Arms and legs move, the trunk is carried like a tray. Look at `turn_pelvis` first.
+- **The usual fault of a first own clip is hips that hardly turn.** Arms and legs move, the trunk is carried like a tray. Look at `turn_pelvis` first, then at `hips_speed`: hips that turn far enough but slowly are the same fault.
 - Nine of ten joints of the body move in every clip of combat and gait; in an idle eight of ten.
 - **How sharp a clip is:** its fastest moment against its mean speed. Run 1.3, walk 1.4, idle 1.6, attack 2.4, cast 2.6, death 3.5, knockdown 4.0. An attack under 1.9 is a swing without a blow.
 
-## 5. Loops
+## 5. What gives a clip weight
+
+Measured after the first blind test, on the things its judges missed. Lengths in heights of the body (a man: times 1.8 for metres), times in seconds, 10th / 50th / 90th percentile, any body.
+
+**A blow by the hand**
+
+| | | |
+|---|---|---|
+| Top speed of hips, chest, shoulder, elbow, hand | 1.3, 1.8, 2.4, 6.0, 9.2 a second | hips 0.63 / 1.3 / 4.5, hand 4.1 / 9.2 / 16.5 |
+| When, against the hand | hips, chest and shoulder one frame before it, the elbow with it | hips -0.13 / -0.03 / 0.03 |
+| Trunk, turned before the blow and through it | 37 degrees back, 54 degrees through | 9 / 37 / 66 and 18 / 54 / 92 |
+| Hips sink in the blow, lowest after the hand's top speed | 0.07, 0.10 s later | 0.01 / 0.07 / 0.18 |
+| Hand goes on after the blow | 0.19 | 0.07 / 0.19 / 0.36 |
+| A foot steps, and is lifted | 0.24, 0.09 | 0.05 / 0.24 / 0.62 |
+
+- **The hips are thrown into the blow, not carried through it.** They reach their top speed inside the blow. Hips that are fastest 0.2 s before the hand and at half this speed leave an arm that strikes alone.
+- The two arms do not do the same: they lie 0.31 of the body height away from being mirrored.
+
+**A hit, whole body:** hips 0.06 away from their place, farthest after 0.10 s; chest 0.10 after 0.10 s; head 0.20 after 0.13 s, one frame after the rest; the nearer hand 0.11 after 0.13 s. Hips have half of their way behind them in the first frame. The feet stay (0.00).
+
+- **He bends over his hips, he is not pushed away.** Fifteen man-sized kinds, the hit that throws the body back: head 0.18 back, hips anywhere from 0.10 back to 0.10 forward, the middle at nothing. In the hit that folds him forward the head goes 0.11
+  forward and the hips 0.02 back.
+- **The side in the name of a clip can be the way the body goes, not where the blow comes from.** Look at which way the head goes before two clips are compared.
+
+**A death that falls**
+
+| | Middle | Band |
+|---|---|---|
+| Hips from nine tenths of their height to the ground | 0.23 s | 0.13 / 0.23 / 0.80 |
+| Top speed of the hips downward; of the head | 3.1 and 5.5 a second | 1.5 / 3.1 / 6.9 and 3.0 / 5.5 / 11.2 |
+| Hips spring up again after they land | 0.04 | 0.01 / 0.04 / 0.14 |
+| Trunk bent when he lands, against the start | 44 degrees | 18 / 44 / 79 |
+| Head reaches the ground after the hips | 0.27 s | 0.03 / 0.27 / 0.57 |
+| Feet are thrown up by the landing, and are down again after | 0.19, 0.20 s | up to 0.38, 0.53 s |
+| Hands are down after the landing | 0.25 s | 0 / 0.25 / 1.13 |
+| The body still moves after the landing | 0.62 s | 0.35 / 0.62 / 1.70 |
+| Nothing moves any more at the end of the clip | 0.27 s | 0.03 / 0.27 / 0.99 |
+
+- **He falls as fast as a thing that is let go, and lands in pieces:** hips, then head and hands, then feet. A body whose parts all arrive in one frame is a plank, whatever a solver says about it.
+- **The clip ends a quarter of a second after the last motion.** The engine holds the last frame; a second of a still body in the clip is waste.
+
+**Told by the maker of the first clips, from mechanics** (not measured on that game):
+
+- **Weight has its own clock.** Hips move only as fast as the feet push. A step of half a metre needs 0.4 to 0.6 s of falling into it. Test: weight plus acceleration points into the soles.
+- **Every part has its own key times.** Key frames shared by the whole body give a puppet, however good the poses are.
+- **Between wind-up and blow the parts disagree:** the hips already go forward while chest and arm still go back. That keeps the wind-up alive, not noise.
+- **The elbow leads, the forearm lags** and opens last; the free arm goes against the blow. After it the body sinks on for about 0.15 s, and the way back costs a step, not a slide.
+- **Muscles do not switch off:** in a death they fade over 0.3 to 0.7 s, arms first, then legs, then neck.
+
+## 6. Loops
 
 - **Gait** (an earlier study of the same game, one-cycle clips only, checked against the speed that belongs to each clip):
 
@@ -99,7 +148,7 @@ The largest turn of a joint away from its own middle pose in the clip, in degree
 - **A tail is a wave that runs out:** each link about 20 degrees of the cycle behind the one before it, the tip swinging two to two and a half times as far as the root.
 - A loop closes without a seam: the last frame is the first one.
 
-## 6. What a set holds
+## 7. What a set holds
 
 367 creatures with at least six clips: 16 / 26 / 44 clips each. How many have the kind, and how many versions then:
 
@@ -109,28 +158,37 @@ The largest turn of a joint away from its own middle pose in the clip, in degree
 
 Flinches are many because each side has its own. This repository asks for more variety where the player looks long (step 9 of the spec) and for one death, well made.
 
-## 7. The way to a new clip
+## 8. The way to a new clip
 
 1. **One sentence of intent:** who hits with what, from where to where, and what it costs the body.
 2. **The times** from `--show` for body and size: four moments, begin of the blow, top speed, end of the blow, back in the idle.
 3. **Four poses of our own** for these moments, from the anatomy of our creature, a photograph, a film we may use or our own acting. Never from another game's clip.
-4. **Hips first:** their turn, their way, their drop. Then spine, head, limbs, tail and loose parts last.
+4. **Hips first:** their turn, their way, their drop and their speed (section 5). Then spine, head, limbs, tail and loose parts last, each with times of its own.
 5. **In between:** slow out of the idle, the wind-up slower towards its top but never still, the blow in 8 to 9 frames at 30 a second, a small overshoot, the way back.
 6. **Measure:** `clip_bands.py`, `motion_continuity.py` (jerks, feet), the surfaces that can meet.
 7. **Look** at speed and in consecutive frames, half a figure filling the picture, beside an accepted clip of ours.
 
-## 8. What these numbers do not say
+## 9. What these numbers do not say
 
 - **Camera:** that game is seen from far. For a camera behind the shoulder expect finer idles and longer recoveries; this is a reading, not measured.
 - **Feet on the ground were measured badly in the new run** (0.35 for a run where the earlier, checked study has 0.48), so the gait numbers above are the earlier ones. The bands hold no value for it.
 - **The order of the joints in a blow** is known to one frame (1/30 s), over all attacks together, not for each weapon.
-- Hands, faces, cloth, hair and the way over the ground were not measured. Nor was what makes a clip beautiful.
+- **Movement after a landing** is counted down to 5 % of the fastest moment. A body that creeps along at that edge jumps from one side of the band to the other: look at it.
+- Fingers, faces, cloth, hair and the way over the ground were not measured. Nor was what makes a clip beautiful.
 - The kind of a clip was taken from its name; some are filed wrong, which is why percentiles over kinds of creature are used and not means.
 
-## 9. How this page is proved, and grows
+## 10. How this page is proved, and grows
 
-A blind test, no result yet. One clip of ours stands among three studio clips of the same kind, drawn by lot, as the same plain figure of eighteen joints, unmarked. A judge says which one is ours and which is the best.
+A blind test. One clip of ours stands among three studio clips of the same kind, drawn by lot, as the same plain figure of eighteen joints, unmarked. A judge says which one is ours and which is the best.
 
 - **Who makes the clip sees none of the others** and works with this page alone. What the maker had to know and did not find here is written down.
 - **Passed** when ours is picked out no more often than by chance (one in four) and is not named the worst. A handful of answers is a hint, not a proof; the count is given with the verdict.
 - **After each round** what ours lacked goes into this page as a number or a step, and the next round starts from it.
+- **Look for what gives ours away besides its quality:** the same limb lengths in every row, a way over the ground where the others stay on the spot, a longer clip, a name in the history of the repository. A judge who finds such a mark has judged nothing.
+
+| Round | Clips | Found | Place of ours among four |
+|---|---|---|---|
+| 1 | blow from above, hit from the front, death on the back; three judges, from stills and numbers | 9 of 9: **not passed** | blow 2, 4, 3; hit 4, 3, 3; death 3, 4, 4 |
+
+Round 1 had some of those marks, so its count is too hard on ours; its criticism held when it was measured: slow hips in the blow, a slow fall, a dead landing, a second of stillness at the end. Two things the judges asked for were not borne out: in a hit
+the hips are not driven far back and the feet do not step. And the row of the hit was unfair: ours went back, the studio clips beside it folded forward.

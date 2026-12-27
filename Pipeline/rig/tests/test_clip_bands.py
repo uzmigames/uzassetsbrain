@@ -71,6 +71,49 @@ class ClipBands(unittest.TestCase):
         figure, clips = cb.read(self.file)
         self.assertEqual(cb.measure(figure, *clips['idle'], 'idle'), {'seconds': 1.0})
 
+    def body(self, spine, hips, seconds=2.0):
+        """The figure of the joints above; its spine bends by `spine` degrees and its hips stand at `hips`, frame by frame."""
+        figure = cb.Figure(NAMES, PARENT, PLACE, [(0, 0, 0, 1)] * len(NAMES))
+        n = round(seconds * 30) + 1
+        t, q = np.tile(np.array(PLACE, float), (n, 1, 1)), np.tile([0., 0, 0, 1], (n, len(NAMES), 1))
+        half = np.radians(np.broadcast_to(spine, n)) / 2
+        q[:, 1, 0], q[:, 1, 3] = np.sin(half), np.cos(half)
+        t[:, 0, 1] = np.broadcast_to(hips, n)
+        return figure, seconds, t, q
+
+    def test_the_trunk_is_one_bend(self):
+        self.assertAlmostEqual(cb.measure(*self.body(np.linspace(-30, 30, 31), 1, 1.0), 'emote')['trunk_bend'], 30, delta=.5)
+        place = [(0, 1, 0), (0, .15, 0), (0, .15, 0), *PLACE[2:]]
+        figure = cb.Figure(['pelvis', 'spine_01', 'spine_02', *NAMES[2:]], [-1, 0, 1, 2, 3, 4, 2, 0], place, [(0, 0, 0, 1)] * 8)
+        half = np.radians(np.linspace(-15, 15, 31)) / 2         # the same bend, shared by two joints
+        q = np.tile([0., 0, 0, 1], (31, 8, 1))
+        q[:, 1:3, 0], q[:, 1:3, 3] = np.sin(half)[:, None], np.cos(half)[:, None]
+        self.assertAlmostEqual(cb.measure(figure, 1.0, np.tile(np.array(place, float), (31, 1, 1)), q, 'emote')['trunk_bend'], 30, delta=.5)
+
+    def test_a_fall_is_timed_and_its_dead_end_seen(self):
+        time = np.linspace(0, 2, 61)
+        figure, end, t, q = self.body(60 * np.clip((time - .4) / .8, 0, 1), 1 - .9 * np.clip((time - .5) / .3, 0, 1))
+        r = cb.measure(figure, end, t, q, 'death')
+        self.assertAlmostEqual(r['land_s'], .8, delta=.04)
+        self.assertAlmostEqual(r['fall_s'], .3, delta=.05)
+        self.assertAlmostEqual(r['fall_speed'], 3 / figure.height, delta=.1)
+        self.assertAlmostEqual(r['moves_after_landing_s'], .4, delta=.08)       # the spine goes on until 1.2 s
+        self.assertAlmostEqual(r['still_at_the_end_s'], .8, delta=.08)
+        self.assertAlmostEqual(r['rebound'], 0, delta=.001)
+
+    def test_a_hit_says_how_far_and_when(self):
+        time = np.linspace(0, 1, 31)
+        figure, end, t, q = self.body(np.interp(time, [0, .1, 1], [0, 20, 0]), 1 - .1 * np.interp(time, [0, .5, 1], [0, 1, 0]), 1.0)
+        r = cb.measure(figure, end, t, q, 'hit')
+        self.assertAlmostEqual(r['hips_thrown'], .1 / figure.height, delta=.002)
+        self.assertAlmostEqual(r['hips_farthest_s'], .5, delta=.001)
+
+    def test_the_hinge_of_the_toes_does_not_set_the_pace(self):
+        names = ['pelvis', 'spine_01', 'neck_01', 'head', 'thigh_l', 'foot_l', 'ball_l']
+        figure = cb.Figure(names, [-1, 0, 1, 2, 0, 4, 5], [(0, 1, 0)] + [(0, .1, 0)] * 3 + [(0, -.4, 0)] * 3, [(0, 0, 0, 1)] * 7)
+        self.assertNotIn(6, figure.paced)
+        self.assertIn(6, figure.body)
+
     def test_kinds_by_name(self):
         for name, kind in {'attack_bite': 'attack', 'hit_front': 'hit', 'death': 'death', 'walk': 'walk', 'walk_start': None, 'run_to_walk': None, 'knockdown_back': 'knockdown', 'idle_look': 'emote', 'idle': 'idle', 'idle_02': 'idle', 'jump_land': None, 'white': None}.items():
             self.assertEqual(cb.kind_of(name), kind, name)

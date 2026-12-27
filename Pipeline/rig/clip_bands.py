@@ -26,7 +26,7 @@ LOOSE = re.compile(r'twist|corrective|cloth|hair|mane|cape|skirt|weapon|strap|ch
 ROLES = [('tail', r'tail'), ('wing', r'wing'), ('head', r'head|skull'), ('neck', r'neck'), ('spine', r'spine|torso|chest|abdomen|thorax'), ('pelvis', r'pelvis|^(?!.*(^|_)[lr](_|$)).*(^|[_:])hips?(_|$)'), ('leg', r'thigh|knee|calf|shin|femur|tibia|stifle'),
          ('foot', r'ankle|foot|toe|ball|hoof|paw|cannon|pastern|tars'), ('hand', r'wrist|hand|claw'), ('elbow', r'elbow|forearm|lower_?arm|radius'), ('shoulder', r'shoulder|upper_?arm|clavicle|scapula|humerus')]
 BODY = ('pelvis', 'spine', 'neck', 'head', 'leg', 'foot', 'shoulder', 'elbow', 'hand')
-TURNED = ('pelvis', 'spine', 'neck', 'head', 'shoulder', 'elbow', 'hand', 'leg', 'tail', 'wing')
+TURNED = ('pelvis', 'head', 'shoulder', 'elbow', 'hand', 'leg', 'tail', 'wing')
 
 
 def kind_of(name):
@@ -60,6 +60,11 @@ def spread(q):
     return float(angle(q, m / max(np.linalg.norm(m), 1e-9)).max())
 
 
+def bend(Q, a, b):
+    """How joint b stands against joint a, frame by frame: the whole chain between them in one turn, however many joints it has."""
+    return multiply(Q[:, a] * [-1, -1, -1, 1], Q[:, b])
+
+
 def smooth(x):
     return x if len(x) < 5 else np.convolve(np.pad(x, 1, 'edge'), np.ones(3) / 3, 'valid')
 
@@ -79,17 +84,23 @@ class Figure:
         self.levels = [np.flatnonzero(np.array(depth) == d) for d in range(max(depth) + 1)]
         self.rest = self.world(self.t[None], self.q[None])[0]
         self.body = np.flatnonzero(np.isin(self.roles, BODY))
+        self.paced = np.array([i for i in self.body if not re.search(r'(^|_)ball(_|$)', self.names[i], re.I)], int)      # the bands were measured without the hinge of the toes
         at = self.rest[self.body if len(self.body) > 4 else slice(None)]
         self.height = float(np.ptp(at[:, 1])) or 1.0
-        self.pelvis = next(iter(np.flatnonzero(self.roles == 'pelvis')), None)
+        first = lambda name: next(iter(np.flatnonzero(self.roles == name)), None)
+        self.pelvis, self.head = first('pelvis'), first('head')
+        trunk = np.flatnonzero(self.roles == 'spine')
+        self.chest = max(trunk, key=lambda i: depth[i]) if len(trunk) else None
+        side = lambda name, sign: next((i for i in np.flatnonzero(self.roles == name) if self.rest[i, 0] * sign > .02 * self.height), None)
+        self.hands, self.feet = ([i for i in (side(name, 1), side(name, -1)) if i is not None] for name in ('hand', 'foot'))
 
-    def world(self, t, q):
+    def world(self, t, q, turns=False):
         P, Q = np.array(np.broadcast_to(t, q.shape[:2] + (3,)), float), np.array(q, float)
         for level in self.levels[1:]:
             p = self.parent[level]
             P[:, level] = P[:, p] + rotate(Q[:, p], P[:, level])
             Q[:, level] = multiply(Q[:, p], Q[:, level])
-        return P
+        return (P, Q) if turns else P
 
 
 def read(path, only=None):
@@ -141,7 +152,7 @@ def measure(figure, end, t, q, kind):
     """The numbers of one clip, under the same names as in the bands."""
     r, n, dt, H = {'seconds': end}, len(q), end / (len(q) - 1), figure.height
     w = angle(q[1:], q[:-1]) / dt
-    use = figure.body if len(figure.body) > 4 else np.arange(len(figure.names))
+    use = figure.paced if len(figure.paced) > 4 else np.arange(len(figure.names))
     pace = smooth(w[:, use].mean(1))
     top = pace.max()
     if top < 1:
@@ -153,7 +164,11 @@ def measure(figure, end, t, q, kind):
             r[f'turn_{name}'] = max(spread(q[:, k]) for k in j)
     if figure.pelvis is None:
         return r
-    P = figure.world(t, q)
+    P, Q = figure.world(t, q, turns=True)
+    if figure.chest is not None:
+        r['trunk_bend'] = spread(bend(Q, figure.pelvis, figure.chest))
+        if figure.head is not None:
+            r['neck_bend'] = spread(bend(Q, figure.chest, figure.head))
     hips = P[:, figure.pelvis]
     up = hips[:, 1]
     r['pelvis_rise'], r['pelvis_drop'], r['pelvis_side'], r['pelvis_ahead'] = (up.max() - up[0]) / H, (up[0] - up.min()) / H, np.ptp(hips[:, 0]) / H, np.ptp(hips[:, 2]) / H
@@ -164,6 +179,12 @@ def measure(figure, end, t, q, kind):
         if len(low):
             r['down_s'] = low[0] * dt
         r['at_rest_s'] = (np.flatnonzero(pace > .05 * top)[-1] + 1) * dt
+        r.update(landing(figure, P, pace, dt))
+    if kind == 'hit':
+        for name, i in {'hips': figure.pelvis, 'head': figure.head}.items():
+            if i is not None:
+                far = np.linalg.norm(P[:, i] - P[0, i], axis=1) / H
+                r[f'{name}_thrown'], r[f'{name}_farthest_s'] = far.max(), far.argmax() * dt
     ends = np.flatnonzero(np.isin(figure.roles, ('hand', 'head', 'foot')))
     tail = np.flatnonzero(figure.roles == 'tail')
     if kind in ('attack', 'cast') and len(ends) and n > 6:
@@ -178,6 +199,35 @@ def measure(figure, end, t, q, kind):
             b += 1
         r['blow_by'] = figure.names[ends[int(v.max(0).argmax())]]
         r['blow_at'], r['windup_s'], r['blow_s'], r['recovery_s'] = (at + .5) / (n - 1), a * dt, (b - a + 1) * dt, (len(x) - 1 - b) * dt
+        lo, hi = max(0, at - 12), min(n - 1, at + 8)
+        for name, i in {'hips': figure.pelvis, 'chest': figure.chest}.items():
+            if i is not None:
+                y = smooth(np.linalg.norm(np.diff(P[:, i], axis=0), axis=1) / dt / H)[lo:hi]
+                r[f'{name}_speed'], r[f'{name}_peak_s'] = y.max(), (lo + y.argmax() - at) * dt
+        low = a + int(up[a:b + 12].argmin())
+        r['hips_drop_in_blow'], r['lowest_after_blow_s'] = (up[a] - up[low]) / H, (low - at) * dt
+    return r
+
+
+def landing(figure, P, pace, dt):
+    """How a body comes to the ground and what still moves then."""
+    up, H, n = P[:, figure.pelvis, 1], figure.height, len(P)
+    low = np.flatnonzero(up < .3 * up[0])
+    if not len(low):
+        return {}
+    d = int(low[0])
+    while d < n - 1 and up[d + 1] < up[d] - 1e-4 * H:
+        d += 1                                              # the first lowest point of the hips: he has landed
+    begin, busy = np.flatnonzero(up[:d] > .9 * up[0]), np.flatnonzero(pace > .05 * pace.max())
+    r = {'land_s': d * dt, 'fall_s': (d - (begin[-1] if len(begin) else 0)) * dt, 'fall_speed': -(np.diff(up[:d + 1]) / dt).min() / H if d else 0.0,
+         'rebound': (up[d:d + 15].max() - up[d]) / H, 'moves_after_landing_s': max(0, busy[-1] + 1 - d) * dt, 'still_at_the_end_s': max(0, n - 2 - busy[-1]) * dt}
+    if figure.feet:
+        tall = np.max([P[d:, i, 1] - P[0, i, 1] for i in figure.feet], 0) / H
+        over = np.flatnonzero(tall > .08)
+        r['feet_thrown_up'], r['feet_down_after_s'] = tall.max(), (over[-1] + 1) * dt if len(over) else 0.0
+    if figure.hands:
+        over = np.flatnonzero((np.max([P[d:, i, 1] for i in figure.hands], 0) - P[-1, figure.hands, 1].max()) / H > .05)
+        r['hands_down_after_s'] = (over[-1] + 1) * dt if len(over) else 0.0
     return r
 
 
@@ -197,7 +247,7 @@ def compare(row, band):
     out = []
     for name, (lo, mid, hi) in band.items():
         if isinstance(row.get(name), (int, float, np.floating)):
-            v = round(float(row[name]), 0 if name.startswith('turn_') else 2)
+            v = round(float(row[name]), 0 if name.startswith('turn_') or name.endswith('_bend') else 2)
             out.append((name, v, (lo, mid, hi), 'low' if v < lo else 'high' if v > hi else 'in'))
     return out
 
