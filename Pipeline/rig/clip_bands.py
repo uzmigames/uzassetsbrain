@@ -22,8 +22,8 @@ FPS = 30
 KINDS = [('knockdown', r'knock|stun|topple|stagger'), ('death', r'death|die|dead'), ('hit', r'(^|_)hit|flinch|hurt'), ('spawn', r'spawn|emerge|rise|appear'), ('dodge', r'dodge|evade|roll'),
          ('cast', r'cast|spell|channel|summon|breath|spit|roar_attack'), ('attack', r'attack|bite|claw|slash|slam|swipe|stab|kick|punch|butt|gore|strike'), ('jump', r'jump|leap'), ('fly', r'fly|flap|glide|hover'),
          ('idle', r'(^|_)idle(_free|_?\d+)?$'), ('emote', r'(^|_)idle_|emote|taunt|roar|look|sniff|stretch|scratch|shake|yawn'), ('run', r'(^|_)(run|gallop|canter|sprint|jog|trot)$'), ('walk', r'(^|_)walk$')]
-LOOSE = re.compile(r'twist|corrective|cloth|hair|mane|cape|skirt|weapon|strap|chain|rope|eye|lid|brow|lip|cheek|tongue|(^|_)ear|finger|thumb|index|middle|ring|pinky|metacarpal|socket|grip|(^|_)ik_', re.I)
-ROLES = [('tail', r'tail'), ('wing', r'wing'), ('head', r'head|skull'), ('neck', r'neck'), ('spine', r'spine|torso|chest|abdomen|thorax'), ('pelvis', r'hips?$|pelvis'), ('leg', r'thigh|knee|calf|shin|femur|tibia|stifle'),
+LOOSE = re.compile(r'twist|corrective|cloth|hair|mane|cape|skirt|weapon|strap|chain|rope|eye|lid|brow|lip|cheek|tongue|(^|_)ear|finger|thumb|index|middle|ring|pinky|metacarpal|socket|attach|grip|(^|_)ik_', re.I)
+ROLES = [('tail', r'tail'), ('wing', r'wing'), ('head', r'head|skull'), ('neck', r'neck'), ('spine', r'spine|torso|chest|abdomen|thorax'), ('pelvis', r'pelvis|^(?!.*(^|_)[lr](_|$)).*(^|[_:])hips?(_|$)'), ('leg', r'thigh|knee|calf|shin|femur|tibia|stifle'),
          ('foot', r'ankle|foot|toe|ball|hoof|paw|cannon|pastern|tars'), ('hand', r'wrist|hand|claw'), ('elbow', r'elbow|forearm|lower_?arm|radius'), ('shoulder', r'shoulder|upper_?arm|clavicle|scapula|humerus')]
 BODY = ('pelvis', 'spine', 'neck', 'head', 'leg', 'foot', 'shoulder', 'elbow', 'hand')
 TURNED = ('pelvis', 'spine', 'neck', 'head', 'shoulder', 'elbow', 'hand', 'leg', 'tail', 'wing')
@@ -92,8 +92,8 @@ class Figure:
         return P
 
 
-def read(path):
-    """The figure of a GLB and its clips: {name: (seconds, places, turns)}, thirty frames a second."""
+def read(path, only=None):
+    """The figure of a GLB and its clips, or only the ones named: {name: (seconds, places, turns)}, thirty frames a second."""
     data = Path(path).read_bytes()
     size = struct.unpack('<I', data[12:16])[0]
     doc, blob = json.loads(data[20:20 + size]), memoryview(data)[28 + size:]
@@ -111,6 +111,8 @@ def read(path):
 
     clips = {}
     for clip in doc.get('animations', []):
+        if only and clip.get('name') not in only:
+            continue
         end = max(float(values(s['input'])[-1, 0]) for s in clip['samplers'])
         n = max(2, round(end * FPS) + 1)
         grid = np.linspace(0, end, n)

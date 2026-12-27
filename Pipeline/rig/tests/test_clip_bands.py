@@ -75,6 +75,10 @@ class ClipBands(unittest.TestCase):
         for name, kind in {'attack_bite': 'attack', 'hit_front': 'hit', 'death': 'death', 'walk': 'walk', 'walk_start': None, 'run_to_walk': None, 'knockdown_back': 'knockdown', 'idle_look': 'emote', 'idle': 'idle', 'idle_02': 'idle', 'jump_land': None, 'white': None}.items():
             self.assertEqual(cb.kind_of(name), kind, name)
 
+    def test_joints_by_name(self):
+        for name, role in {'hip_jnt': 'pelvis', 'mixamorig:Hips': 'pelvis', 'l_hip': 'other', 'chip': 'other', 'L_elbow_jnt': 'elbow', 'l_knee_attachment': 'loose', 'thigh_twist_01_l': 'loose', 'calf_l': 'leg', 'spine_05': 'spine'}.items():
+            self.assertEqual(cb.role(name), role, name)
+
     def test_bands_are_in_order(self):
         bands = json.loads(cb.BANDS.read_text(encoding='utf-8'))
         for part in (bands['body'], bands['size']):
