@@ -203,6 +203,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-wide-thin-sheet-is-rough](painting-wide-thin-sheet-is-rough.md): a membrane that looks like plastic needs about 0.8 roughness, not another colour.
 - [painting-cloth-weave-scale-and-value](painting-cloth-weave-scale-and-value.md): set the weave in millimetres on the model, and keep light threads under about 15 %.
 - [painting-hems-guided-per-panel](painting-hems-guided-per-panel.md): a hem follows one smooth line per panel; a tear cuts it and does not lead it.
+- [painting-shell-lines-as-curves-on-the-relief](painting-shell-lines-as-curves-on-the-relief.md): thin joints between hard shells are smoothed curves snapped to the groove of the relief; masks made from the relief by width come out ragged.
 - [painting-leather-stains-and-crackle](painting-leather-stains-and-crackle.md): leather wants cracks projected in 3D and uneven wear; a crack texture at mid-grey only lightens it.
 - [painting-bone-cavities-sutures-from-high](painting-bone-cavities-sutures-from-high.md): take the dark of cavities and sutures from the relief of the high, and give the teeth their own region.
 - [painting-projection-end-faces-spine](painting-projection-end-faces-spine.md): a side projection smears on end faces; blend to a second axis or use triplanar.
