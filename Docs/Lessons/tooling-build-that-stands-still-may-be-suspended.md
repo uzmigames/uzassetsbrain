@@ -12,7 +12,7 @@
  "checks": [
   {
    "check": "manual-measurement",
-   "cost": "low",
+   "cost": "cheap",
    "scope": "a compiler run whose log and processor time have not moved for two minutes"
   }
  ],

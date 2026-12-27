@@ -19,7 +19,7 @@
    "scope": "triangles of the exported file whose corners differ by more than .6 in their share of jaw and lower lip: as many as in the rigged low (none), or the lips are glued"
   },
   {
-   "check": "manual-look",
+   "check": "visual",
    "cost": "cheap",
    "scope": "the exported model in the clip and frame with the widest mouth, up close from the side and the front quarter: lips apart, teeth and gums seen, no skin drawn between the lips"
   }

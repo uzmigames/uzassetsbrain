@@ -14,7 +14,7 @@
  "fix": "pending",
  "checks": [
   {
-   "check": "automatic",
+   "check": "manual-measurement",
    "cost": "cheap",
    "scope": "longest side in metres x 100 / 930 = centimetres a pixel; at most 1.0 where a player can stand beside the piece, 1.5 where it is only seen from afar"
   }

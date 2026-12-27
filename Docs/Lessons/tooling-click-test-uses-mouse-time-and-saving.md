@@ -12,7 +12,7 @@
  "checks": [
   {
    "check": "manual-measurement",
-   "cost": "low",
+   "cost": "cheap",
    "scope": "each new control of the window, on every graphics backend"
   }
  ],

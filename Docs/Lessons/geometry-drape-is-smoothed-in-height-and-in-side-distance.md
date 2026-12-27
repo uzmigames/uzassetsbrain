@@ -11,7 +11,7 @@
   "quadruped"
  ],
  "cause": "confirmed",
- "fix": "confirmed",
+ "fix": "validated",
  "checks": [
   {
    "check": "visual",
