@@ -48,3 +48,23 @@ LESSON_JSON_END -->
 **Before it goes live.** Count the tracks of every clip against the bones of the straps: a clip that was solved again lacked the two things that hang free, because they have a step of their own, and the whole animal refused that saddle.
 
 **Limit.** Animal, rider and straps are one set: a new clip of one with the old of another looks broken, so they go live together, and no program may be reading the live files during the exchange. A setting that is looked up by the name of a folder is lost without a word when the folder is copied under another name; print the setting in use at the start of a run.
+
+## The leg that goes over the seat (getting on and off)
+
+**Symptom.** Three rounds were passed and the owner still called the leg bad: thrown straight back and up like a kick, the foot at the height of the head.
+
+**Why it passed.** It was judged on a small sheet at the distance of the game, from one side, with nothing real beside it. The numbers did not help either: they were read every fifth frame, and 5 to 8 cm of saddle in the thigh was put down as "not seen at this distance".
+
+**Cause.** The foot had a path and the knee followed by inverse kinematics. To clear the back of the saddle the path was made higher, and a leg whose foot is pulled up and away gets straight. Raising the foot was the fault, not the cure.
+
+**Fix.**
+- Between the two contacts the leg is given by directions from the hip (thigh, then shin), not by a target for the foot. Order: the hip opens and the pelvis tips over the standing leg, the thigh rises to the side just over the back of the saddle, the knee is folded 80 to 90 degrees while it passes, the shin follows behind it, then the thigh comes down in front and the shin hangs.
+- Inverse kinematics comes back only for the last frames before the foot has its place; the change between the two is eased over 7 to 11 frames.
+- The standing leg is nearly straight while the other is in the air; a bent one lowers the hip and the thigh cuts the saddle.
+- Getting off needs the pelvis to rise a little before the leg moves, or the thigh is still in the seat.
+
+**Check.**
+- One close picture of each contact moment (push, knee over the back of the saddle, foot over the croup, foot to the stirrup), from behind at an angle and from the far side, with the old one above and a film of a real rider below. Then one strip with every frame of the swing.
+- Surface against surface in every frame, at most 5 mm; no joint turns more than 25 degrees in a frame.
+- When two rows of a comparison look the same, first suspect the tool: worker processes had loaded the keys again from the disk and drew the new ones twice.
+- One path does not clear every seat. A saddle with bags and a roll behind it is wider and higher; it needs a clip of its own, further out from the animal, not a higher foot for everybody.
