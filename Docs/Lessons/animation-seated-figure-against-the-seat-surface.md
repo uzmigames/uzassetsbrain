@@ -27,7 +27,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-27"
@@ -68,3 +68,16 @@ LESSON_JSON_END -->
 - Surface against surface in every frame, at most 5 mm; no joint turns more than 25 degrees in a frame.
 - When two rows of a comparison look the same, first suspect the tool: worker processes had loaded the keys again from the disk and drew the new ones twice.
 - One path does not clear every seat. A saddle with bags and a roll behind it is wider and higher; it needs a clip of its own, further out from the animal, not a higher foot for everybody.
+
+## The foot into the stirrup, the hands on the saddle
+
+**Symptom.** While the free foot looked for its stirrup the knee went up to the armpit, and the twist bone of the thigh turned 133 degrees in one frame. On two saddles the hands hung centimetres in the air from the first push to the seat.
+
+**Cause.** The foot was sent into the stirrup before the hip stood above it. From there the leg can only reach it folded up to the chest, and close to 150 degrees of swing the twist of the thigh flips. The places of the hands were those of another saddle.
+
+**Fix.**
+- The foot goes into the stirrup only when the hip is above it: first the pelvis comes over the seat and the leg hangs, then the foot turns in. A knee led a little outwards keeps the calf out of strap and stirrup of a wide saddle.
+- Places for the hands belong to the saddle, one row for each: front hand from the push, back hand, back hand after the leg is over, front hand while standing on the ground. They are written down on the standing animal and carried along with the saddle; taken on the first frame of a walking one they are off by the sway of the walk.
+- A hand that falls short is measured in reach first. At full length of the arm take a nearer hold for these frames; do not pull the trunk, which carries the legs that were already right.
+
+**Check.** Skin of the palm to the surface of the saddle, every second frame while he should hold: under 3 cm. One close picture for each hold and saddle.
