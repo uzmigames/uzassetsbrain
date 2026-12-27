@@ -62,3 +62,8 @@ LESSON_JSON_END -->
 - A limit taken from the largest step in the clips hides a jump inside a clip. Legs solved frame by frame onto footfalls jump where a leg is nearly straight: solve the whole stride at once with a price on the change from frame to frame, and compare every joint of the made clip with the clip it comes from.
 - The slide of a hoof is read at the skin of the sole while it stands. The bone above it rolls over the toe and reads several times too much.
 - One set of rider clips on several saddles is measured on every saddle as the game shows it, not solved anew for each. What goes into the leg is moved on the saddle's side, and the stirrup is placed by the top face of its tread: treads are of different thickness.
+
+**Two bodies, one release (added 2026-12-27).** A clip in which two bodies touch, such as getting on, is a pair: the clip of the rider and the clip of the mount, solved against each other.
+- The mirrored rider clip on the unmirrored mount clip does not fit: bones, irons and lean are of the other side. The mount gets its own clip of that side first.
+- The files of both go live in one step or not at all. The rider's file alone names clips that the live mount does not have, and the action breaks in the game although every measure passed in the trial.
+- Up and down are filmed apart, on the side that is meant. A film of the way up from the right showed the way down on the left, and the clip for the right had only been measured. Read in the sheet which clip was played, not only that the picture is good.
