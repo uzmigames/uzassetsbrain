@@ -366,3 +366,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-one-function-for-every-tab](tooling-one-function-for-every-tab.md): players and creatures go through the same code; a new function is looked at in every tab.
 - [tooling-click-test-uses-mouse-time-and-saving](tooling-click-test-uses-mouse-time-and-saving.md): press at the reported place, frames that last, saving on; and see the test fail without the control.
 - [tooling-build-that-stands-still-may-be-suspended](tooling-build-that-stands-still-may-be-suspended.md): no error, no processor time: look whether all threads of the compiler are suspended before waiting an hour or doubting the code.
+- [tooling-one-name-stands-once-in-a-list](tooling-one-name-stands-once-in-a-list.md): two rows of one name brought the open viewer down; the list keeps every name once, and the program bears a double one.
