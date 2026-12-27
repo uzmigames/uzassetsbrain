@@ -126,6 +126,10 @@ It is JSON because a set is data; what needs a program is the same for all creat
 | `footlights` | the lights at the edge of the stage: `[turn from the camera, distance, size, watts, colour]` |
 | `lights` | lamps round the creature that every picture has; the picture adds its own or sets one to `null` |
 | `air`, `air_size`, `world`, `haze`, `reach`, `tone` | density of the air and its box, light from everywhere, how much the lamps show in the air (0 in a closed room), how far the lamps stand, how dark the props are |
+| `daylight` | a set under the open sky, only for the live set of `compose.py`: `zenith`, `horizon`, `ground` (what is seen, three numbers each), `returns` (colour the ground throws back), `sun` `[turn, height, size in degrees, light, colour]`. A white sheet under light 1 is white. Of the plan or of one picture. Without it nothing changes |
+| `mood` | the lamps' share (`lamps`: `key`, `rim`, `edge`, `fill`), `exposure`, `saturation`, `vignette` in place of the dark ones. By day the lamps go down to .1 or .2 and `haze` to about .3, or mist lies over the creature |
+| `strands` (in `creature`) | object name and one roughness (about .9) of hair cards: their third map tells of the strands, not of a surface, and is not read. The alpha of the colour cuts them out, in the picture and in the shadow |
+| `wear` (in a creature of a picture) | which of the pieces with a `choice` is worn, `{"saddle": "Noble"}`; without it the first. In `tools` a piece with two materials takes `"Object"` and `"Object/Material"` |
 
 **A picture**, in `shots`. Any field of the set can stand here too and then holds for this picture alone.
 
