@@ -12,7 +12,7 @@
   "quadruped"
  ],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
@@ -39,8 +39,8 @@ LESSON_JSON_END -->
 
 **Cause.** The inner field of the panel was drawn as the height under the top edge minus 30 mm, straight down. The top edge is an arch; towards its ends it falls steeply, and a distance measured straight down is there several times the distance measured square to the edge. The braid on the border of the field, 9 mm wide by that measure, was about 1.5 mm wide in space: its plait and the groove beside it changed within one or two texels. Located in space, 134 of the dark spots lay on that thin line 30 mm from each end; the rest lay under nails and along a cord, where they belong.
 
-**Fix.** The field keeps its distance square to the edge: the edge is sampled as points, and the distance of a pattern point is the distance to the nearest of them. The band then has one width all the way round.
+**Fix.** The field keeps its distance square to the edge: the edge is sampled as points, and the distance of a pattern point is the distance to the nearest of them. The band then has one width all the way round. In the bake after it the specks are gone.
 
 **Check.** Measure the width of a band square to itself at the steepest place of the edge it follows. In the bake, enlarge the ends of every arched panel.
 
-**Limit.** The bake after the cure had not been seen when this card was written. A second panel of the same saddle, with a flatter arch, keeps the old measure and was not looked at.
+**Limit.** A second panel of the same saddle, with a flatter arch, keeps the old measure. The same bake shows four dark dashes of about 3 cm on a braid of that saddle; whether they come from this was not looked for.

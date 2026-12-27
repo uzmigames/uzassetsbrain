@@ -191,6 +191,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [blender-gpu-factory-startup](blender-gpu-factory-startup.md): under `--factory-startup` Cycles falls back to the processor until the compute device type is set.
 - [preview-normal-map-colour-managed-reencode](preview-normal-map-colour-managed-reencode.md): scale normal maps outside Blender; inside, they go through the view transform and break up.
 - [props-colour-and-substance-before-the-bake](props-colour-and-substance-before-the-bake.md): try the colours on the raw high in ten seconds, before a batch is baked and painted.
+- [bake-hits-foretold-on-the-processor](bake-hits-foretold-on-the-processor.md): random points on the low, a ray both ways, the nearest crossing; a minute on the processor foretells the hit fraction of a bake of thin sheets.
 - [bake-low-under-half-the-thickness-meets-the-underside](bake-low-under-half-the-thickness-meets-the-underside.md): the baker takes the nearest skin; a chord of the low that sinks through half a thin cloth meets the underside and misses. Grid along the folds, the face lifted, and only then more points.
 - [bake-sculpted-weave-under-four-texels-reads-as-plaster](bake-sculpted-weave-under-four-texels-reads-as-plaster.md): a herringbone of 3.4 mm sculpted into the high was 3.5 texels a thread and came out as rough plaster; folds and seams carry the form, the weave comes from the material.
 
@@ -365,6 +366,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 ### Operation
 
 - [process-timeouts-and-background-waits](process-timeouts-and-background-waits.md): every tool has a timeout and long jobs run in the background; never wait in a foreground loop.
+- [process-what-a-long-script-needs-at-its-end-is-made-before-its-start](process-what-a-long-script-needs-at-its-end-is-made-before-its-start.md): read the last lines of a long script first; the weights are fitted before the coat that photographs the piece on the animal.
 - [process-shell-heredoc-mangles-backslashes](process-shell-heredoc-mangles-backslashes.md): patch files with a script file or the editor; a heredoc turns `\b` into a byte.
 - [operation-background-paths-and-saving](operation-background-paths-and-saving.md): absolute paths, and a look at the file after every export that runs without a window.
 - [operation-recovery-before-cleanup](operation-recovery-before-cleanup.md): make the maps again from what will be kept before deleting the rest.

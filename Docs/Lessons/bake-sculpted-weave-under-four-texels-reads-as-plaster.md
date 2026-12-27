@@ -13,7 +13,7 @@
   "quadruped"
  ],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
@@ -40,8 +40,8 @@ LESSON_JSON_END -->
 
 **Cause.** A herringbone weave 0.22 mm high at a pitch of 3.4 mm was sculpted into the high, over a noise of 0.7 mm. At 10 texels a centimetre that is 3.5 texels a wave with about 22 degrees of tilt: the bake cannot draw a thread at that size, it draws grain of high contrast, and the ambient occlusion and the curvature pick the grain up as dirt.
 
-**Fix.** No weave in the high. The cloth keeps a broad unevenness of 0.2 mm; folds, seams, quilting and braid carry the form. The weave comes from the material of the paint, at its own scale in millimetres on the model.
+**Fix.** No weave in the high. The cloth keeps a broad unevenness of 0.2 mm; folds, seams, quilting and braid carry the form. The weave comes from the material of the paint, at its own scale in millimetres on the model. Baked again without the weave, the cloths read as cloth: smooth folds, clear seams, no grain in the occlusion.
 
 **Check.** Multiply the pitch of the finest sculpted pattern by the texel density of the piece before the high is built; look at one close clay view and at the baked normal of the same place.
 
-**Limit.** The bake of the cloth without its weave had not been seen when this card was written. A weave that is meant to be felt at arm's length, such as a coarse sackcloth of 8 mm, is large enough to sculpt.
+**Limit.** A weave that is meant to be felt at arm's length, such as a coarse sackcloth of 8 mm, is large enough to sculpt.
