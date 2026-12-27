@@ -59,3 +59,7 @@ LESSON_JSON_END -->
 **Mind.** A clip made anew at the same length takes the old tracks without a word, and a new skeleton may number its bones anew. Keep with the tracks the turns they were made for, compare when building, and find every bone by its name.
 
 **Mind.** A strap that looks broken in a picture may be an old fault. A viewer that finds no track for a clip falls back to the plain bones without a word and draws the state before the repair. Before touching weights: count the clips that have a track, compare the time of the picture with that of the weights, draw the same frames again, and measure the depth against the skin that is seen, not against the nearest skin (a strap between neck and foreleg lies "deep" in both and shows in none).
+
+**Mind.** One clip without a track must not throw the whole set of helper bones away: the clips already solved then help nobody, and the straps sink in all of them. Let the helper bones of the missing clip follow the places they drive as the plain weights move them, name those clips in the log, and solve them later. Following only keeps the state, it cures nothing.
+
+**Mind.** On a creature with fur, clear of the skin is not clear of the eye. Measure the outer face of a strap against the visible hairs as they move with the skin, in the gaits, before the set is shown.
