@@ -294,6 +294,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-metahuman-fbx-import-layout](engine-metahuman-fbx-import-layout.md): a MetaHuman FBX brings a root turned into an object and half a head skeleton; merge them before use.
 - [engine-pose-test-must-not-play-compressed-data](engine-pose-test-must-not-play-compressed-data.md): test poses with every key stored; the codec's error can be larger than the limit.
 - [engine-blurred-coat-is-streaming-switched-off](engine-blurred-coat-is-streaming-switched-off.md): a blurred texture in a picture is streaming; load the mips before the shot.
+- [engine-hair-scatter-set-on-black-turns-pale-hair-black](engine-hair-scatter-set-on-black-turns-pale-hair-black.md): the scatter of the hair shader belongs to each colour; look at the palest and the darkest variant beside the viewer.
 - [engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md): a strange colour goes when one light goes: find which before repainting.
 - [engine-python-has-no-numpy](engine-python-has-no-numpy.md): record inside Unreal as JSON and compute outside it.
 - [low-one-lod-maker-per-level](low-one-lod-maker-per-level.md): name one LOD maker per level instead of loosening the limit.
