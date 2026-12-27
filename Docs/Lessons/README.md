@@ -270,6 +270,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-paws-step-never-slide](animation-paws-step-never-slide.md): a paw stays where it stands until it steps, and the step is blended in the joints.
 - [animation-falls-are-baked-physics](animation-falls-are-baked-physics.md): author the blow, simulate the fall and bake it into the clip; a keyed dead body stays stiff.
 - [animation-limp-chain-is-a-rope](animation-limp-chain-is-a-rope.md): a limp chain is a rope with low friction lying on the skin, not a row of pendulums.
+- [animation-rigid-load-comes-off-in-a-fall](animation-rigid-load-comes-off-in-a-fall.md): a stiff load on a falling animal has a bone of its own and tears off; on the saddle it goes into the ground.
 - [animation-passages-are-clips-not-blends](animation-passages-are-clips-not-blends.md): starts, stops and changes of gait are clips of their own; blends carry on the inertia elsewhere.
 - [animation-ridden-mount-follows-the-code](animation-ridden-mount-follows-the-code.md): a steered body is moved by the code and dressed by the clips; controls are measured from the key to the effect.
 - [animation-seated-figure-against-the-seat-surface](animation-seated-figure-against-the-seat-surface.md): a seat is judged by the surfaces of leg, saddle and strap in every clip; control returns when he sits or lands.
@@ -280,6 +281,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-long-weapon-is-held-from-the-chest](animation-long-weapon-is-held-from-the-chest.md): write the fist of a pole weapon in the frame of the chest, scan for the second hand, count the twist of both shoulders.
 - [rig-cloth-layers-are-bound-to-each-other](rig-cloth-layers-are-bound-to-each-other.md): hang the outer cloth layer on the inner one and let the play grow evenly downward; a solver without self-collision knows no layers.
 - [animation-chain-against-the-whole-body-between-frames](animation-chain-against-the-whole-body-between-frames.md): measure a loose chain against the skinned mesh of the finished build, also between two frames; capsules and single frames miss it.
+- [rig-straps-are-checked-against-the-cloth-under-them](rig-straps-are-checked-against-the-cloth-under-them.md): straps solved against the skin alone push the blanket through the leather; measure cloth against leather in every clip.
 - [animation-joint-snaps-in-one-frame](animation-joint-snaps-in-one-frame.md): compare the turn of every bone, and the end of every strap, with the frames beside it; a snap stands alone, a blow does not.
 - [animation-knee-looks-where-the-foot-looks](animation-knee-looks-where-the-foot-looks.md): take the direction of the knee from the heading of the foot, not from joints that lie nearly on one line.
 - [animation-measure-every-pair-of-parts](animation-measure-every-pair-of-parts.md): middle lines of limbs prove nothing about wings, hair and cloth; measure all pairs and name the ones left out.
