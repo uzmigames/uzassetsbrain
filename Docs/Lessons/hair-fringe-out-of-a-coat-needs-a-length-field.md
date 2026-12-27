@@ -32,6 +32,16 @@
    "check": "visual",
    "cost": "medium",
    "scope": "hair and bare limb in one picture in the viewer the work is judged in, front, side and back, near and at game distance, in the paint the limb will really have; then the moments of the clips"
+  },
+  {
+   "check": "manual-measurement",
+   "cost": "cheap",
+   "scope": "on the lightest coat, hair and the limb above it in one picture: the middle brightness of the hair within 10 levels of 255 of the limb, its lightest twentieth not above that of the body"
+  },
+  {
+   "check": "visual",
+   "cost": "cheap",
+   "scope": "one limb from two steps away in the picture it is judged in, beside a photograph of the real animal: the widest thing that reads as one lock, in millimetres by the scale of the picture; the amount of hair before its build"
   }
  ],
  "rule": null,
@@ -61,6 +71,15 @@ LESSON_JSON_END -->
 - In the cells of these cards the hairs begin by and by over the first half, single ones first. The root of a card lies a few millimetres under the skin and is narrow.
 - The root has the colour of the painted limb itself, taken darker by the factor of the hair light (about .3 of the paint's number on a dark, slightly metallic leg), and goes over to the colour of the long hair toward the tip. The limb is painted in its final colour first; the edge is never hidden by painting the limb to fit the hair.
 - The area of a card in the count of the shade is that of the card at its own level.
+
+**Second round, on a white coat: the hair stood apart from the animal.** The owner liked the white coat and said the hair of the feet did not belong to it; an art director laid it beside photographs of the breed.
+- *Dyed as the long hair.* The fringe took the dye of the mane and the light of long hair: on a white coat it stood 50 levels of 255 above the leg it grows from. Hair that grows out of a coat takes the painted colour under its roots and keeps it for most of its length. A dark coat needs a little added (the limb shines, a card does not), and the share of lighter hairs that draws a dark mass shrinks on a light coat (3.5 times on black, 1.2 on white). One call dyes it for any coat from that coat's own paint, in seconds.
+- *Too much hair.* A bell round the whole pastern was right in the picture of the black horse and a boot on the white one. The amount was put to the owner with a photograph of the real breed beside it; the answer was the real one, a fringe behind the joint. Tone and amount are judged on the lightest coat.
+- *Blades.* Cells whose small locks close the cell and run into a few points make every card one blade of 5 to 8 mm. Six thin locks side by side were the same blade from two steps away: their gaps were less than a pixel. What reads as thin hair is two or three locks of about 2 mm with open space wider than a pixel between them, each with a sway and an end of its own; the cards of one line end at different heights, so the lock thins out to its point.
+- *A pad, and a bent root.* A thickness forced under the outer hair, which opened the bell, makes a fringe sit on the limb like a pad with an edge; a first direction that leaves the skin makes a corner near the root. With almost no forced thickness and roots that lie along the skin, the hair leaves the limb where the limb turns away under it and hangs by its weight.
+- *Hedgehog.* A stand-off that grows to the tip pushes a short lock out level: its end sticks out sideways. The stand-off is limited by the way the hair has run (a slope), never given as a distance at the tip.
+- *Flecks and a row.* Thinned by chance, the first short hairs stand alone up the limb. A limit that moves from patch to patch keeps neighbours together. Where the long hair begins, hair from above must already hang over that place, or the first locks stand in a row.
+- *Eight bits.* A dye of linear .0017 lies on levels 3 to 9 of the picture: no room for a lighter and a darker hair in it. A black fringe is dyed near .015 and matt.
 
 **Mind.** The same edge comes back wherever a layer or a recipe begins at one height; it did so twice in this work. A layer begins by a chance that falls off, never at a limit. Fullness and a soft beginning cost cards: the thin hairs are the larger half of them.
 
