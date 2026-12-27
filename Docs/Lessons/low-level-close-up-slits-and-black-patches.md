@@ -44,4 +44,6 @@ LESSON_JSON_END -->
 - A piece is lifted off the body by what its outer side needs, and an underside that lies over its top afterwards goes back under it: `Pipeline/creature/level_clear.py`, `tucked`. The two sides are paired on LOD0 and by the direction they look to; by place alone a strap is paired with the slab it lies on and is pushed out of shape.
 - A lift is taken from the level as it was made, never on top of an older lift.
 
-**Check.** Look at every level from near and not only at the size where it takes over: whoever opens the list of levels does so too. Then count both areas against LOD0.
+**Not solved yet.** The refusal of slits is proved. The lift by the need of the outer side is not: it cured the undersides, but a cloth was lifted and the flap that lies on it was not, so the cloth covered the flap at the last level. What lies over another piece on LOD0 has to be lifted at least as much as that piece.
+
+**Check.** Look at every level from near and not only at the size where it takes over: whoever opens the list of levels does so too. Then count both areas against LOD0, and count where one piece shows in the place of another: the count of undersides does not see that.
