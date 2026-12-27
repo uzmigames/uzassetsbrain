@@ -48,6 +48,10 @@ LESSON_JSON_END -->
 5. The same morning a new colour of a coat was a trial for an hour, five rounds long, and the owner asked where it was. The watcher knew the pieces of the main entry only, and the coordinator held
    the trial back until the last round and the full-size maps.
 
+6. The main entry lacked two outfits that every colour variant had. The script that puts entries together had learned of them 19 minutes after the main entry was built, and the watcher looks at the
+   pieces, not at the script: nothing was newer, so nothing was built again.
+7. One variant kept its old outfit because a program was reading one of its files at the moment of the swap, and Windows refused it.
+
 **Fix.**
 1. One file per creature names its pieces, where the newest state of each lies and the command that puts them together. A script watches the files and does the rest, and the label says what is new, what is still old and what is a trial.
 2. An export publishes what it has exported.
@@ -55,5 +59,7 @@ LESSON_JSON_END -->
 4. The build of a piece writes, as its last step, the file that the list shows, and fails when it cannot.
 5. The watcher also names what it does not put in by itself: a row whose low is done without a model to show, a trial newer than its entry. A hook at the end of every turn reads the same list and
    does not let the turn end silently. A first trial goes in marked as a trial.
+6. After a change of the script that puts entries together, build every entry once more, and compare what each one offers with the list of pieces.
+7. The swap of a file tries again for a minute before it gives up. Tried: a file held open for 2.5 seconds was replaced after 3.
 
 **Limit.** A watcher ends with the session that started it: the next one starts it again. Not proved yet over many days. A new colour or variant is only watched once somebody has written its line into the list of trials.
