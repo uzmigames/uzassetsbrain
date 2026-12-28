@@ -14,8 +14,6 @@ import uzsource  # noqa: E402
 from gate_rigid_fit import (conform_inputs, file_sha256, instance_masks, judge, judge_conform,  # noqa: E402
                             polygon_edges, similarity_fit)
 
-BLEND = Path(__file__).resolve().parents[3] / 'Toolbox/tests/fixtures/blend-read/experiment.blend'
-
 
 def meta(modifiers=(), shape_keys=(), faces='same'):
     side = {'shape_keys': list(shape_keys), 'parent': None, 'constraints': [], 'modifiers': [], 'faces_sha256': 'same'}
@@ -292,7 +290,9 @@ class BlendCase(unittest.TestCase):
 
     def judge(self, name):
         with tempfile.TemporaryDirectory() as tmp:
-            code = gate_rigid_fit.main(['--source', str(BLEND), '--source-object', name, '--placed', str(BLEND),
+            file = Path(tmp) / 'part.blend'          # what it holds is said by the patched reader
+            file.write_bytes(b'BLENDER')
+            code = gate_rigid_fit.main(['--source', str(file), '--source-object', name, '--placed', str(file),
                                         '--placed-object', name, '--output', str(Path(tmp) / 'verdict.json')])
         return code
 
