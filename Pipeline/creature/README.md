@@ -14,14 +14,14 @@ creature's `Temp/`.
 |---|---|---|
 | Eyes: one separate sphere in each socket of the high, before everything else | `B Pipeline/creature/eyes.py -- HIGH.glb OUT.glb PICKS.json VIEW_DIR` | `PICKS.json`: radius, how far it stands out, two pixels |
 | High as arrays | `B Pipeline/archive/blender/creature/glb2npz.py -- IN.glb OUT.npz HEIGHT_M` | |
-| Thickness per face (for the labels) | `B Pipeline/creature/thickness_blender.py -- MESH.npz OUT.npz` | |
+| Thickness per face (for the labels) | `python Pipeline/creature/thickness.py MESH.npz OUT.npz` | |
 | Labels on the registered high, ID views, report | `bash Pipeline/creature/regions.sh HIGH.blend BUILD.npz BUILD_LABELS.npy "dx,dy,dz" SETDIR OUT` | `legend.json`, `views.json` in SETDIR |
 | Low | `PYTHONPATH=Tools/uv-relax-lib python Pipeline/creature/simplify.py PARTS.npz LOW.npz TRIS [MAX_EDGE_M]` | parts, optional weight |
 | Needle triangles | `python Pipeline/creature/slivers.py LOW.npz` | |
 | Counts per height, high against low | `python Pipeline/creature/check_low.py HIGH.npz LOW.npz` | |
 | UV | `python Pipeline/creature/uz_uv.py LOW.npz OUT_DIR PACKED.npz UV.json` | `UV.json` |
-| `low.blend`, report, checker and layout pictures, UV validation | `B Pipeline/creature/finalize_blender.py -- PACKED.npz HIGH.blend HIGH_OBJECT LEGEND.json STAGE_DIR NAME MATERIAL VIEWS.json [SHIFT_Z] [TRIM.npz]` | `VIEWS.json`; `TRIM.npz` only for a high with loose hair strands, which stay off the low |
-| working `low.blend` for the rig, beside the registered one, which the guard keeps closed to Blender | `B Pipeline/creature/low_from_packed_blender.py -- PACKED.npz LEGEND.json <creature>/Temp/rig/low.blend NAME_Low MATERIAL` | none; the rig stage compares the rig with the registered low |
+| `low.blend`, report, checker and layout pictures, UV validation | `python Pipeline/creature/finalize.py PACKED.npz HIGH.blend HIGH_OBJECT LEGEND.json STAGE_DIR NAME MATERIAL VIEWS.json [SHIFT_Z] [TRIM.npz]` | `VIEWS.json`; `TRIM.npz` only for a high with loose hair strands, which stay off the low |
+| working `low.blend` for the rig, beside the registered one, which the guard keeps closed to Blender | `python Pipeline/creature/low_from_packed.py PACKED.npz LEGEND.json <creature>/Temp/rig/low.blend NAME_Low MATERIAL` | none; the rig stage compares the rig with the registered low |
 | Bake, seven maps and the review pictures | `python Pipeline/creature/bake_stage.py STAGE_DIR BAKE.json` | `BAKE.json`, `VIEWS.json` |
 | Paint | `python Pipeline/creature/uz_paint.py WORK create maps poll id-export channels fallback region:NAME ... glow save export` | `lane.json`, `stack.json` in WORK |
 | Repaired ID in a paint that is open | `... uz_paint.py WORK id-map`; painted regions follow the new borders | `id_map` in `lane.json` |

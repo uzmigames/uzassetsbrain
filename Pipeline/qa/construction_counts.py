@@ -77,6 +77,15 @@ def read(path, work):
             np.concatenate([np.asarray(tri, np.int64) + n for (_, _, tri, _), n in zip(found, before)]), {name: faces for name, _, _, faces in found})
 
 
+VIEWS = {'front': (0, -1, 0), 'back': (0, 1, 0), 'three_quarter': (1, -1, 0)}      # toward the viewer: the turnaround of a low
+
+
+def count_drops(high, low):
+    """Heights (as fractions) where the low has fewer separate sections than the high (a count that drops between high and low fails the gate)."""
+    by_fraction = {s['fraction']: s['sections'] for s in low['slices']}
+    return [s['fraction'] for s in high['slices'] if by_fraction.get(s['fraction'], 0) < s['sections']]
+
+
 def main():
     source, out = sys.argv[1:]
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scene'))

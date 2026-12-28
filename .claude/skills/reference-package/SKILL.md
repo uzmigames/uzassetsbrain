@@ -109,7 +109,7 @@ Then the parts are put together: skill [character-assembly](../character-assembl
 ## 7. Colour ID, when the regions are hard to see
 
 For parts with many materials one more edit per view: the same outline, every material one flat colour on black, with a legend. It only **proposes** which material a region has: the labels are made on the high from its creases (skill [pbr-painting](../pbr-painting/SKILL.md)). Painting the ID over a clay render of the high itself fits exactly:
-`Pipeline/generation/part_views_blender.py` draws the views and writes their cameras, `Pipeline/generation/part_id_labels_blender.py` puts the colours back onto the faces.
+`Pipeline/creature/region_views.py` draws the views and writes their cameras, `Pipeline/creature/map_labels.py` puts the colours back onto the faces.
 
 ## 8. Register and generate
 

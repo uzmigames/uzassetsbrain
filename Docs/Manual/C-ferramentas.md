@@ -33,9 +33,9 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | Ferramenta | O que faz |
 |---|---|
 | [`creature/regions.sh`](../../Pipeline/creature/regions.sh), `label_views.py`, `map_labels.py` | A rota das criaturas: exporta o high, desenha os rótulos nas vistas e leva os rótulos da construção às faces do high registrado. |
-| [`creature/thickness_blender.py`](../../Pipeline/creature/thickness_blender.py), `meshlib.py` | Espessura e abertura de cada face, para separar peça fina; as contas de malha comuns às regiões. |
-| [`generation/part_views_blender.py`](../../Pipeline/generation/part_views_blender.py) | Vistas em clay de um high por câmeras ortográficas conhecidas: a base sobre a qual as vistas de ID são pintadas. |
-| [`generation/part_id_labels_blender.py`](../../Pipeline/generation/part_id_labels_blender.py) | Rotula o high por material: regiões pelas dobras, voto das vistas de ID, listas de faces explícitas. |
+| [`creature/thickness_blender.py`](../../Pipeline/archive/blender/creature/thickness_blender.py), `meshlib.py` | Espessura e abertura de cada face, para separar peça fina; as contas de malha comuns às regiões. |
+| [`generation/part_views_blender.py`](../../Pipeline/archive/blender/generation/part_views_blender.py) | Vistas em clay de um high por câmeras ortográficas conhecidas: a base sobre a qual as vistas de ID são pintadas. |
+| [`generation/part_id_labels_blender.py`](../../Pipeline/archive/blender/generation/part_id_labels_blender.py) | Rotula o high por material: regiões pelas dobras, voto das vistas de ID, listas de faces explícitas. |
 | [`archive/blender/painting/high_part_labels.py`](../../Pipeline/archive/blender/painting/high_part_labels.py), `high_depth_labels.py`, `high_thickness_map.py` | Rótulos de peças e materiais no high (por parte, por profundidade, por espessura) e bake do rótulo na UV do low. |
 
 ## C.3 Montagem e encaixe (Capítulo 7)
@@ -59,11 +59,11 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 |---|---|
 | [`creature/simplify.py`](../../Pipeline/creature/simplify.py) | Reduz o high para o low mantendo as bordas entre as partes. |
 | [`creature/check_low.py`](../../Pipeline/creature/check_low.py), `slivers.py` | Seções por altura e distância, high contra low; acerto dos triângulos em agulha antes da UV. |
-| [`creature/finalize_blender.py`](../../Pipeline/creature/finalize_blender.py), `low_from_packed_blender.py` | Gravam o low final com relatório; fazem um low de trabalho para o rig começar antes da pintura. |
+| [`creature/finalize_blender.py`](../../Pipeline/archive/blender/creature/finalize_blender.py), `low_from_packed_blender.py` | Gravam o low final com relatório; fazem um low de trabalho para o rig começar antes da pintura. |
 | [`qa/construction_counts_blender.py`](../../Pipeline/qa/construction_counts_blender.py) | Conta dedos, chifres e tiras por fatias, no high e no low; é o que `run.py count` chama. |
-| [`retopology/retopo_voxel_low.py`](../../Pipeline/retopology/retopo_voxel_low.py) | Low para highs orgânicos ou ruidosos: voxel remesh, suavização corretiva, decimação, ajuste à superfície. |
+| [`retopology/retopo_voxel_low.py`](../../Pipeline/archive/blender/retopology/retopo_voxel_low.py) | Low para highs orgânicos ou ruidosos: voxel remesh, suavização corretiva, decimação, ajuste à superfície. |
 | [`archive/blender/retopology/retopo_extract_piece.py`](../../Pipeline/archive/blender/retopology/retopo_extract_piece.py) | Extrai uma peça encaixada da montagem para o arquivo de trabalho da peça. |
-| [`retopology/part_low_uv_blender.py`](../../Pipeline/retopology/part_low_uv_blender.py), `part_low_uv_stage.py` | Low e UV de uma peça a partir do high: decimação, materiais pelas camadas de ID, cartas por material, teste exato de sobreposição, low triangulado. |
+| [`retopology/part_low_uv_blender.py`](../../Pipeline/archive/blender/retopology/part_low_uv_blender.py), `part_low_uv_stage.py` | Low e UV de uma peça a partir do high: decimação, materiais pelas camadas de ID, cartas por material, teste exato de sobreposição, low triangulado. |
 | [`archive/blender/retopology/belt_low_parametric.py`](../../Pipeline/archive/blender/retopology/belt_low_parametric.py) | Low paramétrico de cinto ou tira com furos, ponta sobreposta, passador e fivela, medido no high. |
 | [`archive/blender/retopology/buckle_frame.py`](../../Pipeline/archive/blender/retopology/buckle_frame.py) | Moldura de fivela paramétrica (trilhos, barra central, pino), versões high e low. |
 | [`retopology/strap_band_builder.py`](../../Pipeline/retopology/strap_band_builder.py), `strap_tongue.py` | Tiras de couro em V e língua de tira, por varredura de uma seção medida. |
@@ -79,20 +79,20 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | Ferramenta | O que faz |
 |---|---|
 | [`creature/uz_uv.py`](../../Pipeline/creature/uz_uv.py) | UV da rota C no UzPainter: leva o low e as peças ao programa, com regras por nome de peça (densidade, direções, cortes), e traz a folha de volta conferindo que a malha não mudou. |
-| [`uv/uv_by_construction.py`](../../Pipeline/uv/uv_by_construction.py) | UV por construção: cada material do low recebe o método comprovado do seu tipo, e tudo é empacotado num texture set. |
+| [`uv/uv_by_construction.py`](../../Pipeline/archive/blender/uv/uv_by_construction.py) | UV por construção: cada material do low recebe o método comprovado do seu tipo, e tudo é empacotado num texture set. |
 | [`uv/uv_construction_panels.py`](../../Pipeline/uv/uv_construction_panels.py) | UV por painéis de construção para peças rígidas (livros, baús, placas). |
 | [`uv/uv_garment_pattern.py`](../../Pipeline/uv/uv_garment_pattern.py) | UV de roupa por molde de costura: calça, túnica, manga, bota, chapéu, capa. |
 | [`uv/uv_fold_repair_pack.py`](../../Pipeline/uv/uv_fold_repair_pack.py) | Repara dobras (a ilha que passa por cima de si mesma) e empacota com margem em pixels. |
 | [`uv/normalize_uv_islands.py`](../../Pipeline/uv/normalize_uv_islands.py) | Normaliza todas as ilhas pela área 3D avaliada, inclusive triângulos isolados. |
 | [`uv/validate_uv_mesh.py`](../../Pipeline/uv/validate_uv_mesh.py) | Auditoria independente da UV: distorção, densidade, sobreposição exata (com faces vizinhas), ilhas, margem. |
-| [`uv/uv_crease_regions.py`](../../Pipeline/uv/uv_crease_regions.py), `uv_region_unwrap.py`, `uv_strict_regions_blender.py` | Regiões de construção pelas dobras e uma ilha por região. |
+| [`uv/uv_crease_regions.py`](../../Pipeline/archive/blender/uv/uv_crease_regions.py), `uv_region_unwrap.py`, `uv_strict_regions_blender.py` | Regiões de construção pelas dobras e uma ilha por região. |
 | [`uv/uv_organic_charts.py`](../../Pipeline/uv/uv_organic_charts.py), `uv_xatlas_charts.py`, `uv_xatlas_apply.py` | Cartas orgânicas (ossos, corpos) e a cadeia xatlas (exportar triângulos, parametrizar, aplicar). |
 | [`archive/blender/uv/uv_tube_seams.py`](../../Pipeline/archive/blender/uv/uv_tube_seams.py), `uv_ring_garment_seams.py` | Costuras de construção para peças tubulares (braçais) e peças em anel (faixa, cinto de tecido). |
 | [`uv/uv_bijective_relax.py`](../../Pipeline/uv/uv_bijective_relax.py) | Relaxa uma carta de UV sem deixar nenhum triângulo virar; usado para abrir uma ilha por componente. |
-| [`uv/uv_weld_micro.py`](../../Pipeline/uv/uv_weld_micro.py), `uv_pack_new_islands.py`, `uv_free_space_pack.py`, `uv_tight_islands.py` | Funde micro-ilhas, empacota ilhas novas na densidade da folha, usa o espaço livre sem mover as existentes e lista ilhas próximas demais. |
+| [`uv/uv_weld_micro.py`](../../Pipeline/archive/blender/uv/uv_weld_micro.py), `uv_pack_new_islands.py`, `uv_free_space_pack.py`, `uv_tight_islands.py` | Funde micro-ilhas, empacota ilhas novas na densidade da folha, usa o espaço livre sem mover as existentes e lista ilhas próximas demais. |
 | [`uv/uv_split_texture_sets.py`](../../Pipeline/uv/uv_split_texture_sets.py), `uv_join_texture_sets.py` | Divide um low em objetos por texture set (ilhas inteiras) e junta de volta. |
 | [`archive/blender/uv/retopo_uv_unwrap.py`](../../Pipeline/archive/blender/uv/retopo_uv_unwrap.py) | Desdobra o low pelas costuras marcadas, com medidas de validação e vistas com checker. |
-| [`retopology/region_low_uv_stage.py`](../../Pipeline/retopology/region_low_uv_stage.py) | Etapa de low e UV da rota C sem o UzPainter: low por voxel, material de cada face pelo ID do high e UV por construção, num texture set. |
+| [`retopology/region_low_uv_stage.py`](../../Pipeline/archive/blender/retopology/region_low_uv_stage.py) | Etapa de low e UV da rota C sem o UzPainter: low por voxel, material de cada face pelo ID do high e UV por construção, num texture set. |
 | [`qa/gate_prepaint.py`](../../Pipeline/qa/gate_prepaint.py), `texture_sets.py` | Portão de pré-pintura: audita low, UV e mapas bakeados, e libera ou bloqueia a pintura; divisão em texture sets sem alterar a UV. |
 
 ## C.6 Bake (Capítulo 10)
@@ -102,7 +102,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`creature/bake_stage.py`](../../Pipeline/creature/bake_stage.py) | Etapa de bake da rota C no UzPainter, a partir de um arquivo da criatura: os sete mapas, a comparação do low com o high e o piso de acertos. |
 | [`creature/uz_bake.py`](../../Pipeline/creature/uz_bake.py), `uz_compose.py` | As duas partes dela: um passe de bake para cada distância de raio e a junção deles, texel por texel. |
 | [`archive/blender/creature/high_fbx_blender.py`](../../Pipeline/creature/high_fbx.py), `bake_views_blender.py` | O high aceito em FBX, um material por região; low e high no mesmo clay, lado a lado. |
-| [`painting/toolbox_bake_stage.py`](../../Pipeline/painting/toolbox_bake_stage.py) | O mesmo bake pelo UzToolbox. |
+| [`painting/toolbox_bake_stage.py`](../../Pipeline/archive/blender/painting/toolbox_bake_stage.py) | O mesmo bake pelo UzToolbox. |
 | [`painting/bake_normal_pair.py`](../../Pipeline/painting/bake_normal_pair.py), `bake_ao_pair.py` | Bake do normal e do AO só de geometria, no Blender em segundo plano, com relatório e reparo rastreável. |
 | [`archive/blender/painting/part_bake_sets_blender.py`](../../Pipeline/archive/blender/painting/part_bake_sets_blender.py) | Normal e AO do high em cada conjunto de textura do low, no Blender, com gaiola e raio declarados. |
 
@@ -202,7 +202,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`archive/blender/render/make_studio_hdri.py`](../../Pipeline/archive/blender/render/make_studio_hdri.py) | Gera o HDRI de estúdio (EXR equirretangular, linear). |
 | [`render/render_ref_view_crops.py`](../../Pipeline/render/render_ref_view_crops.py) | Renderiza a cena pelas câmeras ortográficas calibradas das vistas da referência, recortando a peça. |
 | [`render/board_ref_vs_render.py`](../../Pipeline/render/board_ref_vs_render.py), `render_reference_board.py` | Monta a prancha: referência em cima, render da mesma vista embaixo, com medida de tom e saturação; pares de detalhe sem alterar cor nem perspectiva. |
-| [`render/render_pbr_asset.py`](../../Pipeline/render/render_pbr_asset.py) | Recarrega os mapas exportados da pintura numa cena de revisão e renderiza no Cycles. |
+| [`render/render_pbr_asset.py`](../../Pipeline/archive/blender/render/render_pbr_asset.py) | Recarrega os mapas exportados da pintura numa cena de revisão e renderiza no Cycles. |
 | [`render/gpu_turn.py`](../../Pipeline/render/gpu_turn.py) | A vez na placa de vídeo: um render por vez no computador inteiro. |
 | [`panel/portal.py`](../../Pipeline/panel/portal.py), `now.py` | A lista de modelos e as prévias 3D do UzCatalog; o aviso do que está sendo feito agora. |
 | [`panel/sketch_scene.py`](../../Pipeline/panel/sketch_scene.py) | Leva o esboço da criatura (`Pre-high`) ao UzCatalog. |

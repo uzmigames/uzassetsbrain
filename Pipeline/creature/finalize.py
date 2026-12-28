@@ -20,7 +20,7 @@ import fbx  # noqa: E402
 import low_from_packed  # noqa: E402
 import toolbox  # noqa: E402
 from construction_counts import counts  # noqa: E402
-from Pipeline.retopology.region_low_uv_stage import VIEWS, count_drops  # noqa: E402
+from Pipeline.qa.construction_counts import VIEWS, count_drops  # noqa: E402
 
 SAMPLES = 40000                                         # points of the high that are measured to the low
 LAYOUT = 2048                                           # side of the two layout pictures

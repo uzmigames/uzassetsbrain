@@ -103,14 +103,14 @@
       "Pipeline/creature/eyes.py",
       "Pipeline/creature/regions.sh",
       "Pipeline/creature/map_labels.py",
-      "Pipeline/creature/label_views.py",
-      "Pipeline/creature/thickness_blender.py"
+      "Pipeline/creature/region_views.py",
+      "Pipeline/creature/thickness.py"
      ],
      "instructions": [
       "Commands: Pipeline/creature/README.md. Method: .claude/skills/pbr-painting/SKILL.md, Procedure 1. The ID is made of regions on the high; a view decides which material a region gets, never where a border lies",
       "First the eyes: look at both up close and set one sphere in each socket (Pipeline/creature/eyes.py), the body untouched",
       "Creases, relief, thickness and the pieces of the mesh own the borders; thin parts (teeth, nails, eyes, buckles, rivets) come from explicit face lists; no colour vote. One material per region",
-      "Write {out}/regions: legend.json, spec.json, views/ and cameras.json, id-views/, labels.npy, regions.npy, labels-report.json and labels-<view>.png with map_labels.py and label_views.py, every path relative to the repository",
+      "Write {out}/regions: legend.json, spec.json, views/ and cameras.json, id-views/, labels.npy, regions.npy, labels-report.json and labels-<view>.png with map_labels.py and region_views.py, every path relative to the repository",
       "Look at the lit ID: every material where the references show it, borders in the creases, the counts right. A wrong region is cured in the label data and the labels run again; the geometry of {in:source.high} is never changed"
      ],
      "outputs": {
@@ -237,8 +237,8 @@
       "Pipeline/creature/slivers.py",
       "Pipeline/creature/check_low.py",
       "Pipeline/creature/uz_uv.py",
-      "Pipeline/creature/finalize_blender.py",
-      "Pipeline/creature/low_from_packed_blender.py",
+      "Pipeline/creature/finalize.py",
+      "Pipeline/creature/low_from_packed.py",
       "Pipeline/uv/validate_uv_mesh.py",
       "Pipeline/qa/construction_counts_blender.py"
      ],
@@ -313,8 +313,8 @@
      "tools": [
       "Pipeline/creature/bake_stage.py",
       "UzPainter.exe run SCRIPT.py --evaluator-profile uzp-production-1",
-      "Pipeline/retopology/part_low_export_fbx_blender.py",
-      "Pipeline/painting/bake_review_blender.py"
+      "Pipeline/creature/low_fbx.py",
+      "Pipeline/creature/check_views.py"
      ],
      "instructions": [
       "Pipeline/creature/bake_stage.py does the steps of this stage from one BAKE.json (Pipeline/creature/README.md): it exports export/{character_name}_Low.fbx and work/high-regions.fbx, writes the UzPainter script and publishes the maps in {out}/maps",
@@ -334,7 +334,7 @@
       "Pipeline/creature/paint_look.py",
       "Pipeline/creature/paint_record.py",
       "UzPainter.exe run SCRIPT.py --evaluator-profile uzp-production-1",
-      "Pipeline/render/render_pbr_asset.py",
+      "Pipeline/creature/check_views.py",
       "Pipeline/render/render_ref_view_crops.py"
      ],
      "instructions": [

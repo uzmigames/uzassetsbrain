@@ -40,7 +40,7 @@ UzCatalog draws with the same light in its studio mode; for a quick look it is e
 | High, assembly | the form in one grey material, whole and from the sides; equipment also alone |
 | Low | the same views of high and low; a lost form is not hidden by colour, by the angle or by another light |
 | UV | checker and stripes along one direction, insides included |
-| Bake | the low with its baked normal against the high, same camera (`render_fidelity_pairs.py`, `render_fidelity_sets.py`) |
+| Bake | the low with its baked normal against the high, same camera (`render_fidelity_pairs.py`) |
 | Paint | first the colour without light, then the material under the common light: the whole piece, its back, and closer views (`painted_board_blender.py`) |
 | The set | the pieces of one character side by side, exposure never corrected per piece |
 | Delivery | what was exported, loaded again: maps or UV of another round prove nothing |

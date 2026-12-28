@@ -56,7 +56,7 @@ A UV gate does not validate shape. Look at the high, the fitted high and the low
 | Closed creature | `Pipeline/creature/simplify.py`, which keeps the border of every physical part; then `slivers.py` and `check_low.py` |
 | Garment | a smooth low, never a plain decimation of the high (section 5) |
 | Belt, buckle, keeper, strap, armour | built by parameters (`Pipeline/archive/blender/retopology/belt_low_parametric.py`, `buckle_frame.py`, `strap_band_builder.py`, `strap_tongue.py`, `pauldron_shell.py`), never voxel and decimation of a fused front: a belt decimated as one solid came out with shards and closed holes, twice |
-| Organic, noisy high | `Pipeline/retopology/retopo_voxel_low.py`: voxel remesh, corrective smoothing, collapse, shrinkwrap. Direct decimation inherits the creases of the high and every UV folds on them |
+| Organic, noisy high | `geometry.remesh`, `geometry.simplify` and `geometry.lay_on` of UzToolbox: voxel remesh, collapse, laying the vertices back on the high. Direct decimation inherits the creases of the high and every UV folds on them |
 | Rigid piece with fused submillimetre passages | voxel about 1.5 mm, split non-manifold edges and fans, triangulate, collapse, project back on the high by at most 3 mm; the distance to the high is measured (0.18 mm median, 0.69 p99 and 2.0 at most on a good one) |
 
 ## 3. Closed creature
@@ -66,7 +66,7 @@ The low and the UV run from [Pipeline/creature/](../../../Pipeline/creature/READ
 1. `simplify.py` makes the low;
 2. `uz_uv.py LOW.npz OUT_DIR PACKED.npz UV.json` gives **one chart per physical part** with `UzPainter.exe uv unwrap`; `UV.json` holds the densities and directions of this creature: `density` (claws and face more, undersides less), `up`, `seen_from` (the
    seams go to the other side), `cuts`, `open_borders`;
-3. `finalize_blender.py` writes `low.blend`, the report, the pictures of layout and checker, and runs the validator.
+3. `finalize.py` writes `low.blend` and `low.uzsource`, the report, the pictures of layout and checker, and runs the validator.
 
 A good result: 47 islands, stretch p90 1.28, 41 px between islands, 64 % of the sheet. `UzPainter.exe uv check LOW --parts parts.json` measures any mesh. Do not copy the scripts into the creature's folder.
 
@@ -87,8 +87,8 @@ blender -b D.blend --python Pipeline/uv/validate_uv_mesh.py -- LOW 4096
 4. **Pack** without rotation. The margin counts per side: 21 px give 40 between islands.
 5. **Validate** with the independent audit.
 
-A bound book went through it with 51 islands, p90 1.068 and no overlap. `Pipeline/uv/uv_by_construction.py` runs the right method per material of one low (`pattern` for cloth, `panels` for rigid, `strips` for sculpted hair) and joins them on one sheet;
-`uv_weld_micro.py` puts islands of one to three triangles back into a neighbour when the result does not fold.
+A bound book went through it with 51 islands, p90 1.068 and no overlap. `Pipeline/archive/blender/uv/uv_by_construction.py` ran the right method per material of one low (`pattern` for cloth, `panels` for rigid, `strips` for sculpted hair) and joins them on one sheet;
+`uv_weld_micro.py` (same folder) put islands of one to three triangles back into a neighbour when the result does not fold.
 
 **When the panels have to be chosen by hand** (a hat, a mixed piece):
 
@@ -104,7 +104,8 @@ For every garment and cloth piece (trousers, tunic, robe, sleeves, cape, hood, h
 1. **A smooth low.** Folds and wrinkles go to the normal map from the untouched high. Layers that stay apart (lapel, lining, ruffle) get their own shells.
 
    ```sh
-   blender -b WORK.blend --python Pipeline/retopology/retopo_voxel_low.py -- --high HIGH --low LOW --voxel 0.008 --target-tris N --output LOW.blend
+   UzAsset3D.exe op geometry.remesh --source input=HIGH.glb --output-dir remesh --voxel-size-m 0.008
+   UzAsset3D.exe op geometry.simplify --source input=remesh/remeshed.glb --output-dir low --ratio R
    ```
 
    Voxel of about 8 mm on a garment of human size.
@@ -146,7 +147,7 @@ Card: [uv-garment-sewing-pattern-not-chart-soup](../../../Docs/Lessons/uv-garmen
 - **Wrapped sash with knot and tails:** `Pipeline/archive/blender/uv/uv_ring_garment_seams.py`: the ring outer and inner by the smoothed radial normal, cut at 0, 90, 180 and -90 degrees; the knot in two charts; the two sides of the tails told apart by thickness. A voxel low fuses the
   folded layers of thin tails and no cut brings them under p90 1.8: rebuild the tails as clean cloth first.
 - **Tube (bracer, greave, cuff):** `Pipeline/archive/blender/uv/uv_tube_seams.py`: outer and inner shell, cuts along the axis on the side that faces the body; straps that close a loop get their own disk cuts. Good: 17 to 49 islands, p90 1.16 to 1.21; xatlas gave 105 to 112.
-- **Fused stylised head:** `Pipeline/uv/uv_crease_regions.py` finds face, ears, neck and each lock by the creases, `uv_region_unwrap.py` gives one upright island per region.
+- **Fused stylised head:** `Pipeline/archive/blender/uv/uv_crease_regions.py` found face, ears, neck and each lock by the creases, `uv_region_unwrap.py` gave one upright island per region; seams that are given go through `uv.charts_locked` of UzToolbox.
 - **Whole skeleton in one fused surface** (200 bones and more): the one case where about 1,200 islands are inherent. Voxel low (1.2 mm at 1.80 m), then `uv_xatlas_apply.py export`, `uv_xatlas_charts.py`, `uv_xatlas_apply.py apply`, and the chain from the repair on.
   Panels by axis gave 2,150, geodesic charts 1,455, Smart UV 3,766. Occupancy ends near a third because of the margins; write it down and do not shrink the gap. Pitfalls of xatlas: [REFERENCE](REFERENCE.md#xatlas).
 - **Handles** on a skeleton or a cage: card [uv-handles-one-island-per-component](../../../Docs/Lessons/uv-handles-one-island-per-component.md).

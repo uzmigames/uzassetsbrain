@@ -160,4 +160,4 @@ Há uma exceção. Às vezes as faces do high não conseguem seguir uma borda co
 
 Checklist desta etapa: [Apêndice B, item B.6](B-checklists.md).
 
-Onde está o código: [`Pipeline/generation/part_views_blender.py`](../../Pipeline/generation/part_views_blender.py) · [`Pipeline/generation/part_id_labels_blender.py`](../../Pipeline/generation/part_id_labels_blender.py) · [`Pipeline/archive/blender/painting/high_part_labels.py`](../../Pipeline/archive/blender/painting/high_part_labels.py) · [`Pipeline/archive/blender/painting/high_depth_labels.py`](../../Pipeline/archive/blender/painting/high_depth_labels.py)
+Onde está o código: [`Pipeline/archive/blender/generation/part_views_blender.py`](../../Pipeline/archive/blender/generation/part_views_blender.py) · [`Pipeline/archive/blender/generation/part_id_labels_blender.py`](../../Pipeline/archive/blender/generation/part_id_labels_blender.py) · [`Pipeline/archive/blender/painting/high_part_labels.py`](../../Pipeline/archive/blender/painting/high_part_labels.py) · [`Pipeline/archive/blender/painting/high_depth_labels.py`](../../Pipeline/archive/blender/painting/high_depth_labels.py)

@@ -12,7 +12,7 @@ blender -b PIECE.blend --python Pipeline/painting/bake_normal_pair.py -- --high 
     --resolution 4096 --ray-distance 0.004 --cage-extrusion 0.002 --margin 16 --repair-min-z 0.15 --report report.json
 ```
 
-`Pipeline/painting/bake_ao_pair.py` takes the same pair, distances and margin (plus `--ao-distance`, `--samples`, `--gpu`), so that the AO misses where the normal misses. Needs a frozen low with a validated UV, without modifiers or shape keys.
+The AO of the pair comes from `Pipeline/creature/bake_stage.py`. The old `Pipeline/archive/blender/painting/bake_ao_pair.py` took the same pair, distances and margin (plus `--ao-distance`, `--samples`, `--gpu`), so that the AO misses where the normal misses. Needs a frozen low with a validated UV, without modifiers or shape keys.
 
 | Value | Used on |
 |---|---|
@@ -178,7 +178,7 @@ The high is the source of shape and detail; the low is the contract of the game 
 ## Comparing renders
 
 - One preset, its HDRI and its exposure for all pieces; the conversion of light and camera between programs and its remaining difference are in [Render-Comparison.md](../../../Pipeline/render/Render-Comparison.md). Do not cure that difference by changing colour or exposure.
-- `Pipeline/render/render_pbr_asset.py` renders a scene whose materials, camera and studio exist already, and checks that mesh and UV did not change; export GLB and FBX from copies, because the GLB exporter cleans the shared mesh.
+- `Pipeline/creature/check_views.py` (`painted`) draws the low with its maps in UzCatalog; export GLB and FBX from copies, because the GLB exporter cleans the shared mesh.
 - `blender_render_standard.base_color_diagnostic` is a context manager: without `with` it does nothing, and the "BaseColor" picture comes out equal to the lit one.
 - Relief: a coloured close-up with light from the side and a pair in clay before and after, same camera.
 - The recipe of a piece must allow it to be made again without anything in `_tmp/` or `Temp/`.

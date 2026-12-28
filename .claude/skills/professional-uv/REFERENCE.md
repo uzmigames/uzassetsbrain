@@ -32,14 +32,14 @@ The numeric gate covers overlap, zero area, bounds, flips, gaps and p90 stretch.
 |---|---|
 | `uv_construction_panels.py` | rigid pieces: panels by dominant axis |
 | `uv_garment_pattern.py` | cloth: sewing panels from `PATTERN.json` |
-| `uv_by_construction.py` | one low with several materials: the right method for each, one sheet |
-| `uv_crease_regions.py`, `uv_region_unwrap.py` | fused stylised heads: regions by the creases, one upright island each |
+| `Pipeline/archive/blender/uv/uv_by_construction.py` (record) | one low with several materials: the right method for each, one sheet |
+| `Pipeline/archive/blender/uv/uv_crease_regions.py`, `uv_region_unwrap.py` (records) | fused stylised heads: regions by the creases, one upright island each |
 | `uv_ring_garment_seams.py`, `uv_tube_seams.py` | sash with knot and tails; bracers, greaves, cuffs |
 | `uv_strict_regions_blender.py` | unwrap labelled regions without changing topology or labels |
 | `uv_organic_charts.py`, `uv_xatlas_apply.py`, `uv_xatlas_charts.py` | skeletons and other branching shapes only |
 | `uv_fold_repair_pack.py` | folds repaired, islands packed |
 | `normalize_uv_islands.py` | one density for every island, on an evaluated copy without modifiers or shape keys; it does not pack |
-| `uv_weld_micro.py` | islands of 1 to 3 triangles back into a neighbour |
+| `Pipeline/archive/blender/uv/uv_weld_micro.py` (record) | islands of 1 to 3 triangles back into a neighbour |
 | `uv_tight_islands.py` | pairs of islands closer than a gap |
 | `uv_free_space_pack.py`, `uv_pack_new_islands.py` | new islands into the free space of a finished sheet, the old ones untouched |
 | `retopo_uv_unwrap.py` | seams that are already marked: unwrap, measures, checker, layout |
@@ -68,7 +68,7 @@ Only for skeletons and the like.
 ## Lows: pitfalls
 
 - **Voxel low:** a voxel closes gaps smaller than itself; look at the fidelity afterwards. It is what leaves relief of 1 to 2 mm to the normal map instead of turning it into charts: a direct decimation of a relief piece gave over 800.
-- `--feature-weight 1` in `retopo_voxel_low.py` stops the decimation, because vertices of weight 1 never collapse. A weight under 1 reaches the target but does not keep cut-outs: the opening of a buckle has to be modelled.
+- `--feature-weight 1` in `Pipeline/archive/blender/retopology/retopo_voxel_low.py` stopped the decimation, because vertices of weight 1 never collapse. A weight under 1 reaches the target but does not keep cut-outs: the opening of a buckle has to be modelled.
 - Decimation with weights per region broke on a skeleton (a spike of 18 mm).
 - **Normals that came with a GLB** can leave wedges in the shading. Look, and clear them on the copy the low is made from; do not wipe valid normals from every asset.
 - **QuadriFlow** refuses edges with more than two faces, loose edges, inconsistent normals and **edges under 0.1 mm**, of which a voxel remesh has hundreds. On a thin cloth shell it jumps between the inner and the outer face.

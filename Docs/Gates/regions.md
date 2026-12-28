@@ -1,6 +1,6 @@
 # Checks: regions
 
-The regions are made on the high (`Pipeline/generation/high_regions.py`, `Pipeline/creature/map_labels.py`) and looked at with `Pipeline/creature/label_views.py`.
+The regions are made on the high (`Pipeline/generation/high_regions.py`, `Pipeline/creature/map_labels.py`) and looked at with `Pipeline/creature/region_views.py`.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 
