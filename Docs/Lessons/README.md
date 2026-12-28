@@ -294,6 +294,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-ridden-mount-follows-the-code](animation-ridden-mount-follows-the-code.md): a steered body is moved by the code and dressed by the clips; controls are measured from the key to the effect.
 - [animation-seated-figure-against-the-seat-surface](animation-seated-figure-against-the-seat-surface.md): a seat is judged by the surfaces of leg, saddle and strap in every clip; control returns when he sits or lands.
 - [animation-clip-ends-inherit-the-solved-pose](animation-clip-ends-inherit-the-solved-pose.md): clips that meet in a pose must also share the turn the solver chose there.
+- [animation-fault-at-the-peak-is-born-in-the-start-posture](animation-fault-at-the-peak-is-born-in-the-start-posture.md): hands in the saddle at the peak were in it in the start posture already; measure the ends and the plain gaits first.
 - [animation-variety-comes-from-the-blow](animation-variety-comes-from-the-blow.md): several idles and attacks, each with its own reach, height and rhythm; locomotion can stay one clip each.
 - [animation-arachnid-with-a-sac](animation-arachnid-with-a-sac.md): with six legs round a sac, measure every leg against head and sac on every frame, and let the sac give way.
 - [rig-feathered-wing-exists-twice](rig-feathered-wing-exists-twice.md): a feathered wing cannot fold as one skin; build the shut wing as a shell of its own and swap.
