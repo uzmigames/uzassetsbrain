@@ -50,6 +50,11 @@ mane of a grey horse. Lay the picture beside the measured photographs and beside
 of the loose mane (plaits, a cut mane) and look again: they share the dyed sheet, but a narrow plait shows more of its lit side.
 
 **Limit.** The numbers belong to this coat under this key lamp. "Below the coat" is no rule for every pale mane: a golden horse keeps a mane two to three times as light as its coat, and it is right. The rule
-is to measure photographs of that colour of animal first and to set the pair in the picture. In the even daylight of the same viewer the long hair of every coat stood far darker than the coat (0.2 against
-0.9 under the lamp); that was a fault of that light path and no tone is judged there until it is repaired. The earlier range for this coat in
+is to measure photographs of that colour of animal first and to set the pair in the picture.
+The earlier range for this coat in
 [painting-coat-counted-from-landmarks](painting-coat-counted-from-landmarks.md) (1.1 times, 1 to 2 b) is replaced by this card.
+
+**The same hair dark in one view only.** In the even daylight of the same viewer this mane stood at 0.1 to 0.2 times the coat, against 0.8 to 1.0 under the lamp. The colour was right and the light path was not.
+Cards carry the normal of the lock on both faces; the daylight shader turned that normal round on the back face, as is right for a leaf, so half of the cards looked for their sky inside the neck and found it
+shut. With the normal left as it is on hair the shade gave 0.84 to 1.08 times. So: when hair and coat part in one view only, leave the maps alone and render one card from the front and with its winding
+reversed; the two have to be equally light, in shade and in sun. Moving the look-out point of the ray away from the card did not help (3 and 8 cm made it darker).
