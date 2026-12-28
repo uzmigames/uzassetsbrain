@@ -227,6 +227,7 @@ A blind test. One clip of ours stands among three studio clips of the same kind,
 
 **Not passed yet, and near:** by chance it would be three of twelve. In three votes ours was called the best of four. The death is what still gives it away, and always by the same thing: a fall at the pace of nature.
 
+- **A whole set on a creature, from this page alone (eight clips of a small winged biped), is not deliverable yet.** Verdict of the owner of the project: some came out good, some with many errors, the death worst. Take a death from a reference in motion or from a simulation, not from the page, and look at it in motion before the rest of its set.
 - **Judge on a finished figure, in motion.** On eighteen sticks the owner could not judge at all; on a mannequin with a mesh he could at once. Lay every clip on the same mannequin by the same way, and leave out clips that do not sit well on it: a dead man who
   floats a hand above the ground makes the other side look worse than it is.
 - **One judge, one row, one lot.** The guard from which every clip of ours starts names it as soon as somebody sees two rows.
