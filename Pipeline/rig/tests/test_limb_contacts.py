@@ -49,6 +49,7 @@ def creature(*parts):
     return np.concatenate(V), np.concatenate(T), np.array(owner), of
 
 
+@unittest.skipUnless(lc.LIBRARY.is_file(), 'uzasset_rig of UzToolbox is not built')
 class LimbContacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

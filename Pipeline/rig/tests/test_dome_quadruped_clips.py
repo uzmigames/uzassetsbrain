@@ -11,6 +11,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import dome_quadruped_clips as dc  # noqa: E402
+import limb_contacts  # noqa: E402
 from hexapod_anim_stage import change_frames  # noqa: E402
 
 ASKED = ['idle', 'walk', 'start', 'jump_loop', 'jump_land', 'attack_spawn', 'turn_in_place', 'death_collapse']
@@ -80,6 +81,7 @@ def body(rig):
     return np.vstack(V), np.vstack(T), np.array(rows), np.array(cols), np.ones(len(rows)), groups
 
 
+@unittest.skipUnless(limb_contacts.LIBRARY.is_file(), 'uzasset_rig of UzToolbox is not built')
 class Dome(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

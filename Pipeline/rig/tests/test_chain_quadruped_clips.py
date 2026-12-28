@@ -9,6 +9,7 @@ import numpy as np
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 import chain_quadruped_clips as cl  # noqa: E402
 import chain_quadruped_skeleton as cq  # noqa: E402
+import limb_contacts  # noqa: E402
 from test_chain_quadruped_skeleton import voxel_mesh  # noqa: E402
 
 MMO = {'stretch', 'walk_backward', 'walk_turn_left', 'walk_turn_right', 'run_turn_left', 'run_turn_right', 'turn_left',
@@ -22,6 +23,7 @@ PASSAGES = {'walk_start', 'run_start'} | {f'{kind}{n}' for kind in ('walk_stop',
                                           for n in ('', '_2', '_3', '_4')}
 
 
+@unittest.skipUnless(limb_contacts.LIBRARY.is_file(), 'uzasset_rig of UzToolbox is not built')
 class ChainQuadrupedClips(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
