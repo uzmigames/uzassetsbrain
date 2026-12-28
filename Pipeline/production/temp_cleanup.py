@@ -9,8 +9,8 @@ Scans every Creatures/<Family>/<Name>/Temp/ and the project _tmp/. A file stays 
     --keep-text-days (default 7). A record worth more than that is moved to the creature's Docs/ by whoever wrote it.
 Everything else is deleted, text in _tmp/ included, then empty folders are removed. Dry run by default; --apply deletes.
 The previews of UzCatalog (Pipeline/panel/cache/glb) go with it: every change of a source makes a new one under a new key and
-nothing took the old one away (nearly 100 GB in four days). One stays while the list of the catalogue or last.json names
-it, or while it is younger than 6 hours; it is built again on demand.
+nothing took the old one away (nearly 100 GB in four days). One stays while the list of the catalogue, last.json or
+the live set of a picture (cache/sets, *.uzset) names it, or while it is younger than 6 hours; it is built again on demand.
 The session hook (occurrences.py hook) names what has expired, so the cleanup does not depend on anybody's memory.
 Use --protect-root for active work whose copied files retain old source mtimes.
 Paused work protects itself: a file HOLD.md in a Temp/ (first line: why and since when) keeps that whole folder out of the
@@ -114,12 +114,25 @@ def plan(folder, keep, cutoff, protect_roots=(), text_cutoff=None):
     return doomed
 
 
+def in_sets(folder):
+    """The headers of the live sets of the pictures: each names the previews of the animals that stand in it."""
+    out = []
+    for path in sorted(folder.rglob('*.uzset')):
+        with path.open('rb') as f:
+            if f.read(7) != b'UZSET00':
+                raise ValueError(f'no set: {path}')
+            f.read(1)
+            out.append(f.read(int.from_bytes(f.read(4), 'little')).decode('utf8'))
+    return out
+
+
 def old_previews(root, now, protect_roots=()):
     """(path, size) of every preview that UzCatalog no longer names, with its maps and logs, and of the lists that a stopped
     portal.py left half written. Without a readable list nothing is judged, so nothing goes."""
     cache = root / CACHE
     try:
         lists = [(cache / name).read_text(encoding='utf8') for name in ('catalog.json', 'glb/last.json')]
+        lists += in_sets(cache / 'sets')
         for text in lists:
             json.loads(text)
     except (OSError, ValueError):

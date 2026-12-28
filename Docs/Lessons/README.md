@@ -385,6 +385,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-what-a-long-script-needs-at-its-end-is-made-before-its-start](process-what-a-long-script-needs-at-its-end-is-made-before-its-start.md): read the last lines of a long script first; the weights are fitted before the coat that photographs the piece on the animal.
 - [process-shell-heredoc-mangles-backslashes](process-shell-heredoc-mangles-backslashes.md): patch files with a script file or the editor; a heredoc turns `\b` into a byte.
 - [operation-background-paths-and-saving](operation-background-paths-and-saving.md): absolute paths, and a look at the file after every export that runs without a window.
+- [operation-cleanup-asks-every-reader-of-a-cache](operation-cleanup-asks-every-reader-of-a-cache.md): a cleanup that asked one list deleted models that saved photo sets still named; ask everything that names a file.
 - [operation-recovery-before-cleanup](operation-recovery-before-cleanup.md): make the maps again from what will be kept before deleting the rest.
 - [operation-delivered-folder-hides-paused-remake](operation-delivered-folder-hides-paused-remake.md): a delivery says nothing about scratch; paused work holds itself with `HOLD.md` before anything is cleaned.
 - [operation-run-without-a-name-redraws-what-is-finished](operation-run-without-a-name-redraws-what-is-finished.md): without a name a script refuses to write over finished results and names the option that allows it.

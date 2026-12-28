@@ -116,6 +116,20 @@ class TempCleanupCase(unittest.TestCase):
         for name in ('catalog.json', 'glb/last.json', 'glb/build.lock'):
             self.assertTrue((self.base / temp_cleanup.CACHE / name).exists(), name)
 
+    def test_a_preview_that_only_a_live_set_names_stays(self):
+        c, d = 'c' * 40, 'd' * 40
+        files = self.previews([f'glb/{c}.glb', f'glb/{d}.glb'], 30)
+        header = json.dumps({'models': [{'glb': f'{temp_cleanup.CACHE}/glb/{c}.glb'}]}).encode()
+        one = self.base / temp_cleanup.CACHE / 'sets/Animals/Some Ox/01.uzset'
+        one.parent.mkdir(parents=True)
+        one.write_bytes(b'UZSET003' + len(header).to_bytes(4, 'little') + header + b'blocks')
+        self.run_cleanup(True)
+        self.assertEqual([f.exists() for f in files.values()], [True, False])
+        files = self.previews([f'glb/{d}.glb'], 30)
+        one.write_bytes(b'UZSET003' + (999).to_bytes(4, 'little') + b'{"mod')      # half written: nothing is judged
+        self.run_cleanup(True)
+        self.assertTrue(files[f'glb/{d}.glb'].exists())
+
     def test_a_fresh_preview_stays_and_without_a_readable_list_all_stay(self):
         fresh = self.previews([f'glb/{"c" * 40}.glb'], 1)
         self.run_cleanup(True)
