@@ -30,7 +30,7 @@ falls, and only then keyed in Blender.
 | `motion_continuity.py` | jerks, freezes and sliding feet inside a clip and from one clip to the next |
 | `limp_body.py`, `limp_rope.py`, `fall_quality.py` | falls as physics, tentacles as ropes, and whether the fall reads as weight and bones or as rubber |
 | `clip_pool.py` | the processes that author clips side by side, below normal priority |
-| `rigid_plates.py`, `joint_transition_weights.py`, `geodesic_labels.py` | plates that move as one solid, narrow seams between rigid parts, labels along the surface |
+| `joint_transition_weights.py`, `geodesic_labels.py` | narrow seams between rigid parts, labels along the surface |
 | `Pipeline/archive/blender/rig/fit_pose_to_high.py` (record) | the low posed on its high through the skeleton, for the bake; the rest pose never changes |
 | `fbx_check.py`, `export_pose_glb.py`, `render_pose_views.py` | export and import again, a pose as a static model, its pictures |
 
@@ -40,7 +40,7 @@ falls, and only then keyed in Blender.
 - Local X: thigh and upper arm positive = forward; calf negative = the knee bends; forearm positive = the elbow bends; fingers positive = they close. `upperarm` on local Z positive lifts the arm to the side.
 - At most four bones per vertex. Hard parts (claws, teeth, plates, horns) lie 100% on one bone.
 - FBX: object `Armature`, bone `root` at the origin, Add Leaf Bones off, Only Deform Bones on. For Unreal that is not enough: in metres its root gets scale 100 and a quarter turn. Export with
-  [`export_skm_blender.py`](../engine/export_skm_blender.py) (centimetres on a copy, identity root). Card: [export-skeletal-fbx-root-scale](../../Docs/Lessons/export-skeletal-fbx-root-scale.md).
+  [`export_scene.py`](../engine/export_scene.py) (centimetres, identity root). Card: [export-skeletal-fbx-root-scale](../../Docs/Lessons/export-skeletal-fbx-root-scale.md).
 
 ## Where joints lie
 

@@ -280,10 +280,10 @@ A finished creature whose biome has a map gets a small set of its own, for adver
 
 ## Preview GLBs
 
-`glb_preview_blender.py` (headless Blender) builds one GLB per runner model in `cache/glb/` (git-ignored), rebuilt when the
+`glb_preview.py` builds one GLB per runner model out of its scene document (a `.blend` is read by `import.blend` of UzToolbox, `Pipeline/scene/blend.py`) in `cache/glb/` (git-ignored), rebuilt when the
 blend, its maps or the exporter change. Highs are decimated for viewing (300k triangles, assembly 600k); the right column
 gives the source model's numbers and says when the model on screen is reduced. Maps are previewed at 2048, resized with
-PIL and never re-encoded by Blender: the normal map stays a lossless PNG, 16-bit greys are scaled to 8 bits, opacity
+PIL: the normal map stays a lossless PNG, 16-bit greys are scaled to 8 bits, opacity
 becomes the alpha of the base colour. Unpainted models are shown in neutral grey.
 
 ## Variants

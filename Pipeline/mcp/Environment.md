@@ -4,13 +4,11 @@ What has to be installed and how: [INSTALL.md](../../INSTALL.md). Which server i
 
 | Script | For |
 |---|---|
-| `install_blender_mcp.py` | puts the add-on of `Tools/mcp-for-blender/` into Blender without touching the preferences; the installer calls it |
-| `blender_mcp_client.py` | one call to an open Blender from the command line |
 | `codex_run.py` | opens a Codex session with a written order, and pictures with its image tool |
 
 ## Blender without a window
 
-`blender -b --factory-startup --python script.py -- args` is the normal way; the bridge is only for looking at something together.
+`blender -b --factory-startup --python script.py -- args` runs the few scripts that still need it (README, "On the way out").
 
 - Always absolute paths for what is written: a relative one lands in the root of the disk. Card: [operation-background-paths-and-saving](../../Docs/Lessons/operation-background-paths-and-saving.md).
 - `save_version = 0` and `file_preview_type = 'NONE'`, or copies pile up beside the file.

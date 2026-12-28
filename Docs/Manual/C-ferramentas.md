@@ -142,7 +142,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`rig/quadruped_rig_stage.py`](../../Pipeline/rig/quadruped_rig_stage.py) | Rig do quadrúpede de casco. |
 | [`rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py), `chain_quadruped_rig_blender.py`, `chain_quadruped_skeleton.py` | Rig do quadrúpede com cadeias: mede o esqueleto no low, calcula os pesos (até 8 por vértice) e roda as nove poses de amplitude. |
 | [`rig/dome_quadruped_rig_stage.py`](../../Pipeline/rig/dome_quadruped_rig_stage.py), `tailed_biped_rig_stage.py`, `winged_biped_rig_stage.py`, `hexapod_rig_stage.py`, `serpent_rig_stage.py`, `hooked_serpent_rig_stage.py` | O mesmo para quadrúpede pesado, bípede com cauda, bípede com asas, criatura de seis pernas, serpente e serpente com ganchos. |
-| [`rig/geodesic_labels.py`](../../Pipeline/rig/geodesic_labels.py), `lbs_weights.py`, `joint_transition_weights.py`, `rigid_plates.py` | Superfície dividida por osso, pesos, transição nas juntas e placas que se movem inteiras. |
+| [`rig/geodesic_labels.py`](../../Pipeline/rig/geodesic_labels.py), `lbs_weights.py`, `joint_transition_weights.py` | Superfície dividida por osso, pesos e transição nas juntas. |
 | [`archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py), `pose_to_controls.py` | Control rig Rigify sobre o esqueleto de exportação; carga de uma pose nos controles. |
 | [`rig/grip_anat.py`](../../Pipeline/rig/grip_anat.py) | Pega anatômica: punho em volta do cabo, com palma e falanges apoiadas. |
 | [`rig/rom_gate.py`](../../Pipeline/rig/rom_gate.py), `quadruped_rom_blender.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
@@ -175,7 +175,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`engine/ue_animbp.py`](../../Pipeline/engine/ue_animbp.py), `ue_animbp_live.py` | Geram o Animation Blueprint, os blend spaces e as montages a partir dos clipes que existem; rodam uma simulação e conferem o que toca. |
 | [`engine/ue_preview_run.py`](../../Pipeline/engine/ue_preview_run.py), `ue_preview.py` | Cena `Preview` por criatura no projeto único. |
 | [`engine/ue_variants.py`](../../Pipeline/engine/ue_variants.py) | Variantes de cor de uma criatura como instâncias de material. |
-| [`engine/export_skm_blender.py`](../../Pipeline/engine/export_skm_blender.py), `export_split_regions_blender.py` | Exportação da malha esquelética em centímetros, com a raiz neutra; divisão em partes de entrega só quando o dono pede. |
+| [`engine/export_scene.py`](../../Pipeline/engine/export_scene.py) | Exportação da malha esquelética em centímetros, com a raiz neutra; divisão em partes de entrega só quando o dono pede. |
 | [`engine/ue_metahuman_conform.py`](../../Pipeline/engine/ue_metahuman_conform.py) | Conforma um MetaHuman a uma malha-alvo e exporta (candidata; rodada uma vez). |
 | [`audio/elevenlabs.py`](../../Pipeline/audio/elevenlabs.py), `level.py` | Sons a partir do plano da criatura; corte do silêncio, volume comum e cópia para `Final/Audios/`. |
 

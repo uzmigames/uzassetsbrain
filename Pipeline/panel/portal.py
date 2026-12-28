@@ -1,7 +1,7 @@
 """The list and the 3D previews of the native results viewer (UzCatalog, Toolbox/catalog; README.md beside this file).
 
   python Pipeline/panel/portal.py --index         writes cache/catalog.json: every creature and environment, its newest model, its step
-  python Pipeline/panel/portal.py --build MODEL   builds the newest preview GLB of one model with headless Blender, and writes the list
+  python Pipeline/panel/portal.py --build MODEL   builds the newest preview GLB of one model, and writes the list
   python Pipeline/panel/portal.py --photograph CREATURE VIEW   the final picture of a view kept in the screenshots tab, in 4K
 
 UzCatalog runs both by itself. The list also says in which step each creature is, with the pictures worth seeing of every step
@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -28,6 +29,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'Pipeline/production'))
 sys.path.insert(0, str(HERE))
 sys.path.append(str(ROOT))
+import glb_preview  # noqa: E402
+import blend as blend_file  # noqa: E402  (Pipeline/scene, which glb_preview puts on the path)
 import game_mesh  # noqa: E402
 import map_steps  # noqa: E402
 import occurrences  # noqa: E402
@@ -67,7 +70,8 @@ def creature_dirs():
 GLB = HERE / 'cache' / 'glb'
 SETS = HERE / 'cache' / 'sets'   # the 3D sets of the screenshots, by family, creature and picture (Pipeline/screenshots)
 BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
-EXPORTER = HERE / 'glb_preview_blender.py'
+PREVIEW_MAKER, DOCUMENT_MAKER = HERE / 'glb_preview.py', ROOT / 'Pipeline/scene/blend.py'
+DOCUMENTS = 40   # of .blend files are kept in cache/scenes, the last ones used
 HAIR_MAKER, CARD_MAKER = HERE / 'hair_mesh.py', HERE / 'card_mesh.py'
 PHOTOGRAPHER = ROOT / 'Pipeline/screenshots/photograph.py'
 SCENE_MAKER, LEVEL_MAKER, LOOK, GAME = HERE / 'props_scene.py', HERE / 'level_scene.py', HERE / 'stone_look.py', HERE / 'game_mesh.py'
@@ -372,7 +376,7 @@ MAP_SIZE = 2048   # the class resolution the maps are delivered at
 
 def small_maps(key, maps, size=MAP_SIZE):
     """Copies of the baked maps at preview size, made with PIL (no colour management): the normal map as lossless 8-bit
-    PNG, the AO as JPEG, an opacity map as the alpha of its base colour (PNG). Blender only copies them into the GLB."""
+    PNG, the AO as JPEG, an opacity map as the alpha of its base colour (PNG). The GLB takes them as they are."""
     from PIL import Image
     out = {}
     folder = GLB / 'maps'
@@ -399,20 +403,55 @@ def small_maps(key, maps, size=MAP_SIZE):
     return out
 
 
+def documents(blend):
+    """The open documents that hold a .blend, the cheapest first: the one its writer laid beside it, then the one that UzToolbox writes
+    once for this file and that lies in cache/scenes from then on."""
+    if twin := glb_preview.document(blend):
+        yield twin
+    folder = GLB.parent / 'scenes'
+    file = folder / (hashlib.sha1('|'.join(f'{f}:{stat_sig(f)}' for f in (blend, DOCUMENT_MAKER)).encode()).hexdigest() + '.uzsource')
+    if file.is_file():
+        os.utime(file)
+    else:
+        folder.mkdir(parents=True, exist_ok=True)
+        half = file.with_stem(file.stem + '-new')
+        try:
+            blend_file.document(blend, half)
+        except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+            raise glb_preview.Refused(f'no document of {Path(blend).name}: {str(exc)[-1500:]}') from exc
+        os.replace(half, file)
+        for old in sorted(folder.glob('*.uzsource'), key=lambda f: f.stat().st_mtime, reverse=True)[DOCUMENTS:]:
+            old.unlink(missing_ok=True)
+            shutil.rmtree(old.with_stem(old.stem + '-new').with_suffix(''), ignore_errors=True)   # the pictures that were packed in it
+    yield file
+
+
+def write_preview(source, out, maps, max_tris):
+    """The model of the list from any source; what was done, for the log."""
+    said = []
+    if Path(source).suffix.lower() in glb_preview.KINDS:
+        return f'{Path(source).name}: {glb_preview.make(source, out, maps, max_tris)}'
+    try:
+        for file in documents(source):
+            try:
+                return '\n'.join([*said, f'{file.name}: {glb_preview.make(file, out, maps, max_tris)}'])
+            except (glb_preview.Refused, KeyError) as exc:
+                said.append(f'{file.name}: {type(exc).__name__}: {exc}')
+    except glb_preview.Refused as exc:
+        said.append(str(exc))
+    raise ValueError('\n'.join(said))
+
+
 def build_glb(key, src, out, name):
     log, made = out.with_suffix('.log'), out.with_stem(out.stem + '-bald') if src.get('hair') else out
     try:
         maps = small_maps(key, src['maps'], src.get('map_size', MAP_SIZE))
-        run = subprocess.run([BLENDER, '-b', '--factory-startup', '--python', str(EXPORTER), '--',
-                              '--blend', str(src['blend']), '--out', str(made), '--maps', json.dumps(maps),
-                              '--max-tris', str(src.get('max_tris', 300_000))],
-                             capture_output=True, text=True, timeout=900)
-        log.write_text(run.stdout[-4000:] + run.stderr[-4000:], encoding='utf8')
-        if run.returncode == 0 and made != out and ready(made):
+        log.write_text(write_preview(src['blend'], made, maps, src.get('max_tris', 300_000)), encoding='utf8')
+        if made != out and ready(made):
             grow(made, src, out, log)
-        if run.returncode == 0 and out.is_file():
+        if out.is_file():
             finished(name, src, out)
-    except (subprocess.TimeoutExpired, OSError, ValueError) as exc:   # ValueError: a source replaced while it was read
+    except (subprocess.TimeoutExpired, OSError, ValueError, KeyError, glb_preview.Refused) as exc:   # ValueError, KeyError: a source replaced while it was read
         log.write_text(f'{type(exc).__name__}: {exc}', encoding='utf8')
 
 
@@ -454,7 +493,7 @@ def textures(maps):
 
 def model_key(src):
     """The name of the preview of these exact files."""
-    parts = [str(src['blend']), str(stat_sig(src['blend'])), str(stat_sig(EXPORTER)), str(src.get('map_size', MAP_SIZE))]
+    parts = [str(src['blend']), str(stat_sig(src['blend'])), str(stat_sig(PREVIEW_MAKER)), str(src.get('map_size', MAP_SIZE))]
     parts += [f'{m}:{stat_sig(m)}' for v in src['maps'].values() for m in v.values() if m]
     if src.get('hair'):
         fur = src['hair']

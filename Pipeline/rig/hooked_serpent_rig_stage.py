@@ -12,7 +12,7 @@ part_names). {out} must be a fresh folder. The contract is only recorded: the ho
    hooked_serpent_measures.py turns them into the numbers of this body: stretch of roof and skin, crossings by kind.
 Writes {out}/rig/rig.blend, {out}/rig/rig-report.json, {out}/rig/rom/<pose>-<view>.png, {out}/review/rom-<view>.png,
 rom-looks.png and rom-weights.png. Exit 0 on pass, 1 on fail, 2 on bad input.
-poses() is also read by hooked_serpent_skeleton.py and, inside Blender, by Pipeline/engine/export_rom_blender.py: no scipy here."""
+poses() is also read by hooked_serpent_skeleton.py and Pipeline/engine/engine_samples.py."""
 from __future__ import annotations
 
 import argparse
