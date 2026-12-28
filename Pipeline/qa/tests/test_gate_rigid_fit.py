@@ -7,9 +7,14 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import json  # noqa: E402
 import tempfile  # noqa: E402
+import unittest.mock  # noqa: E402
 
+import gate_rigid_fit  # noqa: E402
+import uzsource  # noqa: E402
 from gate_rigid_fit import (conform_inputs, file_sha256, instance_masks, judge, judge_conform,  # noqa: E402
                             polygon_edges, similarity_fit)
+
+BLEND = Path(__file__).resolve().parents[3] / 'Toolbox/tests/fixtures/blend-read/experiment.blend'
 
 
 def meta(modifiers=(), shape_keys=(), faces='same'):
@@ -234,41 +239,37 @@ class ConformInputsCase(unittest.TestCase):
             conform_inputs(self.spec, self.source, self.placed)
 
 
-FIXTURE = r'''
-import bpy, sys, json
-args = json.loads(sys.argv[sys.argv.index("--") + 1])
-bpy.ops.wm.read_factory_settings(use_empty=True)
-for name, loc in (("Chest__000", (0, 0, 0)), ("Gloves__000", (-1, 0, 0)), ("Gloves__001", (1, 0, 0))):
-    bpy.ops.mesh.primitive_uv_sphere_add(location=loc, radius=0.3)
-    bpy.context.object.name = name
-bpy.ops.wm.save_as_mainfile(filepath=args["source"])
-objs = bpy.data.objects
-objs["Chest__000"].location.z += 0.5
-objs["Gloves__000"].location = (-0.8, 0.1, 0.2); objs["Gloves__000"].rotation_euler = (0, 0, 0.3)
-objs["Gloves__001"].scale = (0.9, 0.9, 0.9)
-if args["mode"] == "deform":
-    objs["Gloves__001"].data.vertices[0].co.x += 0.05
-if args["mode"] == "missing":
-    bpy.data.objects.remove(objs["Gloves__001"])
-bpy.ops.wm.save_as_mainfile(filepath=args["placed"])
-'''
+def ball(name, at, seed):
+    """An open cloud of triangles that no turn brings back onto itself."""
+    points = np.random.default_rng(seed).normal(scale=0.1, size=(300, 3))
+    corners = np.arange(300, dtype=np.uint32)
+    return {'name': name, 'positions': points + at, 'corners': corners, 'uv': [{'name': 'UVMap', 'values': np.zeros((300, 2))}]}
 
 
-@unittest.skipUnless(Path(__import__('gate_rigid_fit').BLENDER).exists(), 'Blender not installed')
+def scene(meshes):
+    return {'name': 'made', 'materials': [], 'bones': [], 'clips': [], 'meshes': meshes}
+
+
 class CompositeSourceCase(unittest.TestCase):
     """A composite source has one object per component and no object of the recipe's single name."""
 
     def run_gate(self, mode):
-        import gate_rigid_fit
-        import subprocess
+        parts = [ball('Chest__000', (0, 0, 0), 1), ball('Gloves__000', (-1, 0, 0), 2), ball('Gloves__001', (1, 0, 0), 3)]
+        placed = [dict(p) for p in parts]
+        placed[0]['positions'] = parts[0]['positions'] + (0, 0, 0.5)
+        placed[1]['positions'] = (parts[1]['positions'] + (1, 0, 0)) @ rotation((0, 0, 1), 17).T + (-0.8, 0.1, 0.2)
+        placed[2]['positions'] = (parts[2]['positions'] - (1, 0, 0)) * 0.9 + (1, 0, 0)
+        if mode == 'deform':
+            placed[2]['positions'][0, 0] += 0.05
+        if mode == 'missing':
+            placed.pop()
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / 'fixture.py').write_text(FIXTURE)
-            job = {'source': str(tmp / 'source.blend'), 'placed': str(tmp / 'placed.blend'), 'mode': mode}
-            subprocess.run([gate_rigid_fit.BLENDER, '-b', '--factory-startup', '--python', str(tmp / 'fixture.py'), '--',
-                            json.dumps(job)], check=True, capture_output=True)
-            code = gate_rigid_fit.main(['--source', job['source'], '--source-object', 'Mesh_0', '--placed', job['placed'],
-                                        '--placed-object', 'Mesh_0', '--output', str(tmp / 'verdict.json')])
+            uzsource.write(tmp / 'source.uzsource', scene(parts))
+            uzsource.write(tmp / 'placed.uzsource', scene(placed))
+            code = gate_rigid_fit.main(['--source', str(tmp / 'source.uzsource'), '--source-object', 'Mesh_0',
+                                        '--placed', str(tmp / 'placed.uzsource'), '--placed-object', 'Mesh_0',
+                                        '--output', str(tmp / 'verdict.json')])
             verdict = json.loads((tmp / 'verdict.json').read_text()) if (tmp / 'verdict.json').exists() else None
         return code, verdict
 
@@ -284,6 +285,29 @@ class CompositeSourceCase(unittest.TestCase):
         self.assertTrue(any('Gloves__001' in f for f in verdict['failures']))
         code, verdict = self.run_gate('missing')
         self.assertEqual((code, verdict), (2, None))
+
+
+class BlendCase(unittest.TestCase):
+    """A .blend is read by UzToolbox; what the reader refuses is an input error, never a pass."""
+
+    def judge(self, name):
+        with tempfile.TemporaryDirectory() as tmp:
+            code = gate_rigid_fit.main(['--source', str(BLEND), '--source-object', name, '--placed', str(BLEND),
+                                        '--placed-object', name, '--output', str(Path(tmp) / 'verdict.json')])
+        return code
+
+    def test_refused_file_is_an_input_error(self):
+        with unittest.mock.patch.object(gate_rigid_fit.blend, 'read', side_effect=RuntimeError('import.blend: shape keys')):
+            self.assertEqual(self.judge('Any'), 2)
+
+    def test_parent_and_modifier_of_the_report_fail(self):
+        mesh = dict(ball('Part', (0, 0, 0), 1), node='Part')
+        for lines, facts, code in (([], {}, 0), ([], {'parent': 'Empty'}, 1),
+                                   (['object Part: modifier Bend (old) (type 7), not applied'], {}, 1),
+                                   (['object Other: modifier Bend (type 7), not applied'], {}, 0)):
+            made = dict(scene([mesh]), not_carried=lines), {'objects': [{'name': 'Part', **facts}]}
+            with unittest.mock.patch.object(gate_rigid_fit.blend, 'read', return_value=made):
+                self.assertEqual(self.judge('Part'), code, (lines, facts))
 
 
 if __name__ == '__main__':

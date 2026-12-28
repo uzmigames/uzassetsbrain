@@ -7,8 +7,9 @@ Fit is placement (position, rotation, uniform scale) plus coverage cuts (AGENTS.
 to fit another"). Surface Deform, shrinkwrap, wrap fields, cloth stretch, re-simulation on a posed body and pose
 transfer by binding all leave a residual against every similarity transform, so they fail here.
 A placed copy with fewer vertices (a coverage cut) needs --index-map: an NPZ whose `source_index` array gives,
-for every placed vertex, its vertex in the source. Deforming modifiers, shape keys, parents, constraints and a
-mirrored transform fail. Exit codes: 0 pass, 1 fail, 2 input error. Never saves a blend or changes a source.
+for every placed vertex, its vertex in the source. Deforming modifiers, a parent and a
+mirrored transform fail. Exit codes: 0 pass, 1 fail, 2 input error. SRC and FIT are a .uzsource or a .blend; a .blend with
+shape keys, constraints or a mirrored object is refused by its reader (2, with the object named). Never changes a source.
 A source holding a generated pair (both hands, both boots) may place each side by its own similarity: --instances
 (default: instances.json beside the placed blend, when present) lists named instances, each taking the source's
 whole connected components whose centroid lies in a world-axis range, e.g.
@@ -30,14 +31,14 @@ CATALOG_JSON_BEGIN
   "id": "qa-gate-rigid-fit",
   "stages": ["fit"],
   "status": "candidate",
-  "runtime": "System Python 3 with numpy; Blender 5.2 headless (--factory-startup) for extraction",
+  "runtime": "System Python 3 with numpy; UzToolbox (import.blend) for a .blend",
   "inputs": {"source": "source blend + mesh object (the generated garment or part)", "placed": "placed blend + mesh object", "index_map": "NPZ source_index for a coverage-cut copy", "instances": "optional rigid-fit-instances-v1 JSON for a generated pair placed side by side"},
   "outputs": {"verdict": "rigid-fit-verdict-v1 JSON: status, residual_mm, transform, failures, file hashes"},
   "effects": {"files": "writes only --output", "shared_app": false},
   "usage": "python Pipeline/qa/gate_rigid_fit.py --source SRC.blend --source-object O --placed FIT.blend --placed-object O --output PIECE/qa/rigid-fit-verdict.json",
   "archetypes": ["humanoid", "cloth-tunic", "leather-strap-belt"],
   "limits": [
-    "Raw mesh data in world space: unapplied modifiers other than weighted normal, triangulate and edge split fail the gate",
+    "Raw mesh data in world space: a modifier that is not applied fails the gate (the reader names no kind that keeps the points)",
     "A placed copy with a different vertex count needs the source-index map of its cut"
   ]
 }
@@ -45,11 +46,9 @@ CATALOG_JSON_END
 """
 from __future__ import annotations
 
-import os
 import argparse
 import hashlib
 import json
-import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -57,7 +56,10 @@ from pathlib import Path
 
 import numpy as np
 
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scene'))
+import blend  # noqa: E402
+import uzsource  # noqa: E402
+
 NON_DEFORMING = {'WEIGHTED_NORMAL', 'TRIANGULATE', 'EDGE_SPLIT'}
 
 
@@ -238,71 +240,47 @@ def instance_masks(source, loops, starts, spec):
     return [(name, owner[label] == i) for i, name in enumerate(names)]
 
 
-WORKER = r'''
-import bpy, json, sys, hashlib
-import numpy as np
-args = json.loads(sys.argv[sys.argv.index("--") + 1])
-out = {}
-for side in ("source", "placed"):
-    bpy.ops.wm.open_mainfile(filepath=args[side]["file"], load_ui=False)
-    name = args[side]["object"]
-    if name is None:          # composite source: every mesh object, by name
-        obs = sorted((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: o.name)
+def side_of(path, name, work):
+    """(world points in metres, corners, first corner of each polygon, facts) of the object `name`; without a name of every mesh object, sorted by name."""
+    path, facts = Path(path), {}
+    if path.suffix.lower() == '.blend':
+        scene, report = blend.read(path, work, '--no-clips')
+        facts = {o['name']: o for o in report['objects']}
     else:
-        obs = [bpy.data.objects.get(name)]
-    if not obs or obs[0] is None or obs[0].type != "MESH":
-        raise SystemExit(f"{side}: no mesh object {name!r}")
-    worlds, all_loops, all_starts, digest, uv, objects = [], [], [], hashlib.sha256(), hashlib.sha256(), []
-    meta = {"modifiers": [], "shape_keys": [], "parent": None, "constraints": []}
-    vertex_offset = loop_offset = 0
-    for ob in obs:
-        if not ob.users_scene:
-            # saved without a scene: matrix_world reads identity until linked, and the gate would compare raw meshes
-            # (Docs/Lessons/fit-placed-blend-outside-scene-reads-identity.md)
-            bpy.context.scene.collection.objects.link(ob)
-            bpy.context.view_layer.update()
-        me = ob.data
-        co = np.empty(len(me.vertices) * 3, np.float64); me.vertices.foreach_get("co", co)
-        co = co.reshape(-1, 3)
-        m = np.array(ob.matrix_world, np.float64)
-        worlds.append((co @ m[:3, :3].T + m[:3, 3]) * (bpy.context.scene.unit_settings.scale_length or 1.0))
-        loops = np.empty(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", loops)
-        starts = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("loop_start", starts)   # int32: Blender ints
-        digest.update(loops.tobytes() + starts.tobytes())
-        all_loops.append(loops + vertex_offset); all_starts.append(starts + loop_offset)
-        vertex_offset += len(me.vertices); loop_offset += len(me.loops)
-        for layer in me.uv_layers:
-            data = np.empty(len(me.loops) * 2, np.float32); layer.data.foreach_get("uv", data)
-            uv.update(layer.name.encode() + data.tobytes())
-        meta["modifiers"] += [md.type for md in ob.modifiers]
-        meta["shape_keys"] += [k.name for k in me.shape_keys.key_blocks[1:]] if me.shape_keys else []
-        meta["parent"] = meta["parent"] or (ob.parent.name if ob.parent else None)
-        meta["constraints"] += [c.type for c in ob.constraints]
-        objects.append({"name": ob.name, "vertices": len(me.vertices)})
-    np.save(args[side]["npy"], np.concatenate(worlds))
-    np.save(args[side]["npy"][:-4] + "-loops.npy", np.concatenate(all_loops))
-    np.save(args[side]["npy"][:-4] + "-starts.npy", np.concatenate(all_starts))
-    out[side] = {"vertices": vertex_offset, "faces": int(sum(len(s) for s in all_starts)),
-                 "faces_sha256": digest.hexdigest(), "uv_sha256": uv.hexdigest(), **meta,
-                 **({"objects": objects} if name is None else {})}
-with open(args["meta"], "w") as f: json.dump(out, f)
-'''
+        scene = uzsource.read(path)
+    meshes = {m.get('node', m['name']): m for m in scene['meshes']}
+    names = sorted(meshes) if name is None else [name]
+    if not names or names[0] not in meshes:
+        raise LookupError(f'no mesh object {name!r}')
+    points, corners, starts, faces, uv = [], [], [], hashlib.sha256(), hashlib.sha256()
+    point = corner = 0
+    for mesh in (meshes[n] for n in names):
+        loops = mesh['corners'].astype(np.int32)
+        sizes = mesh['face_sizes'].astype(np.int64) if 'face_sizes' in mesh else np.full(len(loops) // 3, 3)
+        first = (np.cumsum(sizes) - sizes).astype(np.int32)
+        faces.update(loops.tobytes() + first.tobytes())
+        points.append(mesh['positions'])
+        corners.append(loops + point)
+        starts.append(first + corner)
+        point, corner = point + len(mesh['positions']), corner + len(loops)
+        for layer in mesh.get('uv', ()):
+            uv.update(layer['name'].encode() + layer['values'].astype(np.float32).tobytes())
+    return np.concatenate(points), np.concatenate(corners), np.concatenate(starts), {
+        'vertices': point, 'faces': sum(map(len, starts)), 'faces_sha256': faces.hexdigest(), 'uv_sha256': uv.hexdigest(),
+        'modifiers': [line.rsplit('(', 1)[1].split(')')[0] for line in blend.modifiers(scene, names)],
+        'shape_keys': [], 'parent': next((facts[n]['parent'] for n in names if 'parent' in facts.get(n, ())), None), 'constraints': [],
+        **({'objects': [{'name': n, 'vertices': len(meshes[n]['positions'])} for n in names]} if name is None else {})}
 
 
 def extract(args, workdir, composite=False):
-    job = {'meta': str(workdir / 'meta.json')}
+    out, meta = {}, {}
     for side in ('source', 'placed'):
-        job[side] = {'file': str(Path(getattr(args, side)).resolve()),
-                     'object': None if composite else getattr(args, side + '_object'), 'npy': str(workdir / f'{side}.npy')}
-    script = workdir / 'worker.py'
-    script.write_text(WORKER, encoding='utf8')
-    run = subprocess.run([args.blender, '-b', '--factory-startup', '--python', str(script), '--', json.dumps(job)],
-                         capture_output=True, text=True)
-    if run.returncode or not Path(job['meta']).exists():
-        raise RuntimeError(f'Blender extraction failed:\n{run.stdout[-2000:]}\n{run.stderr[-2000:]}')
-    meta = json.loads(Path(job['meta']).read_text(encoding='utf8'))
-    topology = (np.load(str(workdir / 'source-loops.npy')), np.load(str(workdir / 'source-starts.npy')))
-    return np.load(job['source']['npy']), np.load(job['placed']['npy']), meta, topology
+        name = None if composite else getattr(args, side + '_object')
+        try:
+            *out[side], meta[side] = side_of(getattr(args, side), name, workdir / f'{side}{"-all" if composite else ""}')
+        except LookupError as exc:
+            raise RuntimeError(f'{side}: {exc.args[0]}') from None
+    return out['source'][0], out['placed'][0], meta, tuple(out['source'][1:])
 
 
 def main(argv=None):
@@ -316,7 +294,6 @@ def main(argv=None):
     parser.add_argument('--tolerance-mm', type=float, default=0.05)
     parser.add_argument('--instances')
     parser.add_argument('--max-edge-change-mm', type=float, default=5.0)
-    parser.add_argument('--blender', default=BLENDER)
     args = parser.parse_args(argv)
     if args.instances is None and (Path(args.placed).parent / 'instances.json').exists():
         args.instances = str(Path(args.placed).parent / 'instances.json')
