@@ -17,6 +17,9 @@ The standard look is dark fantasy, `DARK` in `Pipeline/screenshots/stage.py`: on
    `Pipeline/screenshots/examples/scene.json`, or of the creature it is most like. No program per creature.
 5. **Put it together in UzCatalog, never in Blender:** `Tools/mesh-venv/Scripts/python.exe Pipeline/screenshots/compose.py "<Family>/<Name>"` lays out every set and
    takes its quick picture (`--sets` leaves the pictures of the list old: not for a result that is shown). Look at each one, correct it in the tab (`change the scene`) or in the file, until it is right: whole body, eyes to the lens, on or beside something, footlights on.
+   **A pale or a black coat, a set by day, dust:** the power of the lamps is in the guide, "Pale and black coats, night and day".
+   **Every coat and every worn piece has all its maps in the set,** and after any new paint the set is laid out again; look at the live set too, not only at the still.
 6. **Show it to the owner in UzCatalog:** the tab appears by itself once a set is made.
-7. **Then the 4K pictures** with `photograph.py` in Blender, in the background, through the lock of the card (at most two Blenders open), each looked at in full size.
+7. **Then the 4K pictures** with `photograph.py` in Blender, in the background, through the lock of the card (at most two Blenders open), each looked at in full size; or the live set drawn by
+   UzCatalog at 3840x2160, which was accepted once for a set by night and by day. No lamp may stand in the frame.
 8. **Write down** what was new in the guide, commit `scene.json` (pictures and sets are not in git), clean `_tmp/`.

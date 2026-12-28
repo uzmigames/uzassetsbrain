@@ -165,6 +165,38 @@ Colours have names: `white`, `cold`, `sky`, `warm`, `fire`, `lava`, `amber`; or 
   bloom. The melt is deep red and only its hottest part orange. Few sparks: a cloud of them looks like confetti.
 - **The set stays behind the model:** the props of the set are darkened to between .28 and .5 of their colour.
 
+## Pale and black coats, night and day
+
+Learned on one animal with several coats, some white and some black, photographed in a building at night and in a yard by day. The owner kept nine pictures of the first and five of the second. The numbers belong to a body of about
+2.5 m and to lamps 3 to 6 m away; for another size begin with them and look.
+
+**The set is cut from what exists.** One spot of a finished level goes into one scenery file per shot (240 to 400 MB each, made again by a script, not in git). An empty meadow with one picture was refused; a place with a door, a wall and a lantern was kept.
+
+**The lamps belong to the coat, not to the set.** One table of power for every coat burns the white or loses the black.
+
+| | By night, in a building | By day |
+|---|---|---|
+| White hair, white legs | against the dark wall, beside a visible lantern; lower the key until the white star of the head has no pixel at 240 or above (seen: 142 such pixels, then none at 2,100 W) | key at most about 5,500 W: above it the white burns |
+| Black | against the pale blue door, so that the outline reads; rim and edge 450 and 340 W, large (3.5 m). 900 and 700 W gave wet strips along the back | key 14,000 to 22,000 W, large |
+| Head, any coat | 460 W at 3.4 m, 1 m wide, 38 degrees high, on a dark brown background | long lens (135 mm, f/2.8), lens and animal on the same side of a rail |
+
+- **Night:** the set dark and warm, the animal the brightest thing in it, the source of the light seen in the picture (a lantern), the only cold light in the door.
+- **Day:** the sun from the side. Thin air (.0025) and exposure 0 take the milk away. Sharp crowns of trees read as pasted leaves: stop 1.4 to 2 and air of .004 to .006 behind the animal.
+- **The lamp of the eye is a narrow disc that gathers its watts:** 1 to 1.5 W is its whole range. 60 W burnt the head; 6 W beside the lens lit the cheek with it and made the head flat. Unproven: a crisp point in the eye did not come on two of the pictures, with two aims each.
+- **A rim straight behind a saddle** burns its metal edge: move it to the side.
+- **Dust and thrown sand are geometry:** puffs of triangles smaller than a pixel, in a very light sand colour, behind the feet. Grains of a pixel or more read as dirt on white legs.
+
+**Kept:** the whole animal in three quarters between two lanterns; the head on dark brown; rearing in the door; walking out of the dark towards the lens; a black outline against the pale door; the saddle near; and by day a gallop from the side, one towards the lens,
+a hard stop with thrown sand, two animals side by side. **Refused:** a bare foot near the lens; milky air by day; a rope or a rail that crosses the animal.
+
+**Before a picture counts:**
+
+1. **Every worn piece and every coat has all its maps in the set.** The script that writes the set asserts that the folder of each coat holds every map the base has: without its normal map a coat turns dark and glitters ([lesson](Lessons/render-narrow-eye-light-and-missing-map-of-a-coat.md)).
+2. **After any new paint the set is laid out again:** a bridle painted afterwards stood there in the wrong material, because the set keeps the maps of the day it was made.
+3. **The still and the live set are both looked at.** They can differ: one coat had a pale mane in the picture and a dark one in the live set.
+4. **No lamp in the frame:** project every lamp into the picture after each move of a lamp or camera. One at the edge is a glowing dot in the sky, first seen at 4K.
+5. **The 4K file** (3840x2160) at 100 %, in pieces: eye, feet, edge of the hair, corners. The set drawn at that size by UzCatalog, about 20 seconds a picture, was accepted here in place of a path-traced one.
+
 ## Picture
 
 3840x2160, at most 512 samples, noise limit .015, OpenImageDenoise, depth of field of a real lens (f/7 to f/9). Sparks are kept out of the line between the lens and the face.
@@ -191,6 +223,10 @@ Colours have names: `white`, `cold`, `sky`, `warm`, `fire`, `lava`, `amber`; or 
 | Flames like pink paper | fire brighter than the picture can show loses its colour | a strength of its own (`ember('Fire', ...)`) and a more golden ramp (`FIRE`) than the melt |
 | Set changed, pictures of the list not | the live set is new, its picture in the list old | lay out without `--sets`; an open window watches the folder `Screenshots` and renews pictures and set by itself (tested in parts, not seen in an open window) |
 | Lava as bright noise in a set of `compose.py` | the bottom of the river bed shows | the sheet of melt is a mesh of the set too |
+| A piece painted after the set was made | it stands there in an old or wrong material | lay the set out again after every paint |
+| A coat whose folder lacks a map | dark, with glitter | every coat has every map the base has, asserted by the script that writes the set |
+| One lamp table for all coats | the white burns, the black is a hole | power by coat ("Pale and black coats, night and day") |
+| A lamp just inside the frame | a glowing dot in the sky, seen only at 4K | project every lamp into the picture |
 | The floor measured with the creature already standing in the set | it floats or sinks | `photograph.py` hides it while the floor is measured |
 | Flames where the wax is only bright | candles that do not burn | the flames stand where the `Emissive` map glows |
 
@@ -207,7 +243,7 @@ Colours have names: `white`, `cold`, `sky`, `warm`, `fire`, `lava`, `amber`; or 
 
 ## Animals together, with fur, in a building
 
-**Pictures for a post or a store always come from a `scene.json` with its own light, path-traced at the end,** never from the viewer's mode Render: such pictures were refused. `Pipeline/screenshots/outdoors.py` (props, houses and creatures in one
+**Pictures for a post or a store always come from a `scene.json` with its own light, path-traced at the end or drawn at 4K by the catalogue from that live set,** never from the viewer's plain mode Render: such pictures were refused. `Pipeline/screenshots/outdoors.py` (props, houses and creatures in one
 scene for the mode Render, stills and films) is for looking, not for a post.
 
 - **A house stands on the stage as the level has it.** The lamps counted from the camera (`lights`, `footlights`) pass through its walls and roof; the lamps of the place (`lamps`: the moon, `fires`: the lanterns) are stopped by them, which gives
