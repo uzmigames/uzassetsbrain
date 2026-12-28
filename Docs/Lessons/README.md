@@ -81,6 +81,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [reference-hands-seen-from-the-edge](reference-hands-seen-from-the-edge.md): the A-pose is the rest pose of the engine's own mannequin, traced from a render of a body that stands in it; never from memory, never straight arms.
 - [reference-heights-from-a-survey-before-the-fit](reference-heights-from-a-survey-before-the-fit.md): check the heights and girths of a drawn figure against a survey of real people before fitting a mesh to it.
 - [references-piece-that-seems-missing-is-looked-up-in-the-switches-first](references-piece-that-seems-missing-is-looked-up-in-the-switches-first.md): a scalloped collar that seemed not built was the rein with its cloth tongues, built by the script and switched off in that lane.
+- [reference-approved-animal-view-is-measured-against-real-ones](reference-approved-animal-view-is-measured-against-real-ones.md): hock, back and stifle of an approved view were outside of the real range, and generator, rig and paint paid for it; a second generation by region did not help, because the picture was the limit.
 
 ### Generation
 
@@ -179,6 +180,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [low-tiny-tunnels-stop-the-reduction](low-tiny-tunnels-stop-the-reduction.md): reduce a rough part as far as it goes; if it stops early, cut the strands with tiny tunnels out of the high.
 - [low-edges-where-materials-meet](low-edges-where-materials-meet.md): draw the line between two materials first; the low, the ID and the texture sheets follow it.
 - [low-hands-need-joints-and-nails](low-hands-need-joints-and-nails.md): three rings at every finger joint and nails as plates of their own; look at the closed fist before the UV.
+- [low-two-sides-of-a-thin-cloth-keep-the-same-cuts](low-two-sides-of-a-thin-cloth-keep-the-same-cuts.md): pale specks in a skirt at LOD1 to LOD3 were its lining; give the lining the triangles of the outer side, turned round, and move both sides of a point together.
+- [low-clearing-a-level-is-measured-after-it](low-clearing-a-level-is-measured-after-it.md): lifting a level off the body cured one place and opened another, and once it had not run at all; the same count before and after, in the build itself.
 
 ### Bake
 
@@ -229,6 +232,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [review-paint-never-changes-who-it-is](review-paint-never-changes-who-it-is.md): detail may change, but what is wider than 4 mm in the colour of a face stays; show the whole face beside the last one first.
 - [painting-smooth-animal-relief-of-skin-left-out](painting-smooth-animal-relief-of-skin-left-out.md): veins, bone edges and tendons of a short-haired animal are drawn by named courses in space; "comes later" goes into the plan of the later stage.
 - [painting-coat-counted-from-landmarks](painting-coat-counted-from-landmarks.md): the coat of a smooth animal is one colour field counted from landmarks; mane, tail and feet are dyed against it and measured.
+- [painting-projected-views-bring-clouds-measure-the-calm](painting-projected-views-bring-clouds-measure-the-calm.md): the accepted white coat was four times calmer over a hand's breadth than the brown one projected from views; count the spread of lightness at 15 cm, 4 cm, 1.2 cm and hair by hair.
 
 ### Hair, fur, feathers
 
@@ -313,6 +317,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-pose-partial-transfer-reopens-landmarks](rig-pose-partial-transfer-reopens-landmarks.md): after copying one limb between poses, check all landmarks again; grip, depth and elbow are solved together.
 - [rig-stiff-pieces-get-one-weight-each](rig-stiff-pieces-get-one-weight-each.md): weights from the nearest skin bend iron and wood; one weight a piece, edges and depth measured together.
 - [rig-loose-cloth-needs-length-and-depth-together](rig-loose-cloth-needs-length-and-depth-together.md): a cloth pushed out of the legs place by place passes the depth and is torn; hold lengths and depth in one solve, judge the edges first.
+- [rig-soft-layer-under-plates-takes-the-weights-of-the-skin](rig-soft-layer-under-plates-takes-the-weights-of-the-skin.md): mail solved to keep its own length opened a bare neck in every grazing clip; with the weights of the skin below it the opening fell to under a third.
+- [rig-cord-keeps-more-distance-than-its-own-radius](rig-cord-keeps-more-distance-than-its-own-radius.md): a rein or a rope is solved as a line but drawn as a tube; measure the radius first and ask for the radius and a margin.
 
 ### Engine
 
@@ -336,6 +342,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [level-light-is-measured-islands](level-light-is-measured-islands.md): measure the brightness of the reference pictures; weak fill, separate fires, one light on the hero.
 - [level-hide-what-covers-the-hero](level-hide-what-covers-the-hero.md): what is built over a road vanishes whole; what stands in front of the hero opens as a hole.
 - [level-touching-is-not-standing](level-touching-is-not-standing.md): ask whether the foot stands, the door leads somewhere and the room is closed; a chain of touching pieces answers none of them.
+- [engine-held-thing-in-two-shapes-lives-in-one-clip](engine-held-thing-in-two-shapes-lives-in-one-clip.md): twin bones carry the held shape, nothing is skinned to them, and one weight in the animation graph lays them over the free ones; built, not yet seen in the running engine.
 
 ### Export
 
@@ -348,6 +355,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-clip-keeps-the-place-of-the-clip-before](export-clip-keeps-the-place-of-the-clip-before.md): clear the pose before every clip, or one without pelvis keys takes the place of the last.
 - [export-shut-lips-share-the-nearest-point](export-shut-lips-share-the-nearest-point.md): weights taken from the nearest point glue lips and lids that are shut at rest; carry them corner by corner and count the bridging triangles.
 - [fbx-geometry-probe-disable-texture-search](fbx-geometry-probe-disable-texture-search.md): switch the image search off when an FBX is read only for its geometry.
+- [export-stops-at-a-piece-it-does-not-know](export-stops-at-a-piece-it-does-not-know.md): new saddles, manes and bridles came in after the export was written; it names every piece it knows, stops at any other and at an unpainted one, and never renumbers a choice.
 
 ### Review and QA
 

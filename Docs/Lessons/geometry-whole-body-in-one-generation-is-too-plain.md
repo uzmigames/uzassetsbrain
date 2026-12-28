@@ -43,4 +43,6 @@ LESSON_JSON_END -->
 
 **Fix, proposed and not tried.** Keep the head. Generate the body in large regions (front, trunk, rear), each from pictures of its own with real anatomy; first only the front, in clay, beside the bar. Known danger: joins of parts failed twice on such a body.
 
+**Tried since, on the front alone.** Little gain: the front with its legs is nearly as tall as the whole animal, so it got only 1.19 times the pixels, and the picture was as soft as before. The join held: both skins as signed distances, passed over from one to the other across 34 cm of the barrel, no groove. It had two faults of its own, dust on back and belly and the old breast coming through; the changed script was never seen running. So measure the picture first: [reference-approved-animal-view-is-measured-against-real-ones](reference-approved-animal-view-is-measured-against-real-ones.md).
+
 **Check.** An approved picture says what is wanted. The named bar says how good it has to be. The high is judged against both.
