@@ -233,6 +233,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-smooth-animal-relief-of-skin-left-out](painting-smooth-animal-relief-of-skin-left-out.md): veins, bone edges and tendons of a short-haired animal are drawn by named courses in space; "comes later" goes into the plan of the later stage.
 - [painting-coat-counted-from-landmarks](painting-coat-counted-from-landmarks.md): the coat of a smooth animal is one colour field counted from landmarks; mane, tail and feet are dyed against it and measured.
 - [painting-projected-views-bring-clouds-measure-the-calm](painting-projected-views-bring-clouds-measure-the-calm.md): the accepted white coat was four times calmer over a hand's breadth than the brown one projected from views; count the spread of lightness at 15 cm, 4 cm, 1.2 cm and hair by hair.
+- [painting-recipe-field-that-the-builder-never-reads](painting-recipe-field-that-the-builder-never-reads.md): count the fields of the recipes against those the builder reads; what cannot be made is named in the report.
 
 ### Hair, fur, feathers
 
