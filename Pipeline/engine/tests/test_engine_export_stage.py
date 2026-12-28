@@ -1,7 +1,7 @@
 """Export stage of the factory route: the engine receipt rules, the GLB texture check, the pinned programs, the UzEngine
 cook and its gates, the export without a UzEngine, the source rig lineage of the delivered rest data, the engine ROM
 board, and the whole stage with its programs stood in (a nonzero cook exit, an image that does not decode, a GLB material
-that is not the texture set, a rig that changes during the export). No test runs a real cook: fake_cook stands in for the
+that is not the texture set, a rig that changes during the export); WholeStage runs it with its own programs where they are built. No test runs a real cook: fake_cook stands in for the
 toolbox operation.
 
 Every run that writes stage files does so inside the repository (fixtures/engine-stage-runs/, ignored by git): the
@@ -12,6 +12,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import struct
 import sys
 import tempfile
@@ -29,12 +30,15 @@ from Pipeline.engine import engine_export_stage as stage  # noqa: E402
 from Pipeline.engine import engine_check  # noqa: E402
 from Pipeline.engine import rom_contract  # noqa: E402
 sys.path.insert(0, str(ROOT / 'Pipeline/scene'))
+sys.path[:0] = [str(ROOT / 'Pipeline/creature'), str(Path(__file__).resolve().parent)]
+import check_views  # noqa: E402
 import fbx  # noqa: E402
+import rig_document  # noqa: E402
+import toolbox  # noqa: E402
 import uzsource  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures'
 SCRATCH = FIXTURES / 'engine-stage-runs'
-LOD_TOOLBOX = ROOT / stage.TOOLBOX                  # without the built toolbox the headless run makes no LOD
 
 
 def prepare(height=1.2, renders=3, textured=True):
@@ -1211,3 +1215,134 @@ class StageAlone(unittest.TestCase):
         self.assertEqual([f.split(':')[0] for f in receipt['failures']], ['UzEngine set'])
         self.assertFalse((attempt / 'export/uzengine').exists())
 
+
+def programs():
+    """UzAsset3D and UzCatalog, or None where one is not built (UZASSET3D and UZCATALOG name them elsewhere)."""
+    try:
+        tool = fbx.tool()
+    except FileNotFoundError:
+        return None
+    catalogue = Path(os.environ.get('UZCATALOG') or check_views.CATALOG)
+    return (tool, catalogue) if catalogue.is_file() else None
+
+
+def column(rings, around, height=1.2, radius=.15):
+    """A closed column that stands on the ground: points, corners, and a UV with the side and the two lids as islands of their own."""
+    a = 2 * np.pi * np.arange(around) / around
+    z = np.linspace(0, height, rings)
+    V = np.stack([np.tile(radius * np.cos(a), rings), np.tile(radius * np.sin(a), rings), np.repeat(z, around)], 1)
+    V = np.concatenate([V, [[0, 0, 0], [0, 0, height]]])
+    corners, uv = [], []
+    for r in range(rings - 1):
+        for k in range(around):
+            quad = [(r, k), (r, k + 1), (r + 1, k + 1), (r + 1, k)]
+            for tri in ((0, 1, 2), (0, 2, 3)):
+                corners += [quad[i][0] * around + quad[i][1] % around for i in tri]
+                uv += [(.02 + .6 * quad[i][1] / around, .02 + .96 * quad[i][0] / (rings - 1)) for i in tri]
+    for ring, middle, at, turn in ((0, len(V) - 2, (.82, .25), -1), (rings - 1, len(V) - 1, (.82, .75), 1)):
+        for k in range(around):
+            pair = (k, k + 1)[::turn]
+            corners += [middle, *(ring * around + i % around for i in pair)]
+            uv += [at, *((at[0] + .15 * np.cos(2 * np.pi * i / around), at[1] + turn * .15 * np.sin(2 * np.pi * i / around)) for i in pair)]
+    return V, np.array(corners, np.uint32), np.array(uv, float)
+
+
+@unittest.skipUnless(programs(), 'UzAsset3D or UzCatalog is not built')
+class WholeStage(unittest.TestCase):
+    """The whole stage with its own programs on a column with three bones, made here; only the cook is stood in. A run that failed stays
+    in fixtures/engine-stage-runs/."""
+    @classmethod
+    def setUpClass(cls):
+        tool, catalogue = programs()
+        SCRATCH.mkdir(parents=True, exist_ok=True)
+        cls.dir, cls.failed = Path(tempfile.mkdtemp(prefix='whole-', dir=SCRATCH)), False
+        inputs = cls.dir / 'inputs'
+        inputs.mkdir()
+        cls.rig, cls.high = inputs / 'rig.uzsource', inputs / 'high.uzsource'
+        bones = {f'part_{i}': {'head': (0, 0, .4 * i), 'tail': (0, 0, .4 * i + .4), 'parent': f'part_{i - 1}' if i else None} for i in range(3)}
+        V, corners, uv = column(37, 32)
+        cls.triangles = len(corners) // 3
+        rig_document.write(cls.rig, bones, V, [f'part_{min(2, int(z / .4))}' for z in V[:, 2]])
+        scene = uzsource.read(cls.rig)
+        skin = scene['meshes'][0]['skin']
+        scene['meshes'] = toolbox.triangles('Low', V, corners, uv=[{'name': 'UVMap', 'values': uv}], materials=[0],
+                                            face_materials=np.zeros(cls.triangles, np.uint32), skin=skin)['meshes']
+        scene['materials'] = [{'name': 'Body'}]
+        scene['meshes'][0]['vertex_normals'] = (V * (1, 1, 0) / np.linalg.norm(V[:, :2], axis=1, keepdims=True).clip(1e-6)).astype(np.float32)
+        uzsource.write(cls.rig, scene)
+        uzsource.write(cls.high, toolbox.triangles('Mesh_0', *column(73, 64)[:2]))
+        cls.sha256 = stage.sha256(cls.rig)
+        rng = np.random.default_rng(1)                               # masters of 128 px, delivered with 64; the AO varies
+        for kind, picture in (('BaseColor', rng.integers(60, 200, (128, 128, 3))), ('Normal', np.full((128, 128, 3), (128, 128, 255))),
+                              ('ORM', np.dstack([rng.integers(40, 200, (128, 128)), np.full((128, 128), 160), np.zeros((128, 128))]))):
+            Image.fromarray(picture.astype(np.uint8)).save(inputs / f'X_Body_{kind}.png')
+        (inputs / 'contract.json').write_text(json.dumps({'height_m': 1.2}))
+        (inputs / 'paint.uzp').write_bytes(b'paint project')
+        for name in ('toolbox.exe', 'UzPainter.exe'):
+            (inputs / name).write_bytes(name.encode())
+        (inputs / 'uzengine-runtime').mkdir()
+        with mock.patch.object(stage, 'run_cook', fake_cook()), mock.patch.object(check_views, 'CATALOG', catalogue):
+            cls.code = stage.main([
+                '--out', str(cls.dir / 'stage'), '--rig', str(cls.rig), '--high', str(cls.high), '--spp', str(inputs / 'paint.uzp'),
+                *(x for flag, kind in (('--basecolor', 'BaseColor'), ('--normal', 'Normal'), ('--orm', 'ORM')) for x in (flag, str(inputs / f'X_Body_{kind}.png'))),
+                '--name', 'Fixture Name', '--set', 'Body', '--contract', str(inputs / 'contract.json'), '--parts', '', '--resolution', '256', '--delivery-px', '64',
+                '--lod-toolbox', str(tool), '--lod-toolbox-sha256', stage.sha256(tool),
+                '--cook-toolbox', str(inputs / 'toolbox.exe'), '--cook-toolbox-sha256', stage.sha256(inputs / 'toolbox.exe'),
+                '--uzpainter', str(inputs / 'UzPainter.exe'), '--uzpainter-sha256', stage.sha256(inputs / 'UzPainter.exe'),
+                '--uzengine-runtime', str(inputs / 'uzengine-runtime')])
+        cls.receipt = json.loads((cls.dir / 'stage/export/engine-receipt.json').read_text(encoding='utf8'))
+
+    def tearDown(self):
+        result = getattr(getattr(self, '_outcome', None), 'result', None)
+        if result is not None and any(test is self for test, _ in result.failures + result.errors):
+            type(self).failed = True
+
+    @classmethod
+    def tearDownClass(cls):
+        if cls.failed:
+            print(f'\nWholeStage: the run is kept (exit {cls.code}): {cls.dir}', file=sys.stderr)
+        else:
+            shutil.rmtree(cls.dir, ignore_errors=True)
+
+    def test_the_stage_passes(self):
+        self.assertEqual((self.receipt['failures'], self.code), ([], 0))
+        self.assertEqual((self.receipt['export_status'], self.receipt['delivery_files_missing'], self.receipt['split']), ('pass', 0, False))
+        self.assertEqual([m['material'] for m in self.receipt['combined']['material_sections']], ['Body'])
+        self.assertAlmostEqual(self.receipt['height_m'], 1.2, places=3)
+
+    def test_the_rig_is_only_read_and_named_in_the_rest(self):
+        rest = json.loads((self.dir / 'stage/deliver/skm_rest.json').read_text(encoding='utf8'))
+        file = stage.sha256(self.dir / 'stage/deliver/SKM_FixtureName.fbx')
+        self.assertEqual((stage.sha256(self.rig), rest['source_rig_sha256'], rest['source_rig_unchanged'], rest['fbx_sha256']), (self.sha256, self.sha256, True, file))
+        rom_contract.validate_source_link(self.sha256, file, rest)
+
+    def test_the_glb_holds_the_delivered_maps_with_the_ao(self):
+        check = self.receipt['glb_textures']
+        self.assertEqual((check['pass'], check['problems']), (True, []))
+        self.assertTrue(check['materials'][0]['occlusion_shares_orm_image'])
+        for slot in ('base_color', 'normal', 'orm', 'occlusion'):
+            entry = check['materials'][0]['slots'][slot]
+            self.assertEqual((entry['px'], set(entry['max_abs_diff'].values())), ([64, 64], {0}), slot)
+
+    def test_the_pictures_show_the_piece(self):
+        pictures = sorted((self.dir / 'stage/review').glob('engine-*.png'))
+        self.assertEqual([f.stem for f in pictures], ['engine-back', 'engine-front', 'engine-three_quarter'])
+        for file in pictures:
+            self.assertGreater(cv2.imread(str(file)).std(), 5, file.name)
+
+    def test_every_level_is_lighter_and_skinned(self):
+        levels = self.receipt['lods']['levels']
+        self.assertEqual([(l['level'], l['pass']) for l in levels], [(1, True), (2, True), (3, True)])
+        count = self.triangles
+        for level in (1, 2, 3):
+            back = self.dir / f'back-{level}'
+            fbx.run([toolbox.program('import.fbx'), 'op', 'import.fbx', self.dir / f'stage/deliver/SKM_FixtureName_LOD{level}.fbx', '--output-dir', back],
+                    'import.fbx')
+            scene = uzsource.read(next(back.glob('*.uzsource')))
+            mesh, = [m for m in scene['meshes'] if 'skin' in m]
+            now = len(mesh['corners']) // 3
+            self.assertLess(now, count * .7)
+            sums = np.add.reduceat(np.asarray(mesh['skin']['weights'], float), np.asarray(mesh['skin']['offsets'], np.int64)[:-1])
+            np.testing.assert_allclose(sums, 1, atol=1e-4)
+            self.assertEqual({b['name'] for b in scene['bones']} & {'part_0', 'part_1', 'part_2'}, {'part_0', 'part_1', 'part_2'})
+            count = now

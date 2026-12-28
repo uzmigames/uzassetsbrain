@@ -339,7 +339,7 @@ def coloured(mesh, colours, target):
     picture[:len(kinds)] = np.round(kinds[:, ::-1] * 255 / 31)
     cell = max(1, MAP // side)
     cv2.imencode('.png', picture.reshape(side, side, 3).repeat(cell, 0).repeat(cell, 1))[1].tofile(str(target))
-    first = of.ravel()[np.asarray(mesh['triangles']).reshape(-1, 3)[:, 0]]
+    first = of.ravel()[np.asarray(mesh['corners']).reshape(-1, 3)[:, 0]]
     uv = np.stack([(first % side + .5) / side, 1 - (first // side + .5) / side], 1)
     return {**mesh, 'uv': [{**(mesh.get('uv') or [{'name': 'UVMap'}])[0], 'values': np.repeat(uv, 3, 0)}]}
 
