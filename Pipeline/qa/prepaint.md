@@ -14,24 +14,21 @@ python Pipeline/qa/gate_prepaint.py --spec '<piece>/qa/prepaint-spec.json'
 python -m unittest discover Pipeline/qa/tests
 ```
 
-For a Blender source, first copy the scene to a private work directory, then extract:
+The arrays of the low, and of the high where the spec names one, come from a `.blend`, `.uzsource` or `.fbx`:
 
 ```powershell
-& $env:UZ_BLENDER -b --factory-startup --python Pipeline/qa/prepaint_blender.py -- jobs.json
+python Pipeline/qa/prepaint_mesh.py --low low.blend[:Object] [--high high.blend[:Object]] --output DIR
 ```
 
-The adapter accepts a JSON list. Each job has `blend`, `low`, `output`, and optional
-`maps` entries with `name`, `path` or embedded `image`, and `scalar`. Optional `probe`
-has `high`, `resolution`, `cage`, `ray`; it calls the existing normal baker unchanged.
-The adapter does not open a GUI or save a blend. Scene units become metres.
-Optional `high_mesh` names a high object exported to geometry-only `high-mesh.npz`;
-the high does not need UV. Both exports retain vertex groups and numeric face labels.
-The legacy `probe` baker still targets one atlas: prepare one explicit low/set copy
-per probe. The validator accepts independent already-baked maps for every set.
+It only reads the scene and needs a build of UzToolbox, not Blender. `DIR/mesh.npz` has all the arrays below,
+`DIR/high-mesh.npz` those without UV, normals and tangents. The object may be left out when the scene has one mesh; `--uv` names
+the layer when there are several. Refused: a mesh with a modifier that is not applied, and faces with more than four corners.
+Weights come along only with their skeleton. The maps are given to the gate as the PNG of the bake; the mask of the hits
+is the Miss map of the bake, the other way round (`Toolbox/docs/bake.md`).
+The tangents are equal to those that Blender wrote for five finished lows.
 
-Dependencies: Python, NumPy, SciPy, Pillow; Blender for extraction and the actual
-synthetic bake test. OpenCV is optional for reading RGB16 PNGs directly. Without it,
-use the adapter's lossless float32 NPY maps. RGB16 is never silently reduced to RGB8.
+Dependencies: Python, NumPy, SciPy, Pillow, a build of UzToolbox; OpenCV for RGB16 PNGs. Without it, give the gate
+float32 NPY maps. RGB16 is never silently reduced to RGB8.
 NPY row origin must be declared: adapter output uses `bottom`; ordinary PNGs use `top`.
 
 ## Input contracts

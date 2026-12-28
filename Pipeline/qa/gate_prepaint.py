@@ -207,7 +207,7 @@ def load_map(path, row_origin='top', channels=None):
         except ImportError:
             header = path.read_bytes()[:26]
             if header[:8] == b'\x89PNG\r\n\x1a\n' and header[24] == 16 and header[25] in [2, 6]:
-                raise ValueError('RGB16 requires OpenCV or lossless NPY export through prepaint_blender.py')
+                raise ValueError('RGB16 requires OpenCV, or the map as a float32 NPY')
             raw = np.asarray(Image.open(path))
         else:
             raw = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
