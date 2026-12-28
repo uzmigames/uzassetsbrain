@@ -50,6 +50,9 @@ __pycache__/
 *.png
 *.jpg
 *.jpeg
+# the pictures of the README
+!Docs/media/*.jpg
+!Docs/media/uzmi.png
 *.webp
 *.exr
 *.hdr
