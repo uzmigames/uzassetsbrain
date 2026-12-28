@@ -110,4 +110,4 @@ Esta rota não está provada: rodou uma vez, na Unreal 5.8. Ela não substitui a
 
 Checklist desta etapa: [Apêndice B, item B.4](B-checklists.md).
 
-Onde está o código: [`Docs/Player-Character-Guide.md`](../../Docs/Player-Character-Guide.md) · [`Pipeline/engine/ue_metahuman_base.py`](../../Pipeline/engine/ue_metahuman_base.py) · [`Pipeline/engine/ue_metahuman_conform.py`](../../Pipeline/engine/ue_metahuman_conform.py)
+Onde está o código: [`Docs/Player-Character-Guide.md`](../../Docs/Player-Character-Guide.md) · [`Pipeline/archive/blender/engine/ue_metahuman_base.py`](../../Pipeline/archive/blender/engine/ue_metahuman_base.py) · [`Pipeline/engine/ue_metahuman_conform.py`](../../Pipeline/engine/ue_metahuman_conform.py)

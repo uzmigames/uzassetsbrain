@@ -19,7 +19,8 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `qa/`, `painting/bake_normal_pair.py` (the old gate of the high kept in the low) | 9 | judged two scenes: distances, openings, layers, thin parts, crossings, with pictures; the baker of one normal | `Pipeline/qa/gate_prepaint.py` (its measures lie in `preservation_core.py`), fed by `prepaint_mesh.py`; the bake is `Pipeline/creature/bake_stage.py` |
 | `uv/` | 23 | UzPainter (`uz_uv.py`, `prop_uv.py`) |
 | `engine/export_rom_blender.py`, `export_skm_blender.py`, `export_split_regions_blender.py`, `engine/tests/test_required_export_bones.py` | 4 | `Pipeline/engine/export_scene.py`, `engine_samples.py` |
-| `rig/auto_rig_humanoid_blender.py`, `rigid_plates.py`, `rig_stage.py`, `rom_gate.py`, `lbs_weights.py` with what they read, and their tests | 15 | `Pipeline/rig/body_rig_stage.py` |
+\1| `engine/base_probe_blender.py`, `ue_metahuman_base*.py`, their tests and two fixtures | 6 | nothing: the old humanoid route began with them |
+| `rig/quadruped_rig_blender.py`, `quadruped_rig_stage.py`, with its test | 3 | `Pipeline/rig/body_rig_stage.py` |
 | `mcp/` | 2 | nothing: the bridge to an open Blender is no longer installed |
 | `panel/glb_preview_blender.py` | 1 | `Pipeline/panel/glb_preview.py` |
 | `environment/props/` | 4 | the files of the same name in `Pipeline/environment/props/` (`prop_fbx.py`, `prop_export.py`, `check_tangents.py`); two paints side by side are photographed by UzCatalog |

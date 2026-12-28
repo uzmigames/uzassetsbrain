@@ -1,6 +1,6 @@
 """Helpers for the MetaHuman editor scripts (run inside Unreal 5.8 by -ExecutePythonScript): import a static mesh
 target through Interchange, export a MetaHuman Character's skeletal meshes as FBX. Imported by
-ue_metahuman_base_editor.py and ue_metahuman_conform.py with this folder on sys.path.
+ue_metahuman_conform.py and ue_mh_template_conform.py with this folder on sys.path.
 """
 import os
 

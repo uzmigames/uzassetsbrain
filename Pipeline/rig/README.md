@@ -8,7 +8,6 @@ What a rig must pass and what every creature needs: [Docs/Production-Spec.md](..
 |---|---|---|---|
 | Quadruped with chains on its back (tentacles, spines) | `chain_quadruped_skeleton.py` | `chain_quadruped_rig_stage.py` | `chain_quadruped_clips.py`, `_passages.py`, `_variants.py`, stage `chain_quadruped_anim_stage.py` |
 | Heavy low quadruped with a dome and rigid plates | `dome_quadruped_skeleton.py` | `dome_quadruped_rig_stage.py` | `dome_quadruped_clips.py`, stage `hexapod_anim_stage.py` |
-| Skeletal quadruped (bone and hair cards) | `quadruped_rig_blender.py` | `quadruped_rig_stage.py` | - |
 | Biped without arms, big jaw, tail | `tailed_biped_skeleton.py` | `tailed_biped_rig_stage.py` | `tailed_biped_clips.py`, `_passages.py`, stage `tailed_biped_anim_stage.py` |
 | Winged biped | `winged_biped_skeleton.py` | `winged_biped_rig_stage.py` | `winged_biped_clips.py`, `_passages.py`, `_falls.py`, `_changes.py`, stage `winged_biped_anim_stage.py` |
 | Hexapod with a pressure sac | `hexapod_skeleton.py` | `hexapod_rig_stage.py` | `hexapod_clips.py`, `_passages.py`, stage `hexapod_anim_stage.py` |
