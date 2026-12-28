@@ -42,3 +42,9 @@ LESSON_JSON_END -->
 **Check.** Compiling proves nothing. Turn each control and count the bones that move; at rest the rig must return the pose with no error. Then a headless editor runs the character through idle, locomotion and death and writes down the states it passes.
 
 **The headless run.** `-ExecCmds="py <script>"` with a path without spaces; `-ExecutePythonScript` closes the editor as soon as the script returns, before a session can play. A flying character placed in the air falls while the session starts: put it back in the air after it has begun to fly, or its "death in the air" is a death on the ground.
+
+## An anim getter is refused in the event graph (5.9)
+- **Symptom:** "`AnimGetter|GetCurrentStateName@Main` cannot be placed in graph EventGraph", although the documentation of the text form names the event graph. A dry run of the text does not see it.
+- **Cause:** the plain Blueprint writer does not place these nodes there, compiled machine or not; the writer for animation blueprints takes no `event`.
+- **Fix:** open. Plan the graph so that only transition rules ask for the state or the time of a player.
+- **Check:** before a graph is designed, write one node of each kind into an empty blueprint in the editor.
