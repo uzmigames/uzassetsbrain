@@ -3,7 +3,7 @@
 Same 3D-per-texel method as garment/book/bone masks: every value comes from the 3D position and normal of each texel
 of the low (work/raster.npz from `garment_material_masks.py fields`), the AO baked from the high (work/ao.npy), the
 ridge field of the baked normal (work/ridge.npy) and, optionally, the local relief of the HIGH (high_feat.npz from
-`garment_blender_io.py highrelief`), so patterns cross UV seams and follow the real construction.
+`garment_io.py highrelief`), so patterns cross UV seams and follow the real construction.
 
   python leather_metal_masks.py masks --work W --out W/masks [--rules rules.json] [--high-features high_feat.npz]
 
@@ -146,7 +146,7 @@ def main():
     m.add_argument("--work", required=True)
     m.add_argument("--out", required=True)
     m.add_argument("--rules")
-    m.add_argument("--high-features", help="high_feat.npz from garment_blender_io.py highrelief: stitches and gaps of the high")
+    m.add_argument("--high-features", help="high_feat.npz from garment_io.py highrelief: stitches and gaps of the high")
     a = p.parse_args()
     {"masks": cmd_masks}[a.command](a)
 

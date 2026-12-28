@@ -148,7 +148,7 @@ def main():
     m.add_argument("--work", required=True)
     m.add_argument("--out", required=True)
     m.add_argument("--rules")
-    m.add_argument("--high-features", help="high_feat.npz from garment_blender_io.py highrelief: fine gaps (M_gap) and bumps (M_bump)")
+    m.add_argument("--high-features", help="high_feat.npz from garment_io.py highrelief: fine gaps (M_gap) and bumps (M_bump)")
     a = p.parse_args()
     {"masks": cmd_masks}[a.command](a)
 

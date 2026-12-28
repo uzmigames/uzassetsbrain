@@ -8,7 +8,7 @@ Run with a Python that has NumPy, SciPy and Pillow (not Blender's).
   masks      fields + ao.npy + recipe   -> M_*.png (16-bit, padded) in --out
   composite  stack JSON + M_*.png       -> preview_{BaseColor,Roughness,Metallic,Height}.png
 
-Inputs come from garment_blender_io.py extract. Distances are metres, Z is up.
+Inputs come from garment_io.py extract. Distances are metres, Z is up.
 The work directory is temporary: everything in it can be regenerated.
 Recipe values default to the 18-Tunica study; pass --recipe to override per piece.
 """

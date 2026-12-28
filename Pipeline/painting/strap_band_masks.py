@@ -8,7 +8,7 @@ CATALOG_JSON_BEGIN
   "status": "candidate",
   "runtime": "System Python 3; numpy, scipy, Pillow",
   "inputs": {
-    "work": "raster.npz of the new low (garment_blender_io extract + garment_material_masks fields)",
+    "work": "raster.npz of the new low (garment_io.py extract + garment_material_masks fields)",
     "piece": "npz from strap_band_builder (pz, side, cols)",
     "old_tex": "painted BaseColor/Metallic/Normal of the previous version (same UV on the central piece)",
     "leather_swatch": "flat leather swatch (Docs/Library/Swatches)"

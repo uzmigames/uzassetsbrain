@@ -30,4 +30,6 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `environment/props/` | 4 | the files of the same name in `Pipeline/environment/props/` (`prop_fbx.py`, `prop_export.py`, `check_tangents.py`); two paints side by side are photographed by UzCatalog |
 | `environment/foliage/` | 1 | `Pipeline/environment/foliage/to_fbx.py` |
 | `showcase/` | 2 | the files of the same name in the skill `pbr-painting/showcase/` |
+| `painting/garment_blender_io.py` | 1 | `Pipeline/painting/garment_io.py`; the bake is `bake.maps` of UzToolbox or UzPainter |
+| `rig/grip_anat.py` | 1 | `Pipeline/rig/grip_angles.py` |
 | `screenshots/realtime.py` | 1 | `Pipeline/screenshots/compose.py` with `set_parts.py`, and the operation `geometry.footing` for a creature on a piece |

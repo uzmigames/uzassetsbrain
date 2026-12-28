@@ -33,7 +33,6 @@ with a validated UV. The old baker of one pair, `Pipeline/archive/blender/painti
 - **Stitches:** baked from sparse curves with margin 0. With 16 px of margin each white hit grew and the stitches merged into a stripe. `Pipeline/archive/blender/painting/bake_garment_edge_masks.py`; values that worked on a garment: 10 mm from the edge, radius 0.65 mm, one stitch every 8 mm, 4 mm
   long, with jitter and gaps. Look at the stitches in a render, not only at the success of the bake.
 - **Earth at a hem:** `Pipeline/painting/bake_garment_contact_mask.py`, by the distance to the chosen lower edges times noise on the 3D position, which avoids an even gradient by height.
-- **Collections switched off** in the view layer hide the high from a selected-to-active AO bake: switch them on first (`garment_blender_io.py extract` does).
 
 ## Prompt of a swatch
 
@@ -53,11 +52,11 @@ The size in the prompt is the `tile_cm` of the layer. Say what the material is m
 The way to the best cloth so far: a knitted, torn garment with trims and a lining, computed texel by texel from the 3D position and normal of the low, so that its many islands show no seam.
 
 1. **Read the enlarged reference** (4 times or more) and write down the construction: kind of weave and its true scale, bands, braid trims, lace, lining. Its colours guide the eye; they contain light and camera and are not a measured albedo.
-2. **Extract** (Blender), then **fields** and **masks** (a Python with NumPy, SciPy and Pillow):
+2. **Extract** from the scene file (`.uzsource`, `.glb` or `.blend`) and the baked normal and ambient occlusion of the high (`bake.maps` of UzToolbox, or UzPainter), then **fields** and **masks** (a Python with NumPy, SciPy, Pillow and OpenCV):
 
    ```sh
-   blender -b PIECE.blend --python Pipeline/painting/garment_blender_io.py -- extract --low-object LOW --out WORK/fields \
-       --normal-image HIGH_LOW_NORMAL --high-object HIGH
+   python Pipeline/painting/garment_io.py extract --source PIECE.uzsource --low LOW --out WORK/fields \
+       --normal HIGH_LOW_NORMAL.png --ao HIGH_LOW_AO.png
    python Pipeline/painting/garment_material_masks.py fields --work WORK/fields
    python Pipeline/painting/garment_material_masks.py masks --work WORK/fields --out ATTEMPT/work [--recipe RECIPE.json]
    ```
@@ -75,7 +74,7 @@ The way to the best cloth so far: a knitted, torn garment with trims and a linin
 | `rim_sd` | signed distance over the surface to the border of cloth and lining (Dijkstra on the vertices) | edge band, fraying, lining |
 | `sd_hem` | the true hem: border vertices with the cloth above them and nothing below on at least 4 of 5 rays, grown 3 steps along the sides of the teeth, runs of 10 cm or more | lace band, eyelets, hem line |
 | `conv` | how far the low stands out of itself after 8 steps of smoothing, along the normal | worn crests, dark valleys |
-| AO | Cycles, high to low, 2K, 96 samples, cage 0.006, ray 0.014 | cavities |
+| AO | the bake of the high on the low, 2K, 96 rays, cage 0.006, ray 0.014 | cavities |
 
 **Masks:** honeycomb pores (4.6 mm apart, 13 projection directions with weight `|n·d|^28`, 3 mm of deformation, a random strength per pore), light threads, broad fading (noise at 5 per metre), stains with vertical drips and specks, an edge band of 2.6 cm with zigzag embroidery (period
 2.1 cm), braid trims (ridge 0.11 to 0.24, at least 4.5 mm from the edge), a lace band of 6.2 cm with eyelets on a grid of 13.5 mm and a stitch line at 5.5 cm, fraying of 3.5 to 12 mm, hem earth by height, cavities, crests.

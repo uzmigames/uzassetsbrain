@@ -49,7 +49,7 @@ LESSON_JSON_END -->
 - **Check with exact triangle crossings on the deformed mesh.** Clearances on samples or proxies had let through 210 pairs of hand and book and 86 of thumb and index.
 - A mirrored hand has the sign of its flexion turned round: use anatomical limits there. A supporting hand is laid on the surface, without the optimizer.
 
-**Check.** The two checks above. The ratios and limits are in `Pipeline/rig/grip_anat.py`; the solver around them has to be written for your own hand.
+**Check.** The two checks above. The ratios and limits are in `Pipeline/rig/grip_angles.py`; the solver around them has to be written for your own hand.
 
 **Limit.** There are no angle data for the thumb in a closed fist; it follows the tip seen in the reference and the contact.
 

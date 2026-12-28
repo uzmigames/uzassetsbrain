@@ -8,7 +8,7 @@ CATALOG_JSON_BEGIN
   "status": "candidate",
   "runtime": "System Python 3; numpy, scipy, Pillow",
   "inputs": {
-    "work": "folder with raster.npz (garment_material_masks.py fields), ao.npy (garment_blender_io.py extract with --high-object) and highrelief.npz (garment_blender_io.py highrelief)",
+    "work": "folder with raster.npz (garment_material_masks.py fields), ao.npy (garment_io.py extract with --ao) and highrelief.npz (garment_io.py highrelief)",
     "swatches": "--iron-swatch and --rust-swatch: flat, seamless BaseColor swatches (Docs/Library/Swatches), in metres per repeat --iron-tile/--rust-tile"
   },
   "outputs": {"png": "T_iron, T_rust (sRGB 8-bit) and M_edge, M_rim_rust, M_seam_rust, M_rust_stain, M_cav, M_sheen (16-bit, image rows flipped as in the other mask tools)"},

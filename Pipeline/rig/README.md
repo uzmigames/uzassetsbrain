@@ -50,7 +50,7 @@ falls, and only then keyed in Blender.
 
 ## The hand round a handle
 
-- **Measured angles, not a search for contact.** `grip_anat.py` has the finger angles that CT pictures show on hands holding cylinders (Shimawaki 2019, [doi:10.1155/2019/2839648](https://doi.org/10.1155/2019/2839648)). Target = measured flexion;
+- **Measured angles, not a search for contact.** `grip_angles.py` has the finger angles that CT pictures show on hands holding cylinders (Shimawaki 2019, [doi:10.1155/2019/2839648](https://doi.org/10.1155/2019/2839648)). Target = measured flexion;
   local turn = target - flexion at rest; the curve of the study is swept from 10 to 120 mm and the size at which the bones fit the item best is kept.
 - **The socket comes from the closed hand,** never the other way round: with a socket placed by eye the staff ran through the fingers.
 - Closing a finger joint by joint until it touches gives a claw, not a fist. The three parts of a finger bend together (the last one 0.7 of the middle one), and the item lies about 1.5 cm before the row of knuckles, across the palm.

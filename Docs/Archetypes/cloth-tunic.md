@@ -6,7 +6,7 @@ A tunic, a robe, trousers: cloth that lies on a body and moves with it.
 2. **Fit.** An approved garment goes into every assembly unchanged; waist and armhole are never deformed: [fit-never-deform-cut-hidden](../Lessons/fit-never-deform-cut-hidden.md). The stack is moved as one, then the body is cut under it: [fit-clothing-stack-cut-at-surface](../Lessons/fit-clothing-stack-cut-at-surface.md). The cut is looked at in several poses: [coverage-multipose-widened-tunic](../Lessons/coverage-multipose-widened-tunic.md).
 3. **Low and UV.** Clean retopology first, then panels on the sewing lines: [uv-garment-sewing-pattern-not-chart-soup](../Lessons/uv-garment-sewing-pattern-not-chart-soup.md); `.claude/skills/professional-uv/SKILL.md`. Thin tails and fringe are built apart: [low-tails-and-fringes-voxel](../Lessons/low-tails-and-fringes-voxel.md).
 4. **Masks in 3D,** one per feature.
-   - `Pipeline/painting/garment_blender_io.py` and `garment_material_masks.py` make them.
+   - `Pipeline/painting/garment_io.py` and `garment_material_masks.py` make them.
    - Hems and ruffles: `regularize_garment_hem.py` and `regularize_garment_trim.py`: [painting-hems-guided-per-panel](../Lessons/painting-hems-guided-per-panel.md).
 5. **Paint** (`.claude/skills/pbr-painting/SKILL.md`, materials from `SmartMaterials/README.md`).
    - Weave in millimetres: [painting-cloth-weave-scale-and-value](../Lessons/painting-cloth-weave-scale-and-value.md).

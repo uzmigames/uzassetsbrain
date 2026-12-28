@@ -126,7 +126,7 @@ for bands and trims, and for any UV with many islands. UzPainter then receives p
 |---|---|
 | `UzPainter.exe masks LOW --recipe masks.json --out DIR` | any mesh: way along a part (`along`), distance to parts (`near`), worn rims (`rim`), noise, relief of the high, cracks (`cells`), vessels (`veins`), eyes (`around`); sizes in centimetres |
 | `Pipeline/archive/blender/painting/feature_masks_blender.py -- SPEC.json` | height bands, slabs, noise, spots, crack lines, material slots and their combinations; its report marks a mask that is empty or full |
-| `Pipeline/painting/garment_blender_io.py`, `garment_material_masks.py` | garments: weave pores, threads, fading, stains, bands, trims, hem, fraying, cavities ([REFERENCE](REFERENCE.md#cloth-the-3d-mask-method)) |
+| `Pipeline/painting/garment_io.py`, `garment_material_masks.py` | garments: weave pores, threads, fading, stains, bands, trims, hem, fraying, cavities ([REFERENCE](REFERENCE.md#cloth-the-3d-mask-method)) |
 | `Pipeline/painting/leather_metal_masks.py`, `normal_detail_masks.py` | leather with metal: stitches, furrows, rolled edges, holes, crackle, patina |
 | `Pipeline/painting/bone_material_masks.py`, `book_material_masks.py` | bone; bound books |
 | `Pipeline/creature/masklib.py` | noise, veins and cell nets for the masks of one creature |

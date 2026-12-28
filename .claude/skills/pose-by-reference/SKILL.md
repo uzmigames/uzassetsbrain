@@ -38,7 +38,7 @@ There is no single program for steps 1 to 7: write a small script for the charac
    - A buckle and a jewel on the chest are good landmarks of the torso.
    - **Lock the roll of the camera at 0 and check the balance in 3D:** head over the middle of the feet and over the pelvis, heel and ball of each foot on the ground, a stride a person can make. A free roll of 6 degrees once hid a body that leaned 7 degrees to the side and 18 back: right in 2D, falling over from the front.
 4. **Limbs as swing and twist:** bending in the X-Z plane, twist about Y. When several limits are reached at once, the parametrisation is wrong. Card [rig-pose-swing-twist](../../../Docs/Lessons/rig-pose-swing-twist.md).
-5. **The power grip on the hand alone,** before the arm. Card [rig-pose-coupled-converging-fingers](../../../Docs/Lessons/rig-pose-coupled-converging-fingers.md); angles measured on real hands (Shimawaki 2019, doi:10.1155/2019/2839648): `Pipeline/rig/grip_anat.py`.
+5. **The power grip on the hand alone,** before the arm. Card [rig-pose-coupled-converging-fingers](../../../Docs/Lessons/rig-pose-coupled-converging-fingers.md); angles measured on real hands (Shimawaki 2019, doi:10.1155/2019/2839648): `Pipeline/rig/grip_angles.py` (the turn of every finger joint, and the axis of the item fitted to the closed hand).
    - Each finger has only the knuckle (MCP), the middle joint (PIP) and the spread; the last joint follows the middle one.
    - Bent fingers converge toward the root of the thumb.
    - Palm, first and middle phalanges lie on the handle, with the real profile of the handle; the thumb closes over it.

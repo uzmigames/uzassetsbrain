@@ -7,7 +7,7 @@
    - A loop with points taken out starts again at the gap: [geometry-filtered-loop-order](../Lessons/geometry-filtered-loop-order.md).
 3. **Central piece** (gem, buckle). It keeps its approved UV and paint and only changes place; the strap passes under it. Look at the joint in close-up, with the checker and with the paint.
 4. **Paint.**
-   - Raster of the low with `Pipeline/painting/garment_blender_io.py extract` and `garment_material_masks.py fields`; masks with `strap_band_masks.py`.
+   - Raster of the low with `Pipeline/painting/garment_io.py extract` and `garment_material_masks.py fields`; masks with `strap_band_masks.py`.
    - Colour from a flat leather swatch of the reference: [painting-swatch-colour-not-procedural](../Lessons/painting-swatch-colour-not-procedural.md).
    - Stains and cracks: [painting-leather-stains-and-crackle](../Lessons/painting-leather-stains-and-crackle.md).
 5. **Paint check.** Reference and render side by side. Leather easily comes out lighter than the reference: [painting-washed-out-colour-diagnosis](../Lessons/painting-washed-out-colour-diagnosis.md).

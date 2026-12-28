@@ -44,7 +44,7 @@ LESSON_JSON_END -->
 - The AO bake (cage 8 mm, ray 30 mm) missed on 1.7 % of the used surface, and AO = 0 was read as "full occlusion". Most of it was hidden faces, where it does not matter. On the crown the low passes over a deep crease and the nearest high is 8.26 mm away. On the brim the high has a real tear: there is no surface there.
 
 **Fix.**
-- A second AO bake with cage 20 mm and ray 60 mm (`Pipeline/painting/garment_blender_io.py extract`), used **only** on the texels the first one missed. The crown spot went from AO 0 to 0.97. Where both bakes hit, the p5/p95 difference was 0.
+- A second AO bake with cage 20 mm and ray 60 mm (`bake.maps` of UzToolbox, or UzPainter), used **only** on the texels the first one missed. The crown spot went from AO 0 to 0.97. Where both bakes hit, the p5/p95 difference was 0.
 - A real tear gets its own mask and is painted as a dark gap with a soft edge.
 - The corrected AO goes into three uses:
   1. an AO map delivered with the model (the engine applies it to the ambient light only);
