@@ -1,13 +1,12 @@
 # MCP servers
 
-Bridges that turn a program into tools of the agent. The same five are registered for Claude Code (`.mcp.json`), Codex (`.codex/config.toml`) and Gemini CLI (`.gemini/settings.json`). Another agent takes the commands from
+Bridges that turn a program into tools of the agent. The same four are registered for Claude Code (`.mcp.json`), Codex (`.codex/config.toml`) and Gemini CLI (`.gemini/settings.json`). Another agent takes the commands from
 `.mcp.json`. Do they answer? `python setup/mcp_probe.py`.
 
 | Server | For | Needs | When the command line is better |
 |---|---|---|---|
 | `uzpainter` | looking into a paint project, its layers and resources, small changes | the build in `Tools/uzpainter` | whole bakes, paints and exports: `UzPainter.exe bake`, `paint`, `run`; that is what the scripts use |
 | `uztoolbox` | the operations of UzToolbox as jobs, with their reports | the build in `Toolbox/out` | one operation: `UzAsset3D.exe op NAME ...`; `operations` lists them |
-| `blender` | a Blender that is open: look at the scene, try something with the owner watching | Blender open, its add-on on | everything that is repeated: `blender -b --factory-startup --python script.py -- args`, without a window |
 | `unreal` | the editor that is open: assets, levels, Blueprints, pictures | Unreal 5.9 open with `Unreal/Brain.uproject` | the scripts of `Pipeline/engine/`, without a window |
 | `rulebook` | tasks over several sessions, used by the skills `analysis` and `spec` | Node | small work needs none of it |
 
@@ -25,13 +24,6 @@ Bridges that turn a program into tools of the agent. The same five are registere
 - Every operation measures its own result. Exit code 0: the checks passed. **2: it ran and found a defect**, which is in the report. 1: wrong input or a real error.
 - Inputs are never changed; an output folder must be new.
 - Its jobs lie in `.uztoolbox/` (not in git).
-
-## Blender
-
-- The add-on "MCP for Blender" listens on `127.0.0.1:9876`; panel `N` > "MCP for Blender". Telemetry is switched off by the installer.
-- It runs any Python in the open file: the owner saves first.
-- Look nodes up by type, not by name (names are translated): `next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')`.
-- One Blender at a time on the graphics card: `Pipeline/render/gpu_turn.py`.
 
 ## Unreal
 

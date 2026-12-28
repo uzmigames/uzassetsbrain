@@ -86,7 +86,7 @@ needs a model on your computer, which is optional ([how](Pipeline/knowledge/READ
 | High | Direct3D-V3, then TRELLIS.2, on your own graphics card, without credits |
 | Regions, low, UV | scripts of `Pipeline/creature/`, [UzToolbox](https://github.com/uzmigames/uztoolbox) |
 | Bake and paint in layers | [UzPainter](https://github.com/uzmigames/uzpainter), without a window |
-| Rig, weights, clips and the passages between them | `Pipeline/rig/`, today still with Blender, without a window |
+| Rig, weights, clips and the passages between them | `Pipeline/rig/` and UzToolbox |
 | Physics, Control Rig, Animation Blueprint | Unreal Engine 5.9 |
 | `Final/`: FBX, textures, project | ready for a game or a store |
 
@@ -154,7 +154,7 @@ It renews itself once a day and sends nothing out: [Pipeline/knowledge/](Pipelin
 | Works, with less behind it | levels and props |
 | A design, not proven | player characters whose equipment comes off: [the guide](Docs/Player-Character-Guide.md) says so itself |
 | In validation | the skill for a pose from a picture: its steps are measured, no pose made with it is accepted yet |
-| On the way out | Blender. The high, the eyes, the poses and the check pictures no longer need it. Rig, weights, clips and the export to the engine still start it without a window, and the installer still installs it |
+| On the way out | Blender. The high, the eyes, the poses and the check pictures no longer need it. Rig, weights, clips and the export to the engine neither. Only the big final photograph and a few old scripts still start it, without a window: `setup/install.ps1 -Blender` installs it |
 | Not there | Linux and macOS |
 
 What to expect:

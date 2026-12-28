@@ -4,7 +4,7 @@ Written for the agent that installs (Claude Code, Codex, Gemini CLI or another).
 person who prefers to read a guide in Portuguese: [Docs/Manual/Guia-de-Instalacao.md](Docs/Manual/Guia-de-Instalacao.md).
 
 **What it needs:** Windows 10 or 11, 64 bit; a graphics card with DirectX 12 and Shader Model 6.6; about 10 GB of disk, 51 GB more for the 3D generators. The generators need an NVIDIA
-card: they were run on 24 GB, a smaller card was not tried. Everything is installed inside this folder, except programs (winget), the Python packages of `setup/requirements.txt` and the Blender add-on.
+card: they were run on 24 GB, a smaller card was not tried. Everything is installed inside this folder, except programs (winget), and the Python packages of `setup/requirements.txt`.
 
 ## 1. Look first
 
@@ -33,12 +33,11 @@ powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Props3D        # wit
 
 | Step | What it does | Where |
 |---|---|---|
-| Programs | Git, Python 3.13, CMake, uv, Node, Blender 5.2 (a newer 5.x that is there is used), only the missing ones | winget |
+| Programs | Git, Python 3.13, CMake, uv, Node, only the missing ones; with `-Blender` also Blender 5.2 (a newer 5.x that is there is used), which only the big final photograph and the last old scripts still start | winget |
 | C++ compiler | Visual Studio 2022 Build Tools | winget |
 | [UzToolbox](https://github.com/uzmigames/uztoolbox) and its viewer UzCatalog | clone and build | `Toolbox/` |
 | [UzPainter](https://github.com/uzmigames/uzpainter) | clone and build, with its own copy of Zig 0.15.2 | `Tools/uzpainter/`, `Tools/zig-*` |
 | Python | packages of the system Python, a separate Python for the mesh tools, a library folder for the UV tools | `Tools/mesh-venv/`, `Tools/uv-relax-lib/` |
-| [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | server and add-on, a tried version, telemetry off | `Tools/mcp-for-blender/`, the Blender of this user |
 | `.env`, skills for Codex | an empty `.env` from `.env.example`, a copy of the skills | `.env`, `.agents/skills/` |
 | Generators | ComfyUI at a fixed version and the weights | `Tools/local3d/` |
 
@@ -51,7 +50,7 @@ python setup/check.py          # must end with "ready to work"
 python setup/mcp_probe.py      # uzpainter and uztoolbox must say "ok"
 ```
 
-`blender` answers with its list of tools even without Blender; the tools work while Blender is open. `unreal` answers only while the Unreal editor is open.
+`unreal` answers only while the Unreal editor is open.
 
 ## 5. What only the owner can do
 
@@ -101,4 +100,4 @@ powershell -ExecutionPolicy Bypass -File setup/install.ps1 -Update
 
 ## Remove
 
-Delete the folder. What lies outside it: the programs of step 3, the packages of `setup/requirements.txt`, the add-on "MCP for Blender" in Blender's preferences, the variables `UZ_BLENDER` and `UZ_UNREAL_EDITOR`.
+Delete the folder. What lies outside it: the programs of step 3, the packages of `setup/requirements.txt`, the variables `UZ_BLENDER` and `UZ_UNREAL_EDITOR`.

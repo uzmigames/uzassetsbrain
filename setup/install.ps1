@@ -1,16 +1,17 @@
 <#
 Installs everything UzAssetsBrain needs, inside this folder where it can be:
-    powershell -ExecutionPolicy Bypass -File setup/install.ps1 [-Props3D] [-Creatures3D] [-Update] [-SessionOnly]
+    powershell -ExecutionPolicy Bypass -File setup/install.ps1 [-Props3D] [-Creatures3D] [-Blender] [-Update] [-SessionOnly]
 
-  (nothing)      programs that are missing (winget), UzToolbox and UzCatalog, UzPainter, Python packages, the Blender bridge, .env, the skills for Codex. About 10 GB with the C++ compiler.
+  (nothing)      programs that are missing (winget), UzToolbox and UzCatalog, UzPainter, Python packages, .env, the skills for Codex. About 10 GB with the C++ compiler.
   -Props3D       also the 3D generators, Direct3D-V3 and TRELLIS.2: props and creatures from pictures, on an NVIDIA card (51 GB)
   -Creatures3D   the same: props and creatures need the same two
+  -Blender       also Blender: only the big final photograph of a finished model and the last old scripts still start it
   -Update        pulls and builds UzToolbox and UzPainter again
-  -SessionOnly   for a trial: no variables for the user, no add-on in Blender, the packages of the system's Python are only looked up, not installed
+  -SessionOnly   for a trial: no variables for the user, the packages of the system's Python are only looked up, not installed
 
 Run it as often as you like: what is there is left alone. A step that fails does not stop the others; the summary names it. Windows may ask for permission while a program is installed: only the owner can say yes.
 #>
-param([switch]$Props3D, [switch]$Creatures3D, [switch]$Update, [switch]$SessionOnly)
+param([switch]$Props3D, [switch]$Creatures3D, [switch]$Blender, [switch]$Update, [switch]$SessionOnly)
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
@@ -22,8 +23,6 @@ $ZigVersion = '0.15.2'                                    # UzPainter builds wit
 $ZigUrl = "https://ziglang.org/download/$ZigVersion/zig-x86_64-windows-$ZigVersion.zip"
 $ZigHash = '3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c'
 $BlenderVersion = '5.2.2'
-$BridgeCommit = '60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4'  # add-on and server of MCP for Blender that were tried together
-$BridgeVersion = '2.1.3'
 
 function Step($Name, [scriptblock]$Do) {
     Write-Host "`n== $Name" -ForegroundColor Cyan
@@ -92,7 +91,7 @@ Step 'C++ compiler (Visual Studio 2022 Build Tools)' {
     }
 }
 
-Step 'Blender' {
+if ($Blender) { Step 'Blender' {
     $usual = "$env:ProgramFiles\Blender Foundation\Blender 5.2\blender.exe"
     if ($env:UZ_BLENDER -and (Test-Path $env:UZ_BLENDER)) { Write-Host "   $env:UZ_BLENDER"; return }
     if (-not (Test-Path $usual)) {
@@ -107,7 +106,7 @@ Step 'Blender' {
         Get-Program BlenderFoundation.Blender --version $BlenderVersion
     }
     if (-not (Test-Path $usual)) { throw "Blender 5.2 is not in $usual; set UZ_BLENDER to its blender.exe" }
-}
+} }
 
 Step 'Unreal Engine 5.9 (only looked for)' {
     $usual = "$env:ProgramFiles\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
@@ -164,20 +163,6 @@ Step 'Python of the mesh tools' {
 
 Step 'Library of the UV tools' {
     if (-not (Test-Path Tools/uv-relax-lib/igl)) { Run uv pip install --quiet --python 3.13 --target Tools/uv-relax-lib -r setup/requirements-uv.txt }
-}
-
-# ---------------------------------------------------------------- the bridge to Blender
-
-Step 'Bridge to Blender (MCP for Blender)' {
-    Get-Source https://github.com/ahujasid/mcp-for-blender.git Tools/mcp-for-blender $BridgeCommit
-    if (-not (Test-Path Tools/mcp-for-blender/.venv/Scripts/mcp-for-blender.exe)) {
-        Run uv venv --python 3.13 Tools/mcp-for-blender/.venv
-        Run uv pip install --quiet --python Tools/mcp-for-blender/.venv/Scripts/python.exe "mcp-for-blender==$BridgeVersion"
-    }
-    $blender = if ($env:UZ_BLENDER) { $env:UZ_BLENDER } else { "$env:ProgramFiles\Blender Foundation\Blender 5.2\blender.exe" }
-    if (-not (Test-Path $blender)) { throw 'the add-on needs Blender, which is not there yet' }
-    if ($SessionOnly) { Write-Host '   -SessionOnly: the add-on is not put into the Blender of this user'; return }
-    Run $blender -b --python-exit-code 2 --python Pipeline/mcp/install_blender_mcp.py
 }
 
 # ---------------------------------------------------------------- what the agents read

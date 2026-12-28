@@ -14,7 +14,7 @@ Conferido em dezembro de 2026. Os comandos são para o **PowerShell**.
 | [UzToolbox](https://github.com/uzmigames/uztoolbox) | Mede e simplifica malha, faz níveis de detalhe, bake, pesos de rig e exportação | Sim |
 | UzCatalog | O visualizador: mostra cada modelo e em que etapa ele está. Vem com o UzToolbox | Sim |
 | [UzPainter](https://github.com/uzmigames/uzpainter) | UV, bake, pintura em camadas e exportação dos mapas PBR, sem janela | Sim |
-| Blender 5.2 | Montagem, rig, animação e FBX | Sim |
+| Blender 5.2 | Só a fotografia final grande e alguns scripts antigos | Não; `setup/install.ps1 -Blender` instala |
 | [Direct3D-V3](https://github.com/DreamTechAI/Direct3D-V3) | Gera o modelo de alta resolução de criaturas, personagens e objetos de cenário a partir de imagens, no seu computador e sem crédito | Se for gerar modelos; pede placa NVIDIA |
 | [TRELLIS.2](https://huggingface.co/microsoft/TRELLIS.2-4B) | A segunda opção, a partir de uma imagem só, também no seu computador e sem crédito | Vem junto com o Direct3D-V3 |
 | GPT (imagens) | Conceito e vistas de referência | Se você não tiver as suas imagens |
@@ -160,8 +160,6 @@ notepad .env
 
 O projeto `Unreal/Brain.uproject` já liga os complementos necessários e abre a ponte com o agente junto com o editor. Num projeto seu, ligue em *Edit → Plugins* o *Unreal MCP* e o *All Toolsets* ([documentação da Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor)).
 
-**O Blender.** O instalador põe nele o complemento [MCP for Blender](https://github.com/ahujasid/mcp-for-blender), um projeto de terceiros, com a coleta de dados desligada. Para conferir, abra o Blender, aperte `N` na janela 3D e procure a aba **MCP for Blender**. A ponte executa Python no arquivo aberto: **salve o seu trabalho antes** de deixar o agente mexer. A maior parte da pipeline não precisa dela, porque roda o Blender sem janela.
-
 ## Passo 5: abrir de novo e conferir
 
 As pontes entre o agente e os programas (os servidores MCP) são lidas quando uma sessão começa. Feche o agente e abra outra vez **na mesma pasta**. O Claude Code pergunta se você aceita os servidores do projeto: aceite.
@@ -172,7 +170,7 @@ As pontes entre o agente e os programas (os servidores MCP) são lidas quando um
 | Codex | `codex mcp list`, no terminal |
 | Gemini CLI | `/mcp`, dentro da sessão |
 
-A ponte `blender` só funciona com o Blender aberto, e a `unreal`, com o editor aberto. É normal que elas falhem fora disso.
+A ponte `unreal` só funciona com o editor aberto. É normal que ela falhe fora disso.
 
 Para conferir o resto:
 
@@ -246,5 +244,4 @@ Guarde antes o que você fez em `Creatures/`, `Environments/` e `SmartMaterials/
 
 - os programas instalados pelo `winget`;
 - os pacotes de Python de `setup/requirements.txt`;
-- o complemento MCP for Blender, nas preferências do Blender;
 - as variáveis `UZ_BLENDER` e `UZ_UNREAL_EDITOR`, se foram criadas.

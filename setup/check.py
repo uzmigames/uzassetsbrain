@@ -53,11 +53,10 @@ def look():
     row('needed', 'UzCatalog, the viewer', (ROOT / 'Toolbox/out/catalog/Release/UzCatalog.exe').is_file(), 'Toolbox/out/catalog/Release/UzCatalog.exe')
     row('needed', 'UzPainter', PAINTER.is_file(), PAINTER.relative_to(ROOT).as_posix())
     row('needed', 'its adapter for the pipeline', (ROOT / 'Tools/uzpainter/adapters/assets3d').is_dir(), 'Tools/uzpainter/adapters/assets3d')
-    row('needed', 'Blender 5.2', BLENDER.is_file(), str(BLENDER) + ('' if BLENDER.is_file() else '   (elsewhere: set UZ_BLENDER)'))
+    row('for more', 'Blender 5.2', BLENDER.is_file(), str(BLENDER) + ('' if BLENDER.is_file() else '   (only for the big final photograph: setup/install.ps1 -Blender)'))
     mesh = ROOT / 'Tools/mesh-venv/Lib/site-packages'
     row('needed', 'Python of the mesh tools', all(any(mesh.glob(n + '*')) for n in ('pymeshlab', 'skimage', 'xatlas')), 'Tools/mesh-venv')
     row('needed', 'library of the UV tools', (ROOT / 'Tools/uv-relax-lib/igl').is_dir(), 'Tools/uv-relax-lib')
-    row('needed', 'bridge to Blender (MCP)', (ROOT / 'Tools/mcp-for-blender/.venv/Scripts/mcp-for-blender.exe').is_file(), 'Tools/mcp-for-blender')
     if not QUICK:
         if not gone:
             good, _ = says([sys.executable, '-c', 'import cv2, numba, scipy.ndimage, PIL.Image, soundfile; print("they load")'], r'\Athey load')      # at the start: an error repeats this very line
@@ -70,7 +69,7 @@ def look():
             good, _ = says([PAINTER, 'capabilities'], 'uzp-production-1')
             row('needed', 'UzPainter: production profile', good, 'uzp-production-1' if good else 'this build has no uzp-production-1: setup/install.ps1 -Update')
         if BLENDER.is_file():
-            row('needed', 'Blender runs', *says([BLENDER, '--version'], r'Blender 5\.[2-9]'))
+            row('for more', 'Blender runs', *says([BLENDER, '--version'], r'Blender 5\.[2-9]'))
         good, line = says(['nvidia-smi', '--query-gpu=name,memory.total,driver_version', '--format=csv,noheader'], r'MiB')
         row('for more', 'NVIDIA card (generators)', good, line if good else 'none found: the local generators need one')
     models = ROOT / 'Tools/local3d/models/diffusion_models'

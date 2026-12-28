@@ -1,7 +1,7 @@
 """Does an MCP server of .mcp.json answer?   python setup/mcp_probe.py [NAME ...]        (none named: all of them)
 
 Starts each server the way an agent does, from the root of the repository, asks who it is and which tools it has, and ends it. One line per server; exit 1 when one that is needed does not answer.
-`unreal` answers only while the Unreal editor is open, `blender` answers without Blender but its tools need a Blender that is open: neither makes the check fail."""
+`unreal` answers only while the Unreal editor is open: that does not make the check fail."""
 import json
 import os
 import re
