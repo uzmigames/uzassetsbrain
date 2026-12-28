@@ -12,7 +12,7 @@ import uzsource
 
 
 # What the text of an operation must say, where an older build knows the operation but does less: that one also drops `part_names` or poses bones wrong that are not in the order of the tree.
-SAYS = {'export.blend': 'called Armature on request'}
+SAYS = {'export.blend': 'called Armature on request', 'geometry.picture': 'its light is studio'}
 
 
 @functools.lru_cache(None)

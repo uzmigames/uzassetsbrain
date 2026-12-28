@@ -96,7 +96,6 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').exi
 RECIPES = ROOT / 'Pipeline/production/recipes'
 ARCHIVE = ROOT / 'Pipeline/archive/blender'       # the scripts that needed Blender, each under the path it had in Pipeline/
 PANEL = ROOT / 'Pipeline/generation/model_panel.py'
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 ENV_STAGE = 'UZ_PRODUCTION_STAGE'          # set for stage tools: "<creature>|<piece>|<stage>|<attempt>"
 SAFE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,40}$')
 FLAT_TOLERANCE = 8                         # 8-bit units from 128 in R and G: a flat tangent normal
@@ -1070,7 +1069,6 @@ class Production:
             key = match.group(1)
             if key == 'root': return str(ROOT)
             if key == 'python': return sys.executable
-            if key == 'blender': return BLENDER
             if key == 'creature': return str(self.creature)
             if key == 'character_name': return self.creature.name
             if key == 'piece': return str(self.creature / 'Project' / piece)
