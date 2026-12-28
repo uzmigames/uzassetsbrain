@@ -2,7 +2,7 @@
 between bodies that are not joined. Our own standard;
 the engine side (Unreal: Pipeline/engine/ue_ragdoll.py) builds the physics asset from the JSON this writes.
 
-  python Pipeline/engine/ragdoll_bodies.py --rig RIG.blend --out bodies.json      (dumps the rig through Blender)
+  python Pipeline/engine/ragdoll_bodies.py --rig RIG.blend --out bodies.json      (dumps the rig with rig/body_clips.py)
   python Pipeline/engine/ragdoll_bodies.py --dump DIR --out bodies.json           (rig.npz + bones.json already dumped)
 
 Bodies: the trunk (pelvis, spine, chest, neck, head), the four legs from the upper bone to the toes (the toes give the paw its ground contact), every bone of every
@@ -277,7 +277,7 @@ def fit(bones, V, owner, names, bend=()):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     src = p.add_mutually_exclusive_group(required=True)
-    src.add_argument('--rig', help='rig.blend (dumped through Blender into the out folder)')
+    src.add_argument('--rig', help='rig.uzsource or rig.blend (dumped by rig/body_clips.py beside the out file)')
     src.add_argument('--dump', help='folder holding rig.npz and bones.json')
     p.add_argument('--out', required=True)
     a = p.parse_args(argv)
@@ -287,8 +287,7 @@ def main(argv=None):
         sys.path.insert(0, str(HERE.parent / 'rig'))
         import rig_stage as common  # noqa: E402
         work.mkdir(parents=True, exist_ok=True)
-        common.blender(None, HERE.parent / 'rig' / 'chain_quadruped_anim_blender.py',
-                       ['dump', '--rig', Path(a.rig).resolve(), '--out', work], work / 'dump.log', 10)
+        common.python(HERE.parent / 'rig' / 'body_clips.py', ['dump', '--rig', Path(a.rig).resolve(), '--out', work], work / 'dump.log', 10)
     with np.load(work / 'rig.npz') as d:
         V, rows, cols, vals, groups = d['V'], d['rows'], d['cols'], d['vals'], [str(g) for g in d['groups']]
     bones = json.loads((work / 'bones.json').read_text(encoding='utf8'))

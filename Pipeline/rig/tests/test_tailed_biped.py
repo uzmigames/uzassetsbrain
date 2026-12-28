@@ -1,11 +1,10 @@
 """tailed_biped_* and mesh_crossings: a biped without arms, its jaw and its clips, on the mesh of a finished creature of this body
 plan. The mesh is not in the repository: put one of yours, cut down to about 8,000 triangles, into fixtures/tailed_biped_mesh.npz
 (V in metres, T). Without it these tests are skipped. The skeleton is measured on it here, nothing is stored."""
-import os
 import json
+import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,15 +12,16 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / 'engine'), str(HERE.parents[2])]
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / 'engine'), str(HERE.parents[1] / 'scene')]
+import body_rig  # noqa: E402
 import mesh_crossings as mc  # noqa: E402
 import tailed_biped_clips as tc  # noqa: E402
 import tailed_biped_pose as tp  # noqa: E402
 import tailed_biped_rig_stage as stage  # noqa: E402
 import tailed_biped_skeleton as body  # noqa: E402
-from Pipeline.engine import engine_check  # noqa: E402
+import toolbox  # noqa: E402
+import uzsource  # noqa: E402
 
-BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 # the clips ue_animbp.py wires for every creature of the MMO standard, and what the bite of this one asks for
 SET = {'idle', 'stretch', 'idle_look', 'idle_sniff', 'idle_roar', 'idle_shake', 'walk', 'walk_backward', 'walk_turn_left', 'walk_turn_right',
        'run', 'run_turn_left', 'run_turn_right', 'turn_left', 'turn_right', 'jump_start', 'jump_loop', 'jump_land', 'swim_idle', 'swim_forward',
@@ -30,15 +30,16 @@ SET = {'idle', 'stretch', 'idle_look', 'idle_sniff', 'idle_roar', 'idle_shake', 
        'death_collapse', 'death_start', 'death_start_right', 'death_start_forward', 'death_start_back', 'attack_bite', 'attack_snap',
        'attack_shake', 'attack_lunge', 'attack_tail', 'attack_slam', 'walk_start', 'run_start',
        *(f'{way}{k}' for way in ('walk_stop', 'run_stop', 'walk_to_run', 'run_to_walk') for k in ('', '_2', '_3', '_4')), 'run_to_walk_5', 'run_to_walk_6'}
-MAKE_LOW = '''import sys, bpy, numpy as np
-src, dst = sys.argv[sys.argv.index('--') + 1:]
-for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-d = np.load(src); me = bpy.data.meshes.new('Fixture_Low'); me.from_pydata(d['V'].tolist(), [], d['T'].tolist())
-bpy.context.scene.collection.objects.link(bpy.data.objects.new('Fixture_Low', me))
-bpy.ops.wm.save_as_mainfile(filepath=dst)'''
 _made = {}
 MESH = HERE / 'fixtures/tailed_biped_mesh.npz'
 needs_mesh = unittest.skipUnless(MESH.exists(), 'no mesh of a tailed biped in tests/fixtures')
+
+
+def has_export():
+    try:
+        return bool(toolbox.program('export.blend'))
+    except FileNotFoundError:
+        return False
 
 
 def mesh():
@@ -296,41 +297,32 @@ class Judged(unittest.TestCase):
         self.assertIn('outside the feet', self.judged(lean))
 
 
-@unittest.skipUnless(BLENDER.is_file(), 'Blender is not installed')
+@unittest.skipUnless(has_export(), 'this UzToolbox has no export.blend')
 @needs_mesh
-class InBlender(unittest.TestCase):
+class AsFiles(unittest.TestCase):
     """The rig as a file, the pose set as the engine exporter applies it, and one clip through keys and FBX."""
     @classmethod
     def setUpClass(cls):
-        temp = tempfile.TemporaryDirectory(dir=ROOT / '_tmp')
-        cls.addClassCleanup(temp.cleanup)
-        cls.dir = Path(temp.name)
-        (cls.dir / 'make_low.py').write_text(MAKE_LOW)
-        cls.blender(cls.dir / 'make_low.py', MESH, cls.dir / 'Fixture_Low.blend')
-        cls.blender(HERE.parent / 'tailed_biped_rig_blender.py', '--low', cls.dir / 'Fixture_Low.blend', '--out', cls.dir / 'rig')
-        cls.rig = cls.dir / 'rig/rig.blend'
-
-    @staticmethod
-    def blender(script, *args):
-        run = subprocess.run([str(BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(script), '--', *map(str, args)],
-                             capture_output=True, text=True, encoding='utf8', errors='replace')
-        if run.returncode:
-            raise RuntimeError((run.stdout + run.stderr)[-2000:])
+        cls.dir = ROOT / '_tmp/test-tailed-biped'
+        shutil.rmtree(cls.dir, ignore_errors=True)
+        cls.dir.mkdir(parents=True)
+        cls.addClassCleanup(shutil.rmtree, cls.dir, True)
+        uzsource.write(cls.dir / 'low.uzsource', toolbox.triangles('Fixture_Low', *mesh()))
+        cls.report = body_rig.build(cls.dir / 'low.uzsource', cls.dir / 'rig', body='tailed_biped')
+        cls.rig = cls.dir / 'rig/rig.uzsource'
 
     def test_the_engine_export_repeats_the_rom_of_the_rig_stage(self):
-        rig = engine_check.as_document(self.rig, self.dir)
-        subprocess.run([sys.executable, str(ROOT / 'Pipeline/engine/engine_samples.py'), 'rom', '--rig', str(rig), '--out', str(self.dir / 'rom.json'), '--pose-set', 'tailed_biped'], check=True)
+        subprocess.run([sys.executable, str(HERE.parents[1] / 'engine/engine_samples.py'), 'rom', '--rig', str(self.rig), '--out', str(self.dir / 'rom.json'), '--pose-set', 'tailed_biped'], check=True)
         payload = json.loads((self.dir / 'rom.json').read_text(encoding='utf8'))
         self.assertEqual((payload['pose_set'], tuple(payload['poses']), payload['rest_restored']), ('tailed_biped', stage.ORDER, True))
-        report = json.loads((self.dir / 'rig/rig-report.json').read_text(encoding='utf8'))
-        rig = tp.Rig(stage.skeleton(report))
+        rig = tp.Rig(stage.skeleton(self.report))
         for pose, (_, H) in tp.rom(rig).items():
             told = np.array([np.array(payload['poses'][pose]['world_m'][n])[:3, 3] for n in rig.order])
             np.testing.assert_allclose(told, H[0], atol=2e-3, err_msg=pose)
 
     def test_a_clip_comes_back_from_the_keys_as_it_was_authored(self):
         out = self.dir / 'anim'
-        run = subprocess.run([sys.executable, str(HERE.parent / 'tailed_biped_anim_stage.py'), '--out', str(out), '--rig', str(self.rig),
+        run = subprocess.run([sys.executable, str(HERE.parent / 'body_anim_stage.py'), 'tailed_biped', '--out', str(out), '--rig', str(self.rig),
                               '--name', 'Fixture', '--only', 'attack_snap', '--no-review'], capture_output=True, text=True)
         report = json.loads((out / 'anim-report.json').read_text(encoding='utf8'))
         self.assertEqual((run.returncode, report['failures']), (0, []), run.stdout[-1500:])

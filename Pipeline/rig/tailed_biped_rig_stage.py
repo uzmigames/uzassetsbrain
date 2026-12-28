@@ -40,7 +40,7 @@ except ImportError:
 
 RIG = Path(__file__).resolve().parent
 BUILD, ROM, VIEWS, LIMITS = RIG / 'tailed_biped_rig_blender.py', RIG / 'quadruped_rom_blender.py', base.VIEWS, base.LIMITS
-LOOK = RIG / 'tailed_biped_anim_blender.py'
+LOOK = RIG / 'clip_frames.py'
 ORDER = pose_math.ROM
 COUNTS = {'legs': 2, 'tails': 1, 'arms': 0, 'wings': 0}
 DEEP = 0.004            # of the height: skin that touches skin sinks this much at most
@@ -63,7 +63,7 @@ def skeleton(report):
 
 
 def poses(report):
-    """The ROM set as the turns quadruped_rom_blender.py applies."""
+    """The ROM set as the turns body_rom.py applies."""
     rig = pose_math.Rig(skeleton(report))
     made = pose_math.rom(rig)
     return {name: rig.turns(*made[name]) for name in ORDER}
@@ -122,7 +122,7 @@ def close_looks(rig_file, skin, folder, target, minutes, size=(1000, 760)):
     np.save(folder / 'colour.npy', skin.colour())
     job = {'poses': str(folder / 'poses.npz'), 'colour': str(folder / 'colour.npy'), 'size': size, 'shots': shots}
     (folder / 'job.json').write_text(json.dumps(job), encoding='utf8')
-    common.blender(None, LOOK, ['shots', '--rig', rig_file, '--out', folder, '--job', folder / 'job.json'], folder / 'shots.log', minutes)
+    common.python(LOOK, ['shots', '--rig', rig_file, '--out', folder, '--job', folder / 'job.json'], folder / 'shots.log', minutes)
     sheet(tiles, target, 3, (800, 608))
 
 

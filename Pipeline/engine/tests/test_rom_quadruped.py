@@ -1,5 +1,5 @@
 """The quadruped ROM pose set: the contract, the review board and one headless payload export of a synthetic rig
-(voxel body of Pipeline/rig/tests/test_chain_quadruped_skeleton.py, rig of Pipeline/rig/chain_quadruped_rig_blender.py)."""
+(voxel body of Pipeline/rig/tests/test_chain_quadruped_skeleton.py, rig of Pipeline/rig/body_rig.py)."""
 import hashlib
 import json
 import math

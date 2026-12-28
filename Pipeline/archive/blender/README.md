@@ -24,6 +24,7 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `rig/quadruped_rig_blender.py`, `quadruped_rig_stage.py`, with its test | 3 | `Pipeline/rig/body_rig_stage.py` |
 | `uv/normalize_uv_islands.py` (with its test), `uv_construction_panels.py`, `uv_fold_repair_pack.py`, `uv_garment_pattern.py`, `validate_uv_mesh.py` | 6 | `Pipeline/creature/uz_uv.py` (one part per panel) and `uv.audit`, run by `creature/finalize.py` |
 | `qa/construction_counts_blender.py` | 1 | `Pipeline/qa/construction_counts.py` |
+| `rig/` (`chain_quadruped_`, `hexapod_`, `tailed_biped_`, `winged_biped_rig_blender.py`, `quadruped_rom_blender.py`, `chain_quadruped_anim_`, `tailed_biped_anim_`, `hexapod_anim_review_`, `winged_biped_review_`, `hooked_serpent_looks_blender.py`) | 10 | `Pipeline/rig/body_rig.py`, `body_rom.py`, `body_clips.py`, `clip_frames.py`, `hooked_serpent_looks.py`; the stages run them through `body_rom_stage.py BODY` and `body_anim_stage.py BODY` |
 | `mcp/` | 2 | nothing: the bridge to an open Blender is no longer installed |
 | `panel/glb_preview_blender.py` | 1 | `Pipeline/panel/glb_preview.py` |
 | `environment/props/` | 4 | the files of the same name in `Pipeline/environment/props/` (`prop_fbx.py`, `prop_export.py`, `check_tangents.py`); two paints side by side are photographed by UzCatalog |

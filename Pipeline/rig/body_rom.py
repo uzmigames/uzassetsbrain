@@ -2,7 +2,7 @@
 
   python Pipeline/rig/body_rom.py --rig RIG --out DIR --poses POSES.json [--height M] [--patches] [--no-pictures]
 
-RIG: the rig.uzsource of body_rig.py; a .blend is taken too, Blender then opens it once to write it down. The one mesh <Name>_Low, triangles.
+RIG: the rig.uzsource of body_rig.py; a .blend is taken too, UzToolbox reads it. The one mesh <Name>_Low, triangles.
 POSES: {"poses": {pose: {bone: [axis, degrees]}}, "limits": {count: most}, "pose_limits": {pose: {count: most}}, "skinned": true, "views": {name: degrees}}; the first pose is the rest, {}. The turns are
 about the head of a bone as it stands, from the root outwards: X (positive turns a hanging bone forward), Y, Z or a vector, in the axes of the world; ["MOVE", [x, y, z]] in metres; a bone that turns and
 moves has its second entry under its name with an x.
@@ -104,6 +104,16 @@ class Body:
     def skin(self, moves):
         co = np.einsum('nij,nj->ni', moves[self.cols, :3, :3], self.V[self.rows]) + moves[self.cols, :3, 3]
         return np.stack([np.bincount(self.rows, co[:, k] * self.vals, len(self.V)) for k in range(3)], 1)
+
+    def attributes(self, co, moves):
+        """The corners of a pose for a GLB: points and normals, +Y up."""
+        from check_views import upright
+        linear = np.stack([np.stack([np.bincount(self.rows, moves[self.cols, i, j] * self.vals, len(co)) for j in range(3)], 1) for i in range(3)], 1)
+        corners, n = self.T.ravel(), np.repeat(np.cross(co[self.T[:, 1]] - co[self.T[:, 0]], co[self.T[:, 2]] - co[self.T[:, 0]]), 3, 0)
+        if self.normals is not None:
+            cofactor = np.cross(linear[:, [1, 2, 0]], linear[:, [2, 0, 1]])         # turns a normal as the inverse transpose does, without dividing
+            n = np.einsum('nij,nj->ni', cofactor[corners], self.normals)
+        return {'POSITION': upright(co[corners]), 'NORMAL': upright(n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-20))}
 
 
 def candidates(low, high, split):
@@ -364,17 +374,10 @@ def pictures(body, posed, out, views):
     corners = body.T.ravel()
     faces = np.arange(len(corners), dtype=np.uint32)
 
-    def attributes(co, moves):
-        linear = np.stack([np.stack([np.bincount(body.rows, moves[body.cols, i, j] * body.vals, len(co)) for j in range(3)], 1) for i in range(3)], 1)
-        n = np.repeat(np.cross(co[body.T[:, 1]] - co[body.T[:, 0]], co[body.T[:, 2]] - co[body.T[:, 0]]), 3, 0)
-        if body.normals is not None:
-            cofactor = np.cross(linear[:, [1, 2, 0]], linear[:, [2, 0, 1]])         # turns a normal as the inverse transpose does, without dividing
-            n = np.einsum('nij,nj->ni', cofactor[corners], body.normals)
-        return {'POSITION': cv.upright(co[corners]), 'NORMAL': cv.upright(n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-20))}
     with cv.drawn(review) as draw:
         for pose, (co, moves) in posed.items():
             model = draw.work / f'{pose}.glb'
-            cv.write(model, *cv.unshadowed(attributes(co, moves), faces), cv.clay({})[0])
+            cv.write(model, *cv.unshadowed(body.attributes(co, moves), faces), cv.clay({})[0])
             for name, azimuth in views.items():
                 view, file = framed(co, azimuth), f'rom-{pose}-{name}.png'
                 shots.append((model, cv.seen_from(view, (None, None), PICTURE[0] / PICTURE[1]), review / file))
@@ -385,7 +388,7 @@ def pictures(body, posed, out, views):
         colours = np.random.default_rng(5).uniform(40, 255, (1, len(body.names), 3)).astype(np.uint8)
         still, _ = next(iter(posed.values()))
         uv = np.stack([(np.repeat(body.owner[body.T[:, 0]], 3) + .5) / len(body.names), np.full(len(corners), .5)], 1).astype(np.float32)
-        tinted = {**attributes(still, np.tile(np.eye(4), (len(body.names), 1, 1))), 'TEXCOORD_0': uv}
+        tinted = {**body.attributes(still, np.tile(np.eye(4), (len(body.names), 1, 1))), 'TEXCOORD_0': uv}
         cv.write(draw.work / 'weights.glb', *cv.unshadowed(tinted, faces), {'name': 'Bones', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .6}},
                  [cv2.imencode('.png', np.repeat(colours, 4, 0))[1].tobytes()])
         shots += [(draw.work / 'weights.glb', cv.seen_from(framed(still, azimuth), (None, None), PICTURE[0] / PICTURE[1]), review / f'weights-{name}.png') for name, azimuth in views.items()]

@@ -158,7 +158,7 @@ def run(a):
                 tiles.append((pose + ('  FAIL' if pose in failed else ''), rom / f'{pose}-{view}.png'))
             base.board(tiles, out / 'review' / f'rom-{view}.png', 3)
         base.board([(view, work / 'review' / f'weights-{view}.png') for view in VIEWS], out / 'review' / 'rom-weights.png', 2)
-        common.blender(None, RIG / 'hooked_serpent_looks_blender.py', ['--rig', rig / 'rig.blend', '--poses', rom / 'poses.json', '--out', work / 'looks'], rig / 'looks.log', left())
+        common.python(RIG / 'hooked_serpent_looks.py', ['--rig', rig / 'rig.blend', '--poses', rom / 'poses.json', '--out', work / 'looks'], rig / 'looks.log', left())
         looks = base.read_json(work / 'looks' / 'looks.json')
         for name in looks:
             shutil.copy(work / 'looks' / f'{name}.png', rom / f'look-{name}.png')

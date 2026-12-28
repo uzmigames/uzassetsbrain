@@ -1,15 +1,13 @@
 """python Pipeline/rig/body_anim_stage.py BODY --out OUT --rig RIG.blend --name NAME [the other arguments of the stage of that body]
 The stage of the clips for a new recipe: hexapod_anim_stage.py (BODY hexapod, serpent, dome_quadruped, hooked_serpent), winged_biped_anim_stage.py,
 chain_quadruped_anim_stage.py or tailed_biped_anim_stage.py (BODY as the name of the file) as it is, with the clips
-written by body_clips.py, without Blender. Where rig.uzsource of body_rig.py lies beside RIG.blend it is read in its place; without it Blender opens the .blend once to write it down.
+written by body_clips.py, without Blender. Where rig.uzsource of body_rig.py lies beside RIG.blend it is read in its place; without it UzToolbox reads the .blend.
 --rig may be that rig.uzsource itself (rig.blend still lies beside it): then clips.json and anim-report.json name its hash, which engine_check.py --rom-rig rig.uzsource asks for.
 A file of its own because the runner refuses a stage whose tool changed after it was opened: recipes that name the old stages go on as they are. The review frames are drawn by
 clip_frames.py with UzCatalog, without Blender. Two of them write and draw in one call (--review), or in jobs of their own (`keys`, `fbx`, `shots`): `written` takes that apart. Docs/analysis/blender-free/13-clips.md."""
 import importlib
 import json
-import subprocess
 import sys
-import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,26 +20,7 @@ BIPED = HERE / 'tailed_biped_anim_blender.py'
 FRAMES, REVIEWS = HERE / 'clip_frames.py', {'hexapod_anim_review_blender.py': 'clips', 'winged_biped_review_blender.py': 'jobs'}
 HEXAPOD = ('hexapod', 'serpent', 'dome_quadruped', 'hooked_serpent')
 OTHERS = ('winged_biped', 'chain_quadruped', 'tailed_biped')
-in_blender = common.blender
-
-
-def ran(tool, args, log, minutes):
-    """One of the new tools; a document beside the .blend that it is given is read in its place."""
-    args = [str(a) for a in args]
-    source = args.index('--blend' if '--blend' in args else '--rig') + 1
-    document = Path(args[source]).with_suffix('.uzsource')
-    args[source] = str(document if document.is_file() else args[source])
-    argv, started = [sys.executable, str(tool), *args], time.time()
-    with open(log, 'a', encoding='utf8', errors='replace') as stream:
-        stream.write('\n$ ' + ' '.join(argv) + '\n')
-        stream.flush()
-        try:
-            done = subprocess.run(argv, cwd=common.ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=minutes * 60, creationflags=getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
-        except subprocess.TimeoutExpired:
-            raise common.Failed(f'{tool.name} {args[0]} timed out after {minutes} min')
-    if done.returncode:
-        raise common.Failed(f'{tool.name} {args[0]} failed: ' + ' | '.join(Path(log).read_text(encoding='utf8', errors='replace').splitlines()[-4:]))
-    return time.time() - started
+in_blender, ran = common.blender, common.python
 
 
 def told(args, flag):

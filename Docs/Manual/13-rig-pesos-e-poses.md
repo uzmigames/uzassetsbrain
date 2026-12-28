@@ -161,4 +161,4 @@ Uma roupa modelada para um corpo não veste igual num corpo de outras proporçõ
 
 Checklist desta etapa: [Apêndice B, item B.13](B-checklists.md).
 
-Onde está o código: [`Pipeline/rig/`](../../Pipeline/rig) · [`Pipeline/rig/body_rig_stage.py`](../../Pipeline/rig/body_rig_stage.py) · [`Pipeline/rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py) · [`Pipeline/rig/quadruped_rom_blender.py`](../../Pipeline/rig/quadruped_rom_blender.py) · [`Pipeline/archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py)
+Onde está o código: [`Pipeline/rig/`](../../Pipeline/rig) · [`Pipeline/rig/body_rig_stage.py`](../../Pipeline/rig/body_rig_stage.py) · [`Pipeline/rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py) · [`Pipeline/rig/body_rom.py`](../../Pipeline/rig/body_rom.py) · [`Pipeline/archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py)

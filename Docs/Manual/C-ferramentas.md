@@ -139,12 +139,12 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 |---|---|
 | [`rig/README.md`](../../Pipeline/rig/README.md) | Qual script serve a qual família de criatura, com os comandos. |
 | [`rig/body_rig_stage.py`](../../Pipeline/rig/body_rig_stage.py), `body_rig.py`, `body_rom_stage.py`, `body_anim_stage.py` | Rig, poses de amplitude e clipes de um corpo de qualquer construção, sem Blender. |
-| [`rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py), `chain_quadruped_rig_blender.py`, `chain_quadruped_skeleton.py` | Rig do quadrúpede com cadeias: mede o esqueleto no low, calcula os pesos (até 8 por vértice) e roda as nove poses de amplitude. |
+| [`rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py), `body_rig.py`, `chain_quadruped_skeleton.py` | Rig do quadrúpede com cadeias: mede o esqueleto no low, calcula os pesos (até 8 por vértice) e roda as nove poses de amplitude. |
 | [`rig/dome_quadruped_rig_stage.py`](../../Pipeline/rig/dome_quadruped_rig_stage.py), `tailed_biped_rig_stage.py`, `winged_biped_rig_stage.py`, `hexapod_rig_stage.py`, `serpent_rig_stage.py`, `hooked_serpent_rig_stage.py` | O mesmo para quadrúpede pesado, bípede com cauda, bípede com asas, criatura de seis pernas, serpente e serpente com ganchos. |
 | [`rig/geodesic_labels.py`](../../Pipeline/rig/geodesic_labels.py), `joint_transition_weights.py` | Superfície dividida por osso, pesos e transição nas juntas. |
 | [`archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py), `pose_to_controls.py` | Control rig Rigify sobre o esqueleto de exportação; carga de uma pose nos controles. |
 | [`rig/grip_anat.py`](../../Pipeline/rig/grip_anat.py) | Pega anatômica: punho em volta do cabo, com palma e falanges apoiadas. |
-| [`rig/body_rom_stage.py`](../../Pipeline/rig/body_rom_stage.py), `body_rom.py`, `quadruped_rom_blender.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
+| [`rig/body_rom_stage.py`](../../Pipeline/rig/body_rom_stage.py), `body_rom.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
 | [`archive/blender/rig/fit_pose_to_high.py`](../../Pipeline/archive/blender/rig/fit_pose_to_high.py), `export_pose_glb.py`, `render_pose_views.py` | Pose a partir de uma referência; exportação dela e vistas para a revisão. |
 | [`archive/blender/rig/fbx_check.py`](../../Pipeline/archive/blender/rig/fbx_check.py) | Exporta e reimporta o FBX com os ajustes da Unreal para conferir ossos e pesos. |
 
@@ -152,7 +152,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 
 | Ferramenta | O que faz |
 |---|---|
-| [`rig/chain_quadruped_anim_stage.py`](../../Pipeline/rig/chain_quadruped_anim_stage.py), `chain_quadruped_anim_blender.py` | Etapa de animação: lê o rig, gera os clipes, grava uma ação e um FBX por clipe, o manifesto dos clipes e as folhas de revisão. |
+| [`rig/chain_quadruped_anim_stage.py`](../../Pipeline/rig/chain_quadruped_anim_stage.py), `body_clips.py`, `clip_frames.py` | Etapa de animação: lê o rig, gera os clipes, grava uma ação e um FBX por clipe, o manifesto dos clipes e as folhas de revisão. |
 | [`rig/chain_quadruped_clips.py`](../../Pipeline/rig/chain_quadruped_clips.py) | Escreve e mede o conjunto de clipes sobre o esqueleto medido: pernas resolvidas, onda viajante nas cadeias, curvas, nado com linha d'água, marcadores e faixas. |
 | [`rig/chain_quadruped_variants.py`](../../Pipeline/rig/chain_quadruped_variants.py), `chain_quadruped_passages.py` | As quebras do parado e os ataques; os clipes de partida, parada e troca de passada. |
 | [`rig/tailed_biped_anim_stage.py`](../../Pipeline/rig/tailed_biped_anim_stage.py), `winged_biped_anim_stage.py`, `hexapod_anim_stage.py`, `serpent_clips.py`, `hooked_serpent_clips.py`, `dome_quadruped_clips.py` | Os clipes das outras famílias. |

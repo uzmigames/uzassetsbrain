@@ -1,9 +1,9 @@
 """python Pipeline/rig/body_rig_stage.py BODY --out OUT --low LOW.blend [--document LOW.uzsource] ... (the arguments of <BODY>_rig_stage.py)
 The rig stage of a new recipe: the stage of that body as it is (checks, poses, range of motion, boards, report), with the rig built by body_rig.py, without Blender.
 BODY: hexapod, dome_quadruped, serpent, hooked_serpent, chain_quadruped, winged_biped or tailed_biped. A file of its own because the runner refuses a stage whose tool changed after it was opened: recipes
-that name <BODY>_rig_stage.py go on as they are. The check of the range of motion still runs in Blender (1.15).
---document: the same low as low_from_packed.py writes it (from PACKED.npz and the arguments of finalize.py); the rig is then built from it and Blender does not open LOW.blend. It is taken only when
-export.blend makes of it LOW.blend, byte for byte; a low that was saved by Blender has no such document. Without it Blender writes LOW.blend down once.
+that name <BODY>_rig_stage.py go on as they are. The check of the range of motion comes with body_rom_stage.py, the same call; this file alone ends at that check.
+--document: the same low as low_from_packed.py writes it (from PACKED.npz and the arguments of finalize.py); the rig is then built from it and not from LOW.blend. It is taken only when
+export.blend makes of it LOW.blend, byte for byte; a low that was saved by Blender has no such document. Without it UzToolbox reads LOW.blend.
 Docs/analysis/blender-free/12-rigs.md."""
 import filecmp
 import importlib
@@ -27,7 +27,7 @@ document = None
 
 
 def build(blend, script, script_args, log, timeout_min):
-    """The build by body_rig.py, with the arguments that the stage has for the old builder; any other script by Blender as before."""
+    """The build by body_rig.py, with the arguments that the stage has for the old builder; any other script goes to `by_blender`."""
     script = Path(script)
     if not script.name.endswith(OLD):
         return by_blender(blend, script, script_args, log, timeout_min)

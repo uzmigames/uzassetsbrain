@@ -1,5 +1,5 @@
 """python Pipeline/rig/body_rom_stage.py BODY [the arguments of body_rig_stage.py]
-The rig stage of a new recipe with nothing left in Blender: body_rig_stage.py as it is, and in it the check of the range of motion by body_rom.py in place of quadruped_rom_blender.py.
+The whole rig stage of a new recipe, without Blender: body_rig_stage.py as it is, and in it the check of the range of motion by body_rom.py in place of quadruped_rom_blender.py.
 A file of its own because the runner refuses a stage whose tool changed after it was opened. Any other script the stage starts runs as before. Docs/analysis/blender-free/13-clips.md."""
 import subprocess
 import sys

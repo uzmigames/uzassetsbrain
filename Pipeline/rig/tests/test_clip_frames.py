@@ -126,7 +126,7 @@ class ClipFrames(unittest.TestCase):
     def test_the_stage_gives_both_reviews_to_the_new_script(self):
         log = self.out / 'log'
         here = body_anim_stage.HERE
-        with mock.patch.object(body_anim_stage, 'in_blender', side_effect=AssertionError('Blender')), mock.patch.object(body_anim_stage.subprocess, 'run', return_value=mock.Mock(returncode=0)) as run:
+        with mock.patch.object(body_anim_stage, 'in_blender', side_effect=AssertionError('Blender')), mock.patch.object(body_anim_stage.common.subprocess, 'run', return_value=mock.Mock(returncode=0)) as run:
             body_anim_stage.written(None, here / 'hexapod_anim_review_blender.py', ['--blend', self.out / 'animations.blend', '--out', 'x', '--clips', 'nod'], log, 1)
             body_anim_stage.written(None, here / 'winged_biped_review_blender.py', ['--rig', self.out / 'rig.blend', '--arrays', 'y', '--out', 'x', '--jobs', 'z'], log, 1)
         given = [c.args[0][1:5] for c in run.call_args_list]
@@ -140,7 +140,7 @@ class ClipFrames(unittest.TestCase):
         for name in ('readback.npz', 'readback.json'):
             (out / name).write_text('x')
         common = ['--rig', self.out / 'rig.blend', '--out', out, '--clips', clips]
-        with mock.patch.object(body_anim_stage, 'in_blender', side_effect=AssertionError('Blender')), mock.patch.object(body_anim_stage.subprocess, 'run', return_value=mock.Mock(returncode=0)) as run:
+        with mock.patch.object(body_anim_stage, 'in_blender', side_effect=AssertionError('Blender')), mock.patch.object(body_anim_stage.common.subprocess, 'run', return_value=mock.Mock(returncode=0)) as run:
             body_anim_stage.written(None, body_anim_stage.OLD, ['apply', *common, '--name', 'Body', '--review', 'seen'], self.out / 'log', 1)
             for mode in ('keys', 'fbx', 'shots'):
                 body_anim_stage.written(None, body_anim_stage.BIPED, [mode, *common], self.out / 'log', 1)

@@ -21,7 +21,7 @@
   {
    "check": "visual",
    "cost": "medium",
-   "scope": "front close-ups of the idle breaks and the turns in place, and a camera that follows the body for the falls (hexapod_anim_review_blender.py)"
+   "scope": "front close-ups of the idle breaks and the turns in place, and a camera that follows the body for the falls (clip_frames.py)"
   }
  ],
  "rule": null,

@@ -44,7 +44,7 @@ def skeleton(report):
 
 
 def poses(report):
-    """The ROM set as the turns quadruped_rom_blender.py applies."""
+    """The ROM set as the turns body_rom.py applies."""
     rig = pose_math.Rig(skeleton(report))
     made = pose_math.rom(rig)
     return {name: rig.turns(*made[name]) for name in ORDER}
