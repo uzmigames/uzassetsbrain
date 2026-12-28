@@ -305,7 +305,7 @@ def painted(model, variant):
 
 
 def box(scene, name):
-    """The box of one top node, posed: skinned meshes by their joints."""
+    """The points of one top node, posed."""
     d = scene.doc
     blob = b''.join(scene.parts)
 
@@ -313,7 +313,11 @@ def box(scene, name):
         a = d['accessors'][i]
         v = d['bufferViews'][a['bufferView']]
         return np.frombuffer(blob, KINDS[a['componentType']], a['count'] * WIDE[a['type']], v['byteOffset']).reshape(a['count'], -1)
+    return np.concatenate(gathered(d, read, [next(i for i in d['scenes'][0]['nodes'] if d['nodes'][i]['name'] == name)]))
 
+
+def gathered(d, read, tops):
+    """The points of these nodes and all below them as they are posed, one array for each primitive: skinned meshes by their joints."""
     def local(n):
         m = np.eye(4)
         x, y, z, w = n.get('rotation', [0, 0, 0, 1])
@@ -327,8 +331,8 @@ def box(scene, name):
         world[i] = parent @ local(d['nodes'][i])
         for c in d['nodes'][i].get('children', []):
             walk(c, world[i])
-    top = next(i for i in d['scenes'][0]['nodes'] if d['nodes'][i]['name'] == name)
-    walk(top, np.eye(4))
+    for top in tops:
+        walk(top, np.eye(4))
     for i, m in world.items():
         n = d['nodes'][i]
         if 'mesh' not in n or 'extensions' in n:
@@ -343,7 +347,7 @@ def box(scene, name):
             else:
                 v = v @ m.T
             points.append(v[:, :3])
-    return np.concatenate(points)
+    return points
 
 
 def build(given, shot, files, file, kept=None):

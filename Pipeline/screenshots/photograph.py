@@ -1,9 +1,9 @@
 """Photographs of a finished creature in a set of its own, from one file: <creature>/Screenshots/scene.json.
 
     blender -b --factory-startup --python-exit-code 1 -P Pipeline/screenshots/photograph.py -- "<Family>/<Name>" [picture ...]
-            [--draft | --set] [--out DIR] [--view views.json NAME]
+            [--draft] [--out DIR] [--view views.json NAME]
 
-Without --draft and --out the pictures are made in 4K into the Screenshots folder; --set writes the live 3D set of UzCatalog. What
+Without --draft and --out the pictures are made in 4K into the Screenshots folder; the live 3D set of UzCatalog is made by compose.py. What
 the file says, field by field: Docs/Screenshots-Guide.md, "The file of a creature". Metres and degrees; stage.py builds what it names.
 """
 import json
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stage import DARK, MAPS, ROOT, Stage, set_file, shots_wanted   # noqa: E402
+from stage import MAPS, ROOT, Stage, shots_wanted   # noqa: E402
 
 FORMAT = 'uz.photo-set/1'
 COLOURS = {'white': (.96, .93, .90), 'cold': (.58, .70, .88), 'sky': (.7, .8, 1.), 'warm': (1., .36, .10), 'fire': (1., .42, .13), 'lava': (1., .26, .06), 'amber': (1., .60, .30)}
@@ -223,9 +223,6 @@ class Set:
 def take(plan, shot, out, how, view=None):
     st = Set(plan, shot, how).build()
     name, camera, exposure = shot['name'], {k: tuple(v) if isinstance(v, list) else v for k, v in shot['camera'].items()}, shot.get('exposure', 0.)
-    if how == 'set':
-        from realtime import export
-        return export(st, set_file(plan['model'], name), name, shot['title'], camera, DARK, exposure, room=plan.get('room', 7.5))
     if view:                                              # the lamps stay where they were: only the camera is the owner's
         camera, exposure, name = view['camera'], exposure + view['light'], view['name']
     st.camera(**camera)

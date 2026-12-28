@@ -101,6 +101,22 @@ def back(plan, shot, name):
     shot['without'] = [n for n in without if n != name]
 
 
+def on_piece(was, c):
+    """A creature on a piece keeps what says where its ground is; the search begins where it was put, and a place kept in the file is good only for the pose and the start it was found with."""
+    new = {**was, 'clip': c['clip'], 'frame': round(c['frame']), 'near': [*tidy(c['at']), was['near'][2]]}
+    for k, digits, plain in ('turn', 1, None), ('scale', 3, 1), ('glow', 2, 1):
+        if k in was or plain is not None and tidy(c[k], digits) != plain:
+            new[k] = tidy(c[k], digits)
+    if 'turn' not in was and tidy(c['turn'], 1):               # it has `facing`, a direction of the place: that one turns
+        a, (x, y, z) = math.radians(c['turn']), was['facing']
+        new['facing'] = tidy([x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z])
+    if 'stands' in was.get('search', {}) and any(new.get(k) != was.get(k) for k in ('clip', 'frame', 'near', 'turn', 'facing', 'scale')):
+        new['search'] = {k: v for k, v in was['search'].items() if k != 'stands'}
+        if not new['search']:
+            del new['search']
+    return new
+
+
 def merge(plan, name, change):
     """The plan with the change in the picture `name`; the plan given stays as it is."""
     plan = copy.deepcopy(plan)
@@ -121,6 +137,9 @@ def merge(plan, name, change):
         old, shot['creatures'] = shot['creatures'], []
         for c in change['creatures']:
             was = old[c.pop('from')]
+            if 'on' in was:
+                shot['creatures'].append(on_piece(was, c))
+                continue
             c = {'clip': c['clip'], 'frame': round(c['frame']), 'at': tidy(c['at']), 'turn': tidy(c['turn'], 1), 'scale': tidy(c['scale']), 'glow': tidy(c['glow'], 2)}
             shot['creatures'].append({**was, **{k: v for k, v in c.items() if k in was or k not in ('scale', 'glow') or v != 1}})
     for n, l in change.get('lights', {}).items():

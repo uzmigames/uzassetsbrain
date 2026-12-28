@@ -31,8 +31,10 @@ noblender.install()
 import change   # noqa: E402
 import outdoors   # noqa: E402
 import photograph   # noqa: E402
-import realtime   # noqa: E402
+import set_parts   # noqa: E402
 import stage   # noqa: E402
+sys.path.insert(0, str(HERE.parent / 'scene'))
+import toolbox   # noqa: E402
 from noblender import Mesh, Paint, Thing, Vector   # noqa: E402
 
 PREVIEW = 1920, 1080
@@ -67,6 +69,15 @@ def glb(path):
     return turn(v), turn(n), np.c_[uv[:, 0], 1 - uv[:, 1]], array(part['indices']).reshape(-1, 3), [picture(s) for s in slots], glow
 
 
+def body_of(file, clip, frame):
+    """The points of a delivered model in a moment of a clip, +Z up and its head to -Y; a point that a seam of the UV split counts once."""
+    model = outdoors.Glb(file)
+    doc = {**model.doc, 'nodes': outdoors.posed(model, clip, frame / 30)}
+    v = np.concatenate(outdoors.gathered(doc, model.array, doc['scenes'][doc.get('scene', 0)]['nodes']))
+    v = v[np.sort(np.unique(np.round(v, 5), axis=0, return_index=True)[1])]
+    return np.c_[v[:, 0], -v[:, 2], v[:, 1]]
+
+
 class Sketch(stage.Stage):
     """The stage without Blender: it only remembers what was put on it."""
     kit = {}                                      # stones and props, for all pictures of a run
@@ -77,6 +88,7 @@ class Sketch(stage.Stage):
         self.textures, self.swatches = self.env / 'Project/textures', self.env / 'Concept/Swatches'
         self.scene, self.meshes, self.height, self.thick = self, self.kit.setdefault(environment, {}), None, 0.
         self.things, self.lamps, self.bodies, self.melt, self.grid, self.models = [], [], [], None, None, {}
+        self.standing, self.wearer = [], None      # the places found on pieces, in the order of the picture; the file of a model by its name in the cast
         self.piece, self.tag = None, None
 
     @staticmethod
@@ -188,8 +200,37 @@ class Sketch(stage.Stage):
     def stand(self, clip, frame, x=0., y=0., yaw=0., scale=1., z=0., glow=1., who=''):
         return Thing(clip, Mesh(clip, np.zeros((0, 3)), np.zeros((0, 3), 'i4')))
 
-    def perch(self, on, clip, frame, near, facing, **more):
-        raise SystemExit(f'{clip} on a piece: only photograph.py --set finds its footing')
+    def perch(self, on, clip, frame, near, facing, reach=.5, up=(0, 0, 1), scale=1., glow=1., tries=500, sink=.004, seed=1, steepest=35., who='', stands=None):
+        """Stands the model on whatever `on` is, where all its claws find ground (`geometry.footing` of UzToolbox). Its pose is never changed.
+        `stands`: the place is known already, 3 rows of 4 numbers; with three claws on the ground many places are equally good, and the smallest rounding chooses."""
+        if stands:
+            self.standing.append(stands)
+            return self.stand(clip, frame)
+        v = body_of(self.wearer(who), clip, frame) * scale
+        low, claws = v[v[:, 2] < .012 * scale], []
+        while len(low):
+            close = np.hypot(*(low - low[0])[:, :2].T) < .06 * scale
+            claws.append([*low[close].mean(0)[:2].tolist(), 0.])
+            low = low[~close]
+        rng = np.random.default_rng(seed)
+        body = v[rng.choice(len(v), min(260, len(v)), replace=False)]
+        body = body[body[:, 2] > .03 * scale]
+        points, corners, first = [], [], 0
+        for o in on:
+            m = np.array(o.matrix_world, float)
+            points.append(np.asarray(o.data.v) @ m[:3, :3].T + m[:3, 3])
+            corners.append(np.asarray(o.data.triangles()) + first)
+            first += len(points[-1])
+        how = {'near': list(map(float, near)), 'facing': list(map(float, facing)), 'up': list(map(float, up)), 'reach': reach, 'steepest': steepest, 'sink': sink,
+               'feet': claws, 'body': body.tolist(), 'chance': rng.random(4 * tries).tolist()}
+        with toolbox.working(SETS / f'footing-{os.getpid()}-{id(how)}') as work:
+            file, report = toolbox.call('geometry.footing', work, 'place.json', fine=(0, 2), input=toolbox.triangles('Ground', np.concatenate(points), np.concatenate(corners)), how=how)
+            found, said = json.loads(file.read_text(encoding='utf8')), report['summary']
+        if not found['stands']:
+            raise SystemExit(f'no place for {clip} near {near}')
+        print(f'{clip}@{frame} stands: worst claw {said["plane_off_mm"]:.0f} mm off, {said["body_points_inside"]} of {len(body)} body points in the surface', flush=True)
+        self.standing.append(found['place'])
+        return self.stand(clip, frame)
 
     # ---- light and air
 
@@ -224,7 +265,8 @@ class Layout(photograph.Set):
     """The set of photograph.py, that remembers which object belongs to which piece of the file."""
     def __init__(self, plan, shot):
         super().__init__(plan, shot, 'set')
-        self.pieces = []
+        self.pieces, cast = [], photograph.cast_of(plan)
+        self.st.wearer = lambda who: outdoors.library()[cast[who]['model'], cast[who].get('variant', '')]
 
     def piece(self, name, p):
         self.st.piece = len(self.pieces)
@@ -259,7 +301,7 @@ def packed(m, kind):
             face = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
             n = np.stack([sum(np.bincount(f[:, c], face[:, k], len(v)) for c in range(3)) for k in range(3)], 1)
     n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
-    out = np.zeros(len(v), realtime.VERTEX)
+    out = np.zeros(len(v), set_parts.VERTEX)
     out['at'], out['normal'][:, :3] = v, np.round(np.clip(n, -1, 1) * 32767)
     if uv is not None:
         out['uv'] = np.round(np.clip(uv, 0, 1) * 65535)
@@ -291,7 +333,7 @@ def shared(m, kind, prefix):
         aside = file.with_name(f'{file.name}.{os.getpid()}')
         file.parent.mkdir(parents=True, exist_ok=True)
         aside.write_bytes(b'UZPIECE1' + struct.pack('<II', len(v), f.size) + v.tobytes() + f.tobytes())
-        realtime.settle(aside, file)
+        set_parts.settle(aside, file)
     return file
 
 
@@ -305,10 +347,10 @@ def tiles(st, prefix, of):
         read = lambda p: st.sample_whole(p)   # noqa: E731
         steep = {}
         for t in ('stone', 'crust'):
-            px, steep[t] = realtime.relief(read(st.swatches / f'{of[t]}_height.png'), read(st.swatches / f'{of[t]}_rough.png'))
-            realtime.png(files[t], px)
-        px, steep['grain'] = realtime.relief(realtime.grain())
-        realtime.png(files['grain'], px)
+            px, steep[t] = set_parts.relief(read(st.swatches / f'{of[t]}_height.png'), read(st.swatches / f'{of[t]}_rough.png'))
+            set_parts.png(files[t], px)
+        px, steep['grain'] = set_parts.relief(set_parts.grain())
+        set_parts.png(files['grain'], px)
         note.write_text(json.dumps(steep), encoding='utf8')
     return files, json.loads(note.read_text(encoding='utf8'))
 
@@ -344,7 +386,10 @@ def compose(plan, shot, file):
     names, textures = {}, []
     molten = [SETS / 'textures' / f'{prefix}-melt-{k}.png' for k in ('near', 'far')]
     if st.melt and not all(f.is_file() for f in molten):
-        raise SystemExit(f'{molten[0].name} is missing: photograph.py --set makes it once in Blender')
+        for f, k in zip(molten, ('near', 'far')):
+            f.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(st.textures / f'T_Melt_{k}.jpg') as im:
+                set_parts.png(f, np.asarray(im.convert('RGB')))
 
     def texture(path, kind):
         path = Path(path)
@@ -355,7 +400,7 @@ def compose(plan, shot, file):
 
     def maps_of(m, kind):
         paint = m.materials[0]
-        if kind == 'melt':                       # drawn once per environment by realtime.py in Blender
+        if kind == 'melt':                       # kept with the pictures of the environment
             return [texture(f, 'color') for f in molten]
         if kind == 'prop':
             out = []
@@ -386,7 +431,7 @@ def compose(plan, shot, file):
         if m.name == 'Coals':
             o.piece = layout.near(None, *m.v[:, :2].mean(0))
         name = m.materials[0].name
-        kind = 'prop' if name.startswith('Prop ') else realtime.kind_of(m)
+        kind = 'prop' if name.startswith('Prop ') else set_parts.kind_of(m)
         shell = 'shell' in o                    # of a house: the lamps counted from the camera shine through it
         if (id(m), shell) not in index:
             index[id(m), shell] = len(meshes)
@@ -426,13 +471,16 @@ def compose(plan, shot, file):
                 row['tools']['Hair'] = [texture(hair, 'color'), -1, -1, -1]
         models.append(row)
     lights = {k: [*v[:5], list(photograph.colour(v[5])), *v[6:]] for k, v in {**plan.get('lights', {}), **shot['lights']}.items() if v}
+    actors = [{**c, 'model': seen.index(c.get('who', ''))} for c in shot['creatures']]
+    for c, place in zip([c for c in actors if 'on' in c], st.standing, strict=True):   # `at` and `turn` as of the others, for the panel of the viewer: it stands where `stands` says
+        c.update(at=c['near'][:2], turn=c.get('turn', 0), stands=place)
     header = {
         'format': 'uz.set/3', 'name': shot['name'], 'title': shot['title'], 'made': time.time(), 'plan': f'{base}Screenshots/scene.json',
         'camera': camera, 'room': plan.get('room', 7.5), 'half': plan['ground'].get('half', 9.),
         'finish': {'exposure': shot.get('exposure', 0.) + mood['exposure'], 'saturation': mood['saturation'], 'vignette': mood['vignette'], 'bloom': .3, 'fog': st.thick},
         'mood': mood['lamps'], 'reach': plan.get('reach', 1.7), 'haze': plan.get('haze', 1.), 'sky': st.sky, 'steep': steep, 'cube': {'side': 48, 'low': -10, 'span': 16},
         'melt': {'near': -1, 'far': -1, 'glow': st.melt[0] if st.melt else 0, 'level': -60}, 'grain': texture(relief['grain'], 'data'),
-        'models': models, 'creatures': [{**c, 'model': seen.index(c.get('who', ''))} for c in shot['creatures']], 'lift': shot.get('lift', 0), 'pitch': shot.get('pitch', 0), 'floor': plan['ground']['kind'] == 'floor', 'line': [float(x) for x in st.line],
+        'models': models, 'creatures': actors, 'lift': shot.get('lift', 0), 'pitch': shot.get('pitch', 0), 'floor': plan['ground']['kind'] == 'floor', 'line': [float(x) for x in st.line],
         'lamps': [{**l, 'haze': l.volume_factor} for l in st.lamps], 'lights': lights, 'footlights': [[*r[:4], list(photograph.colour(r[4]))] for r in layout.of('footlights', [])],
         'pieces': layout.pieces, 'left': change.left_out(plan, shot), 'props': sorted({p.stem.removeprefix('SM_Prop_') for p in (st.env / 'Project/kit').glob('SM_Prop_*.npz')} | {p.parents[1].name for p in st.env.glob('Props/*/Final/SM_*.glb')}),
         'meshes': meshes, 'textures': textures, 'blocks': {k: [at, len(d)] for k, (at, d) in blocks.items()}}

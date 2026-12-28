@@ -1093,7 +1093,7 @@ class Stage:
         bpy.context.view_layer.update()
         return o
 
-    def perch(self, on, clip, frame, near, facing, reach=.5, up=(0, 0, 1), scale=1., glow=1., tries=500, sink=.004, seed=1, steepest=35., who=''):
+    def perch(self, on, clip, frame, near, facing, reach=.5, up=(0, 0, 1), scale=1., glow=1., tries=500, sink=.004, seed=1, steepest=35., who='', stands=None):
         """Stands the model on whatever `on` is (objects of the set): looks round `near` for the place where its claws all find
         ground, and leans it with that ground. `facing`: the direction its head points to; `up`: away from the surface, so a wall
         is climbed with a level one. The pose itself is never changed. Says how far the worst claw is from the surface."""
@@ -1124,7 +1124,7 @@ class Stage:
         def down(p, n, far=.8):
             hits = [h for t in trees if (h := t.ray_cast(p + n * far * .5, -n, far))[0]]
             return min(hits, key=lambda h: h[3])[0] if hits else None
-        for _ in range(tries):
+        for _ in range(0 if stands else tries):
             n = level.copy()
             at = down(Vector(near) + Vector(rng.uniform(-reach, reach, 3)), n, 2.4)
             if at is None:
@@ -1151,6 +1151,8 @@ class Stage:
                 worst = off + .02 * inside / 10
                 if worst < best[0]:
                     best = (worst, Matrix.Translation(at - n * sink) @ turn.to_4x4() @ Matrix.Scale(scale, 4), off, inside)
+        if stands:                                        # known already: the place kept in the file
+            best = (0., Matrix([*stands, (0, 0, 0, 1)]) @ Matrix.Scale(scale, 4), 0., 0)
         if best[1] is None:
             raise SystemExit(f'no place for {clip} near {near}')
         self.say(f'{clip}@{frame} stands: worst claw {best[2] * 1000:.0f} mm off, {best[3]} of {len(body)} body points in the surface')
@@ -1354,10 +1356,10 @@ class Stage:
 
 
 def shots_wanted(all_shots, argv):
-    """`-- [name ...] [--draft] [--out DIR]`: which pictures, small and quick or in full. `--set`: instead of a picture, its set for
-    UzCatalog. `--view FILE NAME`: a picture from where the owner put the camera there, one of its views.json."""
-    names, out, rest = [], None, [a for a in argv if a not in ('--draft', '--set')]
-    how = 'draft' if '--draft' in argv else 'set' if '--set' in argv else 'full'
+    """`-- [name ...] [--draft] [--out DIR]`: which pictures, small and quick or in full.
+    `--view FILE NAME`: a picture from where the owner put the camera in UzCatalog, one of its views.json."""
+    names, out, rest = [], None, [a for a in argv if a != '--draft']
+    how = 'draft' if '--draft' in argv else 'full'
     view = None
     while rest:
         a = rest.pop(0)

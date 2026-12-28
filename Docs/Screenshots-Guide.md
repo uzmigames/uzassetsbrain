@@ -25,7 +25,7 @@ The final pictures are path-traced in Blender, not taken in the engine. Say so w
 | `Pipeline/screenshots/photograph.py` | reads the file of a creature and puts its set on the stage: the final pictures in Blender |
 | `Pipeline/screenshots/compose.py` | the same set for the catalogue, laid out without Blender in about two seconds (`noblender.py` stands in for it), then the quick pictures by the viewer |
 | `Pipeline/screenshots/change.py` | what was changed in the tab goes into `scene.json` |
-| `Pipeline/screenshots/realtime.py` | the older kind of set, with the light measured by Blender: for a creature that stands on a piece, which `compose.py` cannot do yet. It also draws, once per environment, the two pictures of the lava that `compose.py` needs for a `crust` ground |
+| `Pipeline/screenshots/set_parts.py` | what a set is written with: the form of a corner, small pictures, relief, which shader draws a surface |
 | `Pipeline/screenshots/examples/scene.json` | a small example of the file below: a beast in a smithy, two pictures |
 | `Creatures/<Family>/<Name>/Screenshots/scene.json` | the file of a creature: its set and its table of pictures (below) |
 | `Pipeline/render/gpu_turn.py` | the turn on the graphics card: one render at a time on the whole PC, whatever session starts it |
@@ -236,9 +236,10 @@ a hard stop with thrown sand, two animals side by side. **Refused:** a bare foot
   as soon as `Environments/<Map>/Props/<Name>/Final/` exists; the sets have to be laid out again to show it.
 - **Three grounds:** `crust` with its lava, the paved `floor`, and `earth` with straw and grass. Snow or sand needs a ground of its own in `stage.py`. The rest of it (props, perch, lamps, camera, air, picture) does not
   depend on the biome.
-- **The light of `compose.py` is the live one,** a little softer than that of a final picture. `photograph.py --set` in Blender gives the measured light.
+- **The light of `compose.py` is the live one,** a little softer than that of a final picture. The older sets with the light measured by Blender are no longer made.
 - **A creature with cloth** has not been tried.
-- **`compose.py` does not know `on`** (a creature that stands on a piece): those pictures need the older way, `photograph.py --set` in Blender.
+- **A creature on a piece** (`on`): UzToolbox finds its place (`geometry.footing`). With three claws on the ground many places are equally good and the smallest rounding chooses between them, so a place that has to stay is kept in the file: `search: {"stands": [[...4], [...4], [...4]]}`, turn and move without the scale. A change of its pose, start or size in the tab takes it out again.
+- **Lava needs two pictures of its place,** `T_Melt_near.jpg` and `T_Melt_far.jpg` in `Environments/<name>/Project/arena/textures/`; nothing draws them for a new place yet.
 - The tab does not appear for a creature that is not finished, whose biome has no map, or that has no `scene.json` with a set made.
 
 ## Animals together, with fur, in a building

@@ -41,6 +41,43 @@ class Packed(unittest.TestCase):
             self.assertEqual(out['a'][:, 0].tolist(), (out['at'][:, 0] * 255).tolist())      # the value goes with its corner
 
 
+class Perch(unittest.TestCase):
+    """A creature on a piece: a tick of three claws, 1 m up, on a floor that lies there."""
+
+    def sketch(self):
+        st = compose.Sketch.__new__(compose.Sketch)
+        st.standing, st.wearer, st.stand = [], lambda who: None, lambda clip, frame: (clip, frame)
+        return st
+
+    def test_a_place_that_is_known_is_not_looked_for(self):
+        st, known = self.sketch(), [[1, 0, 0, 2], [0, 1, 0, 3], [0, 0, 1, 4]]
+        self.assertEqual(st.perch([], 'idle', 3, (0, 0, 0), (0, -1, 0), stands=known), ('idle', 3))
+        self.assertEqual(st.standing, [known])
+
+    def test_the_claws_find_the_piece(self):
+        class Floor:
+            matrix_world = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]], float)
+
+            class data:
+                v = np.array([[-3, -3, 0], [3, -3, 0], [3, 3, 0], [-3, 3, 0]], 'f4')
+                triangles = staticmethod(lambda: np.array([[0, 1, 2], [0, 2, 3]]))
+        claws = np.array([[-.3, -.3, 0], [.3, -.3, 0], [0, .4, 0]])
+        whole, st = np.concatenate([claws, claws + (0, 0, .5)]), self.sketch()
+        was, compose.body_of = compose.body_of, lambda file, clip, frame: whole
+        try:
+            try:
+                st.perch([Floor], 'idle', 0, (.2, 0, 1.2), (0, -1, 0), reach=.1, tries=20, sink=.004)
+            except SystemExit as e:
+                self.skipTest(f'the UzToolbox of this machine has no geometry.footing: {e}')
+        finally:
+            compose.body_of = was
+        m = np.array(st.standing[0])
+        stood = claws @ m[:, :3].T + m[:, 3]
+        self.assertLess(abs(stood[:, 2] - .996).max(), 1e-4)
+        self.assertLess(abs(m[:2, 3] - (.2, 0)).max(), .11)
+
+
+
 class Example(unittest.TestCase):
     def test_the_example_is_a_plan(self):
         plan = compose.photograph.read_plan(ROOT / 'Pipeline/screenshots/examples/scene.json')
@@ -55,7 +92,7 @@ class Lava(unittest.TestCase):
     def test_the_sheet_of_melt_is_a_mesh_of_the_set(self):
         st = compose.Sketch(PLAN['environment'])
         sheet = st.lava(level=-.05, half=4., strength=1.5).data
-        self.assertEqual((compose.realtime.kind_of(sheet), len(sheet.v), st.melt), ('melt', 4, (1.5, -.05)))
+        self.assertEqual((compose.set_parts.kind_of(sheet), len(sheet.v), st.melt), ('melt', 4, (1.5, -.05)))
         self.assertEqual(set(sheet.v[:, 2].tolist()), {np.float32(-.05).item()})
 
 

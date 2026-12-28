@@ -64,6 +64,19 @@ class Change(unittest.TestCase):
         s = self.merge(creatures=[one, {**one, 'clip': 'walk', 'at': [2.5, 1.2], 'scale': .95}])
         self.assertEqual(s['creatures'], [{'clip': 'idle', 'frame': 60, 'at': [0, 0], 'turn': -26, 'glow': 1}, {'clip': 'walk', 'frame': 60, 'at': [2.5, 1.2], 'turn': -26, 'glow': 1, 'scale': .95}])
 
+    def test_a_creature_on_a_piece(self):
+        """It keeps its piece; a place kept in the file goes with the pose it was found for."""
+        plan = copy.deepcopy(PLAN)
+        was = {'on': 'table', 'clip': 'walk', 'frame': 5, 'near': [0, 3, 1.3], 'facing': [0, -1, 0], 'search': {'reach': .2, 'stands': [[1, 0, 0, 0], [0, 1, 0, 3], [0, 0, 1, 1]]}}
+        plan['shots'][0]['creatures'] = [was]
+        same = {'from': 0, 'clip': 'walk', 'frame': 5, 'at': [0, 3], 'turn': 0, 'scale': 1, 'glow': 1}
+        one = lambda **new: change.merge(plan, '01', {'creatures': [{**same, **new}]})['shots'][0]['creatures'][0]
+        self.assertEqual(one(), was)
+        self.assertEqual(one(glow=1.2)['search'], was['search'])
+        for new in {'at': [.4, 3]}, {'frame': 9}, {'turn': 90}, {'scale': 1.1}:
+            c = one(**new)
+            self.assertEqual((c['on'], c['near'][2], c['facing'], c['search']), ('table', 1.3, [1, 0, 0] if 'turn' in new else [0, -1, 0], {'reach': .2}))
+
     def test_lamps(self):
         s = self.merge(lights={'key': [-50.02, 46, 6, 1.6, 1203.7, None, 70], 'back': [160, 22, 5, .8, 0, [1, .5, .25], 70], 'narrow': [0, 10, 6, 1, 100, None, 45]},
                        footlights=[[1, 30, 3.6, .45, 7.25, None], [-1, 0, 3, .4, 9, [1, 0, 0]]], lamps={'Shaft': {'power': 500, 'colour': None}}, fires={'brazier 2': {'power': 12.5}})
