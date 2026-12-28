@@ -14,4 +14,6 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `render/` | 5 | UzCatalog, `Pipeline/creature/check_views.py` |
 | `retopology/` | 21 | lows are cut by UzPainter and `Pipeline/creature/` |
 | `rig/` | 8 | `Pipeline/rig/marks_render.py`, `render_pose_views.py`; the control rig has no successor |
+| `engine/`, `uv/`, `rig/` (the low from a MetaHuman) | 10 | a MetaHuman conformed to the high, posed on it, cut into the low of the old humanoid route, with its hands and its two ways of UV | `Pipeline/creature/simplify.py` and `uz_uv.py`: the low is cut from the high itself |
+| `qa/`, `painting/bake_normal_pair.py` (the old gate of the high kept in the low) | 9 | judged two scenes: distances, openings, layers, thin parts, crossings, with pictures; the baker of one normal | `Pipeline/qa/gate_prepaint.py` (its measures lie in `preservation_core.py`), fed by `prepaint_mesh.py`; the bake is `Pipeline/creature/bake_stage.py` |
 | `uv/` | 23 | UzPainter (`uz_uv.py`, `prop_uv.py`) |

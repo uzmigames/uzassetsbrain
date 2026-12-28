@@ -38,4 +38,4 @@ LESSON_JSON_END -->
 
 **Check.** Import the exported GLB again and render the same raking-light close as the source low; the two must match.
 
-**Rule of thumb.** Never resize or save a normal map through Blender's image pipeline with a display transform. When Blender must write it, use an isolated Raw scene, as `Pipeline/painting/bake_normal_pair.py` does.
+**Rule of thumb.** Never resize or save a normal map through Blender's image pipeline with a display transform. When Blender must write it, use an isolated Raw scene, as `Pipeline/archive/blender/painting/bake_normal_pair.py` does.

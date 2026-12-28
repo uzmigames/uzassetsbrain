@@ -37,7 +37,7 @@ LESSON_JSON_END -->
 
 **Cause.** Nearest-surface projection has no correspondence: past a few millimetres of residual, a vertex lands on whichever surface is closest, and that may be another finger. The MetaHuman parametric body cannot reach the shape by itself either: the head-only conform leaves the archetype hands.
 
-**Fix.** Use Epic's From Template route (export the MetaHuman, edit it in a DCC, conform it back) with the DCC edit automated. `Pipeline/engine/mh_hand_native_blender.py template` does the following:
+**Fix.** Use Epic's From Template route (export the MetaHuman, edit it in a DCC, conform it back) with the DCC edit automated. `Pipeline/archive/blender/engine/mh_hand_native_blender.py template` does the following:
 - it finds the high's fingertips and joints;
 - it stretches each phalanx along its own axis and aims it at them, so the donor's own weights carry the vertices and correspondence comes from the skeleton;
 - it fits the remaining offset as a membrane-smooth field;

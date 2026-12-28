@@ -130,7 +130,7 @@ Use the surface intended to survive in the game low when budgeting covered cuts.
 ### Covered high regions and correspondence
 
 `high_mesh` names a geometry NPZ in metres. `covered_regions` uses the same fields
-as [README-preservation.md](README-preservation.md#declared-covered-high-regions-g2):
+as [README-preservation.md](../archive/blender/qa/README-preservation.md#declared-covered-high-regions-g2):
 `id`, `covering_piece` or `reason`, `region`, optional `surface_tolerance_m`.
 Selectors are `vertex_group`, face `label`, `box_m`, or
 `distance_to_covering_mesh`. For B/C the latter's `mesh` is a geometry NPZ path,
@@ -192,9 +192,8 @@ the exact mesh/UV correspondence and the small normal difference separately.
   an AST adapter. Its Blender/file I/O is excluded; triangle clipping, SVD,
   per-corner connectivity, padding and quantiles are not duplicated. The legacy
   `numerical_gate_pass` is evidence, not this gate's verdict.
-- Pixel-centre and conservative coverage reuse functions from
-  `Pipeline/painting/bake_normal_pair.py`. The actual high-hole regression uses
-  that baker in private Blender and reads its saved coverage PNG.
+- Pixel-centre and conservative coverage of the UV come from `preservation_core.py`
+  (`uv_centre_coverage`, `uv_coverage`), as do the distances and the features.
 - Density is area-weighted per island and named region. Authoring minimum is
   30 px/cm, increased when measured reference framing requires more. Native map
   density is recorded separately; a 2K bake cannot pass a declared 4K authoring gate.

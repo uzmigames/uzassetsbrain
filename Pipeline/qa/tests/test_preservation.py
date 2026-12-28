@@ -32,19 +32,6 @@ def sheets():
     return v, t
 
 
-class BoundaryOffsetTests(unittest.TestCase):
-    def test_mean_offset_is_the_rim_width_whatever_the_region_size(self):
-        from preservation_render import boundary_offset
-        for size in (20, 80):
-            high = np.zeros((200, 200), bool)
-            high[50:50 + size, 50:50 + size] = True
-            low = np.zeros_like(high)
-            low[50:50 + size, 52:52 + size] = True                  # the same shape shifted 2 px
-            result = boundary_offset(high, low, 1.5)
-            self.assertAlmostEqual(result['mean_offset_mm'], 2 * 2 * size / (4 * size - 4) * 1.5, places=6)
-        self.assertEqual(boundary_offset(high, high, 1.5)['mean_offset_mm'], 0.0)
-
-
 class DeclaredBoxTests(unittest.TestCase):
     def test_faces_in_boxes_by_centroid_in_metres(self):
         v = np.array([(0, 0, 0), (10, 0, 0), (0, 10, 0), (1000, 0, 0), (1010, 0, 0), (1000, 10, 0)], float)   # mm

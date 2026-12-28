@@ -140,7 +140,7 @@ for bands and trims, and for any UV with many islands. UzPainter then receives p
 
 ## 5. Bake
 
-Normal, World Space Normal, AO, Curvature, Position and Thickness are baked from the high by `Pipeline/creature/bake_stage.py` (creatures) or, the normal of one pair of high and low, by `Pipeline/painting/bake_normal_pair.py`.
+Normal, World Space Normal, AO, Curvature, Position and Thickness are baked from the high by `Pipeline/creature/bake_stage.py`, a single pair of high and low too.
 UzPainter bakes the ID. OpenGL normals, BaseColor in sRGB, everything else raw.
 
 - **Distances fit the piece.** Test cage and ray on a small bake first. On thin clothing check for hits on the opposite face and for AO between shell and lining.

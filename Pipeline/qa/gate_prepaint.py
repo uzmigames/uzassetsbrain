@@ -19,11 +19,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 from covered_regions import surface_areas, validate_declarations
+from preservation_core import uv_centre_coverage, uv_coverage
 from texture_sets import authoring_budget, partition_sets, tile_offset, validate_sets
 
 ROOT = Path(__file__).resolve().parents[2]
 UV_TOOL = ROOT / 'Pipeline/uv/validate_uv_mesh.py'
-BAKE_TOOL = ROOT / 'Pipeline/painting/bake_normal_pair.py'
 
 
 def sha(path):
@@ -34,17 +34,6 @@ def sha(path):
 def write_json(path, value):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf8')
-
-
-def shared_functions(path, names):
-    """Load pure helpers without importing bpy or executing legacy report writes."""
-    tree = ast.parse(path.read_text(encoding='utf8'))
-    nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
-    if {n.name for n in nodes} != set(names):
-        raise RuntimeError(f'Shared helper contract changed: {path}')
-    namespace = {'np': np}
-    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), 'exec'), namespace)
-    return namespace
 
 
 def mesh_adapter(mesh):
@@ -95,10 +84,8 @@ def uv_audit(mesh, resolution):
 
 
 def coverage(mesh, resolution):
-    helpers = shared_functions(BAKE_TOOL, ['triangle_uvs', 'uv_coverage', 'uv_centre_coverage'])
     proxy, layer = mesh_adapter(mesh)
-    return (helpers['uv_centre_coverage'](proxy, layer, resolution),
-            helpers['uv_coverage'](proxy, layer, resolution))
+    return uv_centre_coverage(proxy, layer, resolution), uv_coverage(proxy, layer, resolution)
 
 
 def density_summary(area3, area2, resolution, min_density, quant):
@@ -497,10 +484,10 @@ def run(spec_path, *, _set_spec=None, _mesh=None):
     mesh = load_mesh_npz(mesh_path) if _mesh is None else _mesh
     evidence = {'spec': {'path': str(spec_path), 'sha256': spec_hash},
                 'mesh': {'path': str(mesh_path), 'sha256': sha(mesh_path)},
-                'uv_tool_sha256': sha(UV_TOOL), 'bake_tool_sha256': sha(BAKE_TOOL),
+                'uv_tool_sha256': sha(UV_TOOL),
                 'validator_sha256': sha(__file__)}
     evidence['geometry_tool_sha256'] = {name: sha(Path(__file__).with_name(name)) for name in
-                                       ('prepaint_geometry.py', 'covered_regions.py', 'gate_preservation.py', 'preservation_core.py')}
+                                       ('prepaint_geometry.py', 'covered_regions.py', 'preservation_core.py')}
     checks = []
 
     def check(name, passes=None, **detail):
@@ -904,7 +891,7 @@ def run_texture_sets(spec_path, spec):
                    status='pass' if densities.min() >= minimum else 'fail')
     budget = authoring_budget(mesh, minimum, spec['uv'].get('target_occupancy', .75))
     evidence['geometry_tool_sha256'] = {name: sha(Path(__file__).with_name(name)) for name in
-                                       ('prepaint_geometry.py', 'covered_regions.py', 'gate_preservation.py', 'preservation_core.py')}
+                                       ('prepaint_geometry.py', 'covered_regions.py', 'preservation_core.py')}
     verdict = dict(schema='prepaint-verdict-v1', piece=spec['piece'], status=verdict_status(checks),
                    technical_status=verdict_status([c for c in checks if not c['check'].endswith('.prerequisite')]),
                    painting_allowed=verdict_status(checks) == 'pass' and not spec.get('diagnostic_only', False),

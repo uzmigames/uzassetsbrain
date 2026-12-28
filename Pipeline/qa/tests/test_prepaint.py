@@ -1,10 +1,8 @@
 """Numerical regressions; all generated evidence remains under the private test dir."""
 import copy
-import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 import unittest
 import uuid
@@ -14,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'Pipeline/qa'))
 import gate_prepaint as gate
-TEST_OUTPUT = Path(os.environ.get('QA_TEST_OUTPUT', ROOT / '_tmp/gates/tests')) / uuid.uuid4().hex
+TEST_OUTPUT = Path(os.environ.get('QA_TEST_OUTPUT', ROOT / '_tmp/astra/gates-g2/tests')) / uuid.uuid4().hex
 
 
 def tearDownModule():
@@ -236,30 +234,6 @@ class EndToEndTests(unittest.TestCase):
         gate.write_json(folder/'mip-fail-spec.json', spec)
         failed = gate.run(folder/'mip-fail-spec.json')
         self.assertEqual(next(x for x in failed['checks'] if x['check']=='uv.padding')['status'], 'fail')
-
-
-class BlenderBakeHoleTest(unittest.TestCase):
-    def test_shared_baker_detects_hole_in_high(self):
-        blender = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
-        if not blender.exists():
-            self.skipTest('Blender unavailable; set PREPAINT_BLENDER for actual bake regression')
-        output = TEST_OUTPUT / 'blender-hole'
-        output.mkdir(parents=True, exist_ok=True)
-        command = [str(blender), '-b', '--factory-startup', '--python',
-                   str(Path(__file__).with_name('blender_hole_fixture.py')), '--', str(output)]
-        runtime = output / 'runtime'
-        runtime.mkdir(parents=True, exist_ok=True)
-        env = dict(os.environ, TEMP=str(runtime), TMP=str(runtime), BLENDER_USER_CONFIG=str(runtime),
-                   BLENDER_USER_SCRIPTS=str(runtime), BLENDER_USER_DATAFILES=str(runtime),
-                   BLENDER_USER_EXTENSIONS=str(runtime), PYTHONDONTWRITEBYTECODE='1')
-        process = subprocess.run(command, capture_output=True, text=True, timeout=900, env=env)
-        (output / 'blender.log').write_text(process.stdout + process.stderr, encoding='utf8')
-        self.assertEqual(process.returncode, 0, process.stdout[-4000:] + process.stderr[-4000:])
-        evidence = json.loads((output / 'evidence.json').read_text())
-        self.assertGreater(evidence['hole']['misses'], 0)
-        self.assertGreater(evidence['hole']['hits'], 0)
-        self.assertEqual(evidence['full']['misses'], 0)
-        self.assertEqual(evidence['full']['ring_counted_as_miss'], 0)
 
 
 if __name__ == '__main__':

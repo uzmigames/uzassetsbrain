@@ -1,7 +1,7 @@
-"""Geometry predicates shared by the headless preservation gate and unit tests.
+"""Geometry predicates of the gate before painting: surface distance, openings, layers, thin parts, crossings, UV texels.
 
-Coordinates and lengths are millimetres. NumPy is the only dependency; Blender
-supplies triangle BVHs to the runner, not to these topology predicates.
+Coordinates and lengths are millimetres. NumPy is the only dependency; the caller gives the tree that answers
+`find_nearest` and `ray_cast` (`prepaint_geometry.NumpySurfaceTree`).
 """
 from collections import defaultdict
 import hashlib
@@ -328,7 +328,7 @@ def zones_containing_segment(segment_mm, zones):
 def intersection_audit(vertices, triangles, candidates, epsilon_mm, covered=None, exact_verifier=False, zones=(), fan_normal_dot=None):
     """zones: construction zones ({id, box_m}); a crossing wholly inside one is reported as zone_crossing, not failing.
     fan_normal_dot: a crossing of two triangles that share a vertex and whose normals agree within that cosine is a
-    fan overlap (a vertex fan folding over itself in the surface plane), reported, not failing;
+    fan overlap (a vertex fan folding over itself in the surface plane), reported, not failing (panel decision 07);
     a shared-vertex crossing at an angle stays a crossing."""
     pairs = sorted({(min(a, b), max(a, b)) for a, b in candidates if a != b} | adjacent_pairs(triangles))
     hits = []
@@ -364,3 +364,204 @@ def intersection_audit(vertices, triangles, candidates, epsilon_mm, covered=None
                 epsilon_mm=epsilon_mm, pairs=hits,
                 exact_verifier_enabled=exact_verifier,
                 coverage='Inclusive AABB sweep broad phase plus ALL vertex-adjacent pairs; float64 non-coplanar, coplanar-area and shared-simplex tests')
+
+
+def sample_distances(source, target_tree, barycentric, covered=None):
+    """All vertices AND identical barycentric samples in every face, both ways."""
+    v, tri = source['vertices'], source['triangles']
+    all_points, all_distance, all_face_ids, all_normal_dot = [], [], [], []
+    xyz = v[tri]
+    normals = np.cross(xyz[:, 1]-xyz[:, 0], xyz[:, 2]-xyz[:, 0])
+    normals /= np.maximum(np.linalg.norm(normals, axis=1)[:, None], 1e-30)
+    batches = [(v, np.full(len(v), -1))]
+    batches.extend((np.einsum('tvc,v->tc', xyz, b), np.arange(len(tri))) for b in barycentric)
+    for points, face_ids in batches:
+        distances, normal_dot = np.empty(len(points)), np.full(len(points), np.nan)
+        for i, point in enumerate(points):
+            nearest, normal, face, distance = target_tree.find_nearest(point)
+            if nearest is None:
+                raise ValueError('BVH returned no nearest surface')
+            distances[i] = distance
+            if face_ids[i] >= 0:
+                normal_dot[i] = np.dot(normals[face_ids[i]], normal)
+        all_points.append(points)
+        all_face_ids.append(face_ids)
+        all_distance.append(distances)
+        all_normal_dot.append(normal_dot)
+    result = dict(points_mm=np.vstack(all_points), face_ids=np.concatenate(all_face_ids),
+                  distance_mm=np.concatenate(all_distance), normal_dot=np.concatenate(all_normal_dot))
+    result['excluded_covered'] = covered.sample_mask(result['face_ids']) if covered else np.zeros(len(result['face_ids']), bool)
+    return result
+
+
+def distance_statistics(samples):
+    keep = ~samples['excluded_covered']
+    return dict(**statistics(samples['distance_mm'][keep]), excluded_sample_count=int((~keep).sum()),
+                total_sample_count=len(keep))
+
+
+def segment_hits(tree, start, end, epsilon_mm):
+    start, end = np.asarray(start, float), np.asarray(end, float)
+    delta = end-start
+    length = np.linalg.norm(delta)
+    if length <= epsilon_mm:
+        raise ValueError('Probe segment must have positive length')
+    direction = delta/length
+    traveled, hits = 0.0, []
+    while traveled < length:
+        point, normal, face, distance = tree.ray_cast(start+direction*traveled, direction, length-traveled)
+        if point is None:
+            break
+        along = traveled+distance
+        hits.append(dict(distance_mm=float(along), face=int(face), point_mm=list(point),
+                         normal_dot=float(np.dot(normal, direction))))
+        traveled = along+epsilon_mm
+        if len(hits) > 10000:
+            raise ValueError('Probe did not converge')
+    return hits
+
+
+def check_features(spec, high, low, ht, lt, low_topo, covered=None):
+    features = []
+    def regions(points):
+        return covered.hull_regions(np.asarray(points).reshape(-1, 3) / 1000) if covered else []
+    def visible_hits(hits, high_side):
+        return [h for h in hits if not (covered.face_mask[h['face']] if covered and high_side else regions([h['point_mm']]))]
+    for f in spec['features']['openings']:
+        if f['mode'] == 'boundary_loop':
+            high_topo = topology(high['vertices'], high['triangles'], spec['tolerances']['zero_area_mm2'])
+            result = boundary_feature(f, high_topo, low_topo)
+            matches = [loop for loop in high_topo['boundary_loops'] if loop['closed'] and
+                       np.linalg.norm(np.asarray(loop['center_mm'])-f['center_mm']) <= f['center_tolerance_mm']]
+            if covered and matches:
+                loop = min(matches, key=lambda x: np.linalg.norm(np.asarray(x['center_mm'])-f['center_mm']))
+                if covered.vertex_mask[loop['indices']].all():
+                    result = dict(status='excluded_covered', reason='Entire labelled high boundary is covered')
+        else:
+            probes = []
+            for segment in f['segments_mm']:
+                hh = segment_hits(ht, *segment, spec['sampling']['ray_epsilon_mm'])
+                lh = segment_hits(lt, *segment, spec['sampling']['ray_epsilon_mm'])
+                probes.append(dict(high_hits=visible_hits(hh, True), low_hits=visible_hits(lh, False),
+                                   excluded_high_hits=len(hh)-len(visible_hits(hh, True)),
+                                   excluded_low_hits=len(lh)-len(visible_hits(lh, False))))
+            high_valid = all(not p['high_hits'] for p in probes)
+            low_valid = all(not p['low_hits'] for p in probes)
+            result = dict(status=('spec_error' if not high_valid else 'pass' if low_valid else 'fail'),
+                          reason=('high occludes declared aperture' if not high_valid else
+                                  'open probe segments' if low_valid else 'sealed or bridged aperture'), probes=probes)
+            if 'low_boundary' in f:
+                b = f['low_boundary']
+                matches = [l for l in low_topo['boundary_loops'] if l['closed'] and
+                           np.linalg.norm(np.array(l['center_mm'])-b['center_mm']) <= b['center_tolerance_mm'] and
+                           b['perimeter_range_mm'][0] <= l['perimeter_mm'] <= b['perimeter_range_mm'][1]]
+                result['matching_low_boundary_loops'] = len(matches)
+                if not matches and result['status'] != 'spec_error':
+                    result.update(status='fail', reason='protected low boundary loop sealed or missing')
+        features.append(dict(id=f['id'], kind='opening', **result))
+    for f in spec['features']['layers']:
+        excluded = [i for i, point in enumerate(f['seeds_mm']) if regions([point])]
+        active = [point for i, point in enumerate(f['seeds_mm']) if i not in excluded]
+        if not active:
+            features.append(dict(id=f['id'], kind='layers', status='excluded_covered', excluded_seed_indices=excluded))
+            continue
+        scoped = dict(f, seeds_mm=active)
+        high_triangles = high['triangles'][~covered.face_mask] if covered else high['triangles']
+        h = layer_feature(scoped, high['vertices'], high_triangles)
+        l = layer_feature(scoped, low['vertices'], low['triangles'])
+        features.append(dict(id=f['id'], kind='layers', high=h, low=l,
+                             excluded_seed_indices=excluded,
+                             status='spec_error' if h['status'] != 'pass' else l['status']))
+    for f in spec['features']['thin_parts']:
+        sides = {}
+        active_segments, excluded_probes, witnesses = [], [], []
+        for index, segment in enumerate(f['segments_mm']):
+            hh = segment_hits(ht, *segment, spec['sampling']['ray_epsilon_mm'])
+            vh = visible_hits(hh, True)
+            if len(vh) != len(hh):
+                excluded_probes.append(index)
+                for hit in vh:
+                    distance = lt.find_nearest(hit['point_mm'])[3]
+                    witnesses.append(dict(point_mm=hit['point_mm'], low_distance_mm=distance,
+                                          passed=distance <= spec['tolerances']['distance']['max_mm']))
+            else:
+                active_segments.append(segment)
+        for label, tree in [('high', ht), ('low', lt)]:
+            probes = []
+            for segment in active_segments:
+                hits = visible_hits(segment_hits(tree, *segment, spec['sampling']['ray_epsilon_mm']), label == 'high')
+                width = hits[1]['distance_mm']-hits[0]['distance_mm'] if len(hits) == 2 else None
+                probes.append(dict(hits=hits, thickness_mm=width,
+                                   pass_probe=width is not None and f['min_thickness_mm'] <= width <= f['max_thickness_mm']))
+            sides[label] = dict(probes=probes, status='pass' if all(p['pass_probe'] for p in probes) else 'fail')
+        status = 'spec_error' if sides['high']['status'] != 'pass' else sides['low']['status']
+        if any(not w['passed'] for w in witnesses):
+            status = 'fail'
+        elif not active_segments and not witnesses:
+            status = 'excluded_covered'
+        features.append(dict(id=f['id'], kind='thickness', **sides, status=status,
+                             excluded_probe_indices=excluded_probes, retained_surface_witnesses=witnesses))
+    for f in spec['features']['landmarks']:
+        hp, _, _, hd = ht.find_nearest(f['position_mm'])
+        lp, _, _, ld = lt.find_nearest(f['position_mm'])
+        valid = hd <= f['high_anchor_tolerance_mm']
+        excluded = regions([hp]) if valid else []
+        features.append(dict(id=f['id'], kind='landmark', high_distance_mm=hd, low_distance_mm=ld,
+                             high_nearest_mm=list(hp), low_nearest_mm=list(lp),
+                             covered_regions=excluded,
+                             status='spec_error' if not valid else 'excluded_covered' if excluded else 'pass' if ld <= f['tolerance_mm'] else 'fail'))
+    return features
+
+
+def triangle_uvs(mesh, uv_layer, size, triangles=None):
+    """UV pixel coordinates of the low loop triangles (all, or the listed loop-triangle indices)."""
+    uv = np.asarray([loop.uv[:] for loop in uv_layer.data], np.float64)
+    loops = [tuple(t.loops) for t in mesh.loop_triangles]
+    if triangles is not None:
+        loops = [loops[i] for i in triangles]
+    return uv[loops].reshape(-1, 3, 2) * size
+
+
+def uv_coverage(mesh, uv_layer, size, triangles=None):
+    """Texels whose pixel square touches a low UV triangle (conservative: separating-axis test, not pixel centres).
+
+    Pixel rows start at v = 0, like UV. A thin triangle crossing a pixel without covering its centre still
+    marks it, so the padding-only repair can never change a texel that any used triangle samples."""
+    tris = triangle_uvs(mesh, uv_layer, size, triangles)
+    covered = np.zeros((size, size), bool)
+    eps = 1e-9
+    for tri in tris:
+        lo, hi = tri.min(0), tri.max(0)
+        x0, y0 = np.maximum(np.floor(lo - eps).astype(int), 0)
+        x1, y1 = np.minimum(np.floor(hi + eps).astype(int) + 1, size)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5)
+        touch = np.ones(gx.shape, bool)
+        for i in range(3):
+            e = tri[(i + 1) % 3] - tri[i]
+            n = np.array((e[1], -e[0]))
+            proj = tri @ n
+            centre = gx * n[0] + gy * n[1]
+            radius = 0.5 * (abs(n[0]) + abs(n[1]))
+            touch &= (centre + radius >= proj.min() - eps) & (centre - radius <= proj.max() + eps)
+        covered[y0:y1, x0:x1] |= touch
+    return covered
+
+
+def uv_centre_coverage(mesh, uv_layer, size, triangles=None):
+    """Texels whose pixel centre lies inside a low UV triangle: the texels a bake with margin 0 fills."""
+    tris = triangle_uvs(mesh, uv_layer, size, triangles)
+    centre = np.zeros((size, size), bool)
+    for a, b, c in tris:
+        lo, hi = np.minimum(np.minimum(a, b), c), np.maximum(np.maximum(a, b), c)
+        x0, y0 = np.maximum(np.floor(lo - 0.5).astype(int), 0)
+        x1, y1 = np.minimum(np.ceil(hi - 0.5).astype(int) + 1, size)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5)
+        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        l1 = ((b[1] - c[1]) * (gx - c[0]) + (c[0] - b[0]) * (gy - c[1])) / d
+        l2 = ((c[1] - a[1]) * (gx - c[0]) + (a[0] - c[0]) * (gy - c[1])) / d
+        centre[y0:y1, x0:x1] |= (l1 >= -1e-9) & (l2 >= -1e-9) & (1 - l1 - l2 >= -1e-9)
+    return centre

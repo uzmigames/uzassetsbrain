@@ -5,14 +5,8 @@ another unit is named, `B` is `blender -b --factory-startup --python-exit-code 2
 
 ## Normal and AO of one pair
 
-`Pipeline/painting/bake_normal_pair.py` bakes the tangent normal (OpenGL, 16 bit) of one high onto one low, geometry only: the material of the high is neutral during the bake, so no painted relief gets in.
-
-```sh
-blender -b PIECE.blend --python Pipeline/painting/bake_normal_pair.py -- --high HIGH --low LOW --output normal.png \
-    --resolution 4096 --ray-distance 0.004 --cage-extrusion 0.002 --margin 16 --repair-min-z 0.15 --report report.json
-```
-
-The AO of the pair comes from `Pipeline/creature/bake_stage.py`. The old `Pipeline/archive/blender/painting/bake_ao_pair.py` took the same pair, distances and margin (plus `--ao-distance`, `--samples`, `--gpu`), so that the AO misses where the normal misses. Needs a frozen low with a validated UV, without modifiers or shape keys.
+The normal and the AO of a pair come from UzPainter through `Pipeline/creature/bake_stage.py` (`BAKE.json`: the pairs, `rays_m`, the size), geometry only: the material of the high is neutral, so no painted relief gets in. It needs a frozen low
+with a validated UV. The old baker of one pair, `Pipeline/archive/blender/painting/bake_normal_pair.py`, is a record; what it taught stands below and holds for every baker.
 
 | Value | Used on |
 |---|---|
@@ -20,7 +14,7 @@ The AO of the pair comes from `Pipeline/creature/bake_stage.py`. The old `Pipeli
 | cage 0.006, ray 0.014, AO at 2K with 96 samples | a garment of several layers |
 | `rays_m: [0.008, 0.03]` in `BAKE.json` | a whole creature (`Pipeline/creature/bake_stage.py`) |
 
-**What it writes, and how to read it**
+**What the old baker wrote, and how a bake is read**
 
 - `*_raw.png` is the bake before anything is done to it. `*_coverage.png`: red = the ray hit, green = centre of the pixel on the surface, blue = used surface. `*_stages.png`: red = left flat, green = filled at the edge, blue = repaired.
   `*_invalid_mask.png`: red = used surface, blue = padding. The colours of the last one lie over each other: count with coverage, stages and `used_surface_summary`, not with it.

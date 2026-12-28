@@ -38,7 +38,7 @@ LESSON_JSON_END -->
 
 **Cause.** One 4K for the whole body gave the skull 19 px/cm, the same as a shin.
 
-**Fix.** Measure texels per centimetre of each region first, and give the region that is looked at most a larger share of the sheet. Where one sheet cannot do it, the UV can be split into sets without redoing the seams (`Pipeline/uv/uv_split_texture_sets.py`, `uv_join_texture_sets.py`): with three sets the skull had 80 px/cm, the torso 33 and the limbs 34.
+**Fix.** Measure texels per centimetre of each region first, and give the region that is looked at most a larger share of the sheet. Where one sheet cannot do it, the UV can be split into sets without redoing the seams (`Pipeline/archive/blender/uv/uv_split_texture_sets.py`, `uv_join_texture_sets.py`): with three sets the skull had 80 px/cm, the torso 33 and the limbs 34.
 
 **Check.** Density per region before the paint, and the detail under the common render standard, not only in the viewport of the paint tool.
 

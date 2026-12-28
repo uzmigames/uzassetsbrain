@@ -71,7 +71,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`archive/blender/retopology/retopo_digit_tubes.py`](../../Pipeline/archive/blender/retopology/retopo_digit_tubes.py) | Reconstrói dedos do low como tubos em anéis que seguem o high. |
 | [`archive/blender/retopology/retopo_quadriflow.py`](../../Pipeline/archive/blender/retopology/retopo_quadriflow.py), `retopo_radial_grid.py` | Bases alternativas, só para experimento: a primeira falhou em túnica fina, a segunda perde camadas sobrepostas. |
 | [`archive/blender/retopology/retopo_review_render.py`](../../Pipeline/archive/blender/retopology/retopo_review_render.py) | Vistas de revisão do low: sólido com a malha visível, ao lado do high. |
-| [`qa/gate_preservation.py`](../../Pipeline/qa/gate_preservation.py) | Portão de preservação do high no low, somente leitura, com tolerâncias congeladas. |
+| [`archive/blender/qa/gate_preservation.py`](../../Pipeline/archive/blender/qa/gate_preservation.py) | Portão de preservação do high no low, somente leitura, com tolerâncias congeladas. |
 | [`archive/blender/render/render_fidelity_pairs.py`](../../Pipeline/archive/blender/render/render_fidelity_pairs.py), `render_fidelity_sets.py` | Low com o normal aplicado contra o high: pares de render e números. |
 
 ## C.5 UV (Capítulo 9)
@@ -86,11 +86,11 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`uv/normalize_uv_islands.py`](../../Pipeline/uv/normalize_uv_islands.py) | Normaliza todas as ilhas pela área 3D avaliada, inclusive triângulos isolados. |
 | [`uv/validate_uv_mesh.py`](../../Pipeline/uv/validate_uv_mesh.py) | Auditoria independente da UV: distorção, densidade, sobreposição exata (com faces vizinhas), ilhas, margem. |
 | [`uv/uv_crease_regions.py`](../../Pipeline/archive/blender/uv/uv_crease_regions.py), `uv_region_unwrap.py`, `uv_strict_regions_blender.py` | Regiões de construção pelas dobras e uma ilha por região. |
-| [`uv/uv_organic_charts.py`](../../Pipeline/uv/uv_organic_charts.py), `uv_xatlas_charts.py`, `uv_xatlas_apply.py` | Cartas orgânicas (ossos, corpos) e a cadeia xatlas (exportar triângulos, parametrizar, aplicar). |
+| [`archive/blender/uv/uv_organic_charts.py`](../../Pipeline/archive/blender/uv/uv_organic_charts.py), `uv_xatlas_charts.py`, `uv_xatlas_apply.py` | Cartas orgânicas (ossos, corpos) e a cadeia xatlas (exportar triângulos, parametrizar, aplicar). |
 | [`archive/blender/uv/uv_tube_seams.py`](../../Pipeline/archive/blender/uv/uv_tube_seams.py), `uv_ring_garment_seams.py` | Costuras de construção para peças tubulares (braçais) e peças em anel (faixa, cinto de tecido). |
 | [`uv/uv_bijective_relax.py`](../../Pipeline/uv/uv_bijective_relax.py) | Relaxa uma carta de UV sem deixar nenhum triângulo virar; usado para abrir uma ilha por componente. |
 | [`uv/uv_weld_micro.py`](../../Pipeline/archive/blender/uv/uv_weld_micro.py), `uv_pack_new_islands.py`, `uv_free_space_pack.py`, `uv_tight_islands.py` | Funde micro-ilhas, empacota ilhas novas na densidade da folha, usa o espaço livre sem mover as existentes e lista ilhas próximas demais. |
-| [`uv/uv_split_texture_sets.py`](../../Pipeline/uv/uv_split_texture_sets.py), `uv_join_texture_sets.py` | Divide um low em objetos por texture set (ilhas inteiras) e junta de volta. |
+| [`archive/blender/uv/uv_split_texture_sets.py`](../../Pipeline/archive/blender/uv/uv_split_texture_sets.py), `uv_join_texture_sets.py` | Divide um low em objetos por texture set (ilhas inteiras) e junta de volta. |
 | [`archive/blender/uv/retopo_uv_unwrap.py`](../../Pipeline/archive/blender/uv/retopo_uv_unwrap.py) | Desdobra o low pelas costuras marcadas, com medidas de validação e vistas com checker. |
 | [`retopology/region_low_uv_stage.py`](../../Pipeline/archive/blender/retopology/region_low_uv_stage.py) | Etapa de low e UV da rota C sem o UzPainter: low por voxel, material de cada face pelo ID do high e UV por construção, num texture set. |
 | [`qa/gate_prepaint.py`](../../Pipeline/qa/gate_prepaint.py), `texture_sets.py` | Portão de pré-pintura: audita low, UV e mapas bakeados, e libera ou bloqueia a pintura; divisão em texture sets sem alterar a UV. |
@@ -103,7 +103,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`creature/uz_bake.py`](../../Pipeline/creature/uz_bake.py), `uz_compose.py` | As duas partes dela: um passe de bake para cada distância de raio e a junção deles, texel por texel. |
 | [`archive/blender/creature/high_fbx_blender.py`](../../Pipeline/creature/high_fbx.py), `bake_views_blender.py` | O high aceito em FBX, um material por região; low e high no mesmo clay, lado a lado. |
 | [`painting/toolbox_bake_stage.py`](../../Pipeline/archive/blender/painting/toolbox_bake_stage.py) | O mesmo bake pelo UzToolbox. |
-| [`painting/bake_normal_pair.py`](../../Pipeline/painting/bake_normal_pair.py), `bake_ao_pair.py` | Bake do normal e do AO só de geometria, no Blender em segundo plano, com relatório e reparo rastreável. |
+| [`archive/blender/painting/bake_normal_pair.py`](../../Pipeline/archive/blender/painting/bake_normal_pair.py), `bake_ao_pair.py` | Bake do normal e do AO só de geometria, no Blender em segundo plano, com relatório e reparo rastreável. |
 | [`archive/blender/painting/part_bake_sets_blender.py`](../../Pipeline/archive/blender/painting/part_bake_sets_blender.py) | Normal e AO do high em cada conjunto de textura do low, no Blender, com gaiola e raio declarados. |
 
 ## C.7 Pintura e máscaras (Capítulo 11)
@@ -146,7 +146,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py), `pose_to_controls.py` | Control rig Rigify sobre o esqueleto de exportação; carga de uma pose nos controles. |
 | [`rig/grip_anat.py`](../../Pipeline/rig/grip_anat.py) | Pega anatômica: punho em volta do cabo, com palma e falanges apoiadas. |
 | [`rig/rom_gate.py`](../../Pipeline/rig/rom_gate.py), `quadruped_rom_blender.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
-| [`rig/fit_pose_to_high.py`](../../Pipeline/rig/fit_pose_to_high.py), `export_pose_glb.py`, `render_pose_views.py` | Pose a partir de uma referência; exportação dela e vistas para a revisão. |
+| [`archive/blender/rig/fit_pose_to_high.py`](../../Pipeline/archive/blender/rig/fit_pose_to_high.py), `export_pose_glb.py`, `render_pose_views.py` | Pose a partir de uma referência; exportação dela e vistas para a revisão. |
 | [`archive/blender/rig/fbx_check.py`](../../Pipeline/archive/blender/rig/fbx_check.py) | Exporta e reimporta o FBX com os ajustes da Unreal para conferir ossos e pesos. |
 
 ## C.10 Animação (Capítulo 14)

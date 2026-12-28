@@ -1,11 +1,9 @@
 """G2 contracts, using only synthetic meshes and private fixture outputs."""
 import copy
 import json
-import os
 from pathlib import Path
 import shutil
 import sys
-import subprocess
 import unittest
 import uuid
 
@@ -15,15 +13,15 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'Pipeline/qa'))
 import gate_prepaint as gate
 from covered_regions import CoveredRegions, surface_areas
-from gate_preservation import check_features, distance_statistics, sample_distances, validate_spec, validate_zones
 from intersection_exact import confirm_crossing
 from prepaint_geometry import NumpySurfaceTree, audit_high
-from preservation_core import aabb_candidates, intersection_audit, topology
+from preservation_core import (aabb_candidates, check_features, distance_statistics, intersection_audit, sample_distances,
+                               topology)
 from texture_sets import authoring_budget, partition_sets
 from test_prepaint import quad
 from test_preservation import cylinder
 
-OUT = ROOT / '_tmp/gates/tests' / uuid.uuid4().hex
+OUT = ROOT / '_tmp/astra/gates-g2/tests' / uuid.uuid4().hex
 
 
 def tearDownModule():
@@ -368,26 +366,6 @@ class IntersectionClassTests(unittest.TestCase):
             gated = intersection_audit(v, t, aabb_candidates(v, t, 1e-6), 1e-6)       # without the option: gated as before
             self.assertEqual(gated['failing_pairs'], 1)
 
-    def test_orientation_and_fan_options_are_validated(self):
-        spec = {'schema': 'preservation/1', 'units': {'coordinate_space': 'Blender world Z-up', 'meters_per_unit': 1},
-                'high': {'objects': ['H']}, 'low': {'objects': ['L']},
-                'features': {g: [] for g in ('openings', 'layers', 'thin_parts', 'landmarks', 'protected_neighbors')},
-                'review': {'views': [{}], 'color_max_mm': 10}, 'sampling': {'barycentric': [[1/3, 1/3, 1/3]]},
-                'tolerances': {k: 0 for k in ('non_manifold_edges', 'inconsistent_winding_edges', 'multi_fan_vertices', 'zero_area_faces',
-                                              'flipped_faces', 'self_intersection_pairs')} | {'distance': {'p50_mm': 1, 'p95_mm': 1, 'p99_mm': 1, 'max_mm': 1}}}
-        validate_spec(dict(spec, orientation={'method': 'ray_parity', 'rays': 5}, intersections={'fan_overlaps': 'report', 'fan_normal_dot': 0.985}))
-        for bad in ({'orientation': {'method': 'nearest_high'}}, {'orientation': {'method': 'ray_parity', 'rays': 4}},
-                    {'intersections': {'fan_overlaps': 'report', 'fan_normal_dot': 0.5}}, {'intersections': {'fan_overlaps': 'ignore'}}):
-            with self.assertRaises(ValueError):
-                validate_spec(dict(spec, **bad))
-
-    def test_construction_zones_need_id_reason_and_ordered_box(self):
-        good = dict(id='mouth', reason='MetaHuman mouth bag', box_m=[[0, 0, 0], [1, 1, 1]])
-        validate_zones([good])
-        for bad in ([good, dict(good)], [dict(good, reason=' ')], [dict(good, box_m=[[1, 0, 0], [0, 1, 1]])], [dict(good, box_m=[0, 1])]):
-            with self.assertRaises(ValueError):
-                validate_zones(bad)
-
     def test_crossing_outside_declared_surface_still_fails(self):
         high = dict(vertices=(self.a+[10, 0, 0])/1000, indices=np.array([[0, 1, 2]]), attr_hidden=np.array([1]))
         region = dict(id='elsewhere', reason='Covered elsewhere', region=dict(label=dict(attribute='hidden', values=[1])))
@@ -428,24 +406,6 @@ class IntersectionClassTests(unittest.TestCase):
         self.assertFalse(confirm_crossing(self.a, self.a+[.1, .1, 0])['confirmed'])
         b = np.array([[.5, .5, 0], [.5, .5, 1], [1.5, .5, 1]])
         self.assertFalse(confirm_crossing(self.a, b)['confirmed'])
-
-
-class BlenderIntegrationTests(unittest.TestCase):
-    def test_private_blender_preservation_and_export_contracts(self):
-        blender = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
-        if not blender.exists():
-            self.skipTest('Blender unavailable; set PREPAINT_BLENDER for extraction and A0 integration')
-        folder = OUT/'blender-preservation'
-        runtime = folder/'runtime'
-        runtime.mkdir(parents=True, exist_ok=True)
-        env = dict(os.environ, TEMP=str(runtime), TMP=str(runtime), BLENDER_USER_CONFIG=str(runtime),
-                   BLENDER_USER_SCRIPTS=str(runtime), BLENDER_USER_DATAFILES=str(runtime),
-                   BLENDER_USER_EXTENSIONS=str(runtime), PYTHONDONTWRITEBYTECODE='1')
-        command = [str(blender), '-b', '--factory-startup', '--python-exit-code', '2', '--python',
-                   str(Path(__file__).with_name('blender_preservation_checks.py')), '--', str(folder)]
-        process = subprocess.run(command, capture_output=True, text=True, timeout=180, env=env)
-        (folder/'blender.log').write_text(process.stdout+process.stderr, encoding='utf8')
-        self.assertEqual(process.returncode, 0, (process.stdout+process.stderr)[-8000:])
 
 
 if __name__ == '__main__':

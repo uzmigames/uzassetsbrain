@@ -2,8 +2,7 @@
 import numpy as np
 
 from covered_regions import CoveredRegions
-from gate_preservation import check_features, distance_statistics, sample_distances
-from preservation_core import nearest_surface, topology
+from preservation_core import check_features, distance_statistics, nearest_surface, sample_distances, topology
 
 
 class NumpySurfaceTree:

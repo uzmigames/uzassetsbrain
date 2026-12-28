@@ -31,7 +31,7 @@ falls, and only then keyed in Blender.
 | `limp_body.py`, `limp_rope.py`, `fall_quality.py` | falls as physics, tentacles as ropes, and whether the fall reads as weight and bones or as rubber |
 | `clip_pool.py` | the processes that author clips side by side, below normal priority |
 | `rigid_plates.py`, `joint_transition_weights.py`, `geodesic_labels.py` | plates that move as one solid, narrow seams between rigid parts, labels along the surface |
-| `fit_pose_to_high.py` | the low posed on its high through the skeleton, for the bake; the rest pose never changes |
+| `Pipeline/archive/blender/rig/fit_pose_to_high.py` (record) | the low posed on its high through the skeleton, for the bake; the rest pose never changes |
 | `fbx_check.py`, `export_pose_glb.py`, `render_pose_views.py` | export and import again, a pose as a static model, its pictures |
 
 ## Conventions

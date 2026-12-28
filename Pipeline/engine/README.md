@@ -23,7 +23,7 @@ outside its folder. The content is not in git.
 | Delivery | `final_delivery_stage.py` | `<creature>/Final/`: FBX of low and high, maps, Blender and paint project, and the set of UzEngine when `UZ_ENGINE` names its folder |
 
 **Humanoid on a MetaHuman base** (one route of two; the other is a body of your own, [Docs/Player-Character-Guide.md](../../Docs/Player-Character-Guide.md)): `ue_metahuman_base.py`, `ue_metahuman_conform.py`, `ue_mh_template_conform.py`,
-`mh_conform_low.py`, `mh_hand_native_blender.py`. Written and tried with Unreal 5.8.
+and the records `mh_conform_low.py`, `mh_hand_native_blender.py` in `Pipeline/archive/blender/engine/`. Written and tried with Unreal 5.8.
 
 ## Measured facts
 
