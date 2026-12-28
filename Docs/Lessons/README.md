@@ -319,6 +319,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md): a strange colour goes when one light goes: find which before repainting.
 - [low-level-close-up-slits-and-black-patches](low-level-close-up-slits-and-black-patches.md): a level with a bright slit has a steep sliver, one with black patches has undersides that came through; look at it from near.
 - [low-level-matched-by-place-not-by-uv](low-level-matched-by-place-not-by-uv.md): lay a level on the finished model by place alone; hair and fringes may have got other UVs than their low.
+- [engine-what-hangs-out-of-the-box-keeps-an-old-shadow](engine-what-hangs-out-of-the-box-keeps-an-old-shadow.md): a tail tip lit in one block with a straight edge is stale virtual shadow outside the component's box; scale the box of that piece by what the clips measure, and photograph poses in sequence.
 - [engine-python-has-no-numpy](engine-python-has-no-numpy.md): record inside Unreal as JSON and compute outside it.
 - [low-one-lod-maker-per-level](low-one-lod-maker-per-level.md): name one LOD maker per level instead of loosening the limit.
 - [level-written-room-measured-for-the-party](level-written-room-measured-for-the-party.md): write the sizes a party needs first, build the rooms from a table and let a script walk them.
