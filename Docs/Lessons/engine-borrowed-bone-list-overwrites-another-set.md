@@ -38,7 +38,7 @@ LESSON_JSON_END -->
 
 **Symptom.** A rider's feet stood in the stirrups on every saddle. A day after the straps got physics they stood 7 to 20 cm beside them on three sets of five, and the iron hung as if nobody rode. The physics was blamed, because it was the last thing everybody had heard of.
 
-**Cause.** Not the physics: with it off the fault was the same. Between the two days the mount had got new hair for two of its skins, and those meshes were bound with the bone list of the first saddle. The pack took "all bones of the skins of this set's meshes" for the bones of the set.
+**Cause.** Not the physics: the clip under it already held the iron as empty. Between the two days the mount had got new hair for two of its skins, and those meshes were bound with the bone list of the first saddle. The pack took "all bones of the skins of this set's meshes" for the bones of the set.
 So the two skins claimed the first saddle's stirrups, did not find their own, wrote the clip of an empty stirrup over them, and in the merge that clip lay over the first saddle's good one too. Three sets broke by two borrowed lists, and nothing reported it.
 
 A second fault lay under it on one skin and was older: its stirrup hung from another joint than the one the rider had been solved with, and its tread had been measured too high, so the sole hovered 7 cm over it. It had passed because nobody measured a distance; the picture looked roughly right.
