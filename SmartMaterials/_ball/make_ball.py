@@ -37,7 +37,7 @@ def low():
     mt = bpy.data.materials.new('Body'); mt.use_nodes = True; lo.data.materials.append(mt); node = mt.node_tree.nodes.new('ShaderNodeTexImage'); mt.node_tree.nodes.active = node
     mh = bpy.data.materials.new('High'); mh.use_nodes = True; hi.data.materials.append(mh); t = mh.node_tree; e = t.nodes.new('ShaderNodeEmission'); g = t.nodes.new('ShaderNodeNewGeometry'); r = t.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = .44, .56
     out = next(n for n in t.nodes if n.type == 'OUTPUT_MATERIAL'); t.links.new(g.outputs['Pointiness'], r.inputs['Value']); t.links.new(r.outputs[0], e.inputs['Color'])
-    sys.path.insert(0, str(ROOT / 'Pipeline/render')); import blender_render_standard as standard
+    sys.path.insert(0, str(ROOT / 'Pipeline/archive/blender/render')); import blender_render_standard as standard
     s.render.engine = 'CYCLES'; print('device', standard.use_gpu(s)); s.world = bpy.data.worlds.new('w'); s.world.light_settings.distance = .12; b = s.render.bake; b.use_selected_to_active = True; b.cage_extrusion = .004; b.max_ray_distance = .010; b.margin = 16; s.view_settings.view_transform = 'Raw'; i = s.render.image_settings; i.file_format = 'PNG'; i.color_depth = '16'
     act(lo); hi.select_set(True); bpy.context.view_layer.objects.active = lo
     for k, kind in (('Normal', 'NORMAL'), ('AO', 'AO'), ('Curvature', 'EMIT')):

@@ -1,6 +1,6 @@
 # Checks: rig, pose and animation
 
-`Pipeline/rig/rom_gate.py` judges the joints, `Pipeline/rig/limb_contacts.py` the limbs against the body, `Pipeline/rig/motion_continuity.py` and `Pipeline/rig/fall_quality.py` the clips.
+`Pipeline/rig/body_rom_stage.py` judges the joints, `Pipeline/rig/limb_contacts.py` the limbs against the body, `Pipeline/rig/motion_continuity.py` and `Pipeline/rig/fall_quality.py` the clips.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 

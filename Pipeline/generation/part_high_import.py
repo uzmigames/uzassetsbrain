@@ -1,7 +1,7 @@
 """python Pipeline/generation/part_high_import.py --glb IN.glb --out ATTEMPT --name NAME --height-m H --images REF.png ... --views front ... [--preserve-transform] [--details JSON]
 A generated GLB as the high of a piece, no point of the mesh moved against another one: one uniform size (HEIGHT_M high, centred) or, with --preserve-transform, the metres of the file.
 Writes high/NAME.blend, high/high.npz (V: metres in the world, Z up; T), high/import-report.json (parts, bounds, counts by slices) and the clay views review/clay-*.png. Fit, pivot and
-artistic acceptance stay open. Started by part_high_import_stage.py; takes the place of part_high_import_blender.py, which stays for the recipes that name it. Numpy on the processor and
+artistic acceptance stay open. Started by part_high_stage.py; takes the place of part_high_import_blender.py, which lies in the archive. Numpy on the processor and
 export.blend of UzToolbox; no Blender. What was compared: Docs/analysis/blender-free/11-high-import.md."""
 import argparse
 import hashlib

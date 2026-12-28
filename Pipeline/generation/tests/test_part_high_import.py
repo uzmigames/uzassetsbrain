@@ -15,7 +15,7 @@ import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[n]) for n in (1, 3)]
 import part_high_import as tool  # noqa: E402
-from Pipeline.generation import part_high_import_stage as new_stage, part_high_stage as stage  # noqa: E402
+from Pipeline.generation import part_high_stage as stage  # noqa: E402
 
 eyes = tool.eyes
 BOX = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float) - .5
@@ -224,10 +224,6 @@ class FileTests(ImportCase):
 class StageTests(ImportCase):
     def setUp(self):
         super().setUp()
-        for name in ('check_item', 'run_bounded'):                      # main() of the new stage puts its own there
-            keep = patch.object(stage, name, getattr(stage, name))
-            keep.start()
-            self.addCleanup(keep.stop)
         nameless_scene(self.glb)
         self.item = {'method': 'authored_glb', 'glb': self.glb.relative_to(tool.ROOT).as_posix(), 'glb_sha256': hashlib.sha256(self.glb.read_bytes()).hexdigest(),
                      'images': [self.ref.relative_to(tool.ROOT).as_posix()], 'views': ['front'], 'height_m': 3}
@@ -239,10 +235,10 @@ class StageTests(ImportCase):
         production = SimpleNamespace(creature=Path('Fixture'))
         st = {'attempt': 1, 'deadline': (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()}
         started = []
-        real = new_stage.run_bounded
-        with patch.object(stage, 'authorize', return_value=(production, st)), patch.object(new_stage, 'run_bounded', lambda argv, *more: started.append(argv) or real(argv, *more)):
-            self.assertEqual(new_stage.main(['--out', str(out), '--piece', '00-Body', '--manifest', str(plan), '--generate']), 0)
-        self.assertEqual([a[:2] for a in started], [[sys.executable, str(new_stage.NEW)]])
+        real = stage.run_bounded
+        with patch.object(stage, 'authorize', return_value=(production, st)), patch.object(stage, 'run_bounded', lambda argv, *more: started.append(argv) or real(argv, *more)):
+            self.assertEqual(stage.main(['--out', str(out), '--piece', '00-Body', '--manifest', str(plan), '--generate']), 0)
+        self.assertEqual([a[:2] for a in started], [[sys.executable, str(stage.IMPORT)]])
         r = json.loads((out / 'high/report.json').read_text(encoding='utf-8'))
         self.assertEqual((r['status'], r['method'], len(r['boards'])), ('pass', 'authored_glb', 1))
         self.assertTrue(r['high']['normalisation']['preserved_transform'])
@@ -250,12 +246,16 @@ class StageTests(ImportCase):
 
     def test_a_mirrored_pair_is_refused_before_anything_is_generated(self):
         with self.assertRaisesRegex(ValueError, 'mirror'):
-            new_stage.checked({**self.item, 'method': 'meshy', 'mirror_pair': True})
+            stage.check_item({**self.item, 'method': 'meshy', 'mirror_pair': True})
 
-    def test_another_script_is_started_as_it_was(self):
-        with patch.object(new_stage, 'run_bounded', lambda argv, *more: argv):
-            other = ['other.exe', 'another_script.py', '--kind', 'eyes']
-            self.assertEqual(new_stage.bounded(other, {}, 'log', 5), other)
+    def test_a_method_of_the_archive_ends_before_anything_is_written(self):
+        out = self.root / 'a1'
+        out.mkdir()
+        production = SimpleNamespace(creature=Path('Fixture'))
+        for method in ('donor', 'modeled'):
+            with self.subTest(method=method), self.assertRaisesRegex(ValueError, 'archived'):
+                stage.run_source(SimpleNamespace(submit_only=True, generate=False, finish=False), out, '01-Eyes', production, {}, {'method': method, 'kind': 'eyes'}, [])
+        self.assertEqual(list(out.iterdir()), [])
 
 
 if __name__ == '__main__':

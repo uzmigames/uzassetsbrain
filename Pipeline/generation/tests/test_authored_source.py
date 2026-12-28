@@ -1,34 +1,15 @@
 """authored_glb sources: a hand-built GLB (solid hair clumps) is hash-pinned, imported without recentring or rescaling,
 never reads the Meshy credential."""
 import hashlib
-import json
 import shutil
-import subprocess
 import unittest
 import uuid
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import patch
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
 import sys
 sys.path.insert(0, str(REPO))
 from Pipeline.generation import part_high_stage as stage          # noqa: E402
-
-BLENDER = Path(stage.BLENDER)
-MAKE_GLB = r'''
-import bpy, sys
-out = sys.argv[sys.argv.index('--') + 1]
-bpy.ops.wm.read_factory_settings(use_empty=True)
-for i, (x, z) in enumerate(((0.0, 1.02), (0.05, 1.10))):
-    bpy.ops.mesh.primitive_cone_add(radius1=0.02, depth=0.08, location=(x, 0.0, z))
-    ob = bpy.context.object
-    ob.name = f'Clump_{i:02d}'
-    m = bpy.data.materials.new('Hair')
-    ob.data.materials.append(m)
-bpy.ops.export_scene.gltf(filepath=out, export_format='GLB')
-'''
 
 
 def sha(path):
@@ -78,40 +59,6 @@ class AuthoredSourceCase(unittest.TestCase):
         for bad in (True, 5000, -1, 3e5, '300000'):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 stage.check_item(dict(self.item, count_triangles=bad))
-
-    @unittest.skipUnless(BLENDER.is_file(), 'Blender not installed')
-    def test_real_import_keeps_world_positions_and_writes_the_boards(self):
-        from PIL import Image
-        script = self.root / 'make_glb.py'
-        script.write_text(MAKE_GLB)
-        subprocess.run([str(BLENDER), '-b', '--factory-startup', '--python', str(script), '--', str(self.glb)],
-                       capture_output=True, timeout=300, check=True)
-        for ref in self.refs:
-            Image.new('RGB', (64, 64), (200, 40, 30)).save(REPO / ref)
-        item = dict(self.item, glb_sha256=sha(self.glb), details=[
-            {'name': 'clump-side', 'azimuth': 90, 'elevation': 10, 'width_m': .2, 'at': [0, 0, 1.06]}])
-        out = self.root / 'attempt'
-        out.mkdir()
-        st = {'deadline': (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()}
-        args = SimpleNamespace(submit_only=False, generate=True, finish=False)
-        production = SimpleNamespace(creature=Path('Fixture'))
-        _, images = stage.check_item(item)
-        with patch.object(stage.meshy_session, 'read_dotenv_key', side_effect=AssertionError('key read')):
-            stage.run_source(args, out, 'Hair', production, st, item, images)
-        report = json.loads((out / 'high/report.json').read_text())
-        imported = report['high']
-        self.assertEqual(report['status'], 'pass')
-        self.assertTrue(imported['normalisation']['preserved_transform'])
-        self.assertEqual(imported['normalisation']['uniform_scale'], 1.0)
-        self.assertEqual(sorted(c['name'] for c in imported['components']), ['Clump_00', 'Clump_01'])
-        self.assertAlmostEqual(imported['bbox_m']['min'][2], 0.98, places=4)
-        self.assertAlmostEqual(imported['bbox_m']['max'][2], 1.14, places=4)
-        self.assertEqual(len(report['boards']), 5)
-        self.assertTrue(report['boards'][-1].endswith('source-board-details.png'))
-        self.assertEqual([d['name'] for d in imported['detail_renders']], ['clump-side'])
-        self.assertEqual(report['authored']['sha256'], sha(self.glb))
-        self.assertEqual(sha(out / 'authored/source.glb'), sha(self.glb))
-        self.assertFalse((out / 'meshy').exists())
 
 
 if __name__ == '__main__':

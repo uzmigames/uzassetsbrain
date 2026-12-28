@@ -20,18 +20,8 @@ The light is a picture that is not in git. It is made at the first use, in under
 
 ## Use
 
-```python
-import runpy, bpy                                              # in a copy of the scene, without other lamps, floor or glowing objects
-api = runpy.run_path('Pipeline/render/blender_render_standard.py')
-api['apply']('Pipeline/render/Render-Comparison-Standard.json', preset='ref_match')
-bpy.ops.render.render(write_still=True)
-with api['base_color_diagnostic']():                           # the colour alone, without light
-    bpy.ops.render.render(write_still=True)
-```
-
-The standard renders on the processor. A script that switches the graphics card on (`use_gpu()`) waits for its turn: `gpu_turn.py`.
-
-UzCatalog draws with the same light in its studio mode; for a quick look it is enough and takes a second.
+UzCatalog draws in this light in its studio mode; `Pipeline/creature/check_views.py` starts it for a stage, without a window: lit, and the colour alone without light.
+The old way, inside a scene of Blender, is kept to be read in `Pipeline/archive/blender/render/blender_render_standard.py`.
 
 ## At every stage
 

@@ -1,7 +1,7 @@
 {
   "format": "render-standard/2",
   "name": "One light for every comparison",
-  "purpose": "Every piece and every stage is judged under the same light, so that a change of the paint is told apart from a change of the light. Applied by Pipeline/render/blender_render_standard.py; the rules are in Render-Comparison.md.",
+  "purpose": "Every piece and every stage is judged under the same light, so that a change of the paint is told apart from a change of the light. UzCatalog draws in it in its studio mode; the rules are in Render-Comparison.md.",
   "working_space": "Scene linear Rec.709 / sRGB primaries, D65",
   "texture_contract": {
     "base_color": "sRGB",
@@ -14,7 +14,7 @@
       "purpose": "A light like the one of the reference pictures of this pipeline (plain light grey ground, soft key, weak fill), so that the board reads like the reference. It was measured once on the references of a whole character: the direction of the key from the shading of round bones and of a skull, its softness and the fill from their cross-profiles, its level by the smallest mean difference over 19 regions of material. It is never tuned for one asset: when the asset still differs under this light, the paint or the mesh is wrong, not the light.",
       "usage": {
         "python": "standard.apply(config_path, scene, preset='ref_match')",
-        "command": "blender -b review.blend --python Pipeline/render/blender_render_standard.py -- --config Pipeline/render/Render-Comparison-Standard.json --render out.png"
+        "command": "blender -b review.blend --python Pipeline/archive/blender/render/blender_render_standard.py -- --config Pipeline/render/Render-Comparison-Standard.json --render out.png"
       },
       "blender": {
         "environment": {

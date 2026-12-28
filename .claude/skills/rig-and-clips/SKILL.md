@@ -10,7 +10,7 @@ Most of this was accepted on a saddled horse and its rider: 128 bones and helper
 
 ## 1. Order
 
-1. Skeleton of the archetype on the low; weights; `Pipeline/rig/rom_gate.py`: every joint to its ends. Look at shoulder, elbow, groin and neck bent, in clay.
+1. Skeleton of the archetype on the low; weights; `Pipeline/rig/body_rom_stage.py`: every joint to its ends. Look at shoulder, elbow, groin and neck bent, in clay.
 2. What is worn gets its weights (section 2) and is looked at **in the widest pose there is** (gallop, rearing, head on the ground), not at rest.
 3. Idle and walk alone, looked at in motion. **Then at once a small build in the engine:** body, one worn piece, these two clips. What fails there (axes, scale, order of the bones, box, hair light) would fail in all clips.
 4. The other clips from what the guide names in "The way to a new clip"; passages between them are clips of their own ([card](../../../Docs/Lessons/animation-passages-are-clips-not-blends.md)).
@@ -59,7 +59,7 @@ A fall is computed physics written into a clip ([card](../../../Docs/Lessons/ani
 
 | What | How |
 |---|---|
-| joints to their ends | `rom_gate.py`, `rom_contacts.py` |
+| joints to their ends | `body_rom_stage.py`, `rom_contacts.py` |
 | part through part | `mesh_crossings.py`, `limb_contacts.py`; every pair, also leg against head |
 | a jump in one frame | `motion_continuity.py` |
 | the fall | `fall_quality.py` |

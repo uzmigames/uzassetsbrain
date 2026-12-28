@@ -16,14 +16,13 @@ from pathlib import Path
 import re
 import shutil
 import sys
-import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from Pipeline.generation import meshy_session, meshy_run
 from Pipeline.production.run import Production, run_bounded
 
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+IMPORT = ROOT / 'Pipeline/generation/part_high_import.py'
 
 
 def load_plan(path, piece):
@@ -134,6 +133,8 @@ def check_item(item):
                          'scene of Blender. Every part is a high of its own, and the assembly joins them')
     if item['method'] not in ('meshy', 'donor', 'modeled', 'authored_glb'):
         raise ValueError('Unsupported source method')
+    if item.get('mirror_pair'):
+        raise ValueError('mirror_pair was taken out with the import in Blender: mirror the GLB first and name it as authored_glb')
     if item['method'] == 'authored_glb':
         authored_glb(item)
     images = [meshy_session.workspace_path(p) for p in item['images']]
@@ -159,8 +160,6 @@ def authored_glb(item):
         raise ValueError('authored_glb needs an existing repository-relative .glb path')
     if hashlib.sha256(path.read_bytes()).hexdigest() != item.get('glb_sha256'):
         raise ValueError('authored GLB hash differs from glb_sha256')
-    if item.get('mirror_pair'):
-        raise ValueError('authored_glb does not support mirror_pair')
     return path
 
 
@@ -325,6 +324,9 @@ def main(argv=None):
 
 def run_source(a, out, piece, production, st, item, images, repair=None, supplement=None):
     """Execute already-authorized source work."""
+    if item['method'] in ('donor', 'modeled'):
+        raise ValueError(f'The method {item["method"]} was made by a script of Blender and is archived (Pipeline/archive/blender/generation/anatomy_detail_high_blender.py): '
+                         'eyes come from Pipeline/creature/eyes.py; any other detail is built as a GLB and named as authored_glb')
     name = task_name(production, piece)
     report = {'status': 'pending', 'piece': piece, 'method': item['method'],
               'artistic_status': 'pending', 'fit_status': 'pending',
@@ -365,18 +367,15 @@ def run_source(a, out, piece, production, st, item, images, repair=None, supplem
         glb = out / 'meshy' / name / 'model.glb'
         if not glb.is_file() or not glb.stat().st_size:
             raise RuntimeError('Meshy GLB download missing')
-        script = ROOT / 'Pipeline/generation/part_high_import_blender.py'
         args = ['--glb', str(glb), '--out', str(out), '--name', name,
                 '--height-m', str(item['height_m']), '--images', *map(str, images), '--views', *item['views']]
-        if item.get('mirror_pair'):
-            args.append('--mirror-pair')
         if detail_views(item):
             args += ['--details', json.dumps(detail_views(item))]
         if count_triangles(item):
             args += ['--count-triangles', str(count_triangles(item))]
         task = session.state['tasks'][name]
         report['meshy'] = {k: task.get(k) for k in ('id', 'status', 'endpoint', 'consumed_credits', 'settings')}
-    elif item['method'] == 'authored_glb':
+    else:
         source = authored_glb(item)                       # rechecked on every run, before the copy and the import
         glb = out / 'authored' / 'source.glb'
         glb.parent.mkdir(parents=True, exist_ok=True)
@@ -384,7 +383,6 @@ def run_source(a, out, piece, production, st, item, images, repair=None, supplem
             shutil.copyfile(source, glb)
         if hashlib.sha256(glb.read_bytes()).hexdigest() != item['glb_sha256']:
             raise ValueError('Copied authored GLB differs from glb_sha256')
-        script = ROOT / 'Pipeline/generation/part_high_import_blender.py'
         args = ['--glb', str(glb), '--out', str(out), '--name', name, '--height-m', str(item['height_m']),
                 '--images', *map(str, images), '--views', *item['views'], '--preserve-transform']
         if detail_views(item):
@@ -392,36 +390,17 @@ def run_source(a, out, piece, production, st, item, images, repair=None, supplem
         if count_triangles(item):
             args += ['--count-triangles', str(count_triangles(item))]
         report['authored'] = {'glb': str(source.relative_to(ROOT.resolve())), 'sha256': item['glb_sha256']}
-    else:
-        script = ROOT / 'Pipeline/generation/anatomy_detail_high_blender.py'
-        args = ['--kind', item['kind'], '--out', str(out), '--name', name, '--image', str(images[0])]
-        if item.get('donor'):
-            args += ['--donor', str(ROOT / item['donor'])]
-        if item.get('forearm_m'):
-            args += ['--forearm-m', str(float(item['forearm_m']))]
-        if item.get('region'):
-            args += ['--region', str(ROOT / item['region'])]
     imported_path = out / 'high/import-report.json'
     if not imported_path.exists():
         remaining = (datetime.fromisoformat(st['deadline']) - datetime.now(timezone.utc)).total_seconds()
         # the whole time left of the attempt: the import draws its views on the card and may have to wait for its turn there
         code, seconds, timed_out = run_bounded(
-            [BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(script), '--', *args],
+            [sys.executable, str(IMPORT), *args],
             os.environ.copy(), out / 'high-import.log', remaining)
         report['import_seconds'] = seconds
         if code or timed_out:
             raise RuntimeError(f'High import failed: exit {code}, timeout {timed_out}; see high-import.log')
     imported = json.loads(imported_path.read_text(encoding='utf-8'))
-    if item.get('pair_evidence'):
-        evidence_path = ROOT / item['pair_evidence']['path']
-        if hashlib.sha256(evidence_path.read_bytes()).hexdigest() != item['pair_evidence']['sha256']:
-            raise ValueError('Pair evidence changed')
-        evidence = json.loads(evidence_path.read_text(encoding='utf-8'))
-        if (evidence['geometry_uv_digest'] != imported['components'][0]['local_geometry_uv_digest']
-                or evidence['donor_sha256'] != imported['donor_sha256']):
-            raise ValueError('Pair measurements do not match extracted donor geometry')
-        imported['pair_evidence'] = evidence
-        report['pair_evidence_input'] = item['pair_evidence']
     report['high'] = imported
     report['boards'] = source_boards(out, imported)
     report['status'] = 'pass'

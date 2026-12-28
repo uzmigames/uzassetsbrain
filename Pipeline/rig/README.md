@@ -15,7 +15,7 @@ What a rig must pass and what every creature needs: [Docs/Production-Spec.md](..
 | Legless, ringed body | `serpent_skeleton.py` | `serpent_rig_stage.py` | `serpent_clips.py` |
 | Legless, on rows of rib hooks | `hooked_serpent_skeleton.py` | `hooked_serpent_rig_stage.py` | `hooked_serpent_clips.py` |
 | Any body, without Blender | `body_rig.py` | `body_rig_stage.py`; range of motion `body_rom_stage.py`, clips `body_anim_stage.py` | - |
-| Humanoid on the MetaHuman's skeleton | `lbs_weights.py`, `garment_conform_mh_blender.py` (`Pipeline/archive/blender/rig/`) | `rig_stage.py` | - |
+| Humanoid on the MetaHuman's skeleton | as "any body" above; the old way lies in `Pipeline/archive/blender/rig/` | `rig_stage.py` holds only what the stages share | - |
 
 **A new creature starts from the nearest plan.** Its landmarks (where hips, knees, jaw and tips lie) are data measured on its own low; bone names, weights and the maths of the clips stay. Clips are authored in Python with physics where a body
 falls, and only then keyed in Blender.
@@ -24,7 +24,7 @@ falls, and only then keyed in Blender.
 
 | Script | For |
 |---|---|
-| `rom_gate.py`, `rom_reference.py`, `rom_reference_humanoid.json`, `rom_skin_metrics.py`, `rom_contacts.py` | range of motion: how much a skin stretches, folds or goes through itself, against limits measured on an approved rig |
+| `body_rom_stage.py`, `body_rom.py`, `rom_skin_metrics.py`, `rom_contacts.py` | range of motion: how much a skin stretches, folds or goes through itself |
 | `limb_contacts.py`, `mesh_crossings.py` | does a leg go into the head or the trunk, and how deep |
 | `clip_bands.py`, `clip_bands.json` | is a clip as long, as sharp and as wide as clips of a finished action game; `--show attack` gives the numbers before it is written ([guide](../../Docs/Animation-Guide.md)) |
 | `motion_continuity.py` | jerks, freezes and sliding feet inside a clip and from one clip to the next |

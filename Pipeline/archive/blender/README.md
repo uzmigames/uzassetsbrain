@@ -8,18 +8,18 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `creature/` | 9 | the files of the same name without `_blender` in `Pipeline/creature/` (`check_views.py`, `eyes.py`, `high_fbx.py`) |
 | `engine/tests/` | 3 | nothing; the split by region is `Pipeline/engine/export_scene.py` of the studio, the poses are sampled without a scene |
 | `engine/`, `engine/tests/`, `rig/humanoid_rig_stage.py` (the old engine pictures, clip and mesh exports, the humanoid rig stage) | 8 | `Pipeline/engine/export_scene.py`, `engine_export_stage.py`, `Pipeline/rig/body_rig_stage.py` |
-| `generation/` | 16 | `Pipeline/generation/part_high_import.py` and its tests; several parts in one piece (`part_high_composite.py`): every part is a high of its own, and the assembly joins them |
+| `generation/` | 18 | `Pipeline/generation/part_high_import.py` and its tests; several parts in one piece (`part_high_composite.py`): every part is a high of its own, and the assembly joins them |
 | `hair/` | 1 | nothing; hair is cards |
 | `painting/` | 15 | UzPainter and the maps of `Pipeline/creature/` |
 | `qa/` | 3 | `geometry.distance --signed` of UzToolbox |
-| `render/` | 5 | UzCatalog, `Pipeline/creature/check_views.py` |
+| `render/` | 9 | UzCatalog, `Pipeline/render/render_ref_view_crops.py`, `Pipeline/creature/check_views.py` |
 | `retopology/` | 21 | lows are cut by UzPainter and `Pipeline/creature/` |
 | `rig/` | 8 | `Pipeline/rig/marks_render.py`, `render_pose_views.py`; the control rig has no successor |
 | `engine/`, `uv/`, `rig/` (the low from a MetaHuman) | 10 | a MetaHuman conformed to the high, posed on it, cut into the low of the old humanoid route, with its hands and its two ways of UV | `Pipeline/creature/simplify.py` and `uz_uv.py`: the low is cut from the high itself |
 | `qa/`, `painting/bake_normal_pair.py` (the old gate of the high kept in the low) | 9 | judged two scenes: distances, openings, layers, thin parts, crossings, with pictures; the baker of one normal | `Pipeline/qa/gate_prepaint.py` (its measures lie in `preservation_core.py`), fed by `prepaint_mesh.py`; the bake is `Pipeline/creature/bake_stage.py` |
 | `uv/` | 23 | UzPainter (`uz_uv.py`, `prop_uv.py`) |
 | `engine/export_rom_blender.py`, `export_skm_blender.py`, `export_split_regions_blender.py`, `engine/tests/test_required_export_bones.py` | 4 | `Pipeline/engine/export_scene.py`, `engine_samples.py` |
-| `rig/auto_rig_humanoid_blender.py`, `rigid_plates.py` and their tests | 5 | `Pipeline/rig/body_rig_stage.py` |
+| `rig/auto_rig_humanoid_blender.py`, `rigid_plates.py`, `rig_stage.py`, `rom_gate.py`, `lbs_weights.py` with what they read, and their tests | 15 | `Pipeline/rig/body_rig_stage.py` |
 | `mcp/` | 2 | nothing: the bridge to an open Blender is no longer installed |
 | `panel/glb_preview_blender.py` | 1 | `Pipeline/panel/glb_preview.py` |
 | `environment/props/` | 4 | the files of the same name in `Pipeline/environment/props/` (`prop_fbx.py`, `prop_export.py`, `check_tangents.py`); two paints side by side are photographed by UzCatalog |

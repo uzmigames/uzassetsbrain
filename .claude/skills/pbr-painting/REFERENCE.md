@@ -173,6 +173,5 @@ The high is the source of shape and detail; the low is the contract of the game 
 
 - One preset, its HDRI and its exposure for all pieces; the conversion of light and camera between programs and its remaining difference are in [Render-Comparison.md](../../../Pipeline/render/Render-Comparison.md). Do not cure that difference by changing colour or exposure.
 - `Pipeline/creature/check_views.py` (`painted`) draws the low with its maps in UzCatalog; export GLB and FBX from copies, because the GLB exporter cleans the shared mesh.
-- `blender_render_standard.base_color_diagnostic` is a context manager: without `with` it does nothing, and the "BaseColor" picture comes out equal to the lit one.
 - Relief: a coloured close-up with light from the side and a pair in clay before and after, same camera.
 - The recipe of a piece must allow it to be made again without anything in `_tmp/` or `Temp/`.

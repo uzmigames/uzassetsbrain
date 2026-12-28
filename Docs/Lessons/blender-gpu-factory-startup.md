@@ -32,6 +32,6 @@ LESSON_JSON_END -->
 
 **Cause.** Factory settings leave the Cycles add-on's compute device type at NONE. With no GPU device enabled, Cycles silently falls back to the CPU whatever the scene's device says.
 
-**Fix.** `use_gpu()` in `Pipeline/render/blender_render_standard.py`: set `preferences.addons['cycles'].preferences.compute_device_type` to OPTIX (else CUDA), call `get_devices()`, enable the devices of that type, then set the scene's device; it returns the device used, which the tools record. Measured: the gate's 132 renders in about 3 minutes on an RTX 4090 (OPTIX).
+**Fix.** `use_gpu()` in `Pipeline/archive/blender/render/blender_render_standard.py`: set `preferences.addons['cycles'].preferences.compute_device_type` to OPTIX (else CUDA), call `get_devices()`, enable the devices of that type, then set the scene's device; it returns the device used, which the tools record. Measured: the gate's 132 renders in about 3 minutes on an RTX 4090 (OPTIX).
 
 **Check.** The recorded device in the tool's report.

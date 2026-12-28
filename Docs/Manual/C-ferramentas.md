@@ -24,7 +24,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`generation/measure_figure.py`](../../Pipeline/generation/measure_figure.py) | Proporções de uma figura de corpo inteiro numa imagem de referência, antes da geração. |
 | [`production/concept_rest.py`](../../Pipeline/production/concept_rest.py), `concept_regions.py`, `reference_gate.py` | Pose de descanso e regiões a partir do conceito; conferência do pacote antes da geração. |
 | [`generation/part_high_stage.py`](../../Pipeline/generation/part_high_stage.py) | Registra os highs das peças dentro da tentativa aberta: importa o GLB já pronto do gerador local ou envia a peça ao Meshy uma vez, sem pagar geração repetida. |
-| [`generation/part_high_import_blender.py`](../../Pipeline/generation/part_high_import_blender.py) | Importa o high de uma peça sem normalizar nem editar a malha e define as câmeras das vistas usadas nas referências por peça. |
+| [`generation/part_high_import.py`](../../Pipeline/generation/part_high_import.py) | Importa o high de uma peça sem deformar a malha: escreve a cena, os arrays, o relatório com as contagens e as vistas em clay. |
 | [`generation/meshy_session.py`](../../Pipeline/generation/meshy_session.py), `meshy_run.py` | A rota paga, a última saída: sessão com registro retomável, para nunca pagar duas vezes a mesma geração, e uma geração dentro da tentativa aberta. |
 | [`generation/inspect_glb.py`](../../Pipeline/generation/inspect_glb.py) | Inspeção estrutural, somente leitura, de um GLB (cabeçalho, buffers, contagens). |
 
@@ -142,10 +142,10 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`rig/quadruped_rig_stage.py`](../../Pipeline/rig/quadruped_rig_stage.py) | Rig do quadrúpede de casco. |
 | [`rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py), `chain_quadruped_rig_blender.py`, `chain_quadruped_skeleton.py` | Rig do quadrúpede com cadeias: mede o esqueleto no low, calcula os pesos (até 8 por vértice) e roda as nove poses de amplitude. |
 | [`rig/dome_quadruped_rig_stage.py`](../../Pipeline/rig/dome_quadruped_rig_stage.py), `tailed_biped_rig_stage.py`, `winged_biped_rig_stage.py`, `hexapod_rig_stage.py`, `serpent_rig_stage.py`, `hooked_serpent_rig_stage.py` | O mesmo para quadrúpede pesado, bípede com cauda, bípede com asas, criatura de seis pernas, serpente e serpente com ganchos. |
-| [`rig/geodesic_labels.py`](../../Pipeline/rig/geodesic_labels.py), `lbs_weights.py`, `joint_transition_weights.py` | Superfície dividida por osso, pesos e transição nas juntas. |
+| [`rig/geodesic_labels.py`](../../Pipeline/rig/geodesic_labels.py), `joint_transition_weights.py` | Superfície dividida por osso, pesos e transição nas juntas. |
 | [`archive/blender/rig/build_controlrig.py`](../../Pipeline/archive/blender/rig/build_controlrig.py), `pose_to_controls.py` | Control rig Rigify sobre o esqueleto de exportação; carga de uma pose nos controles. |
 | [`rig/grip_anat.py`](../../Pipeline/rig/grip_anat.py) | Pega anatômica: punho em volta do cabo, com palma e falanges apoiadas. |
-| [`rig/rom_gate.py`](../../Pipeline/rig/rom_gate.py), `quadruped_rom_blender.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
+| [`rig/body_rom_stage.py`](../../Pipeline/rig/body_rom_stage.py), `body_rom.py`, `quadruped_rom_blender.py`, `rom_contacts.py`, `rom_skin_metrics.py` | Medição de uma malha sob poses de amplitude: arestas esticadas, faces viradas, cruzamentos novos. |
 | [`archive/blender/rig/fit_pose_to_high.py`](../../Pipeline/archive/blender/rig/fit_pose_to_high.py), `export_pose_glb.py`, `render_pose_views.py` | Pose a partir de uma referência; exportação dela e vistas para a revisão. |
 | [`archive/blender/rig/fbx_check.py`](../../Pipeline/archive/blender/rig/fbx_check.py) | Exporta e reimporta o FBX com os ajustes da Unreal para conferir ossos e pesos. |
 
@@ -198,9 +198,8 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 
 | Ferramenta | O que faz |
 |---|---|
-| [`render/blender_render_standard.py`](../../Pipeline/render/blender_render_standard.py) | Aplica o padrão de comparação (e o `ref_match`) numa cena de trabalho do Blender. |
 | [`archive/blender/render/make_studio_hdri.py`](../../Pipeline/archive/blender/render/make_studio_hdri.py) | Gera o HDRI de estúdio (EXR equirretangular, linear). |
-| [`render/render_ref_view_crops.py`](../../Pipeline/render/render_ref_view_crops.py) | Renderiza a cena pelas câmeras ortográficas calibradas das vistas da referência, recortando a peça. |
+| [`render/render_ref_view_crops.py`](../../Pipeline/render/render_ref_view_crops.py) | Desenha a cena (.glb, .blend, .uzsource ou .fbx) pelas câmeras ortográficas calibradas das vistas da referência, recortando a peça; quem desenha é o UzCatalog. |
 | [`render/board_ref_vs_render.py`](../../Pipeline/render/board_ref_vs_render.py), `render_reference_board.py` | Monta a prancha: referência em cima, render da mesma vista embaixo, com medida de tom e saturação; pares de detalhe sem alterar cor nem perspectiva. |
 | [`render/render_pbr_asset.py`](../../Pipeline/archive/blender/render/render_pbr_asset.py) | Recarrega os mapas exportados da pintura numa cena de revisão e renderiza no Cycles. |
 | [`render/gpu_turn.py`](../../Pipeline/render/gpu_turn.py) | A vez na placa de vídeo: um render por vez no computador inteiro. |
