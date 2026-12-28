@@ -32,6 +32,6 @@ LESSON_JSON_END -->
 
 **Cause.** Unwrap and pack had not normalized all islands; isolated triangles kept their own scale.
 
-**Fix.** Normalize every island explicitly (`Pipeline/uv/normalize_uv_islands.py`), measure before and after the pack, and look at checker, direction of the grain and fragmentation. This also holds for a mid or high that is painted; a high used only as the source of a bake needs no UV.
+**Fix.** Normalize every island explicitly (`Pipeline/archive/blender/uv/normalize_uv_islands.py`), measure before and after the pack, and look at checker, direction of the grain and fragmentation. This also holds for a mid or high that is painted; a high used only as the source of a bake needs no UV.
 
 **Check.** Density per island, isolated triangles included, and the checker on the saved mesh.

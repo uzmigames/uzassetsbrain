@@ -23,7 +23,7 @@ from preservation_core import uv_centre_coverage, uv_coverage
 from texture_sets import authoring_budget, partition_sets, tile_offset, validate_sets
 
 ROOT = Path(__file__).resolve().parents[2]
-UV_TOOL = ROOT / 'Pipeline/uv/validate_uv_mesh.py'
+UV_TOOL = ROOT / 'Pipeline/archive/blender/uv/validate_uv_mesh.py'
 
 
 def sha(path):

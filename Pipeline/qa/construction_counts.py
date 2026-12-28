@@ -2,7 +2,7 @@
 The construction of a high or a low by numbers, read only (Docs/Rules/References-and-High.md: count it on the high AND on the low): connected parts, and the separate sections that a level cuts at 14 fractions
 of the height (fingers, toes, legs, horns), each with its perimeter in mm and the x of its centre in m. A section under 3 mm of perimeter is a crumb and left out.
 FILE: arrays (.npz with V and T, or co and tri; metres, Z up), a .uzsource, or a .blend, which UzToolbox reads as it is stored, without modifiers. All objects in it are counted together.
-`run.py count` starts it; finalize.py takes `counts` from here. Numpy, no Blender; takes the place of construction_counts_blender.py, which stays for the scripts that run inside Blender."""
+`run.py count` starts it; finalize.py takes `counts` from here. Numpy, no Blender; takes the place of construction_counts_blender.py, which lies in Pipeline/archive/blender/qa."""
 import json
 import sys
 from pathlib import Path

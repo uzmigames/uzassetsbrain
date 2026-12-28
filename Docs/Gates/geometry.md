@@ -1,6 +1,6 @@
 # Checks: geometry
 
-`Pipeline/qa/intersection_exact.py` finds crossings, `Pipeline/qa/construction_counts_blender.py` counts parts on the high and on the low.
+`Pipeline/qa/intersection_exact.py` finds crossings, `Pipeline/qa/construction_counts.py` counts parts on the high and on the low.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 

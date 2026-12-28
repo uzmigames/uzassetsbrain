@@ -1,6 +1,6 @@
 # Checks: low and UV
 
-`Pipeline/creature/check_low.py` judges the low, `Pipeline/uv/validate_uv_mesh.py` the UV. The picture of the layout is part of every check.
+`Pipeline/creature/check_low.py` judges the low, `uv.audit` the UV. The picture of the layout is part of every check.
 
 What went wrong here before, and how to see it in time. The cheap checks come first; an expensive one is run only when what it depends on has changed. The card holds the cause and the cure. A new card adds its line here.
 
@@ -41,10 +41,10 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | before a form is fitted to a board: height of kneecap, crotch, navel, seat, ankle bone, elbow, wrist and fingertip on form, joint and survey in one table; more than 2 cm apart is settled first | [reference-heights-from-a-survey-before-the-fit](../Lessons/reference-heights-from-a-survey-before-the-fit.md) |
 | cheap | measure | from the front the ankle joint lies within 5 mm of the line hip to knee, before any width is measured | [reference-heights-from-a-survey-before-the-fit](../Lessons/reference-heights-from-a-survey-before-the-fit.md) |
 | cheap | by eye | the UV layout (islands coloured by panel) and the checker on the low, front, back and sides: few large vertical panels on the seam lines, flow parallel to hems, cuffs and collar, left and right not stacked, no fragmented region | [uv-garment-sewing-pattern-not-chart-soup](../Lessons/uv-garment-sewing-pattern-not-chart-soup.md) |
-| cheap | measure | number of islands per piece against its panels plus fold repairs; validate_uv_mesh.py: exact overlap, flips, zero area, bounds and stretch p90 | [uv-garment-sewing-pattern-not-chart-soup](../Lessons/uv-garment-sewing-pattern-not-chart-soup.md) |
+| cheap | measure | number of islands per piece against its panels plus fold repairs; uv.audit: exact overlap, flips, zero area, bounds and stretch p90 | [uv-garment-sewing-pattern-not-chart-soup](../Lessons/uv-garment-sewing-pattern-not-chart-soup.md) |
 | cheap | measure | genus (handles) of every component of the low, before the first UV | [uv-handles-one-island-per-component](../Lessons/uv-handles-one-island-per-component.md) |
 | cheap | by eye | the layout: each object is one readable piece, not a soup that passes its numbers | [uv-handles-one-island-per-component](../Lessons/uv-handles-one-island-per-component.md) |
-| cheap | measure | validate_uv_mesh.py: anisotropy p90 <= 1.3 and the fraction above 2; the worst faces located by angle and height before accepting | [uv-variable-profile-slim](../Lessons/uv-variable-profile-slim.md) |
+| cheap | measure | uv.audit: anisotropy p90 <= 1.3 and the fraction above 2; the worst faces located by angle and height before accepting | [uv-variable-profile-slim](../Lessons/uv-variable-profile-slim.md) |
 | cheap | measure | smallest distance between the two sides of each cloth shell at every level, at rest: above 2.5 mm, and no point in two places | [low-two-sides-of-a-thin-cloth-keep-the-same-cuts](../Lessons/low-two-sides-of-a-thin-cloth-keep-the-same-cuts.md) |
 | cheap | by eye | the cloth in the frame of the fastest gait where it bends most, at every level, up close: no patch of the lining colour | [low-two-sides-of-a-thin-cloth-keep-the-same-cuts](../Lessons/low-two-sides-of-a-thin-cloth-keep-the-same-cuts.md) |
 | cheap | measure | pixels of skin or underside that show through, per piece and level, after the clearing and beside the count before it; a piece that got worse anywhere keeps its older level | [low-clearing-a-level-is-measured-after-it](../Lessons/low-clearing-a-level-is-measured-after-it.md) |

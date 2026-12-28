@@ -60,7 +60,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | [`creature/simplify.py`](../../Pipeline/creature/simplify.py) | Reduz o high para o low mantendo as bordas entre as partes. |
 | [`creature/check_low.py`](../../Pipeline/creature/check_low.py), `slivers.py` | Seções por altura e distância, high contra low; acerto dos triângulos em agulha antes da UV. |
 | [`creature/finalize_blender.py`](../../Pipeline/archive/blender/creature/finalize_blender.py), `low_from_packed_blender.py` | Gravam o low final com relatório; fazem um low de trabalho para o rig começar antes da pintura. |
-| [`qa/construction_counts_blender.py`](../../Pipeline/qa/construction_counts_blender.py) | Conta dedos, chifres e tiras por fatias, no high e no low; é o que `run.py count` chama. |
+| [`qa/construction_counts_blender.py`](../../Pipeline/archive/blender/qa/construction_counts_blender.py) | Conta dedos, chifres e tiras por fatias, no high e no low; é o que `run.py count` chama. |
 | [`retopology/retopo_voxel_low.py`](../../Pipeline/archive/blender/retopology/retopo_voxel_low.py) | Low para highs orgânicos ou ruidosos: voxel remesh, suavização corretiva, decimação, ajuste à superfície. |
 | [`archive/blender/retopology/retopo_extract_piece.py`](../../Pipeline/archive/blender/retopology/retopo_extract_piece.py) | Extrai uma peça encaixada da montagem para o arquivo de trabalho da peça. |
 | [`retopology/part_low_uv_blender.py`](../../Pipeline/archive/blender/retopology/part_low_uv_blender.py), `part_low_uv_stage.py` | Low e UV de uma peça a partir do high: decimação, materiais pelas camadas de ID, cartas por material, teste exato de sobreposição, low triangulado. |
@@ -80,11 +80,11 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 |---|---|
 | [`creature/uz_uv.py`](../../Pipeline/creature/uz_uv.py) | UV da rota C no UzPainter: leva o low e as peças ao programa, com regras por nome de peça (densidade, direções, cortes), e traz a folha de volta conferindo que a malha não mudou. |
 | [`uv/uv_by_construction.py`](../../Pipeline/archive/blender/uv/uv_by_construction.py) | UV por construção: cada material do low recebe o método comprovado do seu tipo, e tudo é empacotado num texture set. |
-| [`uv/uv_construction_panels.py`](../../Pipeline/uv/uv_construction_panels.py) | UV por painéis de construção para peças rígidas (livros, baús, placas). |
-| [`uv/uv_garment_pattern.py`](../../Pipeline/uv/uv_garment_pattern.py) | UV de roupa por molde de costura: calça, túnica, manga, bota, chapéu, capa. |
-| [`uv/uv_fold_repair_pack.py`](../../Pipeline/uv/uv_fold_repair_pack.py) | Repara dobras (a ilha que passa por cima de si mesma) e empacota com margem em pixels. |
-| [`uv/normalize_uv_islands.py`](../../Pipeline/uv/normalize_uv_islands.py) | Normaliza todas as ilhas pela área 3D avaliada, inclusive triângulos isolados. |
-| [`uv/validate_uv_mesh.py`](../../Pipeline/uv/validate_uv_mesh.py) | Auditoria independente da UV: distorção, densidade, sobreposição exata (com faces vizinhas), ilhas, margem. |
+| [`uv/uv_construction_panels.py`](../../Pipeline/archive/blender/uv/uv_construction_panels.py) | UV por painéis de construção para peças rígidas (livros, baús, placas). |
+| [`uv/uv_garment_pattern.py`](../../Pipeline/archive/blender/uv/uv_garment_pattern.py) | UV de roupa por molde de costura: calça, túnica, manga, bota, chapéu, capa. |
+| [`uv/uv_fold_repair_pack.py`](../../Pipeline/archive/blender/uv/uv_fold_repair_pack.py) | Repara dobras (a ilha que passa por cima de si mesma) e empacota com margem em pixels. |
+| [`uv/normalize_uv_islands.py`](../../Pipeline/archive/blender/uv/normalize_uv_islands.py) | Normaliza todas as ilhas pela área 3D avaliada, inclusive triângulos isolados. |
+| [`uv/validate_uv_mesh.py`](../../Pipeline/archive/blender/uv/validate_uv_mesh.py) | Auditoria independente da UV: distorção, densidade, sobreposição exata (com faces vizinhas), ilhas, margem. |
 | [`uv/uv_crease_regions.py`](../../Pipeline/archive/blender/uv/uv_crease_regions.py), `uv_region_unwrap.py`, `uv_strict_regions_blender.py` | Regiões de construção pelas dobras e uma ilha por região. |
 | [`archive/blender/uv/uv_organic_charts.py`](../../Pipeline/archive/blender/uv/uv_organic_charts.py), `uv_xatlas_charts.py`, `uv_xatlas_apply.py` | Cartas orgânicas (ossos, corpos) e a cadeia xatlas (exportar triângulos, parametrizar, aplicar). |
 | [`archive/blender/uv/uv_tube_seams.py`](../../Pipeline/archive/blender/uv/uv_tube_seams.py), `uv_ring_garment_seams.py` | Costuras de construção para peças tubulares (braçais) e peças em anel (faixa, cinto de tecido). |

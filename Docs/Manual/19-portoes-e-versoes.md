@@ -120,4 +120,4 @@ O índice da peça guarda três ponteiros independentes: a versão aprovada, a c
 
 Checklist desta etapa: [Apêndice B, item B.19](B-checklists.md).
 
-Onde está o código: [`Pipeline/qa`](../../Pipeline/qa) · [`Pipeline/uv/validate_uv_mesh.py`](../../Pipeline/uv/validate_uv_mesh.py) · [`Pipeline/rig/body_rom_stage.py`](../../Pipeline/rig/body_rom_stage.py) · [`Pipeline/engine/final_delivery_stage.py`](../../Pipeline/engine/final_delivery_stage.py) · [`Pipeline/production/run.py`](../../Pipeline/production/run.py)
+Onde está o código: [`Pipeline/qa`](../../Pipeline/qa) · [`Pipeline/archive/blender/uv/validate_uv_mesh.py`](../../Pipeline/archive/blender/uv/validate_uv_mesh.py) · [`Pipeline/rig/body_rom_stage.py`](../../Pipeline/rig/body_rom_stage.py) · [`Pipeline/engine/final_delivery_stage.py`](../../Pipeline/engine/final_delivery_stage.py) · [`Pipeline/production/run.py`](../../Pipeline/production/run.py)

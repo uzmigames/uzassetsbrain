@@ -15,7 +15,7 @@
   {
    "check": "manual-measurement",
    "cost": "cheap",
-   "scope": "validate_uv_mesh.py: anisotropy p90 <= 1.3 and the fraction above 2; the worst faces located by angle and height before accepting"
+   "scope": "uv.audit: anisotropy p90 <= 1.3 and the fraction above 2; the worst faces located by angle and height before accepting"
   }
  ],
  "rule": null,

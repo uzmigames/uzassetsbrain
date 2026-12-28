@@ -41,7 +41,7 @@ def sections_of(counted):
 class Counting(unittest.TestCase):
     def test_the_heights_are_those_of_the_old_script(self):
         """check_low.py still reads them there."""
-        old = (HERE.parents[1] / 'construction_counts_blender.py').read_text(encoding='utf-8')
+        old = (HERE.parents[2] / 'archive/blender/qa/construction_counts_blender.py').read_text(encoding='utf-8')
         self.assertEqual(cc.FRACTIONS, tuple(map(float, re.search(r'^COUNT_FRACTIONS = \((.*)\)', old, re.M).group(1).split(','))))
 
     def test_two_blocks_are_two_parts_and_two_sections(self):

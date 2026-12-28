@@ -20,7 +20,7 @@
   {
    "check": "manual-measurement",
    "cost": "cheap",
-   "scope": "number of islands per piece against its panels plus fold repairs; validate_uv_mesh.py: exact overlap, flips, zero area, bounds and stretch p90"
+   "scope": "number of islands per piece against its panels plus fold repairs; uv.audit: exact overlap, flips, zero area, bounds and stretch p90"
   }
  ],
  "rule": null,
@@ -39,8 +39,8 @@ LESSON_JSON_END -->
 
 **Fix.** Clean retopology first, then the UV, with the original high kept as the source of the bake; cuts on the seams of the garment; few large vertical islands; flow parallel to hems, cuffs and collar; left and right not stacked; 40 px of padding at 4096 and away from the border; slight distortion at folds accepted. That is also the practice of Character Creator (https://wiki.reallusion.com/Content_Dev:CC_Clothing_UV_Guidelines) and Marvelous Designer users.
 1. A smooth low with `Pipeline/retopology/retopo_voxel_low.py` (voxel about 8 mm, corrective smooth, decimation, shrinkwrap); folds go to the normal bake.
-2. A `PATTERN.json` per piece (parts along the body axes, `frontback` split) and `Pipeline/uv/uv_garment_pattern.py`: panels on the seam lines, ANGLE_BASED + SLIM, fold repair, vertical islands, packed without rotation, 40 px margin.
-3. `Pipeline/uv/validate_uv_mesh.py`, then the layout and a checker looked at.
+2. A `PATTERN.json` per piece (parts along the body axes, `frontback` split) and `Pipeline/archive/blender/uv/uv_garment_pattern.py`: panels on the seam lines, ANGLE_BASED + SLIM, fold repair, vertical islands, packed without rotation, 40 px margin.
+3. `uv.audit`, then the layout and a checker looked at.
 
 **Check.** The trousers became 17 islands (4 main panels, front and back of each leg, plus 13 small fold repairs) against 439; 0 overlap, 0 flips, stretch p90 1.146.
 

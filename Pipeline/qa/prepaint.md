@@ -188,7 +188,7 @@ the exact mesh/UV correspondence and the small normal difference separately.
 
 ## Checks and decisions
 
-- UV measurements reuse the numerical body of `Pipeline/uv/validate_uv_mesh.py` via
+- UV measurements reuse the numerical body of `Pipeline/archive/blender/uv/validate_uv_mesh.py` via
   an AST adapter. Its Blender/file I/O is excluded; triangle clipping, SVD,
   per-corner connectivity, padding and quantiles are not duplicated. The legacy
   `numerical_gate_pass` is evidence, not this gate's verdict.

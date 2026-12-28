@@ -73,12 +73,11 @@ A good result: 47 islands, stretch p90 1.28, 41 px between islands, 64 % of the 
 ## 4. The proven chain (rigid pieces, and the end of every other route)
 
 ```sh
-blender -b PIECE.blend --python Pipeline/uv/uv_construction_panels.py -- --object LOW --output A.blend --report panels.json
-blender -b A.blend --python Pipeline/uv/uv_fold_repair_pack.py -- --object LOW --output B.blend --mode repair
-blender -b B.blend --python Pipeline/uv/normalize_uv_islands.py -- LOW 4096 TARGET_PX_CM C.blend [FLOOR_PX_CM]
-blender -b C.blend --python Pipeline/uv/uv_fold_repair_pack.py -- --object LOW --output D.blend --mode pack --resolution 4096 --margin-px 21 --no-rotate
-blender -b D.blend --python Pipeline/uv/validate_uv_mesh.py -- LOW 4096
+python Pipeline/creature/uz_uv.py LOW.npz OUT_DIR PACKED.npz UV.json     # LOW.npz: one name in `part` per PANEL; unwrap, density, pack
+python Pipeline/creature/finalize.py ...                                 # low.uzsource, pictures, and the audit (`uv.audit` of UzToolbox)
 ```
+
+The script that makes the low names the panels; the operation `uv.audit` judges the sheet. The old commands inside Blender are records: `Pipeline/archive/blender/uv/`.
 
 1. **Panels:** faces by dominant axis; a small panel joins the neighbour with the longest common border, so rims, rivets and straps stay in the surface they belong to; cuts to a disk; ANGLE_BASED, then SLIM without flips. For a book, a chest, an armour
    plate. The panel stays on the faces as `UV_panel`.
@@ -121,7 +120,7 @@ For every garment and cloth piece (trousers, tunic, robe, sleeves, cape, hood, h
 3. **Unwrap by panels:**
 
    ```sh
-   blender -b LOW.blend --python Pipeline/uv/uv_garment_pattern.py -- --object LOW --config PATTERN.json --output OUT.blend --resolution 4096 --margin-px 40 --report pattern-report.json
+   python Pipeline/creature/uz_uv.py LOW.npz OUT_DIR PACKED.npz UV.json     # one name in `part` per sewing panel
    ```
 
    Faces go to the nearest axis, the borders of the panels are the seams, a panel over the stretch limit or folded on itself is split once, every island is turned upright, brought to one density and packed without rotation. The geometry is not touched.
@@ -154,7 +153,7 @@ Card: [uv-garment-sewing-pattern-not-chart-soup](../../../Docs/Lessons/uv-garmen
 
 ## 7. What must pass
 
-`Pipeline/uv/validate_uv_mesh.py -- LOW TEXTURE_PX`, on the evaluated mesh:
+`uv.audit` of UzToolbox, which `Pipeline/creature/finalize.py` runs:
 
 | Measure | Pass |
 |---|---|

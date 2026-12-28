@@ -7,7 +7,7 @@
 Input: `uv_xatlas_apply.py export` (world-space triangles of the low). Output: per-corner UVs in the input corner
 order, for `uv_xatlas_apply.py apply`. Only the charts and their parametrization are used downstream: xatlas packs
 a non-square atlas with its own padding, so normalization and the final pack are done in Blender
-(normalize_uv_islands.py, uv_fold_repair_pack.py --mode pack). Chain and pitfalls: skill professional-uv,
+(Pipeline/creature/uz_uv.py). Chain and pitfalls: skill professional-uv,
 "Variant: full anatomy (00-Corpo, skeleton)".
 With --texels-per-unit, xatlas packs the charts itself into as many square pages of --resolution as that density needs
 (texels per metre; 30 px/cm = 3000), with winding fixed so no chart is mirrored; the output then carries the page of

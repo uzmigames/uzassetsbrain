@@ -2,7 +2,7 @@
 
 python Pipeline/uv/uv_tight_islands.py IN.npz OUT.json --res 4096 --gap 17
 IN.npz: tris (n, 3, 2) UV per face (0-1 page), vid (n, 3) mesh vertex per corner.
-Islands are edge-connected (two faces share an edge with the same vertices and UVs), as validate_uv_mesh.py reads them.
+Islands are edge-connected (two faces share an edge with the same vertices and UVs), as uv.audit of UzToolbox reads them.
 Their boundary edges are sampled every half pixel and every pair of islands closer than --gap pixels (sample to sample,
 so at most half a pixel over the exact segment distance) is listed; the output names, per tight pair, the faces of the
 smaller island (fewer faces, then less UV area), to be moved apart, and the measured distance.

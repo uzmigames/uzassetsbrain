@@ -30,20 +30,20 @@ The numeric gate covers overlap, zero area, bounds, flips, gaps and p90 stretch.
 
 | Script | For |
 |---|---|
-| `uv_construction_panels.py` | rigid pieces: panels by dominant axis |
-| `uv_garment_pattern.py` | cloth: sewing panels from `PATTERN.json` |
+| `Pipeline/archive/blender/uv/uv_construction_panels.py` (record) | rigid pieces: panels by dominant axis |
+| `Pipeline/archive/blender/uv/uv_garment_pattern.py` (record) | cloth: sewing panels from `PATTERN.json` |
 | `Pipeline/archive/blender/uv/uv_by_construction.py` (record) | one low with several materials: the right method for each, one sheet |
 | `Pipeline/archive/blender/uv/uv_crease_regions.py`, `uv_region_unwrap.py` (records) | fused stylised heads: regions by the creases, one upright island each |
 | `uv_ring_garment_seams.py`, `uv_tube_seams.py` | sash with knot and tails; bracers, greaves, cuffs |
 | `uv_strict_regions_blender.py` | unwrap labelled regions without changing topology or labels |
 | `uv_xatlas_charts.py`; records: `Pipeline/archive/blender/uv/uv_organic_charts.py`, `uv_xatlas_apply.py` | skeletons and other branching shapes only |
-| `uv_fold_repair_pack.py` | folds repaired, islands packed |
-| `normalize_uv_islands.py` | one density for every island, on an evaluated copy without modifiers or shape keys; it does not pack |
+| `Pipeline/archive/blender/uv/uv_fold_repair_pack.py` (record) | folds repaired, islands packed |
+| `Pipeline/archive/blender/uv/normalize_uv_islands.py` (record) | one density for every island, on an evaluated copy without modifiers or shape keys; it does not pack |
 | `Pipeline/archive/blender/uv/uv_weld_micro.py` (record) | islands of 1 to 3 triangles back into a neighbour |
 | `uv_tight_islands.py` | pairs of islands closer than a gap |
 | `uv_free_space_pack.py`, `uv_pack_new_islands.py` | new islands into the free space of a finished sheet, the old ones untouched |
 | `retopo_uv_unwrap.py` | seams that are already marked: unwrap, measures, checker, layout |
-| `validate_uv_mesh.py` | the independent audit; writes to the piece's `report.json`, does not save the blend |
+| `uv.audit` of UzToolbox, run by `Pipeline/creature/finalize.py` | the independent audit: overlap, flips, zero area, bounds, stretch |
 
 **A set by region**, only when the brief allows a second set: `Pipeline/archive/blender/uv/uv_split_texture_sets.py` (record) gave each whole island to a set by its place, no seam is cut again; each object is normalised, packed and validated **before** `uv_join_texture_sets.py` joins them, because joined sets lie over each other in 0-1. A humanoid is split into
 upper, left and right, not into bands by height: each leg is one chart and both have their centre at the same height.
