@@ -65,4 +65,4 @@ In grey clay, nothing worn, no hair, each picture beside a photograph of a real 
 
 Scripts: `Pipeline/creature/check_views.py`, `body_check.py`, `body_sheet.py`, `thickness.py`, `mesh_check.py`; what each one needs stands at its top.
 
-**Not proven:** the table for any animal but this one, and the depth of muscle in numbers.
+**Not proven:** the table for any animal but this one, and the depth of muscle in numbers. The shapes of the leg bones in section 5 are common anatomy, not measured here: the photographs decide.
