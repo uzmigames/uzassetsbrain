@@ -305,6 +305,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-clip-arrays-carry-their-bone-names](rig-clip-arrays-carry-their-bone-names.md): an accepted clip that looks broken in a new viewer was read in the wrong bone order; match by name, file by file.
 - [rig-pose-partial-transfer-reopens-landmarks](rig-pose-partial-transfer-reopens-landmarks.md): after copying one limb between poses, check all landmarks again; grip, depth and elbow are solved together.
 - [rig-stiff-pieces-get-one-weight-each](rig-stiff-pieces-get-one-weight-each.md): weights from the nearest skin bend iron and wood; one weight a piece, edges and depth measured together.
+- [rig-loose-cloth-needs-length-and-depth-together](rig-loose-cloth-needs-length-and-depth-together.md): a cloth pushed out of the legs place by place passes the depth and is torn; hold lengths and depth in one solve, judge the edges first.
 
 ### Engine
 
