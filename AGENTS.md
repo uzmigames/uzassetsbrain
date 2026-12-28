@@ -19,9 +19,9 @@ marks as theirs. If `python` itself is missing, nothing is installed yet: same f
 | Props, furniture, rocks | [Docs/Props-Guide.md](Docs/Props-Guide.md), [local3d](Pipeline/generation/local3d/README.md) | `environment-production` |
 | A level, a dungeon, an open map | [Docs/Environment-Guide.md](Docs/Environment-Guide.md) | `environment-production` |
 | Pictures of a finished creature for a store | [Docs/Screenshots-Guide.md](Docs/Screenshots-Guide.md) | `creature-screenshots` |
-| Skin, eyes, legs, hands, hair of a near-human figure | [Docs/Near-Human-Guide.md](Docs/Near-Human-Guide.md) | `pbr-painting`, `professional-uv` |
+| Skin, eyes, legs, hands, hair of a near-human figure | [Docs/Near-Human-Guide.md](Docs/Near-Human-Guide.md) | `body-anatomy`, `pbr-painting`, `professional-uv`, `hair-and-fur` |
 | Cloth that moves: a kilt, a skirt, a cape | [Docs/Cloth-Guide.md](Docs/Cloth-Guide.md) | `character-assembly` |
-| Clips: how long, how far, in which order | [Docs/Animation-Guide.md](Docs/Animation-Guide.md) | |
+| Clips: how long, how far, in which order | [Docs/Animation-Guide.md](Docs/Animation-Guide.md) | `rig-and-clips` |
 | Player bodies and equipment | [Docs/Player-Character-Guide.md](Docs/Player-Character-Guide.md) (a design, not proven yet) | `character-assembly` |
 | Only an export, a conversion, a look at a file | no route: do it | |
 
@@ -34,9 +34,12 @@ One folder each in `.claude/skills/`. Claude Code loads them by itself, Codex fr
 | Skill | When |
 |---|---|
 | [reference-package](.claude/skills/reference-package/SKILL.md) | the pictures of a new creature, before any 3D |
+| [body-anatomy](.claude/skills/body-anatomy/SKILL.md) | views and bare high of an animal or a figure of real build, legs above all |
 | [professional-uv](.claude/skills/professional-uv/SKILL.md) | any UV |
 | [pbr-painting](.claude/skills/pbr-painting/SKILL.md) | bake, masks, paint, maps |
+| [hair-and-fur](.claude/skills/hair-and-fur/SKILL.md) | mane, tail, head hair, fur, lashes |
 | [character-assembly](.claude/skills/character-assembly/SKILL.md) | a character made of several pieces |
+| [rig-and-clips](.claude/skills/rig-and-clips/SKILL.md) | bones, worn pieces, clips, a rider, falls, the way into the engine |
 | [pose-by-reference](.claude/skills/pose-by-reference/SKILL.md) | a pose taken from a picture, items in the hands |
 | [environment-production](.claude/skills/environment-production/SKILL.md) | levels, open maps, props |
 | [creature-screenshots](.claude/skills/creature-screenshots/SKILL.md) | store pictures and the live set |

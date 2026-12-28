@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Python-3.13-e55d2c.svg" alt="Python 3.13">
   <img src="https://img.shields.io/badge/Unreal_Engine-5.9-e55d2c.svg" alt="Unreal Engine 5.9">
   <img src="https://img.shields.io/badge/Lessons-270%2B-e55d2c.svg" alt="More than 270 lessons">
-  <img src="https://img.shields.io/badge/Skills-9-e55d2c.svg" alt="9 skills">
+  <img src="https://img.shields.io/badge/Skills-12-e55d2c.svg" alt="12 skills">
 </p>
 
 <p align="center">
@@ -100,7 +100,7 @@ You see every step in **UzCatalog**, the viewer that comes with UzToolbox.
 
 - **The route**, from the first picture to the engine, with the gate of each stage: [Docs/Production-Spec.md](Docs/Production-Spec.md).
 - **More than 270 lessons**, one card for each mistake: [Docs/Lessons/](Docs/Lessons/README.md).
-- **Nine skills** for the kinds of work that come back: references, UV, painting, assembly, pose, environments, store pictures.
+- **Twelve skills** for the kinds of work that come back: references, anatomy, UV, painting, hair, assembly, rig and clips, pose, environments, store pictures.
 - **Thirteen playbooks** for body plans and garments, from the quadruped to the wrapped cloth: [Docs/Archetypes/](Docs/Archetypes/).
 - **Five specialists** the agent can call: modeling, texturing, rig and animation, engine, process.
 - **The scripts**, one folder per stage, with their tests: [Pipeline/](Pipeline/README.md).
@@ -184,7 +184,7 @@ What to expect:
 |---|---|
 | [AGENTS.md](AGENTS.md), [AGENTS.override.md](AGENTS.override.md) | where every agent starts, and the house rules. `CLAUDE.md`, `CODEX.md` and `GEMINI.md` say what is special for each |
 | [INSTALL.md](INSTALL.md), [setup/](setup/) | the installation, its check, the MCP servers |
-| [.claude/skills/](.claude/skills/) | the processes: references, UV, painting, assembly, pose, environments, store pictures |
+| [.claude/skills/](.claude/skills/) | the processes: references, anatomy, UV, painting, hair, assembly, rig and clips, pose, environments, store pictures |
 | [.claude/agents/](.claude/agents/) | five specialists the agent can call |
 | [Docs/README.md](Docs/README.md) | the route, the guides, the lessons, the manual |
 | [Pipeline/README.md](Pipeline/README.md) | the scripts, one folder per stage, with their tests |
