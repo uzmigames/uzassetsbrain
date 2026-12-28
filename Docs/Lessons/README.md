@@ -345,6 +345,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [level-hide-what-covers-the-hero](level-hide-what-covers-the-hero.md): what is built over a road vanishes whole; what stands in front of the hero opens as a hole.
 - [level-touching-is-not-standing](level-touching-is-not-standing.md): ask whether the foot stands, the door leads somewhere and the room is closed; a chain of touching pieces answers none of them.
 - [engine-held-thing-in-two-shapes-lives-in-one-clip](engine-held-thing-in-two-shapes-lives-in-one-clip.md): twin bones carry the held shape, nothing is skinned to them, and one weight in the animation graph lays them over the free ones; built, not yet seen in the running engine.
+- [engine-borrowed-bone-list-overwrites-another-set](engine-borrowed-bone-list-overwrites-another-set.md): a set moves only the bones its meshes have weight on; two sets on one node stop the pack; sole to tread is measured per set, clip and side.
 
 ### Export
 
