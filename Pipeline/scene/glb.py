@@ -256,6 +256,18 @@ def picture_of(doc, blob, texture, folder):
     return f'{number:02d}{end}'
 
 
+def weighed(folder, name, roughness, metallic):
+    """The roughness and metal map with the factors of its material in it: glTF multiplies them, the document takes the map alone."""
+    if roughness == metallic == 1:
+        return name
+    from PIL import Image
+    with Image.open(folder / name) as picture:
+        r, g, b = picture.convert('RGB').split()
+    out = f'{Path(name).stem}-r{roughness:g}-m{metallic:g}.png'
+    Image.merge('RGB', (r, *(c.point([round(v * f) for v in range(256)]) for c, f in ((g, roughness), (b, metallic))))).save(folder / out)
+    return out
+
+
 def material_of(doc, blob, m, number, folder):
     pbr, glow = m.get('pbrMetallicRoughness', {}), m.get('emissiveFactor', (0, 0, 0))
     out = {'name': m.get('name', f'Material{number}'), 'base_color': list(pbr.get('baseColorFactor', (1, 1, 1, 1))[:3]), 'roughness': pbr.get('roughnessFactor', 1.), 'metallic': pbr.get('metallicFactor', 1.)}
@@ -264,6 +276,8 @@ def material_of(doc, blob, m, number, folder):
     for key, texture in (('base_color_map', pbr.get('baseColorTexture')), ('orm_map', pbr.get('metallicRoughnessTexture')), ('normal_map', m.get('normalTexture')), ('emissive_map', m.get('emissiveTexture'))):
         if texture:
             out[key] = picture_of(doc, blob, texture, folder)
+    if 'orm_map' in out:
+        out['orm_map'] = weighed(folder, out['orm_map'], out['roughness'], out['metallic'])
     if m.get('alphaMode', 'OPAQUE') != 'OPAQUE':
         out['alpha_cutoff'] = m.get('alphaCutoff', .5)
     if m.get('doubleSided'):

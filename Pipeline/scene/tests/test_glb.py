@@ -8,6 +8,7 @@ import zlib
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import glb  # noqa: E402
@@ -174,6 +175,19 @@ class Written(unittest.TestCase):
         for key in ('base_color_map', 'normal_map', 'orm_map', 'emissive_map'):
             self.assertEqual((self.folder / 'read' / again['materials'][0][key]).read_bytes(), (self.folder / made['materials'][0][key]).read_bytes(), key)
         self.assertEqual((again['materials'][1]['two_sided'], round(again['materials'][1]['alpha_cutoff'], 3)), (True, .333))
+
+    def test_read_multiplies_the_map_with_the_factors(self):
+        """As glTF says: a metallic factor of 0 is no metal whatever the map holds, half the roughness factor is half the map; occlusion stays, factors of 1 leave the file alone."""
+        made = scene()
+        glb.write(made, self.folder / 'out.glb', pictures=self.folder)
+        doc, blob = hair_mesh.read(self.folder / 'out.glb')
+        old = np.asarray(Image.open(self.folder / made['materials'][0]['orm_map']).convert('RGB')).astype(float)
+        self.assertGreater(old[..., 2].max(), 0)
+        for factors, expected in (((.5, 0), (1, .5, 0)), ((1, .25), (1, 1, .25))):
+            doc['materials'][0]['pbrMetallicRoughness'].update(zip(('roughnessFactor', 'metallicFactor'), factors))
+            hair_mesh.write(self.folder / 'out.glb', doc, blob)
+            again = glb.read(self.folder / 'out.glb', self.folder / 'read')['materials'][0]
+            np.testing.assert_allclose(np.asarray(Image.open(self.folder / 'read' / again['orm_map']).convert('RGB')), old * expected, atol=.51)
 
     def test_read_takes_the_pose_of_the_nodes(self):
         """Every joint under a turned root: the whole skin turns, the mesh without a skin stays."""
