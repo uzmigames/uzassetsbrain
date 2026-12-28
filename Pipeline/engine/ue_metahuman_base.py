@@ -1,6 +1,6 @@
 """Body base of the humanoid route: the default MetaHuman in its bind (A) pose, with the UE skeleton and weights,
 eyes and teeth as separate meshes, a bind receipt and rest-pose renders. Stage body/base of
-Pipeline/production/recipes/humanoid.json; the runner calls it with the attempt folder as --out.
+Pipeline/archive/recipes/humanoid.json; the runner calls it with the attempt folder as --out.
 
   python Pipeline/engine/ue_metahuman_base.py --out DIR [--name MH_Base] [--package /Game/Characters/Base]
          [--fbx-body BODY.fbx --fbx-head HEAD.fbx] [--unreal-timeout-min 30] [--blender-timeout-min 20]

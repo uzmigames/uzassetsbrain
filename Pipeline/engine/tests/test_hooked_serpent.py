@@ -18,6 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / 'Pipeline/engine'), str(ROOT / 'Pipeline/engine/tests'), str(ROOT)]
 import ragdoll_bodies as rb  # noqa: E402
+import rig_document  # noqa: E402
 from Pipeline.engine import engine_check  # noqa: E402
 from Pipeline.engine.rom_contract import POSE_SETS, mapped, matrix, quaternion, rom_eye, targets  # noqa: E402
 from Pipeline.rig.hooked_serpent_rig_stage import poses  # noqa: E402
@@ -88,25 +89,6 @@ class Rom(unittest.TestCase):
         self.assertEqual(set(re.findall(r"'(\w+)'", deep)), set(POSE_SETS) - {'humanoid'})
 
 
-MAKE_RIG = '''import bpy, json, sys
-from pathlib import Path
-out = Path(sys.argv[sys.argv.index('--') + 1])
-data = json.loads((out / 'rig-report.json').read_text())
-for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-arm = bpy.data.objects.new('Rig', bpy.data.armatures.new('Rig')); bpy.context.scene.collection.objects.link(arm)
-bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
-for n, b in data['bones'].items():
-    e = arm.data.edit_bones.new(n); e.head, e.tail = b['head'], b['tail']
-for n, b in data['bones'].items():
-    if b['parent']: arm.data.edit_bones[n].parent = arm.data.edit_bones[b['parent']]
-bpy.ops.object.mode_set(mode='OBJECT')
-me = bpy.data.meshes.new('Low'); me.from_pydata(data['V'], [], []); low = bpy.data.objects.new('Low', me); bpy.context.scene.collection.objects.link(low)
-for i, n in enumerate(data['owner']): (low.vertex_groups.get(n) or low.vertex_groups.new(name=n)).add([i], 1.0, 'REPLACE')
-low.modifiers.new('Armature', 'ARMATURE').object = arm
-bpy.ops.wm.save_as_mainfile(filepath=str(out / 'rig.blend'))'''
-
-
-@unittest.skipUnless(engine_check.BLENDER.is_file(), 'Blender is not installed')
 class RomExport(unittest.TestCase):
     def test_the_payload_holds_the_nine_poses_and_needs_the_report_of_this_rig(self):
         bones, limits = body()
@@ -115,12 +97,9 @@ class RomExport(unittest.TestCase):
             out = Path(temp)
             report = {'bones': bones, 'measurement': limits, 'V': V.tolist(), 'owner': [list(bones)[i] for i in owner]}
             (out / 'rig-report.json').write_text(json.dumps(report))
-            (out / 'make.py').write_text(MAKE_RIG)
-            blender = lambda script, *a: subprocess.run([str(engine_check.BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(script), '--', *map(str, a)],
-                                                        capture_output=True, text=True, encoding='utf8', errors='replace')
-            made = blender(out / 'make.py', out)
-            self.assertEqual(made.returncode, 0, made.stdout[-1500:] + made.stderr[-1500:])
-            export = lambda name: blender(ROOT / 'Pipeline/engine/export_rom_blender.py', '--rig', out / 'rig.blend', '--out', out / name, '--pose-set', 'hooked_serpent')
+            rig_document.write(out / 'rig.uzsource', bones, V, [list(bones)[i] for i in owner])
+            export = lambda name: subprocess.run([sys.executable, str(ROOT / 'Pipeline/engine/engine_samples.py'), 'rom', '--rig', str(out / 'rig.uzsource'), '--out', str(out / name), '--pose-set', 'hooked_serpent'],
+                                                 capture_output=True, text=True, encoding='utf8', errors='replace')
             done = export('rom.json')
             self.assertEqual(done.returncode, 0, done.stdout[-1500:] + done.stderr[-1500:])
             payload = json.loads((out / 'rom.json').read_text())
@@ -248,31 +227,25 @@ class Ground(unittest.TestCase):
                              [0.0, abp.MONTAGE_OUT_S])
 
 
-TOUCHING = '''import bpy, sys
-sys.path[:0] = [r'%s', r'%s']
-import engine_export_stage as stage
-def tetra(k, n): return [tuple(k + i for i in f) for f in ((0, 2, 1), (0, 1, 3), (1, 2, 3), (0, 3, 2))]
-one = [(0, 0, 0), (1, 0, 0), (.5, 1, 0), (.5, .4, 1)]; two = [(0, 0, 0), (1, 0, 0), (.5, -1, 0), (.5, -.4, -1)]
-def crowded(me):
-    n = {}
-    for p in me.polygons:
-        for e in p.edge_keys:
-            k = tuple(sorted(tuple(me.vertices[i].co) for i in e)); n[k] = n.get(k, 0) + 1
-    return sum(v > 2 for v in n.values())
-for name, points, faces in (('touching', one + two, tetra(0, 4) + tetra(4, 4)), ('apart', one + [(x + 3, y, z) for x, y, z in two], tetra(0, 4) + tetra(4, 4))):
-    me = bpy.data.meshes.new(name); me.from_pydata(points, [], faces)
-    before, moved = crowded(me), stage.part_coincident(me)
-    far = max((v.co - __import__('mathutils').Vector(p)).length for v, p in zip(me.vertices, points))
-    print('RESULT', name, before, moved, crowded(me), round(far * 1000, 3))'''
-
-
 class Lods(unittest.TestCase):
-    @unittest.skipUnless(engine_check.BLENDER.is_file(), 'Blender is not installed')
     def test_two_sheets_that_touch_are_parted_and_nothing_else_moves(self):
-        run = subprocess.run([str(engine_check.BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python-expr', TOUCHING % (ROOT / 'Pipeline/engine', ROOT)],
-                             capture_output=True, text=True, encoding='utf8', errors='replace')
-        self.assertEqual([line for line in run.stdout.splitlines() if line.startswith('RESULT')],
-                         ['RESULT touching 1 2 0 0.1', 'RESULT apart 0 0 0 0.0'], run.stdout[-800:] + run.stderr[-800:])
+        import export_scene
+        tetra = np.array([(0, 2, 1), (0, 1, 3), (1, 2, 3), (0, 3, 2)])
+        one, two = [(0, 0, 0), (1, 0, 0), (.5, 1, 0), (.5, .4, 1)], [(0, 0, 0), (1, 0, 0), (.5, -1, 0), (.5, -.4, -1)]
+
+        def crowded(points):
+            seen = {}
+            for triangle in faces:
+                for a, b in ((0, 1), (1, 2), (2, 0)):
+                    key = tuple(sorted(tuple(points[triangle[i]]) for i in (a, b)))
+                    seen[key] = seen.get(key, 0) + 1
+            return sum(n > 2 for n in seen.values())
+        faces = np.concatenate([tetra, tetra + 4])
+        for points, told in ((one + two, (1, 2, 0, .1)), (one + [(x + 3, y, z) for x, y, z in two], (0, 0, 0, 0.))):
+            points = np.array(points, np.float32)
+            parted, moved = export_scene.part_coincident(points, faces)
+            far = np.linalg.norm(np.asarray(parted) - points, axis=1).max()
+            self.assertEqual((crowded(points), moved, crowded(parted), round(float(far) * 1000, 3)), told)
 
     def test_a_fan_wider_than_the_table_runs_the_same_script_with_a_wider_one(self):
         import engine_export_stage as stage

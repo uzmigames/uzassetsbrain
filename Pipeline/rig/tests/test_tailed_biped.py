@@ -13,12 +13,13 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / 'engine')]
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / 'engine'), str(HERE.parents[2])]
 import mesh_crossings as mc  # noqa: E402
 import tailed_biped_clips as tc  # noqa: E402
 import tailed_biped_pose as tp  # noqa: E402
 import tailed_biped_rig_stage as stage  # noqa: E402
 import tailed_biped_skeleton as body  # noqa: E402
+from Pipeline.engine import engine_check  # noqa: E402
 
 BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 # the clips ue_animbp.py wires for every creature of the MMO standard, and what the bite of this one asks for
@@ -317,7 +318,8 @@ class InBlender(unittest.TestCase):
             raise RuntimeError((run.stdout + run.stderr)[-2000:])
 
     def test_the_engine_export_repeats_the_rom_of_the_rig_stage(self):
-        self.blender(ROOT / 'Pipeline/engine/export_rom_blender.py', '--rig', self.rig, '--out', self.dir / 'rom.json', '--pose-set', 'tailed_biped')
+        rig = engine_check.as_document(self.rig, self.dir)
+        subprocess.run([sys.executable, str(ROOT / 'Pipeline/engine/engine_samples.py'), 'rom', '--rig', str(rig), '--out', str(self.dir / 'rom.json'), '--pose-set', 'tailed_biped'], check=True)
         payload = json.loads((self.dir / 'rom.json').read_text(encoding='utf8'))
         self.assertEqual((payload['pose_set'], tuple(payload['poses']), payload['rest_restored']), ('tailed_biped', stage.ORDER, True))
         report = json.loads((self.dir / 'rig/rig-report.json').read_text(encoding='utf8'))

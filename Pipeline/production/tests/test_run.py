@@ -402,11 +402,56 @@ class RunCase(unittest.TestCase):
         result = [e for e in self.prod().events if e['action'] == 'result'][-1]
         self.assertTrue(result['data']['resumed'])
 
-    def test_cli_init_defaults_to_the_humanoid_recipe(self):
+    def test_cli_init_defaults_to_the_creature_recipe(self):
         with patch.object(run, 'init', return_value='fixture init') as initialize:
             self.assertEqual(run.main(['init', str(self.creature), '--piece', '00-Body:body:Body']), 0)
-        self.assertEqual(initialize.call_args.args[1], 'humanoid')
+        self.assertEqual(initialize.call_args.args[1], 'creature')
 
+    def test_the_default_recipe_opens_a_humanoid_at_its_source(self):
+        source = HERE.parents[1] / 'recipes/creature.json'
+        (self.recipes / source.name).write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
+        creature, refs = self.dir / 'Creatures/Undead/Lean Humanoid', []
+        for index, name in enumerate(json.loads(source.read_text(encoding='utf-8'))['required_refs']):
+            path = f'Concept/{name}.' + ('json' if name in ('parts_plan', 'contract') else 'png')
+            if path.endswith('png'):
+                image(creature / path, (index * 30, 0, 0))
+            else:
+                (creature / path).write_text(json.dumps({'height_m': 1.8, 'pieces': {}}))
+            refs.append(f'{name}={path}')
+        run.init(str(creature), 'creature', ['00-Body:body:Body'], refs)
+        self.assertEqual([(piece, stage) for piece, stage, _ in run.Production(creature).available()], [('00-Body', 'source')])
+
+    def test_a_mount_brings_its_saddle_and_its_rider_a_lance_after_the_body(self):
+        source = HERE.parents[1] / 'recipes/creature.json'
+        (self.recipes / source.name).write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
+        creature, refs = self.dir / 'Creatures/Mounts/Mule', []
+        for index, name in enumerate(json.loads(source.read_text(encoding='utf-8'))['required_refs']):
+            path = f'Concept/{name}.' + ('json' if name in ('parts_plan', 'contract') else 'png')
+            if path.endswith('png'):
+                image(creature / path, (index * 30, 0, 0))
+            else:
+                (creature / path).write_text(json.dumps({'height_m': 1.8, 'pieces': {}}))
+            refs.append(f'{name}={path}')
+        run.init(str(creature), 'creature', ['20-Saddle:hard_part:Saddle', '10-Lance:hand_item:Lance', '00-Body:body:Body'], refs)
+        p = run.Production(creature)
+        self.assertEqual([d['id'] for d in p.pieces], ['00-Body', '10-Lance', '20-Saddle'])
+        self.assertEqual([(piece, stage) for piece, stage, _ in p.available()], [('00-Body', 'source')], 'the body goes first')
+        self.assertEqual([s['id'] for s in p.stages('20-Saddle')][-2:], ['paint', 'rig'])
+        self.assertEqual([s['id'] for s in p.stages('10-Lance')][-1], 'paint')
+
+    def parts_creature(self, name, plan=True):
+        creature = self.dir / 'Creatures/Undead' / name
+        refs = {'canonical': 'Concept/front.png', 'apose_front': 'Concept/a-front.png', 'apose_back': 'Concept/a-back.png',
+                'apose_side': 'Concept/a-side.png', 'apose_three_quarter': 'Concept/a-tq.png'}
+        for index, path in enumerate(refs.values()):
+            image(creature / path, (index * 30, 0, 0))
+        if plan:
+            (creature / 'Concept/Parts').mkdir(parents=True)
+            (creature / 'Concept/Parts/plan.json').write_text(json.dumps({'height_m': 1.8, 'pieces': {}}))
+            refs['parts_plan'] = 'Concept/Parts/plan.json'
+        return creature, [f'{k}={v}' for k, v in refs.items()]
+
+    @patch.object(run, 'archived_tools', lambda stage: [])      # a record: init refuses it today, its structure still holds
     def test_review_transport_preserves_originals_order_and_budget(self):
         images = []
         rng = np.random.default_rng(41)
@@ -482,6 +527,23 @@ class RunCase(unittest.TestCase):
 
     def write_recipe(self):
         (self.recipes / 'humanoid.json').write_text(json.dumps(self.recipe))
+
+    def test_a_stage_with_an_archived_tool_is_not_started_and_names_the_recipe_that_replaces_it(self):
+        good = json.loads(json.dumps(self.recipe))
+        self.recipe['kinds']['body']['stages'][0]['argv'][1:1] = ['Pipeline/low/old.py']
+        self.write_recipe()
+        (self.recipes / 'humanoid_engine_20261225.json').write_text(json.dumps(good))
+        self.init()                                                                       # started while the tool was in its place
+        (self.dir / 'archive/low').mkdir(parents=True)
+        (self.dir / 'archive/low/old.py').write_text('')
+        with patch.object(run, 'ARCHIVE', self.dir / 'archive'):
+            with self.assertRaises(run.Blocked) as blocked:
+                self.prod().open_next('00-Body')
+            self.assertRegex(str(blocked.exception), r'^00-Body/high: archived.*Pipeline/low/old\.py.*humanoid_engine_20261225\.json replaces humanoid\.json: run\.py decide .*--adopt-recipe --recipe .*$')
+            self.assertEqual(self.prod().state('00-Body', 'high')['attempts_used'], 0)
+            image(self.dir / 'Creatures/Undead/Ghast/Concept/front.png')
+            with self.assertRaisesRegex(run.Invalid, 'A new model takes humanoid_engine_20261225'):
+                run.init(str(self.dir / 'Creatures/Undead/Ghast'), 'humanoid', ['00-Body:body:G_Body', 'Eyes:separate_part:G_Eyes'], ['canonical=Concept/front.png'])
 
     def init(self, pieces=('00-Body:body:G_Body', 'Eyes:separate_part:G_Eyes')):
         result = run.init(str(self.creature), 'humanoid', list(pieces), ['canonical=Concept/front.png'])
@@ -1049,17 +1111,17 @@ class RunCase(unittest.TestCase):
         self.prod().open_next()                        # high/h.blend registered
         calls = []
 
-        def fake_blender(argv, **kwargs):
+        def fake_count(argv, **kwargs):
             calls.append(argv)
-            out = Path(argv[argv.index('--out') + 1])
+            out = Path(argv[3])
             out.write_text(json.dumps({'connected_parts': 2, 'slices': [{'fraction': 0.3, 'sections': 10}]}))
             return subprocess.CompletedProcess(argv, 0, 'CONSTRUCTION_COUNTS', '')
-        result = self.prod().count('00-Body', 'high', runner=fake_blender)
+        result = self.prod().count('00-Body', 'high', runner=fake_count)
         self.assertIn('COUNTED', result)
-        self.assertTrue(calls and calls[0][0] == run.BLENDER and 'construction_counts_blender.py' in calls[0][6])
+        self.assertEqual((calls[0][0], Path(calls[0][1]).name), (sys.executable, 'construction_counts.py'))
         record = json.loads(next((self.creature / 'Docs/counts').glob('00-Body-high-a1-*.json')).read_text())
         self.assertEqual(record['slices'][0]['sections'], 10)
-        self.assertEqual(record['blend_sha256'], run.sha256(Path(calls[0][calls[0].index('--blend') + 1])))
+        self.assertEqual(record['blend_sha256'], run.sha256(Path(calls[0][2])))
         p = self.prod()
         evidence = p.review_reports('00-Body', 'high', p.state('00-Body', 'high'), {})
         counted = next(iter(evidence['construction_counts'].values()))
@@ -1773,24 +1835,6 @@ class RunCase(unittest.TestCase):
         with self.assertRaises(run.Invalid):
             p.expand('{nope}', '00-Body', 'high', out, {})
 
-    def test_real_recipes_name_existing_tools(self):
-        for recipe in (Path(run.__file__).parent / 'recipes').glob('*.json'):      # the real recipes, not the fixture
-            data = json.loads(recipe.read_text(encoding='utf8'))
-            for kind, spec in data['kinds'].items():
-                for stage in spec['stages']:
-                    where = f'{recipe.name} {kind}/{stage["id"]}'
-                    self.assertIn(stage['mode'], ('auto', 'interactive', 'missing'), where)
-                    if stage['mode'] == 'auto':
-                        scripts = [a for a in stage['argv'] if a.endswith('.py')]
-                        self.assertTrue(scripts and all((run.ROOT / a).is_file() for a in scripts), where)
-                        self.assertGreater(stage.get('timeout_min', 0), 0, where + ': an automatic stage names its timeout')
-                    if stage['mode'] == 'missing':
-                        self.assertTrue(stage.get('build'), where)
-                    for gate in stage.get('gates', []):
-                        for a in gate.get('argv', []):
-                            if a.endswith('.py'):
-                                self.assertTrue((run.ROOT / a).is_file(), where + ' gate ' + a)
-
     def test_surface_detail_ignores_background(self):
         flat = self.dir / 'flat.png'
         rgb = np.zeros((16, 16, 3), np.uint8)
@@ -1800,6 +1844,90 @@ class RunCase(unittest.TestCase):
         rgb[:4] = (190, 100, 230)
         Image.fromarray(rgb).save(flat)
         self.assertAlmostEqual(run.surface_detail_fraction(flat), 0.5)
+
+
+def recipe_faults(root):
+    """What is wrong with the recipes of a project folder, and the kind of each recipe: `pinned` (a project holds it by its hash and its
+    tools are archived), `replaced` (archived tools, no project holds it: its place is the history) or `open` (a new model can take it)."""
+    recipes, pins, faults, kinds = root / 'Pipeline/production/recipes', {}, [], {}
+    for project in [p for top in ('Creatures', 'Races') for depth in ('*', '*/*') for p in root.glob(f'{top}/{depth}/Project/production.json')]:
+        for e in json.loads(project.read_text(encoding='utf8')).get('events', []):
+            if e['action'] in ('init', 'decision') and e.get('data', {}).get('recipe_sha256'):
+                pins.setdefault(Path(e['data']['recipe']).name, []).append(project.parent.parent.name)
+    for path in sorted(recipes.glob('*.json')):
+        gone, archived = [], []
+        for kind, spec in json.loads(path.read_text(encoding='utf8'))['kinds'].items():
+            for stage in spec['stages']:
+                where = f'{path.name} {kind}/{stage["id"]}'
+                scripts = run.stage_scripts(stage)
+                if stage['mode'] not in ('auto', 'interactive', 'missing'):
+                    faults.append(f'{where}: mode {stage["mode"]}')
+                if stage['mode'] == 'auto' and not [a for a in stage['argv'] if a.endswith('.py')]:
+                    faults.append(f'{where}: an automatic stage names its script')
+                if stage['mode'] == 'auto' and not stage.get('timeout_min', 0) > 0:
+                    faults.append(f'{where}: an automatic stage names its timeout')
+                if stage['mode'] == 'missing' and not stage.get('build'):
+                    faults.append(f'{where}: a missing stage says what has to be built')
+                archived += [f'{where}: {a}' for a in run.archived_tools(stage)]
+                gone += [f'{where}: {a}' for a in scripts if not (root / a).is_file() and a not in run.archived_tools(stage)]
+        faults += [f'{g} is neither in its place nor in the archive' for g in gone]
+        kinds[path.name] = 'open' if not archived else 'pinned' if path.name in pins else 'replaced'
+        if kinds[path.name] == 'replaced':
+            faults.append(f'{archived[0]} is archived and no project holds this recipe: Docs/History/recipes, or a tool that exists')
+        if kinds[path.name] == 'pinned' and not run.recipe_replacement(path):
+            faults.append(f'{path.name}: held by {pins[path.name][0]}, its tools are archived, and no recipe replaces it')
+    return faults, kinds
+
+
+class RealRecipesCase(unittest.TestCase):
+    def test_real_recipes_name_existing_tools(self):
+        faults, kinds = recipe_faults(run.ROOT)
+        self.assertEqual(faults, [], '\n'.join(faults))
+        self.assertEqual(kinds['creature.json'], 'open', 'the default of run.py init')
+
+    def fixture(self, root, recipes, pinned=()):
+        for folder in ('Pipeline/production/recipes', 'Pipeline/archive/blender/low', 'Pipeline/low', 'Creatures/Undead/Lean Humanoid/Project'):
+            (root / folder).mkdir(parents=True)
+        (root / 'Pipeline/archive/blender/low/old.py').write_text('')
+        (root / 'Pipeline/low/new.py').write_text('')
+        for name, tool in recipes.items():
+            stage = {'id': 'low', 'mode': 'auto', 'timeout_min': 5, 'argv': ['{python}', f'Pipeline/low/{tool}.py']}
+            (root / f'Pipeline/production/recipes/{name}.json').write_text(json.dumps({'archetype': 'biped', 'kinds': {'body': {'stages': [stage]}}}))
+        events = [{'action': 'init', 'data': {'recipe': f'Pipeline/production/recipes/{n}.json', 'recipe_sha256': 'x'}} for n in pinned]
+        (root / 'Creatures/Undead/Lean Humanoid/Project/production.json').write_text(json.dumps({'events': events}))
+
+    def faults(self, recipes, pinned=()):
+        with tempfile.TemporaryDirectory(dir=run.ROOT / '_tmp') as temp:
+            root = Path(temp)
+            self.fixture(root, recipes, pinned)
+            with patch.multiple(run, ROOT=root, RECIPES=root / 'Pipeline/production/recipes', ARCHIVE=root / 'Pipeline/archive/blender'):
+                return recipe_faults(root)
+
+    def test_a_held_recipe_may_name_an_archived_tool_and_nothing_else_that_is_missing(self):
+        good = {'a_v1': 'old', 'a_v1_engine_20261225': 'new'}
+        self.assertEqual(self.faults(good, ['a_v1']), ([], {'a_v1.json': 'pinned', 'a_v1_engine_20261225.json': 'open'}))
+        self.assertIn('neither in its place nor in the archive', self.faults({**good, 'a_v1': 'nowhere'}, ['a_v1'])[0][0])
+        self.assertIn('no recipe replaces it', self.faults({'a_v1': 'old'}, ['a_v1'])[0][0])
+
+    def test_a_replaced_recipe_that_nobody_holds_belongs_in_the_history(self):
+        faults, kinds = self.faults({'a_v1': 'old', 'a_v1_engine_20261225': 'new'})
+        self.assertEqual((len(faults), kinds['a_v1.json']), (1, 'replaced'))
+        self.assertIn('Docs/History/recipes', faults[0])
+
+    def test_a_recipe_for_a_new_model_names_only_tools_in_their_place(self):
+        faults, kinds = self.faults({'a_v1_engine_20261225': 'nowhere'})
+        self.assertEqual((len(faults), kinds), (1, {'a_v1_engine_20261225.json': 'open'}))
+
+    def test_the_runner_names_the_recipe_that_replaces_an_archived_one(self):
+        recipes = {'a_v1.lods_20261222': 'old', 'a_v1.lods_engine_20261225': 'new', 'a_v1.engine_20261227': 'new', 'a_v1.late_20261228': 'old'}
+        with tempfile.TemporaryDirectory(dir=run.ROOT / '_tmp') as temp:
+            root = Path(temp)
+            self.fixture(root, recipes)
+            folder = root / 'Pipeline/production/recipes'
+            with patch.multiple(run, ROOT=root, RECIPES=folder, ARCHIVE=root / 'Pipeline/archive/blender'):
+                self.assertEqual(run.recipe_replacement(folder / 'a_v1.lods_20261222.json').stem, 'a_v1.lods_engine_20261225')
+                (folder / 'a_v1.lods_engine_20261225.json').unlink()
+                self.assertEqual(run.recipe_replacement(folder / 'a_v1.lods_20261222.json').stem, 'a_v1.engine_20261227')
 
 
 class GuardCase(unittest.TestCase):
@@ -1862,6 +1990,7 @@ class GuardCase(unittest.TestCase):
                   f'cd {p} && python ../../../../Pipeline/rig/hexapod_anim_stage.py --out x --rig 00-Body/Stages/04-low_uv/a2/low/l.blend']
         for command in denied:
             self.assertTrue(self.deny('Bash', command=command), command)
+
 
     def test_foreground_waits(self):
         denied = ['sleep 120', 'sleep 2m', 'until [ -f x.txt ]; do sleep 5; done', 'while true; do sleep 1; done',

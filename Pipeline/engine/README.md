@@ -10,7 +10,7 @@ outside its folder. The content is not in git.
 | Step | Script | What it does |
 |---|---|---|
 | Export | `engine_export_stage.py` | the rigged, painted creature as one skinned mesh with its levels of detail (`lod_collapse.py`), its maps and materials |
-| Mesh of an animation stage | `export_creature_skm_blender.py`, `export_skm_blender.py` | FBX in centimetres with an identity `root` ([card](../../Docs/Lessons/export-skeletal-fbx-root-scale.md)) |
+| Mesh of an animation stage | `export_scene.py` (no Blender), `export_skm_blender.py` for the older stages | FBX in centimetres with an identity `root` ([card](../../Docs/Lessons/export-skeletal-fbx-root-scale.md)) |
 | Import | `ue_creature_import.py` | mesh, skeleton, maps, materials and clips into the folders above, one call per step |
 | Ragdoll | `ragdoll_bodies.py`, then `ue_ragdoll.py` | one capsule per main bone fitted to the mesh, limited joints, no overlap between bodies that are not joined |
 | Control Rig | `ue_creature_control_rig.py` | the Modular Control Rig from Epic's own modules |

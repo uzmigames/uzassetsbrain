@@ -1,5 +1,7 @@
 """The shared chain of a creature: the data files reach UzPainter as they should. No UzPainter, Blender or UzPainter runs here."""
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import subprocess
@@ -7,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import cv2
@@ -82,6 +85,24 @@ class Paint(Scratch):
                 for name in ('create', 'maps', 'save'):
                     send('', name, work, {'creature': self.dir, 'piece': '00-Body', 'set': 'Body', 'attempt': attempt})
         self.assertEqual(seen, [None, 'open', 'guarded', None, None, 'guarded'])       # the guard itself lets an ordered folder pass
+
+    def test_the_card_comes_before_the_place_and_both_go_back_at_the_end_of_the_run(self):
+        import contextlib, types
+        uz_paint = load('uz_paint')
+        seen = []
+
+        @contextlib.contextmanager
+        def turn(name, work):
+            seen.append('place')
+            try:
+                yield
+            finally:
+                seen.append('place back')
+        card = types.SimpleNamespace(take=lambda: seen.append('card'), give=lambda: seen.append('card back'))
+        with mock.patch.dict(sys.modules, {'gpu_turn': card}), mock.patch.object(uz_paint, 'turn', turn):
+            with self.assertRaises(ValueError), uz_paint.card_and_place('export', 'bake'):
+                seen.append('run'); raise ValueError
+        self.assertEqual(seen, ['card', 'place', 'run', 'place back', 'card back'])
 
     def test_an_attempt_outside_a_project_is_refused(self):
         self.write('work/lane.json', {**self.lane, 'attempt': str(self.dir / 'loose')})
@@ -172,6 +193,20 @@ class Paint(Scratch):
         self.assertEqual(sorted(f.name for f in new.iterdir()), ['Body_BaseColor.png', 'Body_Normal.png', 'progress.json'])
         self.assertEqual(cv2.imread(str(new / 'Body_Normal.png')).shape, (4, 4, 3))
         self.assertEqual(cv2.imread(str(new / 'Body_BaseColor.png'))[0, :, 0].tolist(), [60, 60, self.paint.UNPAINTED, self.paint.UNPAINTED])
+        maps = self.dir / 'attempt-maps'; maps.mkdir()                                                    # an export: the whole paint, and its folder stays
+        cv2.imwrite(str(maps / 'Body_BaseColor.png'), np.full((8, 8, 3), 90, np.uint8)); cv2.imwrite(str(maps / 'Body_ORM.png'), np.zeros((8, 8, 3), np.uint8))
+        self.assertEqual(self.paint.publish(self.dir / 'work', maps), '2 of 2 materials')
+        new = self.dir / 'work/progress/004'
+        self.assertEqual(cv2.imread(str(new / 'Body_BaseColor.png'))[0, :, 0].tolist(), [90] * 4)
+        self.assertEqual((json.loads((new / 'progress.json').read_text())['done'], len(list(maps.iterdir()))), (['Skin', 'Horn'], 2))
+
+    def test_an_export_reaches_the_list(self):
+        """The list once stood at the first part of the paint for hours although the whole paint had been exported."""
+        self.write('work/lane.json', self.lane); (self.dir / 'work/work').mkdir(parents=True, exist_ok=True)
+        done = SimpleNamespace(returncode=0, stdout='ok', stderr='')
+        with mock.patch.object(self.paint.subprocess, 'run', return_value=done), mock.patch.object(self.paint, 'turn', lambda *a: contextlib.nullcontext()), mock.patch.object(self.paint, 'publish', return_value='all') as publish, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.paint.run(self.dir / 'work', ['save', 'export']), 0)
+        self.assertEqual([(len(c.args), c.args[-1].name) for c in publish.call_args_list], [(2, 'maps')])
 
 
 class Uv(Scratch):
@@ -231,6 +266,13 @@ class Compose(Scratch):
         self.assertEqual(tuple(self.compose()[1][30, 15]), self.PLATE)
         report, image = self.compose(loose='Plate')
         self.assertEqual(tuple(image[30, 15]), self.SKIN); self.assertEqual(report['loose_sheet_in_front_of_another_piece_texels'], 200)
+
+    def test_own_first_takes_the_later_pass_only_where_that_one_shows_the_material_of_the_face(self):
+        first, second = self.sheet(), self.sheet(); first[20:40, 10:20] = self.PLATE; first[20:40, 40:50] = second[20:40, 40:50] = self.RIM
+        self.passes(first, second)
+        self.assertEqual(tuple(self.compose()[1][30, 15]), self.PLATE)
+        report, image = self.compose(own_first=True)
+        self.assertEqual(tuple(image[30, 15]), self.SKIN); self.assertEqual(tuple(image[30, 45]), self.RIM); self.assertEqual(report['texels_by_pass'][1], 200); self.assertEqual(report['hit_fraction'], 1)
 
     def test_a_material_the_legend_does_not_have_is_an_error(self):
         self.passes(self.sheet(), self.sheet())

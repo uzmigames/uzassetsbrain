@@ -125,8 +125,9 @@ def import_high(glb, out, name, images, views, height_m, timeout_min, log):
     return json.loads(report.read_text(encoding='utf8')), seconds
 
 
-def board(image_path, render_path, out_path, shape):
-    """Input image left, clay render right at the same height; returns the silhouette IoU of the image's figure and the mesh (`shape`, its mask)."""
+def board(image_path, render_path, out_path, shape=None):
+    """Input image left, clay render right at the same height; returns the silhouette IoU of the image's figure and the mesh
+    (`shape`, its mask; without it the figure of the render)."""
     import numpy as np
     from PIL import Image
     left, right = Image.open(image_path).convert('RGB'), Image.open(render_path).convert('RGB')
@@ -136,7 +137,7 @@ def board(image_path, render_path, out_path, shape):
     sheet.paste(left, (0, 0))
     sheet.paste(right, (left.width + BOARD_GAP, 0))
     sheet.save(out_path)
-    return silhouette_iou(figure_mask(image_path), shape)
+    return silhouette_iou(figure_mask(image_path), figure_mask(render_path) if shape is None else shape)
 
 
 def figure_mask(path, threshold=24):

@@ -17,7 +17,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **One package at a time, finished before the next one starts.** A package is one creature, or one group of a map. Finished means every step of every piece in it. Parallel work only inside the open package: its pieces,
   its steps, its agents. Three packages in parallel means that none gets done. Only a real stop from outside (the owner's yes, a tool that is down) opens the next one meanwhile.
 - **A new model is made the lean way:**
-  - **Recipe:** the one of the similar creature that already worked (`Pipeline/production/recipes/`), as it is. What is special in one creature goes only into the automatic counts.
+  - **Recipe:** `Pipeline/production/recipes/creature.json` for a creature or humanoid of any build, as it is. A creature that needs counts, sizes or commands of its own copies it as `recipes/creature.<creature>.json` and changes those lines alone.
   - **Two reviews in all, one round each:** the high, and the painted model. Every other stage passes by the automatic checks and the producer's own look at the picture.
   - **Only two reasons fail a review:** it breaks the next stage, or at game distance it is not the creature of the concept. Everything else is one line in the occurrence register, and the work goes on.
   - **One repair, no second review:** at most three points, 30 minutes, only where they are.

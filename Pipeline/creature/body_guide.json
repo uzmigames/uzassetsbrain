@@ -1,0 +1,57 @@
+{
+ "about": "Ranges for body_check.py. Lengths of the leg in % of the leg (hip joint - knee joint - ankle joint), places on the leg as 0 hip, 1 knee, 2 ankle; the hand in parts of its length (wrist joint to tip of the middle finger). [low, high], null = open. source: survey = ANSUR II 2012 or Young 1983, mean and 2 spreads; bodies = five good 3D bodies measured with the same program; rule = rule of artists; ours = our judgement.",
+ "look": {
+  "kneecap": "a flat shield with its ligament and a hollow at each side, no knob; it looks where the foot looks",
+  "thigh": "tapers to the knee; the inner muscle over the knee hangs lower than the outer one",
+  "calf": "two heads, the inner one lower; tendon thin above the heel; seen from the side thigh and shin make an S",
+  "folds": "cloth or leather follows the form under it; no melted straps, no folds that replace the knee",
+  "toes": "on the ground, straight, falling away in one arc from the big toe or the second; no tip curled under the foot; under a shoe: the shoe stands on ball and heel",
+  "back_of_hand": "knuckles with hollows between them, tendons, no glove",
+  "fingers": "joints wider than what lies between, creases on the joints, bases in one arc, webs lower on the palm side; nails set in, not stuck on",
+  "thumb": "turned against the palm, with its own pad; the pad of the little finger opposite",
+  "fist": "closed in the pose of the model's own clips too: the thumb lies outside over the fingers, no finger goes through another, knuckles have edges, no mitten"
+ },
+ "styles": {
+  "normal": "an ordinary trained person",
+  "hero": "heroic on purpose: girths up to 3 spreads over the mean",
+  "slim": "slim on purpose: girths down to 3 spreads under the mean"
+ },
+ "leg": {
+  "thigh_girth":         {"say": "girth of the upper thigh, % of the leg", "man": [57, 75], "woman": [60, 79], "hero": [null, 80], "slim": [55, null], "source": "bodies", "cure": "more or less mass round the upper thigh"},
+  "mid_thigh_girth":     {"say": "girth of the middle of the thigh, %", "man": [53, 66], "woman": [54, 74], "hero": [null, 70], "slim": [50, null], "source": "survey (woman), bodies (man)", "cure": "the thigh is a tapering mass, not a tube"},
+  "over_knee_girth":     {"say": "girth just over the kneecap, %", "man": [40, 51.5], "woman": [42, 54], "hero": [null, 54], "slim": [39.5, null], "source": "survey", "cure": "the knee is bone: it does not get thin with the leg"},
+  "calf_girth":          {"say": "thickest calf, girth, %", "man": [40, 50], "woman": [41, 51], "hero": [null, 52.5], "slim": [38, null], "source": "survey", "cure": "mass of the calf"},
+  "ankle_girth":         {"say": "thinnest place over the ankle, girth, %", "man": [22.5, 29.5], "woman": [23, 30], "slim": [22, null], "source": "survey", "cure": "thin over the ankle bones, tendon behind"},
+  "calf_over_ankle":     {"say": "calf : ankle", "man": [1.53, 1.92], "woman": [1.53, 1.92], "hero": [null, 2.0], "source": "survey", "cure": "no cylinder under the knee: thick calf, thin ankle"},
+  "thigh_over_knee":     {"say": "middle of the thigh : over the kneecap", "man": [1.30, 1.55], "woman": [1.30, 1.60], "source": "bodies, survey (woman)", "cure": "the thigh narrows toward the knee"},
+  "calf_over_under_knee":{"say": "calf : narrow place under the knee", "man": [1.04, 1.22], "woman": [1.04, 1.22], "source": "bodies", "cure": "narrow under the knee, then the calf swells"},
+  "under_knee_at":       {"say": "place of the narrowing under the knee", "man": [0.99, 1.19], "woman": [0.99, 1.19], "plain": true, "source": "bodies", "cure": "the narrowing lies under the kneecap, not on the joint"},
+  "calf_at":             {"say": "place of the thickest calf", "man": [1.22, 1.42], "woman": [1.22, 1.42], "plain": true, "source": "bodies", "cure": "about a third of the shin under the knee"},
+  "ankle_at":            {"say": "place of the thinnest ankle", "man": [1.76, 1.92], "woman": [1.76, 1.92], "plain": true, "source": "bodies", "cure": "a hand's breadth over the ankle bones"},
+  "cap_at":              {"say": "place where the front falls back under the kneecap", "man": [0.98, 1.14], "woman": [0.98, 1.14], "plain": true, "source": "survey, bodies", "cure": "the kneecap sits on its joint"},
+  "cap_step":            {"say": "how far the kneecap stands out over the shin, %", "man": [0.7, null], "woman": [0.7, null], "source": "bodies", "cure": "a kneecap with its edge, ligament and hollows"},
+  "calf_back":           {"say": "belly of the calf behind, %", "man": [2.3, null], "woman": [2.3, null], "source": "bodies", "cure": "the calf swings out behind (S curve of the side view)"},
+  "calf_outer":          {"say": "belly of the calf outside, %", "man": [1.6, null], "woman": [1.6, null], "source": "bodies", "cure": "outer head of the calf"},
+  "calf_heads":          {"say": "inner belly of the calf lower than the outer one (shins)", "man": [-0.03, null], "woman": [-0.03, null], "plain": true, "source": "rule, bodies", "cure": "the inner head ends lower than the outer one"},
+  "thigh_front":         {"say": "bow of the thigh in front, %", "man": [1.0, null], "woman": [1.0, null], "source": "bodies", "cure": "the thigh bows forward, the shin backward"},
+  "thigh_front_at":      {"say": "place of that bow", "man": [0.42, 0.68], "woman": [0.42, 0.68], "plain": true, "source": "bodies", "cure": "the mass of the front lies in the middle of the thigh"},
+  "shin_over_thigh":     {"say": "shin : thigh, joint to joint", "man": [0.90, 1.12], "woman": [0.90, 1.12], "plain": true, "source": "survey", "cure": "proportion of the skeleton"}
+ },
+ "hand": {
+  "length_leg":   {"say": "length of the hand : leg", "man": [0.19, 0.255], "woman": [0.19, 0.255], "source": "survey", "cure": "size of the whole hand"},
+  "knuckle":      {"say": "wrist to middle knuckle : hand", "man": [0.45, 0.585], "woman": [0.45, 0.585], "source": "bodies", "cure": "palm against fingers"},
+  "palm_width":   {"say": "width over the knuckles : hand", "man": [0.41, 0.50], "woman": [0.39, 0.48], "source": "survey, bodies", "cure": "breadth of the palm"},
+  "index_pip":    {"say": "index, middle joint, width : hand", "man": [0.086, 0.112], "woman": [0.082, 0.108], "source": "bodies", "cure": "thickness of the fingers"},
+  "index_dip":    {"say": "index, last joint, width : hand", "man": [0.072, 0.098], "woman": [0.070, 0.096], "source": "survey (small), bodies", "cure": "thickness of the finger tips"},
+  "taper":        {"say": "last joint : middle joint, width, mean of four", "man": [0.82, 0.935], "woman": [0.82, 0.935], "source": "bodies", "cure": "fingers get thinner toward the tip"},
+  "pinky_middle": {"say": "little finger : middle finger, width", "man": [0.70, 0.89], "woman": [0.70, 0.89], "source": "bodies", "cure": "every finger has its own thickness"},
+  "thick_dip":    {"say": "last joint, thickness : width, mean of four", "man": [0.78, 0.99], "woman": [0.78, 0.99], "source": "bodies", "cure": "a finger is wider than thick at its end; round is a sausage"},
+  "thick_pad":    {"say": "finger tip, thickness : width, mean of four", "man": [0.60, 0.93], "woman": [0.60, 0.93], "source": "bodies", "cure": "flat under the nail, pad below"},
+  "index_reach":  {"say": "tip of the index : tip of the middle finger", "man": [0.90, 0.995], "woman": [0.90, 0.995], "source": "bodies", "cure": "arc of the finger tips"},
+  "ring_reach":   {"say": "tip of the ring finger", "man": [0.90, 0.985], "woman": [0.90, 0.985], "source": "bodies", "cure": "arc of the finger tips"},
+  "pinky_reach":  {"say": "tip of the little finger", "man": [0.70, 0.83], "woman": [0.70, 0.83], "source": "bodies", "cure": "arc of the finger tips"},
+  "thumb_reach":  {"say": "tip of the thumb", "man": [0.48, 0.70], "woman": [0.48, 0.70], "source": "bodies, depends on the pose", "cure": "place and length of the thumb"},
+  "arc_off":      {"say": "largest distance of a knuckle from one arc : hand", "man": [null, 0.03], "woman": [null, 0.03], "source": "bodies", "cure": "the four finger bases lie on one arc"},
+  "web":          {"say": "webs between the fingers, place on the first bone", "man": [0.25, 0.62], "woman": [0.25, 0.62], "source": "bodies", "cure": "skin joins the fingers a third to half way up the first bone"}
+ }
+}

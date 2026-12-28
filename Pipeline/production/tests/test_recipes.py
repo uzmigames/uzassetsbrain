@@ -1,4 +1,4 @@
-"""The recipes of the archetypes: the runner takes each one, and what they name exists."""
+"""The recipe of a new creature: the runner takes it, what it names exists, and nothing in it starts Blender."""
 import json
 import re
 import unittest
@@ -28,8 +28,8 @@ class RecipeFilesCase(unittest.TestCase):
             for stage in recipe['kinds']['body']['stages']:
                 yield name, recipe, stage
 
-    def test_one_recipe_per_archetype_with_the_same_eight_stages(self):
-        self.assertEqual(set(self.recipes), {'quadruped', 'animal', 'humanoid', 'winged_humanoid', 'winged_biped', 'tailed_biped', 'hexapod', 'serpent'})
+    def test_one_recipe_for_every_archetype_with_eight_stages(self):
+        self.assertEqual(set(self.recipes), {'creature'})
         for name, recipe in self.recipes.items():
             self.assertEqual((recipe['archetype'], recipe['reviews']), (name, 'lean'))
             self.assertEqual([s['id'] for s in recipe['kinds']['body']['stages']], STAGES, name)
@@ -38,6 +38,10 @@ class RecipeFilesCase(unittest.TestCase):
         for name, recipe in self.recipes.items():
             for path in set(re.findall(r'(?:Pipeline|Docs|SmartMaterials|\.claude)/[\w./-]+\.\w+', json.dumps(recipe))):
                 self.assertTrue((REPO / path).is_file(), f'{name}: {path}')
+
+    def test_no_script_of_blender(self):
+        for name, recipe in self.recipes.items():
+            self.assertEqual(re.findall(r'[\w/]*blender[\w/]*\.py', json.dumps(recipe)), [], name)
 
     def test_no_pinned_hash_no_place_of_one_computer(self):
         for name, recipe in self.recipes.items():
@@ -60,8 +64,13 @@ class RecipeFilesCase(unittest.TestCase):
             for command in commands:
                 script = re.search(r'Pipeline/[\w/]+\.py', command)[0]
                 source = (REPO / script).read_text(encoding='utf8')
+                if re.search(r'/body_(rig|rom|anim)_stage\.py$', script):       # the stage of the body named first reads the options
+                    source += ''.join(p.read_text(encoding='utf8') for p in sorted((REPO / 'Pipeline/rig').glob('*_stage.py')))
+                for module in re.findall(r'^\s*(?:from Pipeline\.\w+ )?import (\w+)', source, re.M):
+                    handed = (REPO / script).with_name(f"{module}.py")          # a stage may hand its options on to a neighbour
+                    source += handed.read_text(encoding='utf8') if handed.is_file() else ''
                 for option in re.findall(r' (--[a-z][a-z0-9-]*)', command):
-                    self.assertRegex(source, rf"add_argument\('{option}'", f"{name}/{stage['id']}: {script} {option}")
+                    self.assertIn(f"'{option}'", source, f"{name}/{stage['id']}: {script} {option}")
 
 
 class RecipeInitCase(unittest.TestCase):

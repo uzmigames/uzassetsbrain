@@ -1,9 +1,10 @@
 """Sections per height, high against low (recipe rule: over -2..+2 mm the low has at least the smallest and at least the largest count of the high) and distance: python check_low.py HIGH.npz LOW.npz; exit 1 when a height fails"""
-import re, sys, pathlib, numpy as np
+import sys, pathlib, numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-src = next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'Pipeline').is_dir()) / 'Pipeline/qa/construction_counts_blender.py'; FR = eval(re.search(r'COUNT_FRACTIONS\s*=\s*(\([^)]*\)|\[[^\]]*\])', src.read_text(encoding='utf-8')).group(1))
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[1] / 'qa'))
+from construction_counts import FRACTIONS as FR  # noqa: E402
 def sections(co, tri, z):
     s = co[:, 2] > z; k = s[tri].sum(1); f = tri[(k == 1) | (k == 2)]; nv = len(co); ids, pts = [], []
     if not len(f): return []

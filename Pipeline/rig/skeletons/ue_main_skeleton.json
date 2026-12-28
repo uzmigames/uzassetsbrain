@@ -1,5 +1,5 @@
 {
- "source": "MetaHuman MH_Base main chain (the UE/Manny body names: 100 bones, root non-deforming), metres, Blender Z-up, front -Y; production copy of Pipeline/rig/tests/ue_main_skeleton_fixture.json, the skeleton of Pipeline/rig/humanoid_rig_stage.py",
+ "source": "MetaHuman MH_Base main chain (the UE/Manny body names: 100 bones, root non-deforming), metres, Blender Z-up, front -Y; production copy of Pipeline/rig/tests/ue_main_skeleton_fixture.json, the skeleton of Pipeline/archive/blender/rig/humanoid_rig_stage.py",
  "bones": [
   {
    "name": "root",

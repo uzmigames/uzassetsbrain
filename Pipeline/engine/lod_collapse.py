@@ -80,9 +80,63 @@ def sigma_min(P0, P1, P2, U0, U1, U2):
 
 
 @njit
-def evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, bound, opt, wmap):
+def turned(q, a, b, P, wpos, F):
+    """The normal of triangle q once point a lies on b."""
+    i, j, k = wpos[F[q, 0]], wpos[F[q, 1]], wpos[F[q, 2]]
+    x, y, z = P[b if i == a else i], P[b if j == a else j], P[b if k == a else k]
+    n = np.cross(y - x, z - x)
+    return n / max(np.sqrt((n * n).sum()), 1e-20)
+
+
+THIN = 0.1                                             # height over longest edge, below which a triangle counts as thin
+STEEP = 0.85                                           # cosine to its place on the source (32 degrees), below which a thin one shines as a slit
+
+
+@njit
+def slit(thin, new, old, source):
+    """A thin triangle on edge between two good neighbours: no fold, but its own light makes a bright or dark line."""
+    now = (new * source).sum()
+    return thin < THIN and now < STEEP and now < (old * source).sum() - 0.02
+
+
+@njit
+def folds(t, a, b, P, wpos, F, VT, VN, N0):
+    """Would a -> b turn triangle t against its place on the source, or lay it back on a neighbour?"""
+    new, old = turned(t, a, b, P, wpos, F), turned(t, -1, -1, P, wpos, F)
+    now = (new * N0[t]).sum()
+    if now < 0 and now < (old * N0[t]).sum() - 0.02:
+        return True
+    for k in range(3):
+        u, v = wpos[F[t, k]], wpos[F[t, (k + 1) % 3]]
+        u, v = b if u == a else u, b if v == a else v
+        for corner in (u, a):                                # triangles of a reach the edge only after the collapse
+            if corner == a and u != b and v != b:
+                continue
+            for i in range(VN[corner]):
+                q = VT[corner, i]
+                if q == t:
+                    continue
+                hu = hv = ha = hb = False
+                for j in range(3):
+                    w = wpos[F[q, j]]
+                    ha, hb = ha or w == a, hb or w == b
+                    w = b if w == a else w
+                    hu, hv = hu or w == u, hv or w == v
+                if not (hu and hv) or (ha and hb):
+                    continue
+                now = (new * turned(q, a, b, P, wpos, F)).sum()
+                if now < -0.5:
+                    if (u == b or v == b) and not ha:
+                        return True                          # these two were no neighbours before
+                    if now < (old * turned(q, -1, -1, P, wpos, F)).sum() - 0.02:
+                        return True
+    return False
+
+
+@njit
+def evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, bound, opt, wmap, N0):
     """Cost of the collapse a -> b, or -1 when it is not legal. wmap: filled with (wedge of a, wedge of b) pairs."""
-    floor, eps, cosn, gap, wl = opt
+    floor, eps, cosn, gap, wl, border, flat = opt
     na = VN[a]
     nm = 0
     nab = 0
@@ -129,8 +183,11 @@ def evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, 
     if outa:
         if about != nab or other == -1:
             return -1.0
-        if nab == 1 or nm != 2:
-            return -1.0           # an open border stays as it is
+        if nab == 1:
+            if border == 0 or nm != 1:
+                return -1.0       # an open border stays as it is, unless the caller lets it get simpler along itself
+        elif nm != 2:
+            return -1.0
     elif nab != 2:
         return -1.0
     # link condition
@@ -193,9 +250,13 @@ def evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, 
         l0, l1 = np.sqrt((n0 * n0).sum()), np.sqrt((n1 * n1).sum())
         if l1 < 1e-12 or (l0 > 1e-12 and (n0 * n1).sum() < cosn * l0 * l1):
             return -1.0
+        if flat > 0 and folds(t, a, b, P, wpos, F, VT, VN, N0):
+            return -1.0
         m = max(((p1 - pb) ** 2).sum(), ((p2 - pb) ** 2).sum(), ((p1 - p2) ** 2).sum())
         m0 = max(((p1 - pa) ** 2).sum(), ((p2 - pa) ** 2).sum(), ((p1 - p2) ** 2).sum())
         if l1 / m < 0.03 and l1 / m < l0 / m0:
+            return -1.0
+        if flat > 0 and slit(l1 / m, n1 / l1, n0 / max(l0, 1e-20), N0[t]):
             return -1.0
         ub, u1, u2, ua = U[wb], U[w1], U[w2], U[wa]
         area = ((u1[0] - ub[0]) * (u2[1] - ub[1]) - (u1[1] - ub[1]) * (u2[0] - ub[0])) * sign[t]
@@ -294,6 +355,8 @@ def evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, 
                             if sv == wx or sv == wb:
                                 continue
                             v = U[sv]
+                            if v[0] < x0 or v[0] > x1 or v[1] < y0 or v[1] > y1:
+                                continue          # on a straight seam x-a-b has no area: every point of its line, however far, would pass for inside
                             c1 = (u[0] - x[0]) * (v[1] - x[1]) - (u[1] - x[1]) * (v[0] - x[0])
                             c2 = (y[0] - u[0]) * (v[1] - u[1]) - (y[1] - u[1]) * (v[0] - u[0])
                             c3 = (x[0] - y[0]) * (v[1] - y[1]) - (x[1] - y[1]) * (v[0] - y[0])
@@ -307,7 +370,7 @@ def evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, 
 
 
 @njit
-def run(P, U, WT, wpos, F, O, alive, VT, VN, segw, segc, segn, chart, sign, target, opt):
+def run(P, U, WT, wpos, F, O, alive, VT, VN, segw, segc, segn, chart, sign, target, opt, N0):
     bound = np.zeros(len(F))
     stamp = np.zeros(len(P), np.int64)
     gone = np.zeros(len(P), np.uint8)
@@ -323,7 +386,7 @@ def run(P, U, WT, wpos, F, O, alive, VT, VN, segw, segc, segn, chart, sign, targ
                 b = wpos[F[t, k]]
                 if b == a:
                     continue
-                c = evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, bound, opt, wmap)
+                c = evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, bound, opt, wmap, N0)
                 if c >= 0 and c < best:
                     best, bb = c, b
         stamp[a] += 1
@@ -340,7 +403,7 @@ def run(P, U, WT, wpos, F, O, alive, VT, VN, segw, segc, segn, chart, sign, targ
         c, a, b, st = heapq.heappop(heap)
         if gone[a] or stamp[a] != st:
             continue
-        now = evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, bound, opt, wmap)
+        now = evaluate(a, b, P, U, WT, wpos, F, O, VT, VN, segw, segc, segn, chart, sign, bound, opt, wmap, N0)
         if now < 0 or now > c * 1.0001 + 1e-9:
             push(a)
             continue
@@ -516,9 +579,10 @@ def write_glb(path, position, uv, faces):
                            + struct.pack('<I4s', len(body), b'BIN\0') + body)
 
 
-def collapse(position, uv, skin_position, skin_weights, target):
+def collapse(position, uv, skin_position, skin_weights, target, borders=False, flat=False):
     """(positions, UVs, faces, report) of the mesh collapsed to at most target triangles; faces is None when no legal
-    collapse is left before the target."""
+    collapse is left before the target. borders: an open border may lose points along itself, at the cost of the distance
+    it moves (straps and cloth are strips with open borders, and with every border point held they stop far above the target)."""
     n = len(position)
     P, pi = np.unique(position.reshape(-1, 3), axis=0, return_inverse=True)
     corners = pi.ravel().reshape(-1, 3)
@@ -566,8 +630,11 @@ def collapse(position, uv, skin_position, skin_weights, target):
             VN[v] += 1
     index, far = nearest(P, skin_position)
     alive = np.ones(n, np.int64)
-    options = (FLOOR_PX_CM * 100 * 1.001, 0.02, 0.2, GAP_PX + 0.05, WEIGHT_M)
-    count, last = run(P, U, skin_weights[index], wpos, F, O, alive, VT, VN, segw, segc, len(segw), chart, sign, target, options)
+    options = (FLOOR_PX_CM * 100 * 1.001, 0.02, 0.2, GAP_PX + 0.05, WEIGHT_M, 1.0 if borders else 0.0, 1.0 if flat else 0.0)
+    corner = P[wpos[F]]
+    N0 = np.cross(corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0])
+    N0 = np.ascontiguousarray(N0 / np.maximum(np.linalg.norm(N0, axis=1, keepdims=True), 1e-20))
+    count, last = run(P, U, skin_weights[index], wpos, F, O, alive, VT, VN, segw, segc, len(segw), chart, sign, target, options, N0)
     report = {'source_triangles': n, 'target_triangles': target, 'triangles': int(count), 'islands': len(np.unique(chart)),
               'last_cost_m': float(last), 'farthest_skin_vertex_m': float(far)}
     if count > target:

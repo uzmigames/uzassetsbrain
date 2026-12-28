@@ -107,7 +107,13 @@ class MeshySession:
         self.journal.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.journal.with_suffix('.tmp')
         tmp.write_text(json.dumps(self.state, indent=2, ensure_ascii=False), 'utf-8')
-        tmp.replace(self.journal)
+        for left in range(20, -1, -1):  # Windows refuses while another program (a scan, a reader) holds the journal
+            try:
+                return tmp.replace(self.journal)
+            except PermissionError:
+                if not left:
+                    raise
+                time.sleep(.25)
 
     def api(self, path, payload=None):
         # A POST is attempted exactly once. Never retry generation automatically.

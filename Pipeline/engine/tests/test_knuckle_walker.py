@@ -10,10 +10,10 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / 'Pipeline/engine'), str(ROOT / 'Pipeline/engine/tests'), str(ROOT)]
-from Pipeline.engine import engine_check  # noqa: E402
+import rig_document  # noqa: E402
 from Pipeline.engine.clip_contract import contact_clips  # noqa: E402
 from Pipeline.engine.rom_contract import POSE_SETS, rom_eye  # noqa: E402
-from test_hooked_serpent import MAKE_RIG, in_editor  # noqa: E402
+from test_hooked_serpent import in_editor  # noqa: E402
 
 POSES = POSE_SETS['knuckle_walker']
 BONES = {'root': {'head': [0, 0, 0], 'tail': [0, -.5, 0], 'parent': None},
@@ -22,7 +22,6 @@ BONES = {'root': {'head': [0, 0, 0], 'tail': [0, -.5, 0], 'parent': None},
 TURNS = {**{p: {} for p in POSES}, 'crouch': {'pelvis': ['MOVE', [0, 0, -.5]]}, 'roar': {'chest': [[1, 0, 0], -20.0]}, 'not_in_the_set': {'chest': [[0, 0, 1], 5]}}
 
 
-@unittest.skipUnless(engine_check.BLENDER.is_file(), 'Blender is not installed')
 class Rom(unittest.TestCase):
     def test_the_payload_takes_the_turns_of_the_report_beside_the_rig(self):
         self.assertTrue(all(a > 0 for a in rom_eye('knuckle_walker', [600, 800, 900])))      # from the front, its left and above
@@ -30,12 +29,9 @@ class Rom(unittest.TestCase):
             out = Path(temp)
             report = {'bones': json.loads(json.dumps(BONES)), 'rom_turns': TURNS, 'V': [b['tail'] for b in BONES.values()], 'owner': list(BONES)}
             (out / 'rig-report.json').write_text(json.dumps(report))
-            (out / 'make.py').write_text(MAKE_RIG)
-            blender = lambda script, *a: subprocess.run([str(engine_check.BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(script), '--', *map(str, a)],
-                                                        capture_output=True, text=True, encoding='utf8', errors='replace')
-            made = blender(out / 'make.py', out)
-            self.assertEqual(made.returncode, 0, made.stdout[-1500:] + made.stderr[-1500:])
-            export = lambda name: blender(ROOT / 'Pipeline/engine/export_rom_blender.py', '--rig', out / 'rig.blend', '--out', out / name, '--pose-set', 'knuckle_walker')
+            rig_document.write(out / 'rig.uzsource', BONES, report['V'], report['owner'])
+            export = lambda name, pose_set='knuckle_walker': subprocess.run([sys.executable, str(ROOT / 'Pipeline/engine/engine_samples.py'), 'rom', '--rig', str(out / 'rig.uzsource'), '--out', str(out / name),
+                                                                             '--pose-set', pose_set], capture_output=True, text=True, encoding='utf8', errors='replace')
             done = export('rom.json')
             self.assertEqual(done.returncode, 0, done.stdout[-1500:] + done.stderr[-1500:])
             payload = json.loads((out / 'rom.json').read_text())
@@ -44,17 +40,13 @@ class Rom(unittest.TestCase):
             self.assertAlmostEqual(place('crouch', 'pelvis')[2], place('rest', 'pelvis')[2] - .5, places=5)
             self.assertEqual(place('roar', 'chest'), place('rest', 'chest'))                  # it turns in its own place
             self.assertNotEqual(payload['poses']['roar']['world_m']['chest'], payload['poses']['rest']['world_m']['chest'])
-            report['rom_turns'] = {p: {} if p == 'rest' else {'chest': [[0, 0, 1], 15]} for p in POSE_SETS['heavy_biped']}      # the other set read from the report
-            (out / 'rig-report.json').write_text(json.dumps(report))
-            other = blender(ROOT / 'Pipeline/engine/export_rom_blender.py', '--rig', out / 'rig.blend', '--out', out / 'biped.json', '--pose-set', 'heavy_biped')
-            self.assertEqual(other.returncode, 0, other.stdout[-1500:] + other.stderr[-1500:])
-            self.assertEqual(tuple(json.loads((out / 'biped.json').read_text())['poses']), POSE_SETS['heavy_biped'])
-            (out / 'socket.py').write_text("import bpy, sys\nbpy.ops.wm.open_mainfile(filepath=sys.argv[-1])\narm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')\n"
-                                           "bpy.context.view_layer.objects.active = arm\nbpy.ops.object.mode_set(mode='EDIT')\nb = arm.data.edit_bones.new('grip_socket')\n"
-                                           "b.head, b.tail, b.parent, b.use_deform = (0, 0, 1), (0, 0, 1.2), arm.data.edit_bones['chest'], False\n"
-                                           "bpy.ops.object.mode_set(mode='OBJECT')\nbpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])\n")
-            moved = blender(out / 'socket.py', out / 'rig.blend')
-            self.assertEqual(moved.returncode, 0, moved.stdout[-1500:] + moved.stderr[-1500:])
+            for name in ('heavy_biped', 'hoofed_quadruped'):                                  # the other sets read from the report
+                report['rom_turns'] = {p: {} if p == 'rest' else {'chest': [[0, 0, 1], 15]} for p in POSE_SETS[name]}
+                (out / 'rig-report.json').write_text(json.dumps(report))
+                other = export(f'{name}.json', name)
+                self.assertEqual(other.returncode, 0, other.stdout[-1500:] + other.stderr[-1500:])
+                self.assertEqual(tuple(json.loads((out / f'{name}.json').read_text())['poses']), POSE_SETS[name])
+            rig_document.write(out / 'rig.uzsource', {**BONES, 'grip_socket': {'head': [0, 0, 1], 'tail': [0, 0, 1.2], 'parent': 'chest'}}, report['V'], report['owner'], ('grip_socket',))
             report['rom_turns'] = TURNS
             for place_in_report, turns, fine in ((.3, {}, True), (.3, {'grip_socket': [[1, 0, 0], 5]}, False)):      # a socket put elsewhere after the measurement changes no pose, unless a pose turns it
                 report['bones']['grip_socket'] = {'head': [0, 0, place_in_report], 'tail': [0, 0, 1], 'parent': 'chest'}

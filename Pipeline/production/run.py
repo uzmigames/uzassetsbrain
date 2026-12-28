@@ -1,7 +1,7 @@
 """Production runner: the only way a new character moves through the pipeline.
 
-  python Pipeline/production/run.py init CREATURE --recipe quadruped --piece 00-Body:body:Body --ref canonical=Concept/Walker-01-Front-v1.png
-         [--not-applicable hair="bald skull"]
+  python Pipeline/production/run.py init CREATURE [--recipe creature] --piece 00-Body:body:Body --ref canonical=Concept/Walker-01-Front-v1.png
+         [--piece NAME:KIND:OBJECT ...] [--not-applicable hair="bald skull"]
   python Pipeline/production/run.py status CREATURE [--times]   where the character is, the one command to run next and the clock
   python Pipeline/production/run.py next CREATURE [--piece P]    open the current stage (of that lane): run its tool (auto) or hand it over
   python Pipeline/production/run.py submit CREATURE [--piece P]  interactive stage: register the attempt's outputs and run its gates
@@ -84,15 +84,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 try:
     from .decision_evidence import build as build_decision_evidence, attempt_artifacts as decision_attempt_artifacts, load_pilot_evidence, load_context_evidence, load_context_images
-    from . import lean_review
+    from . import body_gate, lean_review
     from .stage_review_evidence import EvidenceError, collect_report_evidence, parse_stage_verdict, verify_report_artifacts, _decode
 except ImportError:
     from decision_evidence import build as build_decision_evidence, attempt_artifacts as decision_attempt_artifacts, load_pilot_evidence, load_context_evidence, load_context_images
+    import body_gate
     import lean_review
     from stage_review_evidence import EvidenceError, collect_report_evidence, parse_stage_verdict, verify_report_artifacts, _decode
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').exists())
 RECIPES = ROOT / 'Pipeline/production/recipes'
+ARCHIVE = ROOT / 'Pipeline/archive/blender'       # the scripts that needed Blender, each under the path it had in Pipeline/
 PANEL = ROOT / 'Pipeline/generation/model_panel.py'
 BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 ENV_STAGE = 'UZ_PRODUCTION_STAGE'          # set for stage tools: "<creature>|<piece>|<stage>|<attempt>"
@@ -328,6 +330,31 @@ def owner_said(quote):
     if len(words) < 8:
         return False
     return any(words in ' '.join(text.split()).lower() for text in owner_messages())
+
+
+def stage_scripts(definition):
+    """The scripts of the project that the runner itself starts for a stage: the tool of an automatic stage, and its gates."""
+    argvs = [definition.get('argv', [])] if definition.get('mode') == 'auto' else []
+    return [a for argv in argvs + [g.get('argv', []) for g in definition.get('gates', [])] for a in argv if a.startswith('Pipeline/') and a.endswith('.py')]
+
+
+def archived_tools(definition):
+    """The scripts of a stage that lie in the archive and no longer in their place."""
+    return [a for a in dict.fromkeys(stage_scripts(definition)) if not (ROOT / a).is_file() and (ARCHIVE / Path(a).relative_to('Pipeline')).is_file()]
+
+
+def recipe_replacement(recipe_path):
+    """The recipe that takes the place of an old one: the same archetype, every script in its place; first the one that carries its name
+    (NAME_engine_DATE), then the newest. None: no recipe of this archetype is whole."""
+    old = json.loads(Path(recipe_path).read_text(encoding='utf8'))
+    name, whole = re.sub(r'_\d{8}$', '', Path(recipe_path).stem), []
+    for path in RECIPES.glob('*.json'):
+        new = json.loads(path.read_text(encoding='utf8'))
+        if path.name != Path(recipe_path).name and all(new.get(k) == old.get(k) for k in ('archetype', 'slice_kind', 'assembly_kind')) and all(
+                (ROOT / a).is_file() for kind in new['kinds'].values() for stage in kind['stages'] for a in stage_scripts(stage)):
+            date = re.search(r'_(\d{8})$', path.stem)
+            whole.append((path.stem.startswith(name + '_engine_'), date[1] if date else '', path))
+    return max(whole)[2] if whole else None
 
 
 class Production:
@@ -1506,6 +1533,15 @@ class Production:
         if removed:
             self.append('pruned', piece, stage, kept=kept, removed=removed)
 
+    def body_form(self, piece, stage):
+        """Legs and hands of a two-legged body: a dummy with real measures before the high, a look at the bare clay after it (body_gate.py)."""
+        kind = next(p['kind'] for p in self.pieces if p['id'] == piece)
+        opened = any(e['action'] == 'open' for e in self.lifetime(piece, stage))
+        if body_gate.applies(self.recipe, kind, stage, opened):
+            left = (body_gate.guide_missing if stage == 'source' else body_gate.missing)(self.creature)
+            if left:
+                raise Blocked(f'{piece}/{stage}: legs and hands first (Pipeline/production/body_gate.py): ' + '; '.join(left))
+
     # ---- commands ----------------------------------------------------------------------------------------------
     @ownership()
     def open_next(self, lane=None):
@@ -1537,6 +1573,13 @@ class Production:
         if definition['mode'] == 'missing':
             raise Blocked(f'{piece}/{stage}: no canonical tool yet. Build it as pipeline work, then add it to the recipe: '
                           f'{definition["build"]}. Do not improvise this stage.')
+        archived = archived_tools(definition)
+        if archived:
+            new = recipe_replacement(self.recipe_path)
+            raise Blocked(f'{piece}/{stage}: archived, because it needed Blender: {", ".join(archived)} (Pipeline/archive/blender). ' + (
+                f'{rel(new)} replaces {self.recipe_path.name}: run.py decide CREATURE --quote "<owner\'s words>" --adopt-recipe --recipe {rel(new)}' if new else
+                'No recipe of this archetype replaces it yet'))
+        self.body_form(piece, stage)
         attempt = st['attempts_used'] + 1
         out = self.attempt_dir(piece, stage, attempt)
         if out.exists():
@@ -2014,7 +2057,7 @@ class Production:
     @ownership()
     def count(self, piece, stage, runner=None):
         """Construction counts of the meshes of the latest attempt of one stage (high, fit, low), measured read-only by
-        Pipeline/qa/construction_counts_blender.py and written to <creature>/Docs/counts/ with each file's sha256."""
+        Pipeline/qa/construction_counts.py and written to <creature>/Docs/counts/ with each file's sha256."""
         runner = runner or writer_ownership.run
         self.preflight()
         st = self.state(piece, stage)
@@ -2030,9 +2073,8 @@ class Production:
         for blend in blends:
             name = '-'.join(blend.relative_to(folder).with_suffix('').parts)
             out = out_dir / f'{piece}-{stage}-a{st["attempt"]}-{name}.json'
-            run = runner([BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python',
-                          str(ROOT / 'Pipeline/qa/construction_counts_blender.py'), '--', '--blend', str(blend),
-                          '--out', str(out)], capture_output=True, text=True, timeout=1800)
+            run = runner([sys.executable, str(ROOT / 'Pipeline/qa/construction_counts.py'), str(blend), str(out)],
+                         capture_output=True, text=True, timeout=1800)
             if run.returncode != 0 or not out.is_file():
                 raise Invalid(f'count failed for {rel(blend)}: {(run.stdout or "")[-400:]} {(run.stderr or "")[-400:]}')
             data = json.loads(out.read_text(encoding='utf8'))
@@ -2942,6 +2984,10 @@ def init(creature, recipe_name, pieces, refs, not_applicable=()):
     for name in recipe.get('required_refs', []):
         if name not in ref_map or not (creature / ref_map[name]).is_file():
             raise Invalid(f'reference {name!r} missing (--ref {name}=Concept/...)')
+    archived = [a for kind in recipe['kinds'].values() for s in kind['stages'] for a in archived_tools(s)]
+    if archived:
+        new = recipe_replacement(recipe_path)
+        raise Invalid(f'{recipe_path.name} is the record of older models: {archived[0]} is archived. A new model takes ' + (new.name if new else 'creature.json'))
     state.parent.mkdir(parents=True, exist_ok=True)
     data = {'schema': 'production-v1', 'events': []}
     e = {'seq': 0, 'utc': now().isoformat(timespec='seconds'), 'action': 'init', 'piece': None, 'stage': None,
@@ -3009,7 +3055,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='command', required=True)
     i = sub.add_parser('init')
     i.add_argument('creature')
-    i.add_argument('--recipe', default='humanoid', help='a file of Pipeline/production/recipes/ without .json: quadruped, humanoid, winged_humanoid, winged_biped, tailed_biped, hexapod, serpent, animal')
+    i.add_argument('--recipe', default='creature', help='default: creature, for a creature or humanoid of any build; a copy recipes/creature.<creature>.json holds what one of them needs of its own')
     i.add_argument('--piece', action='append', required=True, help='ID:KIND[:TEXTURESET,TEXTURESET]')
     i.add_argument('--ref', action='append', default=[], help='NAME=Concept/relative/path.png')
     i.add_argument('--not-applicable', action='append', default=[], help='NAME="reason" for a required piece the character has not')

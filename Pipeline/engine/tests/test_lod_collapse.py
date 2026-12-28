@@ -185,14 +185,15 @@ class LodCollapse(unittest.TestCase):
         self.assertGreater(uv_area(result).min(), 0)
 
     def test_an_island_never_comes_nearer_than_the_gap(self):
-        # a small closed pillow whose chart lies in the notch of a large one: cutting the notch short would cover it
+        # a small closed pillow whose chart lies in the notch of a large one, 43 px from its bottom: cutting the notch short
+        # by one or two of its corners already comes nearer than 40
         notch = np.linspace(np.pi / 2, 3 * np.pi / 2, 25)
         rim = np.concatenate([[[0, 0], [.5, 0], [1, 0], [1, .15]],
                               np.c_[1 + .35 * np.cos(notch), .5 - .35 * np.sin(notch)][1:-1],
                               [[1, .85], [1, 1], [.5, 1], [0, 1], [0, .75], [0, .5], [0, .25]]])
         turn = np.arange(16) * 2 * np.pi / 16
         big = pillow(rim, np.array([.35, .5]), np.array([.02, .02]))
-        small = pillow(np.c_[.9 + .12 * np.cos(turn), .5 + .12 * np.sin(turn)], np.array([.9, .5]), np.array([.02, .02]), .5)
+        small = pillow(np.c_[.805 + .12 * np.cos(turn), .5 + .12 * np.sin(turn)], np.array([.805, .5]), np.array([.02, .02]), .5)
         mesh = (np.concatenate([big[0], small[0] + [0, 0, 1]]), np.concatenate([big[1], small[1]]),
                 np.concatenate([big[2], small[2] + len(big[0])]))
         source = mesh[0][mesh[2]]
@@ -202,23 +203,24 @@ class LodCollapse(unittest.TestCase):
             low = points[:, :, 2].max(1) < .5
             return gap(outline(uv[front & low]), outline(uv[front & ~low]))
         self.assertGreater(nearest(source, mesh[1].astype('<f4')), 40)
-        ratio = 0.3
+        ratio = 0.25
         points, uv = self.reduced(mesh, ratio)
         self.assertGreaterEqual(nearest(points, uv), 39.99)
         loose = self.reduced(mesh, ratio, name='loose', change={'GAP_PX': -1.0})
         self.assertLess(nearest(*loose), 39.99)                               # the control: without the rule it does
 
     def test_the_skin_weights_steer_the_collapse(self):
-        # a flat strip: the geometry costs nothing, so only the weights tell where a bend needs its vertices
+        # a flat strip with a ridge of weight along its middle, where no border vertex helps: the geometry costs nothing, so
+        # only the weights tell that the middle row is needed
         nx, ny = 61, 13
         x, y = np.meshgrid(np.linspace(0, 1, nx), np.linspace(0, .2, ny))
         position, faces = np.c_[x.ravel(), y.ravel(), 0 * x.ravel()], grid(nx, ny)
-        w = np.clip((position[:, 0] - .45) * 10, 0, 1)
+        w = 1 - abs(position[:, 1] - .1) * 10
         mesh = (position, (np.c_[x.ravel(), y.ravel()] * .8 + .1)[faces], faces, np.c_[1 - w, w])
 
         def error(points):
             """Largest difference between the weights on the source vertices and those the triangles interpolate there."""
-            at = np.clip((points[:, :, 0] - .45) * 10, 0, 1)
+            at = 1 - abs(points[:, :, 1] - .1) * 10
             worst = 0.0
             for p, wanted in zip(position[:, :2], w):
                 a, b, c = points[:, 0, :2], points[:, 1, :2], points[:, 2, :2]
@@ -247,6 +249,18 @@ class LodCollapse(unittest.TestCase):
         self.assertEqual(max(count.values()), 2)
         self.assertGreater(uv_area(result).min(), 0)
         self.assertAlmostEqual(uv_area(result).sum(), uv_area(uv).sum(), 5)
+
+    def test_a_thin_triangle_on_edge_is_refused_and_a_broad_or_older_one_is_not(self):
+        code = """import sys
+sys.path.insert(0, sys.argv[1])
+from lod_collapse import slit
+import numpy as np
+up, good = np.array([0, 0, 1.]), np.array([0, .1, .995])
+steep = np.array([0, np.sin(np.radians(70)), np.cos(np.radians(70))])
+print([bool(slit(*case, up)) for case in ((.041, steep, good), (.041, good, good), (.5, steep, good), (.041, steep, steep))])"""
+        done = subprocess.run([sys.executable, '-S', '-E', '-c', code, str(SCRIPT.parent)], capture_output=True, text=True)    # as the stage: numba refuses the NumPy of this process
+        # 2.2 mm high, 54 mm long, 70 degrees off: a bright line under a jaw; flat; broad; it stood so before, this step does not make it
+        self.assertEqual(done.stdout.strip(), '[True, False, False, False]', done.stderr)
 
     def test_the_same_input_gives_the_same_bytes(self):
         mesh = tube(24, 17)

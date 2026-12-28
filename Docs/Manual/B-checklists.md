@@ -10,7 +10,7 @@ Uma lista por capítulo, com o número do capítulo: a B.9 é a da UV, o Capítu
 
 - [ ] O dono respondeu se o equipamento é separado do corpo ou se o modelo é uma peça só, e a rota (C ou P) foi escolhida por essa resposta.
 - [ ] Itens de mão, selas e arreios estão listados como peças separadas; cabelo em cards ou groom está fora da geração.
-- [ ] A criatura foi iniciada no controlador de produção, com a receita do arquétipo, antes de qualquer geração.
+- [ ] A criatura foi iniciada no controlador de produção, com a receita `creature`, antes de qualquer geração.
 - [ ] O contrato registra altura, classe de tamanho, orçamento de triângulos, texture sets e as contagens que valem: dedos, chifres, tiras, apêndices.
 - [ ] O contrato diz o que é cabelo, olho, dente e unha, e se cada um é peça separada ou parte da malha.
 - [ ] Só a anatomia visível foi pedida; nenhum corpo oculto será construído.
@@ -255,7 +255,7 @@ Uma lista por capítulo, com o número do capítulo: a B.9 é a da UV, o Capítu
 
 Ao iniciar:
 
-- [ ] A criatura foi inicializada no controlador com a receita do arquétipo, antes de qualquer geração.
+- [ ] A criatura foi inicializada no controlador com a receita `creature`, antes de qualquer geração.
 - [ ] A consulta de estado foi lida: etapa, tentativas usadas, prazo e comando permitido.
 - [ ] As ocorrências abertas da peça foram lidas.
 - [ ] O método é o aceito no procedimento da etapa, e o UzToolbox e `Pipeline/` foram consultados antes de escrever um script.

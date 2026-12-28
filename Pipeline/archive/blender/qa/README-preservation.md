@@ -155,7 +155,7 @@ thickness check. Protected neighbors, low topology, low-to-high distance, visibl
 normal checks and full high/low silhouettes remain enforced. Coverage is never a
 global tolerance increase or permission to distort visible geometry.
 
-For a multi-set garment, use [examples/multi-set-garment.json](examples/multi-set-garment.json)
+For a multi-set garment, use [examples/multi-set-garment.json](../../../qa/examples/multi-set-garment.json)
 as the B/C companion contract. Its same `covered_regions` block can be copied into
 A0; replace a distance selector's NPZ path with the explicit `.blend` descriptor.
 Material and UDIM set allocation belongs to B, independent of A0's geometry proof.

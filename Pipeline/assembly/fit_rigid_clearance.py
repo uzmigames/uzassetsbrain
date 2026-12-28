@@ -1,6 +1,6 @@
 """Seat a rigid piece (shoulder pad, bracer, any armour shell) on the body with a minimum clearance: rigid transform
 (rotation about the piece centroid + translation, optionally a uniform scale) found by minimising a clearance penalty plus "gravity". System
-Python (numpy/scipy); the meshes come from `UV/uv_xatlas_apply.py export` (world-space triangles V, F).
+Python (numpy/scipy); the meshes come from `Pipeline/archive/blender/uv/uv_xatlas_apply.py export` (world-space triangles V, F).
 
   python Pipeline/assembly/fit_rigid_clearance.py --body body.npz[,tunic.npz] --piece piece.npz --out fit.json
       --params '{"clearance": 0.0035, "gravity": [0, 0, -1], "max_rot_deg": 12}'

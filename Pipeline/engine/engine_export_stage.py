@@ -1,14 +1,17 @@
 """Export stage of the factory route (Docs/Production-Spec.md steps 9-10): the rigged, painted character exported as ONE
 combined skinned mesh (FBX for Unreal, GLB) with its levels of detail, the UzEngine set when that engine is on this
-machine, and Blender renders as producer evidence. Runner auto stage tool; no ledger writes.
+machine, and pictures of it as producer evidence. Runner auto stage tool; no ledger writes.
 
-  python Pipeline/engine/engine_export_stage.py --out {out} --rig RIG.blend --basecolor BC.png --normal N.png --orm ORM.png
+  python Pipeline/engine/engine_export_stage.py --out {out} --rig RIG.uzsource --basecolor BC.png --normal N.png --orm ORM.png
          --high HIGH.blend [--high-object Mesh_0] --spp PAINT.uzp --name NAME --set SET --contract CONTRACT.json
          [--parts PARTS.json] [--height-tolerance 0.05] [--emissive EMISSIVE.png] [--opacity OPACITY.png]
          [--animations ANIM_DIR] [--lod-ratios 0.5,0.25,0.125] [--uzengine-runtime UZENGINE/runtime]
   python Pipeline/engine/engine_export_stage.py --rom-board {out}/unreal      (the board of the engine ROM, see rom_board)
 
 Nothing is split by default: a model of route C is one thing, and the contract's delivery_split is not read as an order.
+No Blender runs, with a RIG.uzsource (body_rig.py writes it) or a RIG.blend, whole or with --parts: export_scene.py puts the maps on
+the material, writes the source of the LODs and carries their weights, and Pipeline/hair/dress.py writes the FBX and the GLB. A .blend is
+read by import.blend of UzToolbox. With --parts no picture of each part is drawn.
 Only an explicit --parts PARTS.json (a recipe parameter, empty by default) splits by region ID as well.
 
 Optional, absent by default (every output is then as without them): --opacity, the mask of a set whose material is masked
@@ -49,17 +52,17 @@ export (receipt source_rig), so no passing receipt names a rig other than the on
    UzPainter build this was made with read past the buffer of an 8-bit PNG and crashed. Its cook also refuses a normal
    with a negative Z, so the embedded normal alone has B mirrored where the code is 127 or less (NEGATIVE_Z_RULE, counted
    in the receipt). The files in deliver/ stay 8-bit and as they were.
-2. Blender headless (this file, --blender-prepare): the rig .blend opened read-only; its one skinned mesh's one
+2. export_scene.py open_rig and prepare: the rig read, never written; its one skinned mesh's one
    material (one texture set) gets the delivered maps (BaseColor sRGB, Normal OpenGL tangent, ORM: G roughness,
-   B metallic, R AO through the glTF exporter's 'glTF Material Output' Occlusion input, so the GLB also declares the
-   ORM image as the occlusion texture; the AO is in the albedo too by the painting route), saved as
-   {out}/work/textured.blend; the rest-pose bounds measured; lit renders at game framing (full character, orthographic
-   front, three-quarter and back, Cycles under the comparison standard's ref_match light) as
-   {out}/review/engine-<view>.png.
-3. Pipeline/engine/export_split_regions_blender.py on textured.blend: {out}/export/SKM_<Name>.fbx (centimetres, armature
+   B metallic, R AO as occlusion, so the GLB also declares the
+   ORM image as the occlusion texture; the AO is in the albedo too by the painting route); the source of the
+   LODs written as {out}/work/lod0-static.glb; the rest-pose bounds measured. Then lit pictures at game framing (full
+   character, orthographic front, three-quarter and back) of that mesh with the delivered maps, by UzCatalog on the ground
+   of the comparison standard (Pipeline/creature/check_views.py delivered), as {out}/review/engine-<view>.png.
+3. export_scene.py export (with --parts split_export): {out}/export/SKM_<Name>.fbx (centimetres, armature
    'Armature', identity root, deform bones) and .glb (metres, +Y up, skinned, materials and images packed), with the
    preservation checks of every face, vertex, UV, normal and weight in {out}/export/split-report.json (with --parts also
-   SKM_<Name>_<Part>.* and render-<Part>.png). The GLB's embedded images are decoded and compared channel by channel
+   SKM_<Name>_<Part>.*). The GLB's embedded images are decoded and compared channel by channel
    with the delivered maps (glb_texture_check: BaseColor, Normal, the metallic-roughness image's R AO / G roughness /
    B metallic, the occlusion texture's R), never only by file presence, once by Pillow and once sample by sample at 16
    bits; an 8-bit embedded image or, with --opacity, a material without the cut keeps the cook from running; an image
@@ -79,7 +82,7 @@ export (receipt source_rig), so no passing receipt names a rig other than the on
    never renamed. Only LOD0 is cooked. File-level success is not an engine load.
 6. Delivery set {out}/deliver/ (final_delivery_stage.py --final copies it to <creature>/Final/ later; nothing is written
    there here): SKM_<Name>.fbx (the skinned low), SKM_<Name>.glb (the same skinned low, the cook's input),
-   <Name>_High.fbx (the accepted high, metres, EXPORT_HIGH), the textures of step 1 (Normal OpenGL, the Unreal import
+   <Name>_High.fbx (the accepted high, metres, Pipeline/scene/fbx.py), the textures of step 1 (Normal OpenGL, the Unreal import
    flips green; ORM = AO/roughness/metallic), deliver/unreal-textures.json (the texture manifest of
    Pipeline/engine/engine_check.py), <Name>.uzp, skm_rest.json, the passing LOD files and uzengine/ (the cooked set and
    cook-report.json, when made), listed with hashes in deliver-manifest.json with the GLB check, the uzengine record and
@@ -90,8 +93,8 @@ export (receipt source_rig), so no passing receipt names a rig other than the on
    delivered maps, the UzEngine cook passed every gate or was not made for want of the engine, the source rig is unchanged
    (and, with --parts, every part is non-empty and every face in one part).
 The Unreal import, the engine ROM and the engine render are the next steps of the engine_check stage
-(Pipeline/engine/engine_check.py --delivered-fbx ... --rom-rig RIG.blend --require-rom, headless); --rom-board then
-composes its frames into one board (rom_board). This tool's Blender renders are extra producer evidence. Exit 0 on pass, 1
+(Pipeline/engine/engine_check.py --delivered-fbx ... --rom-rig RIG.uzsource --require-rom, headless; a RIG.blend as well); --rom-board then
+composes its frames into one board (rom_board). This tool's own pictures are extra producer evidence. Exit 0 on pass, 1
 on fail, 2 on bad input.
 """
 from __future__ import annotations
@@ -110,20 +113,15 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
-EXPORT = ROOT / 'Pipeline/engine/export_split_regions_blender.py'
 LOD_COLLAPSE = ROOT / 'Pipeline/engine/lod_collapse.py'
 TOOLBOX = 'Toolbox/out/Release/UzAsset3D.exe'                    # the build of the submodule; a relative path is under ROOT
 UZPAINTER = 'Tools/uzpainter/zig-out/bin/UzPainter.exe'
 NO_UZENGINE = ('not made: this machine names no UzEngine (environment variable UZ_ENGINE, or --uzengine-runtime); the '
                'Unreal files, the GLB and the LODs do not need it')
-VIEWS = {'front': ((0, -1, 0), (math.pi / 2, 0, 0)),
-         'three_quarter': ((math.sin(math.radians(45)), -math.cos(math.radians(45)), 0), (math.pi / 2, 0, math.radians(45))),
-         'back': ((0, 1, 0), (math.pi / 2, 0, math.pi))}
+VIEWS = {'front': (0, 0, None, None), 'three_quarter': (45, 0, None, None), 'back': (180, 0, None, None)}      # as the tables of check_views.py
 # the LODs' uv.islands options (LOD0 and every level) and geometry.simplify's UV overlap budget (lod_levels)
 LOD_UV_ISLANDS = ('--padding', '40', '--gap-search', '128', '--density-floor', '1')
 LOD_OVERLAP_CANDIDATES = 100_000_000
-LOD_DISTANCE_SAMPLES = 60_000               # per side, besides every vertex and triangle centre (blender_distance)
 UNREAL_NOTE = ('not run by this tool: the engine_check stage imports deliver/ into Unreal/Brain.uproject next '
                '(Pipeline/engine/engine_check.py --delivered-fbx deliver/SKM_<Name>.fbx --texture-manifest '
                'deliver/unreal-textures.json: headless import, then its headless MRQ render)')
@@ -145,25 +143,6 @@ EMISSIVE_SLOT = ('emissive', 'Emissive', ('emissiveTexture',), ('R', 'G', 'B')) 
 NEGATIVE_Z_RULE = ('embedded normal: R and G = delivered code x 257; B = code x 257 where code >= 128, (255 - code) x 257 '
                    'where code <= 127 (UzPainter refuses negative Z, BC5 keeps X and Y '
                    'only and the shader rebuilds a positive Z)')
-
-EXPORT_HIGH = r'''
-import bpy, sys
-args = sys.argv[sys.argv.index('--') + 1:]
-high = bpy.data.objects[args[0]]
-if not high.users_scene:   # a fit placed.blend keeps its object outside any scene (matrix_world reads identity)
-    bpy.context.scene.collection.objects.link(high)
-    bpy.context.view_layer.update()
-for ob in list(bpy.context.scene.objects):
-    if ob is not high:
-        bpy.data.objects.remove(ob)
-bpy.ops.object.select_all(action='DESELECT')
-high.select_set(True)
-bpy.ops.export_scene.fbx(filepath=args[1], use_selection=True, object_types={'MESH'}, global_scale=1.0, apply_unit_scale=True,
-                         apply_scale_options='FBX_SCALE_UNITS', axis_forward='-Z', axis_up='Y', mesh_smooth_type='OFF', use_tspace=False,
-                         path_mode='STRIP', bake_anim=False, add_leaf_bones=False)
-print('HIGH_FBX', args[1])
-'''
-
 
 def srgb_to_linear(x):
     return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
@@ -705,6 +684,9 @@ def uzengine_set(name, texture_set, work, export_dir, glb, glb_textures, toolbox
     checks = cook_checks(report, cook_dir, glb_sha, uzpainter['sha256'])
     cook_problems = checks.pop('problems')
     problems += cook_problems if report is not None else []
+    refusal = ((report or {}).get('engine_contract') or {}).get('refusal')      # both commits and both hashes, in one line
+    if refusal:
+        problems.insert(0, refusal)
     embedded = {m['material']: {slot: v.get('sha256') for slot, v in m['slots'].items()}
                 for m in glb_textures.get('materials', [])}
     cooked = [m for m in ((report or {}).get('textures') or {}).get('materials') or [] if isinstance(m, dict)]
@@ -878,7 +860,7 @@ def toolbox_self_report(exe, glb, folder):
 def collapse_verdict(report, base, distance, target, allowance_m):
     """The geometry.simplify verdict on a mesh made by lod_collapse.py, for lod_checks: the rule of the toolbox (target met,
     measured distance within the allowance, no topology defect and no UV defect beyond the LOD0's) on the toolbox's own
-    counts of the level and of the LOD0 (toolbox_self_report) and the distance of blender_distance. Never on the report of
+    counts of the level and of the LOD0 (toolbox_self_report) and the distance of export_scene.py. Never on the report of
     lod_collapse.py."""
     if not report or not base or not distance:
         return None
@@ -922,18 +904,16 @@ def collapse_level(exe, script, static_glb, skinned_glb, base, folder, ratio, al
         mesh.unlink(missing_ok=True)
         return made.returncode or 1, None, text
     report, told = toolbox_self_report(exe, mesh, folder / 'toolbox-counts')
-    config, measured = folder / 'distance-config.json', folder / 'distance.json'
-    config.write_text(json.dumps({'lod0': str(static_glb), 'lod': str(mesh), 'out': str(measured)}), encoding='utf-8')
-    run_ = blender(['--python', str(Path(__file__).resolve()), '--', '--blender-distance', str(config)], 1800)
-    distance = json.loads(measured.read_text(encoding='utf-8')) if measured.is_file() else None
+    distance = scene_route().distance(glb_triangles(static_glb)[0], glb_triangles(mesh)[0])
+    (folder / 'distance.json').write_text(json.dumps(distance, indent=1), encoding='utf-8')
     verdict = collapse_verdict(report, base, distance, target, allowance_m)
     if verdict:
         verdict['collapse'] = {**json.loads(made.stdout[:made.stdout.index('\n')]), 'widest_fan_lod0': fan}
         (folder / 'simplify' / 'report.json').write_text(json.dumps(verdict, indent=1), encoding='utf-8')
-    return 0, verdict, text + told + run_.stdout + run_.stderr
+    return 0, verdict, text + told
 
 
-def lod_levels(work, export_dir, name, static_glb, textured, ratios, allowances_m, toolbox, lod0_glb=None, collapse=None,
+def lod_levels(work, export_dir, name, static_glb, document, ratios, allowances_m, toolbox, lod0_glb=None, collapse=None,
                routes=None):
     """LOD1..n of the delivered mesh by the toolbox build toolbox {path, sha256} pinned for this run
     (--lod-toolbox):
@@ -942,10 +922,10 @@ def lod_levels(work, export_dir, name, static_glb, textured, ratios, allowances_
     simplifier estimate hits E before the target fails geometry.simplify), every level re-checked with uv.islands
     (against the LOD0's own uv.islands report, work/lod0-uv-islands.json, per category and per flagged triangle located
     in both GLBs: uv_islands_new_defects) and geometry.validate of the same build, the
-    LOD0 weights carried onto each level (nearest LOD0 vertex, in Blender) and the skinned level exported by
-    export_split_regions_blender.py as SKM_<Name>_LOD<n>.fbx/.glb. geometry.simplify gets an overlap budget of
-    LOD_OVERLAP_CANDIDATES: the toolbox default (2,000,000) ran out on a LOD0 of 42,712 triangles, which makes its UV
-    gate inconclusive and fails the level. The pin is checked again before and after each
+    LOD0 weights carried onto each level (nearest LOD0 vertex) and the skinned level exported by
+    export_scene.py as SKM_<Name>_LOD<n>.fbx/.glb. geometry.simplify gets an overlap budget of
+    LOD_OVERLAP_CANDIDATES: the toolbox default (2,000,000) ran out on a LOD0 of 42,712 triangles, which makes
+    its UV gate inconclusive and fails the level. The pin is checked again before and after each
     level's toolbox runs and recorded in every level (toolbox): a build that changed or vanished fails the level. With
     lod0_glb, the delivered LOD0, every level's GLB binds the same material: the same images, alpha mode, cutoff and
     sides (material_binding).
@@ -953,7 +933,9 @@ def lod_levels(work, export_dir, name, static_glb, textured, ratios, allowances_
     With collapse, the pin {path, sha256} of lod_collapse.py (--lod-route collapse), that script makes the mesh of every level,
     or of the levels whose route in routes is 'collapse', in
     the place of geometry.simplify; the checks, their limits and the toolbox that runs them are the same (collapse_verdict),
-    and a level it cannot make fails: the other route never takes over."""
+    and a level it cannot make fails: the other route never takes over.
+
+    document is (scene, mesh, folder of the maps) of export_scene.py: the weights are carried and the level is written from there."""
     def triangles_of(glb):
         try:
             return glb_triangles(glb)
@@ -1014,31 +996,25 @@ def lod_levels(work, export_dir, name, static_glb, textured, ratios, allowances_
         if not pin_holds(toolbox):
             level['failures'].append(f'the pinned LOD toolbox {exe} changed during the level: its reports are not '
                                      'traceable to the pin')
-        config = folder / 'lod-config.json'
-        config.write_text(json.dumps({'textured': str(textured), 'simplified': str(simplified),
-                                      'name': f'{name}_LOD{n}', 'blend': str(folder / 'lod.blend'),
-                                      'receipt': str(folder / 'weights.json')}), encoding='utf-8')
-        carried = blender(['--python', str(Path(__file__).resolve()), '--', '--blender-lod', str(config)], 1800)
-        (folder / 'weights.log').write_text(carried.stdout + carried.stderr, encoding='utf8')
-        if carried.returncode or not (folder / 'weights.json').is_file():
-            level['failures'].append(f'weight carry exit {carried.returncode}: {(carried.stdout + carried.stderr)[-500:]}')
+        try:
+            bound, weights = scene_route().bind(document[0], document[1], simplified, f'{name}_LOD{n}')
+        except (ValueError, KeyError, OSError) as problem:
+            level['failures'].append(f'weight carry: {type(problem).__name__}: {problem}')
             level['pass'] = False
             levels.append(level)
             continue
-        weights = json.loads((folder / 'weights.json').read_text(encoding='utf-8'))
+        (folder / 'weights.json').write_text(json.dumps(weights, indent=1), encoding='utf-8')
         level['weights'] = weights
         if weights.get('unweighted_vertices'):
             level['failures'].append(f'{weights["unweighted_vertices"]} LOD vertices without weights')
-        exported = blender(['--python', str(EXPORT), '--', '--rig', str(folder / 'lod.blend'), '--out',
-                            str(export_dir / f'lod{n}'), '--format', 'both', '--name', f'{name}_LOD{n}'], 1800)
-        (folder / 'export.log').write_text(exported.stdout + exported.stderr, encoding='utf8')
+        scene_route().export(document[0], bound, document[2], export_dir / f'lod{n}', f'{name}_LOD{n}')
         split_path = export_dir / f'lod{n}' / 'split-report.json'
         split = json.loads(split_path.read_text(encoding='utf-8')) if split_path.is_file() else {}
         level['export_status'] = split.get('status')
         level['fbx'] = str(export_dir / f'lod{n}' / f'SKM_{name}_LOD{n}.fbx')
         level['glb'] = str(export_dir / f'lod{n}' / f'SKM_{name}_LOD{n}.glb')
         if split.get('status') != 'pass' or not Path(level['fbx']).is_file() or not Path(level['glb']).is_file():
-            level['failures'].append(f'LOD export failed: {split.get("failures", exported.returncode)}')
+            level['failures'].append(f'LOD export failed: {split.get("failures", "no split-report.json")}')
         elif lod0_glb:
             binding = material_binding(level['glb'])
             level['material_equals_lod0'] = binding is not None and binding == material_binding(lod0_glb)
@@ -1195,263 +1171,23 @@ def rom_board(unreal_out, tile_height=768):
     return target, []
 
 
-# ---- inside Blender ----------------------------------------------------------------------------------------------
-def part_coincident(me):
-    """Two sheets that touch at a vertex have two vertices at one point. A tool that welds by position joins them, an edge
-    between two such places then has four faces, and geometry.validate refuses every LOD of the mesh. On the mesh me, the source of the LODs and never the delivered one, all but one of the vertices at such a
-    place move 0.1 mm into their own sheet. Returns how many moved; a mesh without such an edge stays as it is."""
-    at, faces, near = {}, {}, {}
-    for v in me.vertices:
-        at.setdefault(tuple(v.co), []).append(v.index)
-    place = {i: k for k, same in enumerate(at.values()) for i in same}
-    for p in me.polygons:
-        for a, b in p.edge_keys:
-            edge = tuple(sorted((place[a], place[b])))
-            faces[edge] = faces.get(edge, 0) + 1
-            near.setdefault(a, set()).add(b)
-            near.setdefault(b, set()).add(a)
-    crowded = {k for edge, n in faces.items() if n > 2 for k in edge}
-    moves = {}
-    for k, same in enumerate(at.values()):
-        for i in same[1:] if k in crowded else ():
-            co = me.vertices[i].co
-            moves[i] = co + (sum((me.vertices[j].co for j in near[i]), co * 0) / len(near[i]) - co).normalized() * 1e-4
-    for i, co in moves.items():
-        me.vertices[i].co = co
-    return len(moves)
-
-
-def blender_prepare(config_path):
-    import bpy
-    import numpy as np
-    sys.path.insert(0, str(ROOT / 'Pipeline/render'))
-    import blender_render_standard as standard
-    c = json.loads(Path(config_path).read_text(encoding='utf-8'))
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.open_mainfile(filepath=c['rig'], load_ui=False)
-    skinned = [o for o in bpy.data.objects if o.type == 'MESH'
-               and any(m.type == 'ARMATURE' and m.object for m in o.modifiers)]
-    if len(skinned) != 1:
-        raise SystemExit(f'one skinned mesh expected, found {[o.name for o in skinned]}')
-    mesh = skinned[0]
-    arm = next(m.object for m in mesh.modifiers if m.type == 'ARMATURE' and m.object)
-    slots = [m for m in mesh.data.materials]
-    if len(slots) != 1 or slots[0] is None:
-        raise SystemExit(f'{mesh.name}: one material (one texture set) expected, found {[m.name if m else None for m in slots]}')
-
-    def image(path, colorspace):
-        img = bpy.data.images.load(str(Path(path).resolve()), check_existing=True)
-        img.colorspace_settings.name = colorspace
-        return img
-
-    def gltf_output_group():
-        """The glTF exporter's 'glTF Material Output' group (io_scene_gltf2 material_helpers) with its Occlusion input:
-        fed by the ORM's R, the GLB declares the ORM image as the occlusion texture too (render and FBX ignore it)."""
-        group = bpy.data.node_groups.get('glTF Material Output')
-        if group is None:
-            group = bpy.data.node_groups.new('glTF Material Output', 'ShaderNodeTree')
-            group.nodes.new('NodeGroupInput')
-            group.nodes.new('NodeGroupOutput')
-        if not any(i.item_type == 'SOCKET' and i.in_out == 'INPUT' and i.name == 'Occlusion'
-                   for i in group.interface.items_tree):
-            group.interface.new_socket('Occlusion', in_out='INPUT', socket_type='NodeSocketFloat')
-        return group
-
-    materials = []
-    for mat in slots:
-        mat.use_nodes = True
-        # one-sided, as the Unreal material of an opaque set (engine_check.py judge), two-sided for a masked one and with --two-sided: the
-        # glTF exporter writes doubleSided from this flag (Blender's default False exports doubleSided true) and the
-        # UzEngine cook derives the .uzmat twoSided from the GLB; Cycles renders and the FBX ignore it
-        mat.use_backface_culling = 'alpha_cutoff' not in c and not c.get('two_sided')
-        nt = mat.node_tree
-        nt.nodes.clear()
-        out = nt.nodes.new('ShaderNodeOutputMaterial')
-        bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
-        nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
-        base = nt.nodes.new('ShaderNodeTexImage')
-        base.image = image(c['basecolor'], 'sRGB')
-        nt.links.new(base.outputs['Color'], bsdf.inputs['Base Color'])
-        if 'alpha_cutoff' in c:
-            # 1 - (alpha < cutoff): the node pair the glTF exporter writes as alphaMode MASK with that alphaCutoff
-            base.image.alpha_mode = 'CHANNEL_PACKED'                      # the colour under the cut stays as painted
-            below, kept = nt.nodes.new('ShaderNodeMath'), nt.nodes.new('ShaderNodeMath')
-            below.operation, kept.operation = 'LESS_THAN', 'SUBTRACT'
-            below.inputs[1].default_value, kept.inputs[0].default_value = c['alpha_cutoff'], 1.0
-            nt.links.new(base.outputs['Alpha'], below.inputs[0])
-            nt.links.new(below.outputs['Value'], kept.inputs[1])
-            nt.links.new(kept.outputs['Value'], bsdf.inputs['Alpha'])
-        orm = nt.nodes.new('ShaderNodeTexImage')
-        orm.image = image(c['orm'], 'Non-Color')
-        sep = nt.nodes.new('ShaderNodeSeparateColor')
-        nt.links.new(orm.outputs['Color'], sep.inputs['Color'])
-        nt.links.new(sep.outputs['Green'], bsdf.inputs['Roughness'])
-        nt.links.new(sep.outputs['Blue'], bsdf.inputs['Metallic'])
-        gltf = nt.nodes.new('ShaderNodeGroup')
-        gltf.node_tree = gltf_output_group()
-        nt.links.new(sep.outputs['Red'], gltf.inputs['Occlusion'])
-        normal = nt.nodes.new('ShaderNodeTexImage')
-        normal.image = image(c['normal'], 'Non-Color')
-        nmap = nt.nodes.new('ShaderNodeNormalMap')
-        nt.links.new(normal.outputs['Color'], nmap.inputs['Color'])
-        nt.links.new(nmap.outputs['Normal'], bsdf.inputs['Normal'])
-        materials.append({'material': mat.name, 'base_color_image': base.image.filepath,
-                          'normal_image': normal.image.filepath, 'orm_image': orm.image.filepath})
-        if c.get('emissive'):
-            emissive = nt.nodes.new('ShaderNodeTexImage')
-            emissive.image = image(c['emissive'], 'sRGB')
-            nt.links.new(emissive.outputs['Color'], bsdf.inputs['Emission Color'])
-            bsdf.inputs['Emission Strength'].default_value = 1.0          # exported as emissiveFactor 1
-            materials[-1]['emissive_image'] = emissive.image.filepath
-    arm.data.pose_position = 'REST'
-    bpy.context.view_layer.update()
-    evaluated = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    co = np.array([mesh.matrix_world @ v.co for v in evaluated.data.vertices])
-    lo, hi = co.min(0), co.max(0)
-    # the rest data of the exported skeleton (the SKM exporter's bone policy) for the engine check's judge, in metres
-    # before the export fix, as export_skm_blender.py's skm_rest.json
-    sys.path.insert(0, str(ROOT))
-    from Pipeline.engine.export_split_regions_blender import load_export_bone_names
-    selected = load_export_bone_names()(arm.data.bones, [])
-    bones = {b.name: {'parent': b.parent.name if b.parent else None,
-                      'head': [float(v) for v in (arm.matrix_world @ b.head_local)],
-                      'matrix_local': [list(map(float, r)) for r in (arm.matrix_world @ b.matrix_local)]}
-             for b in arm.data.bones if b.name in selected}
-    bpy.ops.wm.save_as_mainfile(filepath=c['textured'])
-    # the LOD0 geometry alone (no skin, no materials) for the toolbox simplifier: metres, glTF Y up
-    parted = part_coincident(mesh.data)
-    for o in bpy.context.view_layer.objects:
-        o.select_set(o is mesh)
-    bpy.context.view_layer.objects.active = mesh
-    bpy.ops.export_scene.gltf(filepath=c['static_glb'], export_format='GLB', use_selection=True, export_yup=True,
-                              export_normals=True, export_texcoords=True, export_materials='NONE',
-                              export_animations=False, export_skins=False, export_apply=False)
-
-    scene = bpy.context.scene
-    for o in scene.objects:
-        o.hide_render = o is not mesh
-    standard.apply(str(ROOT / 'Pipeline/render/Render-Comparison-Standard.json'), scene, preset='ref_match')
-    standard.use_gpu(scene)
-    scene.render.resolution_x = scene.render.resolution_y = c['resolution']
-    cam = bpy.data.objects.new('EngineCam', bpy.data.cameras.new('EngineCam'))
-    scene.collection.objects.link(cam)
-    scene.camera = cam
-    cam.data.type, cam.data.clip_end = 'ORTHO', 100
-    centre = (lo + hi) / 2
-    cam.data.ortho_scale = float(max(hi[2] - lo[2], hi[0] - lo[0], hi[1] - lo[1])) * 1.1
-    renders = []
-    for view, (direction, rotation) in VIEWS.items():
-        cam.location = tuple(centre + np.array(direction) * 10.0)
-        cam.rotation_euler = rotation
-        path = Path(c['review']) / f'engine-{view}.png'
-        scene.render.filepath = str(path)
-        bpy.ops.render.render(write_still=True)
-        renders.append(str(path))
-    Path(c['prepare']).write_text(json.dumps({
-        'mesh': mesh.name, 'armature': arm.name, 'faces': len(mesh.data.polygons), 'materials': materials,
-        'tris': sum(len(p.vertices) - 2 for p in mesh.data.polygons), 'verts': len(mesh.data.vertices),
-        'lod_source_vertices_parted': parted, 'bones': bones, 'bounds_m': {'min': lo.round(5).tolist(), 'max': hi.round(5).tolist()},
-        'height_m': round(float(hi[2] - lo[2]), 5), 'renders': renders}, indent=1), encoding='utf-8')
-    print('ENGINE_PREPARED', mesh.name, flush=True)
-
-
-def blender_lod(config_path):
-    """One LOD level: the toolbox's simplified GLB bound to the LOD0 armature with the LOD0 material and the weights of
-    the nearest LOD0 vertex (rest pose), saved as a one-skinned-mesh .blend for export_split_regions_blender.py."""
-    import bpy
-    from mathutils import Matrix
-    from mathutils.kdtree import KDTree
-    c = json.loads(Path(config_path).read_text(encoding='utf-8'))
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.open_mainfile(filepath=c['textured'], load_ui=False)
-    lod0 = next(o for o in bpy.data.objects if o.type == 'MESH'
-                and any(m.type == 'ARMATURE' and m.object for m in o.modifiers))
-    arm = next(m.object for m in lod0.modifiers if m.type == 'ARMATURE' and m.object)
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=c['simplified'])
-    imported = [o for o in bpy.data.objects if o not in before]
-    meshes = [o for o in imported if o.type == 'MESH']
-    if len(meshes) != 1:
-        raise SystemExit(f'the simplified GLB holds {len(meshes)} meshes, expected one')
-    lod = meshes[0]
-    bpy.context.view_layer.update()
-    lod.data.transform(lod.matrix_world)
-    lod.parent = None
-    lod.matrix_world = Matrix.Identity(4)
-    for o in imported:
-        if o is not lod:
-            bpy.data.objects.remove(o, do_unlink=True)
-    lod.data.materials.clear()
-    lod.data.materials.append(lod0.data.materials[0])
-    for p in lod.data.polygons:
-        p.material_index = 0
-        p.use_smooth = True
-    kd = KDTree(len(lod0.data.vertices))
-    for v in lod0.data.vertices:
-        kd.insert(v.co, v.index)
-    kd.balance()
-    names = {g.index: g.name for g in lod0.vertex_groups}
-    lod.vertex_groups.clear()
-    groups = {name: lod.vertex_groups.new(name=name) for name in names.values()}
-    unweighted, farthest = 0, 0.0
-    for v in lod.data.vertices:
-        _, index, distance = kd.find(v.co)
-        farthest = max(farthest, distance)
-        source = lod0.data.vertices[index].groups
-        if not source:
-            unweighted += 1
-        for g in source:
-            groups[names[g.group]].add([v.index], g.weight, 'REPLACE')
-    lod.parent = arm
-    lod.matrix_parent_inverse = Matrix.Identity(4)
-    modifier = lod.modifiers.new('Armature', 'ARMATURE')
-    modifier.object = arm
-    modifier.use_vertex_groups = True
-    lod.name = lod.data.name = c['name']
-    bpy.data.objects.remove(lod0, do_unlink=True)
-    bpy.ops.wm.save_as_mainfile(filepath=c['blend'])
-    Path(c['receipt']).write_text(json.dumps({
-        'object': lod.name, 'vertices': len(lod.data.vertices), 'faces': len(lod.data.polygons),
-        'tris': sum(len(p.vertices) - 2 for p in lod.data.polygons), 'vertex_groups': len(lod.vertex_groups),
-        'unweighted_vertices': unweighted, 'max_nearest_lod0_distance_m': round(farthest, 6),
-        'method': 'weights of the nearest LOD0 vertex (rest pose)'}, indent=1), encoding='utf-8')
-    print('LOD_BOUND', lod.name, flush=True)
-
-
-def blender_distance(config_path):
-    """Largest two-sided distance between the surfaces of the LOD0 and a level: LOD_DISTANCE_SAMPLES area-weighted points
-    per side, every vertex and every triangle centre, each to the nearest point of the other surface."""
-    from mathutils.bvhtree import BVHTree
-    c = json.loads(Path(config_path).read_text(encoding='utf-8'))
-    meshes = [glb_triangles(c[key])[0] for key in ('lod0', 'lod')]
-
-    def tree(mesh):
-        return BVHTree.FromPolygons(mesh.reshape(-1, 3).tolist(), np.arange(len(mesh) * 3).reshape(-1, 3).tolist())
-
-    def points(mesh, seed):
-        rng = np.random.default_rng(seed)
-        area = np.linalg.norm(np.cross(mesh[:, 1] - mesh[:, 0], mesh[:, 2] - mesh[:, 0]), axis=1)
-        chosen = mesh[rng.choice(len(mesh), LOD_DISTANCE_SAMPLES, p=area / area.sum())]
-        at = rng.random((LOD_DISTANCE_SAMPLES, 2))
-        over = at.sum(1) > 1
-        at[over] = 1 - at[over]
-        inside = (chosen[:, 0] + at[:, :1] * (chosen[:, 1] - chosen[:, 0]) + at[:, 1:] * (chosen[:, 2] - chosen[:, 0]))
-        return np.concatenate([inside, np.unique(mesh.reshape(-1, 3), axis=0), mesh.mean(1)])
-
-    trees = [tree(m) for m in meshes]
-    sides = [np.array([trees[1 - k].find_nearest(p)[3] for p in points(meshes[k], k + 1).tolist()]) for k in (0, 1)]
-    both = np.concatenate(sides)
-    Path(c['out']).write_text(json.dumps({
-        'max_m': float(both.max()), 'p95_m': float(np.percentile(both, 95)), 'samples': len(both),
-        'source_to_result_max_m': float(sides[0].max()), 'result_to_source_max_m': float(sides[1].max()),
-        'measured_by': 'engine_export_stage.py blender_distance'}, indent=1), encoding='utf-8')
-    print('LOD_DISTANCE', float(both.max()), flush=True)
-
-
 # ---- stage --------------------------------------------------------------------------------------------------------
-def blender(argv, timeout_s):
-    return subprocess.run([str(BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', *argv],
-                          capture_output=True, text=True, encoding='utf8', errors='replace', timeout=timeout_s)
+def scene_route():
+    """export_scene.py: the export from the scene document of the rig, without Blender."""
+    if str(ROOT / 'Pipeline/engine') not in sys.path:
+        sys.path.insert(0, str(ROOT / 'Pipeline/engine'))
+    import export_scene
+    return export_scene
+
+
+def check_pictures(low, maps, review, size, cutoff):
+    """The pictures of VIEWS and what was said. Without them the receipt fails by their number, as for any other missing file."""
+    sys.path.insert(0, str(ROOT / 'Pipeline/creature'))
+    import check_views
+    try:
+        return check_views.delivered(low, maps, VIEWS, review, size, cutoff), f'{len(VIEWS)} pictures by {check_views.CATALOG}'
+    except (OSError, RuntimeError, ValueError, SystemExit) as problem:
+        return [], f'{type(problem).__name__}: {problem}'
 
 
 def run(a):
@@ -1532,7 +1268,7 @@ def run(a):
     work, export_dir, review, deliver = out / 'work', out / 'export', out / 'review', out / 'deliver'
     for folder in (work, review):
         folder.mkdir(parents=True, exist_ok=False)
-    # step 1: the delivered textures first; Blender, the GLB and the UzEngine cook all take these
+    # step 1: the delivered textures first; the export, the GLB and the UzEngine cook all take these
     maps = {'BaseColor': inputs['basecolor'], 'Normal': inputs['normal'], 'ORM': inputs['orm']}
     if 'emissive' in inputs:
         maps['Emissive'] = inputs['emissive']
@@ -1554,40 +1290,37 @@ def run(a):
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     from Pipeline.engine.final_delivery_stage import MASK_CUTOFF
-    config = work / 'prepare-config.json'
-    config.write_text(json.dumps({'rig': str(inputs['rig']), 'basecolor': str(embedded['BaseColor']),
-                                  'normal': str(embedded['Normal']), 'orm': str(embedded['ORM']),
-                                  **({'emissive': str(embedded['Emissive'])} if 'Emissive' in embedded else {}),
-                                  **({'alpha_cutoff': MASK_CUTOFF} if 'Opacity' in delivered else {}),
-                                  **({'two_sided': True} if a.two_sided else {}),
-                                  'textured': str(work / 'textured.blend'), 'review': str(review),
-                                  'static_glb': str(work / 'lod0-static.glb'),
-                                  'prepare': str(work / 'prepare.json'), 'resolution': a.resolution}), encoding='utf-8')
-    prepared = blender(['--python', str(Path(__file__).resolve()), '--', '--blender-prepare', str(config)], 1800)
-    (work / 'prepare.log').write_text(prepared.stdout + prepared.stderr, encoding='utf8')
-    if prepared.returncode or not (work / 'prepare.json').is_file():
-        print(f'FAIL: prepare exit {prepared.returncode}')
-        return failed(f'prepare exit {prepared.returncode}: {(prepared.stdout + prepared.stderr)[-800:]}')
-    exported = blender(['--python', str(EXPORT), '--', '--rig', str(work / 'textured.blend'), '--out', str(export_dir),
-                        '--format', 'both', '--name', name] + (['--parts', str(parts), '--render'] if parts else []), 1800)
-    (work / 'export.log').write_text(exported.stdout + exported.stderr, encoding='utf8')
-    split_path = export_dir / 'split-report.json'
-    split = json.loads(split_path.read_text(encoding='utf-8')) if split_path.is_file() else {
-        'status': 'fail', 'failures': [f'export exit {exported.returncode}: {(exported.stdout + exported.stderr)[-800:]}']}
+    cutoff = MASK_CUTOFF if 'Opacity' in delivered else None
+    try:
+        scene, mesh = scene_route().open_rig(inputs['rig'], work)
+        document = scene, mesh, scene_route().prepare(scene, mesh, embedded, work, cutoff, a.two_sided)
+    except Exception as problem:                                      # whatever it is, it belongs into the receipt
+        print(f'FAIL: prepare: {problem}')
+        return failed(f'prepare: {type(problem).__name__}: {problem}')
+    renders, said = check_pictures(work / 'lod0-static.glb', {**{k: delivered[k] for k in delivered if k != 'Opacity'}, **({'BaseColor': embedded['BaseColor']} if 'Opacity' in delivered else {})},
+                                   review, a.resolution, MASK_CUTOFF if 'Opacity' in delivered else None)
+    (work / 'pictures.log').write_text(said + '\n', encoding='utf8')
+    try:
+        split = scene_route().split_export(*document, export_dir, name, parts) if parts else scene_route().export(*document, export_dir, name)
+    except (OSError, RuntimeError, ValueError, KeyError) as problem:
+        split = {'status': 'fail', 'failures': [f'export: {type(problem).__name__}: {problem}']}
     export_dir.mkdir(exist_ok=True)
     # step 3: the GLB's embedded images decoded against the delivered maps (the cook's input, AO in the ORM's R)
     glb = export_dir / f'SKM_{name}.glb'
     glb_textures = glb_texture_check(
         glb, delivered, {k: textures[0][f'texture_{k}']['sha256'] for k in delivered}) if split.get('status') == 'pass' and glb.is_file() else {
         'glb': str(glb), 'pass': False, 'materials': [], 'problems': ['not checked: the export failed']}
-    # the high as FBX for the delivery set, with the export settings the bake's high takes (metres, -Z forward, Y up)
-    high_script, high_fbx = work / 'export_high.py', work / f'{name}_High.fbx'
-    high_script.write_text(EXPORT_HIGH, encoding='utf8')
-    high_run = subprocess.run([str(BLENDER), '-b', str(inputs['high']), '--factory-startup', '--python-exit-code', '2',
-                               '--python', str(high_script), '--', a.high_object, str(high_fbx)],
-                              capture_output=True, text=True, encoding='utf8', errors='replace', timeout=1800)
-    (work / 'high-fbx.log').write_text(high_run.stdout + high_run.stderr, encoding='utf8')
-    prepare = json.loads((work / 'prepare.json').read_text(encoding='utf-8'))
+    # the high as FBX for the delivery set, with the export settings Painter's high takes (metres, -Z forward, Y up)
+    sys.path.insert(0, str(ROOT / 'Pipeline/scene'))
+    import fbx as fbx_out
+    high_fbx = work / f'{name}_High.fbx'
+    try:
+        fbx_out.high(inputs['high'], a.high_object, high_fbx)
+        said = f'written and read back by {fbx_out.tool()}'
+    except (OSError, RuntimeError, ValueError) as problem:      # no file: delivery_set names it as missing
+        said = f'{type(problem).__name__}: {problem}'
+    (work / 'high-fbx.log').write_text(said + '\n', encoding='utf8')
+    prepare = {**json.loads((work / 'prepare.json').read_text(encoding='utf-8')), 'renders': renders}
     # the rest data of the delivered FBX (engine_check.py --delivered-fbx judges the Unreal import against it), with the
     # lineage its --rom-rig gate requires: the registered rig hashed before the preparation and again after the export;
     # a changed rig fails the receipt below
@@ -1602,12 +1335,12 @@ def run(a):
             'bbox_m': prepare['bounds_m'], 'tris_total': prepare['tris'],
             'bone_export_policy': {'included': sorted(prepare['bones'])},
             'fbx': f'deliver/SKM_{name}.fbx', 'fbx_sha256': sha256(low_fbx) if low_fbx.is_file() else None,
-            'fbx_units': 'cm (scene unit scale 0.01, armature x100 applied), root bone identity'}
+            'fbx_units': 'cm, root bone identity'}
     (export_dir / 'skm_rest.json').write_text(json.dumps(rest, indent=1), encoding='utf-8')
     ratios = [float(r) for r in a.lod_ratios.split(',') if r]
     fractions = [float(f) for f in a.lod_error_fractions.split(',') if f]
     allowances = [f * prepare['height_m'] for f in fractions]
-    lods = lod_levels(work, export_dir, name, work / 'lod0-static.glb', work / 'textured.blend', ratios,
+    lods = lod_levels(work, export_dir, name, work / 'lod0-static.glb', document, ratios,
                       allowances, lod_pin, glb, collapse_pin, lod_routes) if split.get('status') == 'pass' and ratios else []
     extra = {'skm_rest': (export_dir / 'skm_rest.json', 'skm_rest.json')}
     for level in lods:
@@ -1649,7 +1382,8 @@ def run(a):
     if result['failures']:
         result['status'] = 'fail'
     result['tools'] = {rel: sha256(ROOT / rel) for rel in ('Pipeline/engine/engine_export_stage.py',
-                                                           'Pipeline/engine/export_split_regions_blender.py',
+                                                           'Pipeline/engine/export_scene.py', 'Pipeline/hair/dress.py', 'Pipeline/scene/fbx.py',
+                                                           'Pipeline/scene/glb.py',
                                                            'Pipeline/engine/final_delivery_stage.py')}
     (export_dir / 'engine-receipt.json').write_text(json.dumps(result, indent=1), encoding='utf-8')
     print(f'{result["status"].upper()}: {export_dir / "engine-receipt.json"}' +
@@ -1660,7 +1394,7 @@ def run(a):
 def parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--out', required=True)
-    p.add_argument('--rig', required=True, help='the rig stage .blend (one skinned mesh)')
+    p.add_argument('--rig', required=True, help='the rig of the rig stage, one skinned mesh: rig.uzsource or .blend')
     p.add_argument('--basecolor', required=True)
     p.add_argument('--normal', required=True)
     p.add_argument('--orm', required=True)
@@ -1734,11 +1468,4 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    if '--blender-prepare' in sys.argv and '--' in sys.argv:
-        blender_prepare(sys.argv[sys.argv.index('--blender-prepare') + 1])
-    elif '--blender-lod' in sys.argv and '--' in sys.argv:
-        blender_lod(sys.argv[sys.argv.index('--blender-lod') + 1])
-    elif '--blender-distance' in sys.argv and '--' in sys.argv:
-        blender_distance(sys.argv[sys.argv.index('--blender-distance') + 1])
-    else:
-        sys.exit(main())
+    sys.exit(main())

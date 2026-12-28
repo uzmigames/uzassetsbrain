@@ -3,6 +3,11 @@
 python Pipeline/engine/engine_check.py --source RIG.blend --maps MAPS --sets Head Body \
     --name Walker --out ATTEMPT [--objects Body Head]
 
+engine_samples.py reads the rig (.uzsource, body_rig.py) and the clips (animations.uzsource, body_clips.py). An older
+.blend is written down once as such a document by `import.blend`, in OUT/documents; its hash stays the one that is compared.
+The hashes that tie rig, clips and delivery together are those of the file that is given: a chain is made on
+the .uzsource or on the .blend, not on both.
+
 Alternatively --texture-manifest supplies {set: {BaseColor: path, Normal: path, ORM: path}}.
 --masked-sets Hair requires an additional Opacity PNG for each named set; its R
 channel drives a two-sided masked material with a 0.333 clip threshold.
@@ -29,8 +34,10 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +47,6 @@ from Pipeline.production.run import run_bounded  # noqa: E402
 
 ENGINE = ROOT / 'Pipeline/engine'
 PROJECT = ROOT / 'Unreal/Brain.uproject'
-BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 UNREAL = Path(os.environ.get('UZ_UNREAL_EDITOR') or 'C:/Program Files/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe')
 SAFE = re.compile(r'^[A-Za-z][A-Za-z0-9_]{0,60}$')
 CHANNELS = ('BaseColor', 'Normal', 'ORM')
@@ -230,8 +236,8 @@ def judge_clips(clip_set, payload, bones, imported, rendered=None):
     against the source (clip_contract): the receipt's clips record. A clip passes when every process agrees with it."""
     from Pipeline.engine.clip_contract import clip_targets, judge_clip
     expected = clip_targets(payload, bones)
-    record = {'count': len(clip_set['clips']), 'source': {k: clip_set[k] for k in (
-        'clips_json', 'clips_sha256', 'rig_sha256', 'blend', 'blend_sha256')}, 'clips': {}}
+    record = {'count': len(clip_set['clips']), 'source': {k: clip_set[k] for k in ('clips_json', 'clips_sha256', 'rig_sha256', 'blend',
+              'blend_sha256', 'document', 'document_sha256') if k in clip_set}, 'clips': {}}
     reports = [('import', imported.get('clips') or {}, False)]
     if rendered is not None:
         reports.append(('render', rendered.get('clips') or {}, True))
@@ -328,6 +334,35 @@ def collab_lock(action, owner=None, token=None):
     return collab.release('unreal', token)
 
 
+def sampling(mode, *args):
+    """The command that reads a rig or its clips."""
+    return [sys.executable, str(ENGINE / 'engine_samples.py'), mode, *args]
+
+
+def as_document(given, out):
+    """`given`, or what `import.blend` reads out of a .blend, in OUT/documents beside the report of its rig stage."""
+    given = Path(given)
+    if given.suffix.lower() == '.uzsource':
+        return given
+    sys.path[:0] = [p for p in (str(ROOT / 'Pipeline/scene'), str(ROOT / 'Pipeline/rig')) if p not in sys.path]
+    import blend
+    import fbx
+    import uzsource
+    folder = out / 'documents' / given.stem
+    folder.mkdir(parents=True)
+    with tempfile.TemporaryDirectory(dir=folder) as work:
+        scene = fbx.load(given, Path(work))
+    if lost := [m for m in blend.modifiers(scene) if 'ARMATURE' not in m]:
+        raise ValueError(f'{given.name}: apply it first: {lost}')
+    if left := scene.pop('not_carried', None):
+        print('left behind in', given.name, left)
+    uzsource.write(folder / f'{given.stem}.uzsource', scene)
+    report = given.with_name('rig-report.json')
+    if report.is_file():
+        shutil.copyfile(report, folder / report.name)
+    return folder / f'{given.stem}.uzsource'
+
+
 def run_step(argv, out, name, env, deadline):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
@@ -341,7 +376,7 @@ def run_step(argv, out, name, env, deadline):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = parser.add_mutually_exclusive_group(required=True)
-    what.add_argument('--source', help='a rig .blend: the SKM is exported from it (engine_check_blender.py)')
+    what.add_argument('--source', help='a rig .blend or .uzsource: the SKM is exported from it (engine_samples.py)')
     what.add_argument('--delivered-fbx', help='the delivered SKM FBX itself (deliver/SKM_<name>.fbx): imported as is, '
                                               'no re-export; needs --rest')
     parser.add_argument('--rest', help='skm_rest.json of the delivered FBX (engine_export_stage.py)')
@@ -355,14 +390,14 @@ def main(argv=None):
     maps.add_argument('--maps')
     maps.add_argument('--texture-manifest')
     parser.add_argument('--objects', nargs='+')
-    parser.add_argument('--rom-rig', help='approved factory rig.blend; export and validate its exact six ROM poses in Unreal')
-    parser.add_argument('--rom-pose-set', choices=('humanoid', 'quadruped', 'hexapod', 'winged_biped', 'tailed_biped', 'serpent', 'dome_quadruped', 'hooked_serpent', 'knuckle_walker', 'heavy_biped'), default='humanoid',
+    parser.add_argument('--rom-rig', help='approved factory rig.blend or rig.uzsource; export and validate its exact six ROM poses in Unreal')
+    parser.add_argument('--rom-pose-set', choices=('humanoid', 'quadruped', 'hexapod', 'winged_biped', 'tailed_biped', 'serpent', 'dome_quadruped', 'hooked_serpent', 'knuckle_walker', 'heavy_biped', 'hoofed_quadruped'), default='humanoid',
                         help='the rest and the poses of the ROM (rom_contract.POSE_SETS); quadruped: the rig of '
                              'Pipeline/rig/chain_quadruped_rig_stage.py; hexapod: Pipeline/rig/hexapod_rig_stage.py; '
                              'winged_biped: Pipeline/rig/winged_biped_rig_stage.py; tailed_biped: Pipeline/rig/tailed_biped_rig_stage.py; '
                              'serpent: Pipeline/rig/serpent_rig_stage.py; dome_quadruped: Pipeline/rig/dome_quadruped_rig_stage.py; '
                              'hooked_serpent: Pipeline/rig/hooked_serpent_rig_stage.py; '
-                             'knuckle_walker, heavy_biped: rom_turns of the rig-report.json beside the rig')
+                             'knuckle_walker, heavy_biped, hoofed_quadruped: rom_turns of the rig-report.json beside the rig')
     parser.add_argument('--require-rom', action='store_true', help='fail closed unless --rom-rig supplies engine ROM evidence')
     parser.add_argument('--emissive-intensity', type=float, default=1.0,
                         help='EmissiveIntensity of every set whose manifest entry names an Emissive map')
@@ -381,8 +416,8 @@ def main(argv=None):
         if delivered:
             if not args.rest or not source.is_file() or source.suffix.lower() != '.fbx' or source.is_relative_to(ROOT / '_tmp'):
                 raise ValueError('--delivered-fbx must be a durable .fbx outside _tmp, with --rest skm_rest.json')
-        elif not source.is_file() or source.suffix.lower() != '.blend' or source.is_relative_to(ROOT / '_tmp'):
-            raise ValueError('source must be a durable .blend outside _tmp')
+        elif not source.is_file() or source.suffix.lower() not in ('.blend', '.uzsource') or source.is_relative_to(ROOT / '_tmp'):
+            raise ValueError('source must be a durable .blend or .uzsource outside _tmp')
         if not out.is_relative_to(ROOT) or source.is_relative_to(out) or not math.isfinite(args.timeout_min) or args.timeout_min <= 0:
             raise ValueError('output must be inside the workspace, separate from the source; timeout must be positive')
         if (out / 'export/engine-receipt.json').exists():
@@ -421,23 +456,26 @@ def main(argv=None):
             receipt['timings_s']['export'] = 0.0
             receipt['delivered_fbx'] = {'path': str(source), 'sha256': receipt['lineage']['delivered_fbx_sha256']}
         else:
-            receipt['timings_s']['export'] = run_step([str(BLENDER), '-b', '--factory-startup', '--python-exit-code', '2',
-                '--python', str(ENGINE / 'engine_check_blender.py'), '--', '--config', str(config_path)], out, 'blender', env, deadline)
+            read = as_document(source, out)
+            if read != source:
+                config.update(source_document=str(read))
+                write(config_path, config)
+            receipt['timings_s']['export'] = run_step(sampling('source', '--config', str(config_path)), out, 'source', env, deadline)
             source_data = json.loads((out / 'export/skm_rest.json').read_text(encoding='utf8'))
         if args.rom_rig:
             rom_rig = Path(args.rom_rig).resolve()
-            if not rom_rig.is_file() or rom_rig.suffix.lower() != '.blend':
-                raise ValueError('--rom-rig must name the approved rig.blend')
+            if not rom_rig.is_file() or rom_rig.suffix.lower() not in ('.blend', '.uzsource'):
+                raise ValueError('--rom-rig must name the approved rig.blend or rig.uzsource')
             rom_hash = sha(rom_rig)
             from Pipeline.engine.rom_contract import validate_source_link
             validate_source_link(rom_hash, receipt['source_sha256'], source_data if delivered else None)
             payload_path = out / 'export/rom-payload.json'
-            receipt['timings_s']['rom_export'] = run_step([str(BLENDER), '-b', '--factory-startup',
-                '--python-exit-code', '2', '--python', str(ENGINE / 'export_rom_blender.py'), '--',
-                '--rig', str(rom_rig), '--out', str(payload_path),
-                *(['--pose-set', args.rom_pose_set] if args.rom_pose_set != 'humanoid' else [])], out, 'rom-export', env, deadline)
+            read = as_document(rom_rig, out)
+            read_hash = sha(read)
+            receipt['timings_s']['rom_export'] = run_step(sampling('rom', '--rig', str(read), '--out', str(payload_path),
+                *(['--pose-set', args.rom_pose_set] if args.rom_pose_set != 'humanoid' else [])), out, 'rom-export', env, deadline)
             payload = json.loads(payload_path.read_text(encoding='utf8'))
-            if payload.get('rig_sha256') != rom_hash or not payload.get('rest_restored') or sha(rom_rig) != rom_hash:
+            if payload.get('rig_sha256') != read_hash or not payload.get('rest_restored') or sha(rom_rig) != rom_hash:
                 raise RuntimeError('ROM rig lineage/rest preservation failed')
             if payload.get('pose_set', 'humanoid') != args.rom_pose_set:
                 raise RuntimeError('ROM payload carries another pose set than --rom-pose-set')
@@ -449,10 +487,12 @@ def main(argv=None):
             from Pipeline.engine.clip_contract import contact_clips, load_clips
             clip_set = load_clips(args.clips, args.name, source_data.get('source_rig_sha256') if delivered else receipt['source_sha256'])
             set_path, clips_path = out / 'export/clips-source.json', out / 'export/clips-payload.json'
+            document = Path(clip_set['folder']) / 'animations.uzsource'
+            document = document if document.is_file() else as_document(clip_set['blend'], out)
+            clip_set.update(document=str(document), document_sha256=sha(document))
             write(set_path, clip_set)
-            receipt['timings_s']['clips_export'] = run_step([str(BLENDER), '-b', '--factory-startup',
-                '--python-exit-code', '2', '--python', str(ENGINE / 'export_clips_blender.py'), '--',
-                '--clips', str(set_path), '--out', str(clips_path)], out, 'clips-export', env, deadline)
+            receipt['timings_s']['clips_export'] = run_step(sampling('clips',
+                '--clips', str(set_path), '--out', str(clips_path)), out, 'clips-export', env, deadline)
             clips_payload = json.loads(clips_path.read_text(encoding='utf8'))
             boxes = [clips_payload['clips'][c['name']]['bbox_m'] for c in contact_clips(clip_set['clips'])]
             low = [100 * min(b['min'][i] for b in boxes) for i in range(3)]

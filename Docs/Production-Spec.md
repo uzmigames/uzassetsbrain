@@ -14,8 +14,8 @@ which is never in the high.
 
 ## 2. Route C, step by step (target 3 to 6 hours)
 
-The runner registers each stage: `python Pipeline/production/run.py init "Creatures/<Family>/<Name>" --recipe <archetype> --piece 00-Body:body:<objects> --ref canonical=<picture>`, then `next`, `submit`, `review`, `accept`; `run.py --help` explains
-them. Take the recipe of the archetype as it is.
+The runner registers each stage: `python Pipeline/production/run.py init "Creatures/<Family>/<Name>" --piece 00-Body:body:<objects> --ref canonical=<picture>`, then `next`, `submit`, `review`, `accept`; `run.py --help` explains
+them. One recipe, `Pipeline/production/recipes/creature.json`, serves every build and is taken when none is named; it names no script of Blender. What one creature needs of its own goes into a copy, `recipes/creature.<creature>.json`, named with `--recipe`.
 
 0. **Real references** (30 min). Photographs of the real animal, body, garment or thing, side, front and back, several individuals; for a creature that does not exist, part by part (a bat for the wing, a goat for the leg). The ratios that carry the form are measured as a
    range, go into the prompt, and the approved views and the high are measured against them. Outside the range is corrected or said to be on purpose. For study only: note source and licence, no photograph becomes a texture.

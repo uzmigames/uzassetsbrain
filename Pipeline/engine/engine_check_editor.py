@@ -401,7 +401,7 @@ def render_stage():
         width, _, height = [b-a for a,b in zip(bounds['min'],bounds['max'])]
         cx, cy, cz = [(a+b)/2 for a,b in zip(bounds['min'],bounds['max'])]
     distance = max(height * 55 / 36, width * 55 / 24) / 0.88
-    if animation and REPORT['rom'].get('pose_set') in ('quadruped', 'hexapod', 'winged_biped', 'tailed_biped', 'serpent', 'dome_quadruped', 'hooked_serpent', 'knuckle_walker', 'heavy_biped'):
+    if animation and REPORT['rom'].get('pose_set') in ('quadruped', 'hexapod', 'winged_biped', 'tailed_biped', 'serpent', 'dome_quadruped', 'hooked_serpent', 'knuckle_walker', 'heavy_biped', 'hoofed_quadruped'):
         from Pipeline.engine.rom_contract import view_distance
         distance = view_distance([b-a for a,b in zip(bounds['min'],bounds['max'])])
     target = unreal.Vector(cx, cy, cz)

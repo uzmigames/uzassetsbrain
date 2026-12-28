@@ -14,7 +14,7 @@ What a rig must pass and what every creature needs: [Docs/Production-Spec.md](..
 | Hexapod with a pressure sac | `hexapod_skeleton.py` | `hexapod_rig_stage.py` | `hexapod_clips.py`, `_passages.py`, stage `hexapod_anim_stage.py` |
 | Legless, ringed body | `serpent_skeleton.py` | `serpent_rig_stage.py` | `serpent_clips.py` |
 | Legless, on rows of rib hooks | `hooked_serpent_skeleton.py` | `hooked_serpent_rig_stage.py` | `hooked_serpent_clips.py` |
-| Humanoid, any generated mesh | `auto_rig_humanoid_blender.py` | `humanoid_rig_stage.py` | - |
+| Any body, without Blender | `body_rig.py` | `body_rig_stage.py`; range of motion `body_rom_stage.py`, clips `body_anim_stage.py` | - |
 | Humanoid on the MetaHuman's skeleton | `lbs_weights.py`, `garment_conform_mh_blender.py` (`Pipeline/archive/blender/rig/`) | `rig_stage.py` | - |
 
 **A new creature starts from the nearest plan.** Its landmarks (where hips, knees, jaw and tips lie) are data measured on its own low; bone names, weights and the maths of the clips stay. Clips are authored in Python with physics where a body

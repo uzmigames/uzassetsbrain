@@ -13,18 +13,12 @@ import numpy as np
 from PIL import Image
 
 from Pipeline.engine import engine_export_stage, rom_contract
-from Pipeline.engine.engine_check import BLENDER
 from Pipeline.engine.rom_contract import POSE_SETS, mapped, matrix, pose_names, quaternion, targets, view_distance
 
 ROOT = Path(__file__).resolve().parents[3]
+RIG = Path(__file__).parent / 'fixtures/quadruped_rig/rig.uzsource'      # written down once from the rig of the old route
 QUADRUPED = ('rest', 'chains_spread', 'fore_step', 'hind_step', 'crouch', 'bite', 'turn')
 FRAMES = [15, 45, 75, 105, 135, 165, 195]
-MAKE_LOW = '''import sys, bpy, numpy as np
-src, dst = sys.argv[sys.argv.index('--') + 1:]
-for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-d = np.load(src); me = bpy.data.meshes.new('Fixture_Low'); me.from_pydata(d['V'].tolist(), [], d['T'].tolist())
-bpy.context.scene.collection.objects.link(bpy.data.objects.new('Fixture_Low', me))
-bpy.ops.wm.save_as_mainfile(filepath=dst)'''
 
 
 def sha(path):
@@ -92,38 +86,22 @@ class QuadrupedContract(unittest.TestCase):
                 self.assertEqual((board is not None, not problems), (passes, passes), problems)
 
 
-@unittest.skipUnless(BLENDER.is_file(), 'Blender is not installed')
 class QuadrupedExport(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        sys.path.insert(0, str(ROOT / 'Pipeline/rig/tests'))
-        from test_chain_quadruped_skeleton import voxel_mesh
         temp = tempfile.TemporaryDirectory(dir=ROOT / '_tmp')
         cls.addClassCleanup(temp.cleanup)
         cls.dir = Path(temp.name)
-        V, T = voxel_mesh()
-        np.savez(cls.dir / 'mesh.npz', V=V, T=T)
-        (cls.dir / 'make_low.py').write_text(MAKE_LOW)
-        cls.blender(cls.dir / 'make_low.py', cls.dir / 'mesh.npz', cls.dir / 'Fixture_Low.blend')
-        cls.blender(ROOT / 'Pipeline/rig/chain_quadruped_rig_blender.py', '--low', cls.dir / 'Fixture_Low.blend', '--out', cls.dir / 'rig')
-        cls.rig = cls.dir / 'rig/rig.blend'
+        cls.rig = RIG
         cls.before = sha(cls.rig)
-        cls.blender(ROOT / 'Pipeline/engine/export_rom_blender.py', '--rig', cls.rig, '--out', cls.dir / 'rom.json',
-                    '--pose-set', 'quadruped')
+        subprocess.run([sys.executable, str(ROOT / 'Pipeline/engine/engine_samples.py'), 'rom', '--rig', str(cls.rig), '--out', str(cls.dir / 'rom.json'), '--pose-set', 'quadruped'], check=True)
         cls.payload = json.loads((cls.dir / 'rom.json').read_text(encoding='utf8'))
-
-    @staticmethod
-    def blender(script, *args):
-        run = subprocess.run([str(BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(script),
-                              '--', *map(str, args)], capture_output=True, text=True, encoding='utf8', errors='replace')
-        if run.returncode:
-            raise RuntimeError((run.stdout + run.stderr)[-2000:])
 
     def test_lineage_and_method(self):
         p = self.payload
         self.assertEqual((p['pose_set'], tuple(p['poses']), p['rest_restored']), ('quadruped', QUADRUPED, True))
         self.assertEqual((p['rig_sha256'], sha(self.rig)), (self.before, self.before))
-        self.assertEqual(p['method_sha256'], sha(ROOT / 'Pipeline/rig/quadruped_rom_blender.py'))
+        self.assertEqual(p['method_sha256'], sha(ROOT / 'Pipeline/rig/body_rom.py'))
         self.assertEqual(p['pose_source_sha256'], sha(ROOT / 'Pipeline/rig/chain_quadruped_rig_stage.py'))
 
     def test_engine_targets_accept_the_exported_bones(self):

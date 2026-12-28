@@ -5,7 +5,7 @@ POSES = ('rest', 'arms_up', 'arms_forward', 'squat', 'twist', 'head_turn', 'fist
 # A payload, ROM report or receipt without pose_set is the humanoid one. The quadruped poses are those of
 # Pipeline/rig/chain_quadruped_rig_stage.py; the engine camera is frontal, so the chains open sideways (chains_spread).
 # The hexapod poses are those of Pipeline/rig/hexapod_rig_stage.py, the serpent ones of Pipeline/rig/serpent_rig_stage.py,
-# the hooked serpent ones of Pipeline/rig/hooked_serpent_rig_stage.py. knuckle_walker and heavy_biped have no poses in Pipeline: their
+# the hooked serpent ones of Pipeline/rig/hooked_serpent_rig_stage.py. knuckle_walker, heavy_biped and hoofed_quadruped (horse, ox, pig, goat) have no poses in Pipeline: their
 # turns are solved on the rig itself by the rig stage of the creature and read from rom_turns of the rig-report.json beside the rig.
 POSE_SETS = {'humanoid': POSES,
              'quadruped': ('rest', 'chains_spread', 'fore_step', 'hind_step', 'crouch', 'bite', 'turn'),
@@ -16,7 +16,8 @@ POSE_SETS = {'humanoid': POSES,
              'dome_quadruped': ('rest', 'fore_step', 'hind_step', 'crouch', 'head_dig', 'head_left', 'head_right', 'dome_sway', 'pits_swell', 'toes_grip'),
              'hooked_serpent': ('rest', 'gape', 'bite', 'coil_left', 'coil_right', 'raised', 'arch_up', 'hooks_forward', 'hooks_back'),
              'knuckle_walker': ('rest', 'stride_a', 'pass_b', 'crouch', 'punch_l', 'punch_r', 'run_gather', 'rear_up', 'twist_r', 'roar'),
-             'heavy_biped': ('rest', 'raise', 'strike', 'arms_side', 'reach', 'elbows', 'crouch', 'stride_left', 'stride_right', 'head_turn', 'fists')}
+             'heavy_biped': ('rest', 'raise', 'strike', 'arms_side', 'reach', 'elbows', 'crouch', 'stride_left', 'stride_right', 'head_turn', 'fists'),
+             'hoofed_quadruped': ('rest', 'neck_down', 'neck_up', 'neck_side', 'legs_folded', 'legs_far_out', 'legs_wide', 'back_round', 'bent_left', 'mouth_open')}
 FPS = 30
 HOLD = 30
 POSITION_CM = 0.1
@@ -40,7 +41,7 @@ def view_distance(size_cm):
 
 # seen head-on a long low body hides behind its own head, and a dome hides its pits and hind legs: from the front left and above
 ROM_EYES = {'serpent': (0.44, 0.63, 0.64), 'dome_quadruped': (0.60, 0.74, 0.30), 'hooked_serpent': (0.44, 0.63, 0.64),
-            'knuckle_walker': (0.60, 0.74, 0.30)}
+            'knuckle_walker': (0.60, 0.74, 0.30), 'hoofed_quadruped': (0.60, 0.74, 0.30)}
 
 
 def rom_eye(pose_set, size_cm):

@@ -1,6 +1,6 @@
 """Mesh to MetaHuman in Unreal 5.8: conform a new MetaHuman Character to a target mesh, commit its A pose, save,
 export for DCC and export the head/body/full-body skeletal meshes (as assets and as FBX). The body low of the
-humanoid route (Pipeline/production/recipes/humanoid.json -> body/low_uv), driven by Pipeline/archive/blender/engine/mh_conform_low.py.
+humanoid route (Pipeline/archive/recipes/humanoid.json -> body/low_uv), driven by Pipeline/archive/blender/engine/mh_conform_low.py.
 
 Run in the full editor (the commandlet cannot export skeletal meshes), with the arguments as JSON in UE_MH_CONFORM_ARGS:
   set UE_MH_CONFORM_ARGS={"target": "/Game/<Char>/Target/SM_<Char>Target" | "target_fbx": "E:/.../target.fbx",

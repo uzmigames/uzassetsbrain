@@ -10,7 +10,7 @@ Num dos primeiros personagens, as regras já proibiam deformar roupa para encaix
 
 ## A receita
 
-A receita é o arquivo que define a produção de um arquétipo, isto é, de uma família de construção. Ela fixa sete coisas:
+A receita é o arquivo que define a produção de um modelo. Ela fixa sete coisas:
 
 | Elemento | O que fixa |
 |---|---|
@@ -24,7 +24,7 @@ A receita é o arquivo que define a produção de um arquétipo, isto é, de uma
 
 **Regra:** a receita é do projeto; os dados são da criatura. **Por quê:** uma receita que cita uma criatura não serve à próxima. Alturas, contagens, referências e lista de peças moram na pasta da criatura e chegam à receita como arquivos registrados.
 
-**Receitas de fábrica (rota C).** Há uma por arquétipo, em `Pipeline/production/recipes/`. Todas têm uma peça só, o corpo, e as mesmas oito etapas: geração do high, ID por região, low e UV, bake, pintura, rig, verificação na engine e pasta final. O pacote de referências é registrado antes. Use a receita do arquétipo como ela é: o que é especial numa criatura entra só nas contagens automáticas.
+**Receita de fábrica (rota C).** Há uma só, `Pipeline/production/recipes/creature.json`, para criatura ou humanoide de qualquer construção; o controlador a usa quando nenhuma é citada, e ela não chama o Blender. Tem o corpo, com oito etapas: geração do high, ID por região, low e UV, bake, pintura, rig, verificação na engine e pasta final. O pacote de referências é registrado antes. Use a receita como ela é. A criatura que precisa de contagens, tamanhos ou comandos próprios copia o arquivo como `recipes/creature.<criatura>.json` e muda só essas linhas. As oito receitas antigas, uma por arquétipo, estão em `Pipeline/archive/recipes/`.
 
 **Receita por peças (rota P).** A rota P ainda não tem receita de fábrica; ela usa a receita por peças, com uma fonte por slot de jogo. O corpo ganha primeiro base e high. Depois as peças correm em linhas paralelas até o encaixe, e a montagem completa só abre quando todas chegam lá (Capítulo 7). Nunca rode dois comandos ao mesmo tempo na mesma peça (lição 71).
 

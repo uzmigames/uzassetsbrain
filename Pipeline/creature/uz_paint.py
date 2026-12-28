@@ -10,6 +10,7 @@ WORKDIR holds lane.json and stack.json (PAINT_STACK names another stack file); r
              swatches (default <creature>/Concept/Swatches), emissive_map ("emissive"),
              id_map (a repaired copy of the baked ID; `maps` loads it, and `id-map` puts it into a project that is already painted:
              every mask is a colour selection on the ID, so the painted regions follow the new borders),
+             map_fix ({map name of the bake: a repaired copy}, for Normal, WorldNormal, AO, Curvature, Thickness; the baked files are never changed),
              fbx (the mesh that `create` opens; without it the *_Low.fbx of the bake)
   A colour variant of a finished paint is made outside the runner: `attempt` is a folder of its own in <creature>/Temp/painter-preview/, `fbx` a copy
   of the low in it, and owner-preview.json there holds the owner's words that ordered it (run.owner_preview_paint).
@@ -96,7 +97,9 @@ for usage, f in %(maps)r.items():
     r = rs.import_project_resource(f, rs.Usage.TEXTURE, "%(set)s_" + usage, "mesh_maps")
     s.set_mesh_map_resource(ts.MeshMapUsage.__members__[usage], r.identifier())
     got = s.get_mesh_map_resource(ts.MeshMapUsage.__members__[usage]); out[usage] = {"source": f, "resource": got.url() if got else None}
-project.save_as(r"%(spp)s", project.ProjectSaveMode.Full); idle()
+f = r"%(spp)s"                                          # repaired maps into a project that is open: it is saved, not saved as itself
+project.save() if project.file_path() == f else project.save_as(f, project.ProjectSaveMode.Full)
+idle()
 result = {"sets": [x.name() for x in ts.all_texture_sets()], "mesh_maps": out, "file": project.file_path(), "resolution": str(s.get_resolution())}
 '''
 ID_MAP = '''
@@ -195,15 +198,16 @@ for L in R["layers"]:
     if L["type"] == "swatch":
         chans = {CT["BaseColor"], CT["Roughness"], CT["Metallic"], CT["Height"]} | ({CT["Emissive"]} if L.get("emissive") else set())
         if L.get("channels"): chans = {CT[c] for c in L["channels"]}
-        node.active_channels = chans; S = SW + "/" + L["swatch"]
+        node.active_channels = chans; uv = L.get("uv"); S = (WORK if uv else SW) + "/" + L["swatch"]      # uv: photographs laid over the body beforehand, one sheet in the UV of the low, in the work folder
         if "BaseColor" not in L.get("channels", ["BaseColor"]): pass
         elif L.get("base_darken"): node.set_source(CT["BaseColor"], srgb(L["base_darken"]))
         else: info["colour_space"] = space(node.set_source(CT["BaseColor"], res(S + "_tile.png")), True)
         if L.get("emissive"): space(node.set_source(CT["Emissive"], res(S + "_tile.png")), True)
         if CT["Roughness"] in chans: info["rough_space"] = space(node.set_source(CT["Roughness"], res(S + "_rough.png")), False)
-        info["height_space"] = space(node.set_source(CT["Height"], res(S + "_height.png")), False)
+        if not uv or CT["Height"] in chans: info["height_space"] = space(node.set_source(CT["Height"], res(S + "_height.png")), False)
         if CT["Metallic"] in chans: node.set_source(CT["Metallic"], grey(0.0))
-        triplanar(node, EXTENT_CM / L["tile_cm"], L.get("rot", 0))
+        if uv: node.set_projection_mode(ls.ProjectionMode.UV)
+        else: triplanar(node, EXTENT_CM / L["tile_cm"], L.get("rot", 0))
         node.set_blending_mode(ls.BlendingMode.LinearDodge, CT["Height"]); node.set_opacity(L.get("height_op", .3), CT["Height"])
         for c in chans - {CT["Height"]}: node.set_opacity(L.get("op", 1.0), c)
     elif L["type"] == "relief":
@@ -246,7 +250,11 @@ def step(work, cmd, names):
     if cmd == 'create':
         return go(CREATE % {'fbx': u(ROOT / L['fbx'] if 'fbx' in L else one(L['bake'] / 'export', '*_Low.fbx'))}, cmd)
     if cmd == 'maps':
-        m = {k: u(one(L['bake'] / 'maps', f'*_{v}.png')) for k, v in (('Normal', 'Normal'), ('AO', 'AO'), ('WorldSpaceNormal', 'WorldNormal'),
+        fix = L.get('map_fix', {})
+        lost = [q for q in fix.values() if not (ROOT / q).is_file()]
+        if lost:
+            raise SystemExit(f'lane.json: no map_fix {lost}')
+        m = {k: u(ROOT / fix[v] if v in fix else one(L['bake'] / 'maps', f'*_{v}.png')) for k, v in (('Normal', 'Normal'), ('AO', 'AO'), ('WorldSpaceNormal', 'WorldNormal'),
              ('Position', 'Position'), ('Curvature', 'Curvature'), ('Thickness', 'Thickness'))}
         m['ID'] = u(id_picture(L))
         return go(MAPS % {**base, 'maps': m, 'spp': u(L['attempt'] / f'{L["name"]}.uzp')}, cmd)
@@ -278,16 +286,19 @@ def painted_roots(value):
     return None
 
 
-def publish(work):
-    """WORKDIR/progress/raw/ becomes WORKDIR/progress/<n>/, which UzCatalog shows by itself (Pipeline/panel/portal.py): the regions without paint
+def publish(work, maps=None):
+    """`maps`: the folder of an export, which stays as it is. Without it WORKDIR/progress/raw/ becomes WORKDIR/progress/<n>/, which UzCatalog shows by itself (Pipeline/panel/portal.py): the regions without paint
     are grey, by the ID, and progress.json says which are done. The colour map comes last, so nobody finds half a version."""
     import shutil
     import cv2
     import numpy as np
-    work = Path(work).resolve(); L = lane(work); folder = work / 'progress'; raw = folder / 'raw'
+    work = Path(work).resolve(); L = lane(work); folder = work / 'progress'; raw = Path(maps) if maps else folder / 'raw'
     regions = json.loads((work / os.environ.get('PAINT_STACK', 'stack.json')).read_text(encoding='utf-8'))['regions']
-    roots = painted_roots(json.loads((work / 'reply-progress.json').read_text(encoding='utf-8'))) or []
-    done = [r['name'] for r in regions if r['name'] in roots]
+    if maps:                                                 # an export is the whole paint
+        done = [r['name'] for r in regions]
+    else:
+        roots = painted_roots(json.loads((work / 'reply-progress.json').read_text(encoding='utf-8'))) or []
+        done = [r['name'] for r in regions if r['name'] in roots]
     legend = {l['colour']: l['rgb'] for l in json.loads(L['legend'].read_text(encoding='utf-8'))['layers']}
     shown = {r['id'] for r in regions if r['name'] in done}
     def light(path):
@@ -310,7 +321,7 @@ def publish(work):
             cv2.imwrite(str(target / f.name), light(f))
     (target / 'progress.json').write_text(json.dumps({'done': done, 'total': len(regions)}), encoding='utf-8')
     cv2.imwrite(str(target / 'writing.png'), colour); os.replace(target / 'writing.png', target / f'{L["set"]}_BaseColor.png')
-    for old in [raw, *(folder / f'{v:03d}' for v in versions[1:])]:      # the version before stays: the catalogue may be reading it
+    for old in [folder / 'raw', *(folder / f'{v:03d}' for v in versions[1:])]:      # the version before stays: the catalogue may be reading it
         shutil.rmtree(old, ignore_errors=True)
     return f'{len(done)} of {len(regions)} materials'
 
@@ -441,6 +452,12 @@ def run(work, steps):
             return 1
         if name.startswith('region:'):
             painting_now(work, '', name.partition(':')[2])
+        if name == 'export':      # the list stood at the first part of the paint although all of it was ready
+            try:
+                print('in UzCatalog:', publish(work, L['attempt'] / 'maps'), flush=True)
+                painting_now(work, '', [])
+            except (OSError, ValueError, RuntimeError, SystemExit) as exc:
+                print(f'in UzCatalog: not updated, {type(exc).__name__}: {exc}', flush=True)
     painting_now(work, '')
     return 0
 

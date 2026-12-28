@@ -138,7 +138,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 | Ferramenta | O que faz |
 |---|---|
 | [`rig/README.md`](../../Pipeline/rig/README.md) | Qual script serve a qual família de criatura, com os comandos. |
-| [`rig/humanoid_rig_stage.py`](../../Pipeline/rig/humanoid_rig_stage.py), `auto_rig_humanoid_blender.py` | Rig do humanoide fechado: esqueleto da Unreal colocado por marcos, pesos por calor, contagem das pontas dos dedos, simetria e poses de amplitude. |
+| [`rig/body_rig_stage.py`](../../Pipeline/rig/body_rig_stage.py), `body_rig.py`, `body_rom_stage.py`, `body_anim_stage.py` | Rig, poses de amplitude e clipes de um corpo de qualquer construção, sem Blender. |
 | [`rig/quadruped_rig_stage.py`](../../Pipeline/rig/quadruped_rig_stage.py) | Rig do quadrúpede de casco. |
 | [`rig/chain_quadruped_rig_stage.py`](../../Pipeline/rig/chain_quadruped_rig_stage.py), `chain_quadruped_rig_blender.py`, `chain_quadruped_skeleton.py` | Rig do quadrúpede com cadeias: mede o esqueleto no low, calcula os pesos (até 8 por vértice) e roda as nove poses de amplitude. |
 | [`rig/dome_quadruped_rig_stage.py`](../../Pipeline/rig/dome_quadruped_rig_stage.py), `tailed_biped_rig_stage.py`, `winged_biped_rig_stage.py`, `hexapod_rig_stage.py`, `serpent_rig_stage.py`, `hooked_serpent_rig_stage.py` | O mesmo para quadrúpede pesado, bípede com cauda, bípede com asas, criatura de seis pernas, serpente e serpente com ganchos. |

@@ -1,6 +1,6 @@
 """python uz_compose.py UZ_DIR NAME PACKED.npz LEGEND.json OUT_DIR SET [BAKE.json]: one map of every kind from the passes of uz_bake.py. A texel takes the first pass whose ray met the high (its ID is a legend colour); a later pass, with its longer ray, only when it gives the material of the low face.
 Then 24 px of padding by nearest texel. Writes the maps and compose.json (hit fraction, texels a pass gave, texels without any hit and the parts they lie on).
-BAKE.json, optional keys: kin {material: [materials of the high that one part of it may show]}; loose: the material of sheets that hang free over other pieces (Docs/Lessons/bake-loose-plate-in-front-is-a-miss.md)."""
+BAKE.json, optional keys: kin {material: [materials of the high that one part of it may show]}; own_first (true): where the first pass shows another material than the face has and a later one shows its own, the later one is taken; loose: the material of sheets that hang free over other pieces (Docs/Lessons/bake-loose-plate-in-front-is-a-miss.md)."""
 import json, sys, cv2, numpy as np
 from pathlib import Path
 from scipy import ndimage as nd
@@ -10,6 +10,8 @@ z = np.load(packed); names = [str(x) for x in z['names']]; part = np.full((S, S)
 for q, p in zip(z['uv'].reshape(-1, 3, 2) * S, z['part']): t = np.stack([q[:, 0], S - q[:, 1]], 1); cv2.fillConvexPoly(part, np.round((t - .5) * 16).astype(np.int32), int(p), shift=4)
 hit = [np.stack([np.abs(p['ID'][..., :3].astype(int) - c).max(2) <= 2 for c in pal], 2).any(2) for p in P]; mats = [l['material'] for l in json.loads(Path(legend).read_text(encoding='utf-8'))['layers']]; home = z['mat'].astype(int); KIN = cfg.get('kin', {}); assert set(KIN) | {m for v in KIN.values() for m in v} <= set(mats), ('kin names a material the legend does not have', KIN, mats)
 allowed = np.array([[m in KIN.get(mats[h], (mats[h],)) for m in mats] for h in home]); which = lambda im: np.stack([np.abs(im[..., :3].astype(int) - c).max(2) for c in pal], 2).argmin(2); fits = lambda im: allowed[np.clip(part, 0, None), which(im)]; hit = [m if i == 0 else m & ((part < 0) | fits(P[i]['ID'])) for i, m in enumerate(hit)];       # a longer ray may reach the piece next door: it counts only when it gives the material of its own face
+if cfg.get('own_first') and n > 1:       # a short ray that started under a bent plate met the core beneath it: a later pass that shows the material of the face is the better one
+    hit[0] = hit[0] & ~((part >= 0) & ~fits(P[0]['ID']) & np.any(hit[1:], 0))
 loose = cfg.get('loose'); front = None
 if loose:       # a patch of the loose material on a part of another one, thicker than the slip of a border (4 px), is a sheet hanging in front and counts as a miss
     roof = np.array([l['rgb'][::-1] for l in json.loads(Path(legend).read_text(encoding='utf-8'))['layers'] if l['material'] == loose]); assert len(roof) == 1, ('loose names a material the legend does not have', loose); own = pal[home[np.clip(part, 0, None)]]

@@ -1,24 +1,20 @@
 """Export stage of the factory route: the engine receipt rules, the GLB texture check, the pinned programs, the UzEngine
 cook and its gates, the export without a UzEngine, the source rig lineage of the delivered rest data, the engine ROM
-board, the whole stage with Blender's runs stood in (a nonzero cook exit, an image that does not decode, a GLB material
-that is not the texture set, a rig that changes during the export), and one headless run on the skinned column that
-fixtures/skinned-column/fixture.py makes (one combined mesh, FBX + GLB, three lit renders, the UzEngine set, LODs by the
-toolbox when it is built). No test runs a real cook: fake_cook stands in for the toolbox operation.
+board, and the whole stage with its programs stood in (a nonzero cook exit, an image that does not decode, a GLB material
+that is not the texture set, a rig that changes during the export). No test runs a real cook: fake_cook stands in for the
+toolbox operation.
 
 Every run that writes stage files does so inside the repository (fixtures/engine-stage-runs/, ignored by git): the
-exporter refuses a rig under _tmp. A failed headless run is kept there (its path is printed)."""
+exporter refuses a rig under _tmp."""
 import argparse
 from contextlib import redirect_stdout
 import io
 import json
 import os
 from pathlib import Path
-import shutil
 import struct
-import subprocess
 import sys
 import tempfile
-import time
 import unittest
 from unittest import mock
 import zlib
@@ -32,10 +28,11 @@ sys.path.insert(0, str(ROOT))
 from Pipeline.engine import engine_export_stage as stage  # noqa: E402
 from Pipeline.engine import engine_check  # noqa: E402
 from Pipeline.engine import rom_contract  # noqa: E402
+sys.path.insert(0, str(ROOT / 'Pipeline/scene'))
+import fbx  # noqa: E402
+import uzsource  # noqa: E402
 
-BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 FIXTURES = Path(__file__).resolve().parent / 'fixtures'
-COLUMN = FIXTURES / 'skinned-column/fixture.py'     # makes rig.blend, high.blend and lod0-static.glb
 SCRATCH = FIXTURES / 'engine-stage-runs'
 LOD_TOOLBOX = ROOT / stage.TOOLBOX                  # without the built toolbox the headless run makes no LOD
 
@@ -501,22 +498,22 @@ class ReceiptRules(unittest.TestCase):
                 return 0, uv_report(4), ''
             return 0, {'diagnostics_pass': True, 'summary': {}, 'components': [{}]}, ''
 
-        def blender(argv, timeout_s):
-            if '--blender-lod' in argv:
-                config = json.loads(Path(argv[argv.index('--blender-lod') + 1]).read_text(encoding='utf-8'))
-                Path(config['receipt']).write_text(json.dumps({'unweighted_vertices': 0, 'vertex_groups': 2}))
-            else:
-                out, name = Path(argv[argv.index('--out') + 1]), argv[argv.index('--name') + 1]
+        class Route:
+            @staticmethod
+            def bind(scene, mesh, simplified, name):
+                return 'bound', {'unweighted_vertices': 0, 'vertex_groups': 2}
+
+            @staticmethod
+            def export(scene, mesh, folder, out, name):
                 out.mkdir(parents=True, exist_ok=True)
                 (out / f'SKM_{name}.fbx').write_bytes(b'lod')
                 (out / f'SKM_{name}.glb').write_bytes(lod_glb.pop(0) if lod_glb else b'lod')
                 (out / 'split-report.json').write_text(json.dumps({'status': 'pass'}))
-            return subprocess.CompletedProcess(argv, 0, '', '')
 
         def levels(folder, run_toolbox, lod0_glb=None, **route):
-            with mock.patch.object(stage, 'toolbox_json', run_toolbox), mock.patch.object(stage, 'blender', blender):
+            with mock.patch.object(stage, 'toolbox_json', run_toolbox), mock.patch.object(stage, 'scene_route', lambda: Route):
                 return stage.lod_levels(self.dir / folder / 'work', self.dir / folder / 'export', 'X',
-                                        self.dir / 'lod0.glb', self.dir / 'textured.blend', [0.5, 0.25], [0.01, 0.02], pin,
+                                        self.dir / 'lod0.glb', ('scene', 'mesh', 'maps'), [0.5, 0.25], [0.01, 0.02], pin,
                                         lod0_glb, **route)
 
         make_mesh_glb(self.dir / 'lod0.glb', QUAD_A + QUAD_B)
@@ -880,8 +877,8 @@ class ReceiptRules(unittest.TestCase):
         self.assertEqual(stage.receipt(split, prepare(), 1.2, 0.05, self.dir, True, DELIVERED)['status'], 'fail')
 
 
-class StageWithoutBlender(unittest.TestCase):
-    """The whole stage (main, no LODs) with Blender's three runs stood in by the files they write for one 1.2 m skinned
+class StageAlone(unittest.TestCase):
+    """The whole stage (main, no LODs) with export_scene.py stood in by the files they write for one 1.2 m skinned
     mesh with one material, and the cook by fake_cook: what reaches export/engine-receipt.json and Final/. Each test's
     attempt lives in the repository scratch (the stage writes its high-export script into work/), removed after it."""
     def setUp(self):
@@ -897,53 +894,56 @@ class StageWithoutBlender(unittest.TestCase):
         (self.dir / 'engine').mkdir()
 
     @staticmethod
-    def blender(material, embed, during_export=None):
-        """subprocess.run for the prepare, export and high-FBX runs; embed edits the PNG bytes the GLB embeds;
-        during_export runs inside the export run (a rig changed while the stage exports)."""
-        prepared = {}
+    def route(material, embed, during_export=None):
+        """export_scene.py for the prepare and the export; embed edits the PNG bytes the GLB embeds;
+        during_export runs inside the export (a rig changed while the stage exports)."""
+        class Route:
+            @staticmethod
+            def open_rig(rig, work):
+                return 'scene', 'mesh'
 
-        def run(argv, **_):
-            if '--blender-prepare' in argv:
-                c = json.loads(Path(argv[argv.index('--blender-prepare') + 1]).read_text(encoding='utf-8'))
-                prepared.update(c)
-                for key in ('textured', 'static_glb'):
-                    Path(c[key]).write_bytes(b'blender output')
-                renders = [Path(c['review']) / f'engine-{view}.png' for view in stage.VIEWS]
-                for path in renders:
-                    path.write_bytes(png(np.zeros((4, 4, 3))))
-                Path(c['prepare']).write_text(json.dumps({
+            @staticmethod
+            def prepare(scene, mesh, embedded, work, cutoff=None, two_sided=False):
+                (work / 'lod0-static.glb').write_bytes(b'source of the levels')
+                (work / 'prepare.json').write_text(json.dumps({
                     'mesh': 'X_Low', 'armature': 'Armature', 'faces': 10, 'tris': 20, 'verts': 12,
-                    'materials': [{'material': material, 'base_color_image': c['basecolor']}],
+                    'materials': [{'material': material, 'base_color_image': str(embedded['BaseColor'])}],
                     'bones': {'root': {'parent': None, 'head': [0, 0, 0]}}, 'height_m': 1.2,
-                    'bounds_m': {'min': [0, 0, 0], 'max': [0.3, 0.2, 1.2]}, 'renders': [str(p) for p in renders]}),
+                    'bounds_m': {'min': [0, 0, 0], 'max': [0.3, 0.2, 1.2]}}),
                     encoding='utf-8')
-            elif str(stage.EXPORT) in argv:
-                out, name = Path(argv[argv.index('--out') + 1]), argv[argv.index('--name') + 1]
+                return embedded, cutoff
+
+            @staticmethod
+            def export(scene, mesh, prepared, out, name):
+                embedded, cutoff = prepared
                 out.mkdir(parents=True, exist_ok=True)
                 if during_export:
                     during_export()
                 (out / f'SKM_{name}.fbx').write_bytes(b'skinned fbx')
-                pngs = {s: Path(prepared[k]).read_bytes() for s, k in (('base_color', 'basecolor'), ('normal', 'normal'),
-                                                                        ('orm', 'orm'), ('emissive', 'emissive'))
-                        if k in prepared}
-                cut = {'alphaMode': 'MASK', 'alphaCutoff': prepared['alpha_cutoff'], 'doubleSided': True} \
-                    if 'alpha_cutoff' in prepared else {}
+                pngs = {s: Path(embedded[k]).read_bytes() for s, k in (('base_color', 'BaseColor'), ('normal', 'Normal'),
+                                                                       ('orm', 'ORM'), ('emissive', 'Emissive')) if k in embedded}
+                cut = {'alphaMode': 'MASK', 'alphaCutoff': cutoff, 'doubleSided': True} if cutoff is not None else {}
                 make_glb(out / f'SKM_{name}.glb', embed(pngs), material=material, **cut)
-                (out / 'split-report.json').write_text(json.dumps({
-                    'status': 'pass', 'split': False, 'name': name, 'faces_source': 10, 'parts': {},
-                    'combined': {'object': f'SKM_{name}', 'faces': 10, 'tris': 20, 'vertex_groups': 1,
-                                 'material_sections': [{'material': material}],
-                                 'files': {'fbx': {'path': f'SKM_{name}.fbx'}, 'glb': {'path': f'SKM_{name}.glb'}}}}),
-                    encoding='utf-8')
-            elif argv[-1].endswith('_High.fbx'):
-                Path(argv[-1]).write_bytes(b'high fbx')
-            else:
-                raise AssertionError(f'unexpected subprocess {argv}')
-            return subprocess.CompletedProcess(argv, 0, 'fake blender', '')
-        return run
+                split = {'status': 'pass', 'split': False, 'name': name, 'faces_source': 10, 'parts': {},
+                         'combined': {'object': f'SKM_{name}', 'faces': 10, 'tris': 20, 'vertex_groups': 1,
+                                      'material_sections': [{'material': material}],
+                                      'files': {'fbx': {'path': f'SKM_{name}.fbx'}, 'glb': {'path': f'SKM_{name}.glb'}}}}
+                (out / 'split-report.json').write_text(json.dumps(split), encoding='utf-8')
+                return split
+        return Route
 
-    def run_stage(self, folder, cook, material='Body', embed=lambda pngs: pngs, during_export=None, more=()):
-        """main() on the inputs of setUp: (exit code, export/engine-receipt.json, the attempt folder)."""
+    def run_stage(self, folder, cook, material='Body', embed=lambda pngs: pngs, during_export=None, more=(), pictures=None):
+        """main() on the inputs of setUp: (exit code, export/engine-receipt.json, the attempt folder). `pictures` in the
+        place of check_views.delivered."""
+        sys.path.insert(0, str(ROOT / 'Pipeline/creature'))
+        import check_views
+
+        def drawn(low, maps, table, out, size, cutoff=None):
+            self.drawn = {'low': Path(low), 'maps': {k: Path(p) for k, p in maps.items()}, 'size': size, 'cutoff': cutoff}
+            made = [Path(out) / f'engine-{view}.png' for view in table]
+            for path in made:
+                path.write_bytes(png(np.zeros((4, 4, 3))))
+            return [str(p) for p in made]
         out = self.dir / folder
         pins = {'--cook-toolbox': self.dir / 'tb.exe', '--uzpainter': self.dir / 'up.exe'}
         argv = ['--out', str(out), '--rig', str(self.dir / 'rig.blend'), '--high', str(self.dir / 'high.blend'),
@@ -953,7 +953,10 @@ class StageWithoutBlender(unittest.TestCase):
                 '--uzengine-runtime', str(self.dir / 'engine'), *more]
         for flag, path in pins.items():
             argv += [flag, str(path), f'{flag}-sha256', stage.sha256(path)]
-        with mock.patch.object(stage.subprocess, 'run', self.blender(material, embed, during_export)), \
+        with mock.patch.object(stage, 'scene_route', lambda: self.route(material, embed, during_export)), \
+                mock.patch.object(fbx, 'high', lambda source, node, path: Path(path).write_bytes(b'high fbx')), \
+                mock.patch.object(fbx, 'tool', lambda: 'fake.exe'), \
+                mock.patch.object(check_views, 'delivered', pictures or drawn), \
                 mock.patch.object(stage, 'run_cook', cook), redirect_stdout(io.StringIO()):
             code = stage.main(argv)
         return code, json.loads((out / 'export/engine-receipt.json').read_text(encoding='utf-8')), out
@@ -968,6 +971,27 @@ class StageWithoutBlender(unittest.TestCase):
             code = final.main(['--deliver', str(attempt / 'deliver'), '--creature', str(creature), '--attempt', 'a1',
                                '--final'])
         return code, printed.getvalue(), (creature / 'Final').exists()
+
+    def test_the_pictures_show_the_delivered_maps(self):
+        code, receipt, attempt = self.run_stage('plain', fake_cook())
+        self.assertEqual((code, receipt['failures']), (0, []))
+        self.assertEqual([Path(p).name for p in receipt['renders']], ['engine-front.png', 'engine-three_quarter.png', 'engine-back.png'])
+        self.assertEqual(self.drawn, {'low': attempt / 'work/lod0-static.glb', 'size': 1024, 'cutoff': None,
+                                      'maps': {k: attempt / f'deliver/T_X_Body_{k}.png' for k in ('BaseColor', 'Normal', 'ORM')}})
+        (self.dir / 'mask.png').write_bytes(png(np.full((8, 8, 3), 255.)))
+        self.run_stage('cut', fake_cook(), more=['--opacity', str(self.dir / 'mask.png')])
+        from Pipeline.engine.final_delivery_stage import MASK_CUTOFF
+        self.assertEqual(self.drawn['cutoff'], MASK_CUTOFF)
+        self.assertEqual(self.drawn['maps']['BaseColor'].parent.name, 'embed')      # there the mask is its alpha
+        self.assertNotIn('Opacity', self.drawn['maps'])
+
+    def test_a_missing_picture_fails_the_stage_and_says_why(self):
+        def none(*_):
+            raise RuntimeError('UzCatalog wrote no picture')
+        code, receipt, attempt = self.run_stage('blind', fake_cook(), pictures=none)
+        self.assertEqual((code, receipt['failures']), (1, ['0 of 3 renders']))
+        self.assertIn('UzCatalog wrote no picture', (attempt / 'work/pictures.log').read_text(encoding='utf8'))
+        self.assertTrue((attempt / 'deliver/SKM_X.fbx').is_file())                  # what is delivered does not hang on them
 
     def test_emissive_reaches_every_delivery(self):
         glow = np.zeros((8, 8, 3))
@@ -1113,7 +1137,7 @@ class StageWithoutBlender(unittest.TestCase):
         code, receipt, attempt = self.run_stage('exit0', fake_cook())
         self.assertEqual((code, receipt['status'], receipt['failures']), (0, 'pass', []))
         self.assertEqual(self.publish(attempt)[0::2], (0, True))
-        # seq 2075 P1: an otherwise valid report with exit 7 fails the export on that alone; Final/ refuses the attempt
+        # an otherwise valid report with exit 7 fails the export on that alone; Final/ refuses the attempt
         code, receipt, attempt = self.run_stage('exit7', fake_cook(exit_code=7))
         self.assertEqual((code, receipt['status'], receipt['uzengine']['status']), (1, 'fail', 'fail'))
         self.assertEqual(receipt['uzengine']['problems'], ['delivery.cook_uzengine exited 7: a nonzero exit fails the '
@@ -1127,7 +1151,7 @@ class StageWithoutBlender(unittest.TestCase):
         self.assertIn('the UzEngine cook did not pass', printed)
 
     def test_delivered_rest_binds_the_rig_to_the_fbx(self):
-        # seq 2118: the rig hashed before the preparation and after the export, both equal, with the delivered FBX's
+        # the rig hashed before the preparation and after the export, both equal, with the delivered FBX's
         # hash, in the rest data the engine ROM gate (rom_contract.validate_source_link) reads
         rig = self.dir / 'rig.blend'
         digest = stage.sha256(rig)
@@ -1187,190 +1211,3 @@ class StageWithoutBlender(unittest.TestCase):
         self.assertEqual([f.split(':')[0] for f in receipt['failures']], ['UzEngine set'])
         self.assertFalse((attempt / 'export/uzengine').exists())
 
-
-@unittest.skipUnless(BLENDER.is_file() and COLUMN.is_file(),
-                     'Blender or the frozen fixture fixtures/lod-root-20261103 is missing')
-class HeadlessRun(unittest.TestCase):
-    """The whole stage, Blender included, on the skinned column, the attempt in
-    fixtures/engine-stage-runs/headless-<UTC>-*/. The run is removed when every test passed; otherwise it stays there."""
-    @classmethod
-    def setUpClass(cls):
-        # the toolbox only makes the LODs here: without it the stage runs with no LOD level, so the
-        # delivered maps embedded, the AO occlusion, the one-sided material and the cook inside the export still run
-        cls.lods, cls.failed, cls.code = LOD_TOOLBOX.is_file(), False, None
-        SCRATCH.mkdir(parents=True, exist_ok=True)
-        cls.dir = Path(tempfile.mkdtemp(prefix=time.strftime('headless-%Y%m%dT%H%M%SZ-', time.gmtime()), dir=SCRATCH))
-        inputs = cls.dir / 'inputs'
-        inputs.mkdir()
-        made = subprocess.run([str(BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(COLUMN), '--',
-                               str(inputs)], capture_output=True, text=True, encoding='utf8', errors='replace', timeout=300)
-        if made.returncode:
-            raise RuntimeError(made.stdout[-2000:] + made.stderr[-2000:])
-        cls.rig, cls.high = inputs / 'rig.blend', inputs / 'high.blend'
-        cls.rig_sha256 = stage.sha256(cls.rig)
-        rng = np.random.default_rng(1)
-        # 128 px masters delivered at 64 px; the ORM's R (AO) varies, so a dropped or whitened AO channel shows
-        Image.fromarray(rng.integers(60, 200, (128, 128, 3)).astype(np.uint8)).save(inputs / 'X_Body_BaseColor.png')
-        Image.fromarray(np.full((128, 128, 3), (128, 128, 255), np.uint8)).save(inputs / 'X_Body_Normal.png')
-        Image.fromarray(np.dstack([rng.integers(40, 200, (128, 128)), np.full((128, 128), 160),
-                                   np.zeros((128, 128))]).astype(np.uint8)).save(inputs / 'X_Body_ORM.png')
-        (inputs / 'contract.json').write_text(json.dumps({'height_m': 1.2}))
-        (inputs / 'paint.spp').write_bytes(b'painter project')
-        for name, data in (('toolbox.exe', b'toolbox build'), ('UzPainter.exe', b'uzpainter build')):
-            (inputs / name).write_bytes(data)
-        (inputs / 'uzengine-runtime').mkdir()
-        lod_args = (['--lod-toolbox', str(LOD_TOOLBOX)] if cls.lods else
-                    ['--lod-ratios', '', '--lod-error-fractions', ''])
-        with mock.patch.object(stage, 'run_cook', fake_cook()):
-            cls.code = stage.main([
-                '--out', str(cls.dir / 'stage'), '--rig', str(cls.rig),
-                '--basecolor', str(inputs / 'X_Body_BaseColor.png'),
-                '--normal', str(inputs / 'X_Body_Normal.png'), '--orm', str(inputs / 'X_Body_ORM.png'),
-                '--high', str(cls.high), '--spp', str(inputs / 'paint.spp'),
-                '--name', 'Fixture Name', '--set', 'Body', '--contract', str(inputs / 'contract.json'),
-                '--parts', '', '--resolution', '256', '--delivery-px', '64',
-                '--cook-toolbox', str(inputs / 'toolbox.exe'),
-                '--cook-toolbox-sha256', stage.sha256(inputs / 'toolbox.exe'),
-                '--uzpainter', str(inputs / 'UzPainter.exe'), '--uzpainter-sha256', stage.sha256(inputs / 'UzPainter.exe'),
-                '--uzengine-runtime', str(inputs / 'uzengine-runtime')] + lod_args)
-        cls.receipt = json.loads((cls.dir / 'stage/export/engine-receipt.json').read_text(encoding='utf8'))
-
-    def tearDown(self):
-        result = getattr(getattr(self, '_outcome', None), 'result', None)
-        if result is not None and any(test is self or getattr(test, 'test_case', None) is self
-                                      for test, _ in result.failures + result.errors):
-            type(self).failed = True
-
-    @classmethod
-    def tearDownClass(cls):
-        if not cls.failed:
-            shutil.rmtree(cls.dir, ignore_errors=True)
-        else:
-            print(f'\nHeadlessRun: the run is kept (stage exit {cls.code}): {cls.dir}', file=sys.stderr)
-
-    def test_rig_lineage_in_the_delivered_rest(self):
-        # the rig is only read, and the delivered rest binds it to the delivered FBX exactly as the
-        # engine's --rom-rig gate requires
-        self.assertEqual(self.rig_sha256, stage.sha256(self.rig))
-        rest = json.loads((self.dir / 'stage/deliver/skm_rest.json').read_text(encoding='utf8'))
-        fbx = stage.sha256(self.dir / 'stage/deliver/SKM_FixtureName.fbx')
-        self.assertEqual((rest['source_rig_sha256'], rest['source_rig_sha256_after'], rest['source_rig_unchanged'],
-                          rest['fbx_sha256']), (self.rig_sha256, self.rig_sha256, True, fbx))
-        self.assertEqual((self.receipt['source_rig']['unchanged'], self.receipt['source_rig']['sha256_at_receipt']),
-                         (True, self.rig_sha256))
-        rom_contract.validate_source_link(self.rig_sha256, fbx, rest)
-
-    def test_lod0_is_the_unskinned_low(self):
-        # the stage's own LOD0 geometry is the plain export of the low (the fixture's lod0-static.glb) in everything but the
-        # exporter's version, which Blender writes into the file
-        def content(path):
-            data = path.read_bytes()
-            size = int.from_bytes(data[12:16], 'little')
-            head = json.loads(data[20:20 + size])
-            head['asset'].pop('generator')
-            return head, data[20 + size:]
-        self.assertEqual(content(self.dir / 'stage/work/lod0-static.glb'), content(self.dir / 'inputs/lod0-static.glb'))
-
-    def test_one_combined_skinned_mesh(self):
-        # every check but the LOD gate passes on the fixture; the LOD gate is judged in test_lods_by_the_toolbox
-        self.assertEqual([f for f in self.receipt['failures'] if not f.startswith('LODs:')], [])
-        self.assertEqual(self.receipt['split'], False)
-        self.assertEqual(sorted(p.name for p in (self.dir / 'stage/export').iterdir()),
-                         sorted(['SKM_FixtureName.fbx', 'SKM_FixtureName.glb', 'engine-receipt.json', 'skm_rest.json',
-                                 'split-report.json', 'uzengine'] + (['lod1', 'lod2', 'lod3'] if self.lods else [])))
-        self.assertEqual(self.receipt['export_status'], 'pass')
-        self.assertEqual(self.receipt['delivery_files_missing'], 0)
-        self.assertEqual([s['material'] for s in self.receipt['combined']['material_sections']], ['Body'])
-        self.assertAlmostEqual(self.receipt['height_m'], 1.2, places=3)
-
-    def test_lit_renders_and_textured_glb(self):
-        renders = sorted(p.name for p in (self.dir / 'stage/review').glob('engine-*.png'))
-        self.assertEqual(renders, ['engine-back.png', 'engine-front.png', 'engine-three_quarter.png'])
-        glb = (self.dir / 'stage/export/SKM_FixtureName.glb').read_bytes()
-        self.assertIn(b'"images"', glb)
-        self.assertIn(b'metallicRoughnessTexture', glb)
-        self.assertIn(b'occlusionTexture', glb)
-        # one-sided like the Unreal material of an opaque set: the cook derives the .uzmat twoSided from this flag
-        doc = json.loads(glb[20:20 + struct.unpack_from('<I', glb, 12)[0]])
-        self.assertEqual([m.get('doubleSided', False) for m in doc['materials']], [False])
-
-    def test_glb_embeds_the_delivered_maps_with_the_ao(self):
-        # the cook reads the GLB's embedded images: they are the delivered 64 px maps (masters 128 px), decoded and
-        # compared channel by channel, the ORM's R (AO) intact and declared as the occlusion texture of the same image
-        check = self.receipt['glb_textures']
-        self.assertEqual((check['pass'], check['problems']), (True, []))
-        material = check['materials'][0]
-        self.assertTrue(material['occlusion_shares_orm_image'])
-        for slot in ('base_color', 'normal', 'orm', 'occlusion'):
-            entry = material['slots'][slot]
-            self.assertEqual((entry['px'], entry['delivered_px'], entry['bit_depth']), ([64, 64], [64, 64], 16), slot)
-            self.assertEqual(set(entry['max_abs_diff'].values()) | set(entry['max_abs_diff_16bit'].values()), {0}, slot)
-        self.assertEqual(self.receipt['delivery']['textures']['texture_ORM'],
-                         {'delivery_px': [64, 64], 'master_px': [128, 128]})
-        uz = self.receipt['uzengine']
-        self.assertEqual((uz['status'], uz['problems'], uz['cook_inputs_match_glb'], uz['input_glb_matches']),
-                         ('pass', [], True, True))
-        cooked = self.dir / 'stage/deliver/uzengine'
-        self.assertEqual(sorted(p.name for p in cooked.iterdir()),
-                         sorted(['SKM_FixtureName.uzmesh', 'SK_FixtureName.uzskel', 'Body.uzmat', 'cook-report.json']
-                                + [f'Body_{b}.uztexture' for b in ('albedo', 'normal', 'orm', 'emissive')]))
-        manifest = json.loads((self.dir / 'stage/deliver/deliver-manifest.json').read_text(encoding='utf8'))
-        self.assertEqual([(d['delivered']['name'], d['renamed']) for d in manifest['uzengine']['format_discrepancies']],
-                         [('SK_FixtureName.uzskel', False)])
-
-    def test_delivery_set_for_final(self):
-        folder = self.dir / 'stage/deliver'
-        passing = [l['level'] for l in self.receipt['lods']['levels'] if l['pass']]
-        lod_files = sorted(f'SKM_FixtureName_LOD{n}.{k}' for n in passing for k in ('fbx', 'glb'))
-        self.assertEqual(sorted(p.name for p in folder.iterdir()),
-                         sorted(['FixtureName.spp', 'FixtureName_High.fbx', 'SKM_FixtureName.fbx', 'SKM_FixtureName.glb',
-                          *lod_files, 'T_FixtureName_Body_BaseColor.png',
-                          'T_FixtureName_Body_Normal.png', 'T_FixtureName_Body_ORM.png', 'deliver-manifest.json', 'master',
-                          'skm_rest.json', 'unreal-textures.json', 'uzengine']))
-        self.assertEqual(json.loads((folder / 'unreal-textures.json').read_text(encoding='utf8')),
-                         {'Body': {k: f'T_FixtureName_Body_{k}.png' for k in ('BaseColor', 'Normal', 'ORM')}})
-        manifest = json.loads((folder / 'deliver-manifest.json').read_text(encoding='utf8'))
-        self.assertEqual(manifest['missing'], [])
-        self.assertEqual(set(manifest['pending']), {'uzengine_harmonisation', 'assembly_blend'})
-        self.assertEqual(self.receipt['delivery_files_missing'], 0)
-        self.assertGreater((folder / 'FixtureName_High.fbx').stat().st_size, 1000)
-
-    def test_lods_by_the_toolbox_with_weights_carried(self):
-        # three levels with the default command (--uv-weight 10 --max-error E, E = 1/2/4 % of the height); how far a level gets
-        # depends on the toolbox build, and a level that misses its target must fail truthfully and keep the set out of Final/
-        if not self.lods:
-            self.skipTest(f'the toolbox is not built ({LOD_TOOLBOX}): the stage ran without LODs')
-        lods = self.receipt['lods']
-        self.assertEqual((lods['count'], lods['expected']), (3, 3), json.dumps(lods)[:3000])
-        pin = {'path': str(LOD_TOOLBOX.resolve()), 'sha256': stage.sha256(LOD_TOOLBOX)}
-        self.assertEqual(lods['toolbox'], pin)
-        self.assertEqual([l['toolbox'] for l in lods['levels']], [pin] * 3)
-        passed = [l['level'] for l in lods['levels'] if l['pass']]
-        self.assertIn(1, passed)
-        self.assertEqual((lods['passed'], lods['failed']), (len(passed), 3 - len(passed)))
-        for level in lods['levels']:
-            self.assertEqual(level['export_status'], 'pass')
-            self.assertLessEqual(level['surface_distance_max_m'], level['surface_distance_allowance_m'])
-        self.assertEqual(self.code, 0 if len(passed) == 3 else 1, self.receipt['failures'])
-        manifest = json.loads((self.dir / 'stage/deliver/deliver-manifest.json').read_text(encoding='utf8'))
-        self.assertEqual([l['level'] for l in manifest['lods']], [1, 2, 3])
-        for n in (1, 2, 3):
-            weights = json.loads((self.dir / f'stage/work/lod{n}/weights.json').read_text(encoding='utf8'))
-            self.assertEqual((weights['unweighted_vertices'], weights['vertex_groups']), (0, 2))
-            split = json.loads((self.dir / f'stage/export/lod{n}/split-report.json').read_text(encoding='utf8'))
-            self.assertEqual(split['combined']['vertex_groups'], 2)
-            self.assertGreater(split['combined']['weight_sum_total'], 0)
-            islands = json.loads((self.dir / f'stage/work/lod{n}/uv-islands.json').read_text(encoding='utf8'))
-            self.assertIn('diagnostics_pass', islands)
-        # the Final/ step reads this real attempt: a failed level keeps it out of Final/
-        from Pipeline.engine import final_delivery_stage as final
-        _, _, problems, _ = final.plan(self.dir / 'stage/deliver')
-        self.assertEqual(any('LOD' in p and 'failed' in p for p in problems), len(passed) < 3, problems)
-        rest = json.loads((self.dir / 'stage/deliver/skm_rest.json').read_text(encoding='utf8'))
-        self.assertEqual(sorted(rest['bones']), ['head', 'root', 'spine_01'])
-        self.assertEqual(rest['fbx_sha256'], stage.sha256(self.dir / 'stage/deliver/SKM_FixtureName.fbx'))
-        self.assertEqual(self.receipt['delivered_fbx']['sha256'], rest['fbx_sha256'])
-
-
-if __name__ == '__main__':
-    unittest.main()

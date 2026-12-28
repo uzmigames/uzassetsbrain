@@ -3,7 +3,7 @@ Writes low/low.blend, low/low.uzsource (the scene document it is made from), low
 PACKED.npz: co, tri, part, names, mat, uv, report (uz_uv.py). HIGH: arrays (.npz with V and T, or co and tri; metres, in place), a .uzsource, or a .blend, which UzToolbox reads first; HIGH_OBJECT is looked for in the last two.
 VIEWS.json: the table of check_views.py; its views with a centre are added to the turnaround. SHIFT_Z: metres the low moves up to lie on the high.
 TRIM.npz (co, tri, src): the high without loose hair strands no UV can open, its holes closed; src is the face of the high, -1 for a closing face. The two distances and the
-counts are then taken against it, and the report keeps, beside them, the same numbers against the full high and the area taken off (Goat, 2026-12-23).
+counts are then taken against it, and the report keeps, beside them, the same numbers against the full high and the area taken off.
 The low is written by export.blend, the distances are geometry.distance, the audit is uv.audit, all of UzToolbox; counts, layout and pictures are numpy on the processor."""
 import json
 import sys
@@ -18,6 +18,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / 'Pipeline/scene
 import eyes  # noqa: E402
 import fbx  # noqa: E402
 import low_from_packed  # noqa: E402
+import mesh_check  # noqa: E402
 import toolbox  # noqa: E402
 from construction_counts import counts  # noqa: E402
 from Pipeline.qa.construction_counts import VIEWS, count_drops  # noqa: E402
@@ -261,6 +262,7 @@ def main():
     if full:
         report |= {'measured_against': 'the high without the listed strands', 'trimmed': trimmed,
                    'against_the_full_high': {'distance_low_to_high_p95_mm': mm(full[0], 95), 'distance_high_to_low_p95_mm': mm(full[1], 95), 'slices_dropped': full[2]['slices_dropped']}}
+    report['mesh'] = mesh_check.checked(co, tri, left if trim else high)
     report['uv_validation'] = audited
     (low_dir / 'report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
     print('FINAL', len(tri), 'tris', len(per), 'islands', 'mixing', mixing, 'counts dropped', counted['slices_dropped'], 'low-high mm p95', mm(there, 95), 'max', mm(there, 100), 'high-low p95', mm(back, 95))

@@ -15,7 +15,7 @@ parts   {name: bones} what no limb may enter: trunk, head ...
 cage    (n,) bool, optional: the rigid vertices of the rib cage; their convex hull is closed, whatever holes it has
 
 depths() is computed by the Toolbox (uzasset_rig.dll, Toolbox/src/limb_contacts.cpp) in this process, and needs it built, once
-per machine: cmake -S Toolbox -B Toolbox/out && cmake --build Toolbox/out --config Release --target uzasset_rig"""
+per machine: cmake -S Toolbox -B Toolbox/out/fbx && cmake --build Toolbox/out/fbx --config Release --target uzasset_rig"""
 import ctypes
 from functools import lru_cache
 from pathlib import Path
@@ -25,7 +25,7 @@ from scipy.spatial import ConvexHull, QhullError
 
 FEW = 6                            # vertices: a depth fewer than these reach is a fold of the skin, not a limb
 CELL = 0.012                       # cell of the ray grid as a share of the size of the creature
-LIBRARY = Path(__file__).resolve().parents[2] / 'Toolbox/out/Release/uzasset_rig.dll'
+LIBRARY = Path(__file__).resolve().parents[2] / 'Toolbox/out/fbx/Release/uzasset_rig.dll'
 VERSION = 1                        # of its functions, uzrig_version()
 
 
@@ -38,8 +38,8 @@ def library():
     except (OSError, AttributeError) as error:
         found = error
     if found != VERSION:
-        raise RuntimeError(f'the clips need {LIBRARY} version {VERSION} (found: {found}). Build it: cmake -S Toolbox -B Toolbox/out && '
-                           'cmake --build Toolbox/out --config Release --target uzasset_rig')
+        raise RuntimeError(f'the clips need {LIBRARY} version {VERSION} (found: {found}). Build it: cmake -S Toolbox -B Toolbox/out/fbx && '
+                           'cmake --build Toolbox/out/fbx --config Release --target uzasset_rig')
     of, whole, real = np.ctypeslib.ndpointer, ctypes.c_int32, ctypes.c_double
     ints, reals = of(np.int32, flags='C'), of(np.float64, flags='C')
     lib.uzrig_contacts_create.argtypes = [whole, reals, whole, ints, ints, whole, ints, ints, whole, ints, real, real]
