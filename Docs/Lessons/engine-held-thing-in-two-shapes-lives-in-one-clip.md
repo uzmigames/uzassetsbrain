@@ -43,8 +43,10 @@ LESSON_JSON_END -->
 For the ridden animal the twins are read out of each clip once, one whole pose a frame, and written as tracks of the **real** rein bones into an overlay clip. The animation graph lays that overlay over the gait with a layered blend for those bones, at one weight.
 The game sets one switch when the rider sits; the weight goes from 0 to 1 by itself, so that the hand takes the rein up softly. The same weight, turned round, lets the stirrups swing when no foot is in them.
 
-**The way that failed.** First a copy node for each pair, at the end of the graph, was to lay the twin over the real bone. Wiring, names and bindings read back right, the twins were right to 0.0 cm and the weight was 1, and still the real bones stayed 18 to 25 cm from the fist in the running map.
-Why the nodes did nothing was not found. A graph that reads back right is no proof that it moves a bone.
+**The way that failed, and why.** First a copy node for each pair, at the end of the graph, was to lay the twin over the real bone. Wiring, names and bindings read back right, the twins were right to 0.0 cm and the weight was 1, and still the real bones stayed 18 to 25 cm from the fist in the running map.
+The switches of the node (copy translation, copy rotation) are pins of the node, and the value on a pin wins over the value written into the node when the graph is compiled. Written into the node only, they went back to their default, off, and the node copied nothing.
+Set on the pins, the copy nodes work: 0.00 cm between rein and twin in every gait, start and stop of the play test. So both ways are good, the overlay and the copy nodes.
+A graph that reads back right is no proof that it moves a bone; read back the pins as well, not only the node.
 
 **State.** With the overlay the rein was 0.01 cm from its place in the fist in idle, walk and gallop, and it was looked at from both sides in the running map. Not seen yet: turns, a jump, the taking up of the rein at the mount.
 
