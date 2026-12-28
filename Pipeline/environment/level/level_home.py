@@ -19,7 +19,6 @@ if not HOME.is_dir():
 os.environ['LEVEL_HOME'] = HOME.as_posix()                                       # what is called from here starts in another folder
 LEVEL, MAP, PROPS = HOME / 'Project/level', HOME / 'Project/map', HOME / 'Props'
 KIT, BASE = LEVEL / 'kit', LEVEL / 'base'
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 UNREAL = os.environ.get('UZ_UNREAL_EDITOR') or 'C:/Program Files/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe'
 for _d in (HERE.parent, HERE / 'openmap', HERE, MAP, LEVEL):
     if str(_d) not in sys.path:

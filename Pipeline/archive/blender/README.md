@@ -22,3 +22,5 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `rig/auto_rig_humanoid_blender.py`, `rigid_plates.py` and their tests | 5 | `Pipeline/rig/body_rig_stage.py` |
 | `mcp/` | 2 | nothing: the bridge to an open Blender is no longer installed |
 | `panel/glb_preview_blender.py` | 1 | `Pipeline/panel/glb_preview.py` |
+| `environment/props/` | 4 | the files of the same name in `Pipeline/environment/props/` (`prop_fbx.py`, `prop_export.py`, `check_tangents.py`); two paints side by side are photographed by UzCatalog |
+| `environment/foliage/` | 1 | `Pipeline/environment/foliage/to_fbx.py` |

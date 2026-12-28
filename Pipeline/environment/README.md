@@ -7,8 +7,8 @@ The method, its order and its mistakes: [Docs/Environment-Guide.md](../../Docs/E
 
 - **Whose pieces:** `PROPS_HOME` names the folder of the biome, `Environments/<Name>`. Without it every script of `props/` stops and says so. No script is copied into a biome: it holds tables, pictures and results.
 - **The tables:** copy [`props/examples/props_tables.py`](props/examples/props_tables.py) to `Environments/<Name>/Project/props_tables.py`. A chest, a barrel and a beam show every key; only the table `P` has to be there.
-- **Which Python:** the commands below run from the root of the repository. `NUMBA` in the table means: with `PYTHONPATH=Tools/uv-relax-lib` before the command. Two scripts run in `Tools/mesh-venv/Scripts/python.exe`,
-  and the ones that say `blender` in Blender without a window (`UZ_BLENDER`).
+- **Which Python:** the commands below run from the root of the repository. `NUMBA` in the table means: with `PYTHONPATH=Tools/uv-relax-lib` before the command. Two scripts run in `Tools/mesh-venv/Scripts/python.exe`.
+  FBX files and tangents are the work of UzToolbox (`UZASSET3D` names another build of it); nothing here needs Blender.
 - **The processor does it.** Only the generators in [`../generation/local3d/`](../generation/local3d/README.md) need the graphics card.
 
 ## `props/`: the chain, in its order
@@ -29,7 +29,7 @@ The method, its order and its mistakes: [Docs/Environment-Guide.md](../../Docs/E
 | | `NUMBA` `match_tones.py [Name ...]` | the finished colours brought to those of the picture |
 | | `NUMBA` `try_paint.py OUT.jpg Name ...` | the colours on the high beside the picture, in seconds, before any bake |
 | 5 Bake | `prop_bake.py Name ... [-j N] [--size 12]` | normal, AO, world normal, curvature and ID in UzPainter (12 = 4096) |
-| | `blender ... check_tangents.py -- <biome> Name ...` | corners of a low that UzPainter would refuse the whole piece for |
+| | `check_tangents.py Name ...` | corners of a low that UzPainter would refuse the whole piece for |
 | 6 Paint | `NUMBA` `prop_paint.py Name ... [--log2 12]` | masks, UzPainter project, BaseColor, Normal, ORM, Emissive |
 | | `NUMBA` `prop_refine.py Name ... [--into FOLDER]` | the refined paint for pieces seen from close or with a story; the table `REFINED` makes it the paint of a piece |
 | 7 Delivery | `NUMBA` `prop_final.py Name ...` | `Final/`: FBX low with LODs and high, GLB, textures, `.uzp`, the set for UzEngine |
@@ -52,10 +52,10 @@ The method, its order and its mistakes: [Docs/Environment-Guide.md](../../Docs/E
 | `NUMBA` `close_view.py OUT.jpg NAME "az,x0,x1,z0,z1" ...` | a box of the high up close, with the grid |
 | `NUMBA` `rule_view.py OUT.jpg NAME az[,el] ...` | what your functions `rules` and `way` do, before anything is written |
 | `slices.py OUT.png NAME AXIS at,at,...` | cuts through high, middle mesh and low |
-| `blender ... prop_closeup_blender.py -- MESH.glb CAMERAS.json OUT_DIR LABEL=FOLDER ...` | two paints of one mesh under the same light |
+| `prop_export.py PROP_DIR NAME OUT_DIR` | the piece with the maps of `OUT_DIR/Textures`: written once for each of two paints, UzCatalog photographs both in the same light |
 
 **Not called by hand:** `prop_home.py` (paths, tables, which Python), `props.py` (metres, front, camera of the picture; its `paint` makes the stand-in of a level), `props_id.py` (picture to mesh), `prop_parts.py` and
-`prop_unwrap.py` (islands), `paint.py`, `paint_country.py`, `paint_flesh.py` (the recipes of the substances), `prop_fbx.py` and `prop_export.py` (Blender).
+`prop_unwrap.py` (islands), `paint.py`, `paint_country.py`, `paint_flesh.py` (the recipes of the substances), `prop_fbx.py` (the FBX of the low and of the high).
 
 ## Levels
 

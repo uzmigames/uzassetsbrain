@@ -6,7 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
-from prop_home import BLENDER, HERE, HOME, ROOT, UZPAINTER as UZ
+from prop_home import HOME, ROOT, UZPAINTER as UZ
+import prop_fbx
 FLAGS = subprocess.BELOW_NORMAL_PRIORITY_CLASS | subprocess.CREATE_NO_WINDOW; u = lambda p: Path(p).resolve().as_posix()
 MAPS = {'Normal': ['normal_base', 'RGB', '16'], 'AO': ['ambient_occlusion', 'L', '16'], 'WorldSpaceNormal': ['world_space_normals', 'RGB', '16'], 'Curvature': ['curvature', 'L', '16'], 'ID': ['id', 'RGB', '8']}
 
@@ -22,7 +23,7 @@ def surface(v, f, n=600000):
 
 def one(name, size):
     t0 = time.time(); D = HOME / f'Props/{name}/Project'; W, M = D / 'work', D / 'maps'; shutil.rmtree(W / 'uz', ignore_errors=True); W.mkdir(exist_ok=True); M.mkdir(exist_ok=True); p, h = np.load(D / 'packed.npz'), np.load(D / 'high.npz'); q = p['co'][p['tri']]; v = h['v']; S = float(np.ptp(v, 0).max()); rng = np.random.default_rng(0); a = np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1); k = rng.choice(len(q), 60000, p=a / a.sum()); b = rng.dirichlet([1, 1, 1], 60000); d = float(np.percentile(cKDTree(surface(v, h['f'])).query(np.einsum('ij,ijk->ik', b, q[k]))[0], 99.9)); near = float(np.clip(d * 1.5, .002 * S, .02 * S)); far = min(3 * near, .05 * S)
-    run([BLENDER, '-b', '--factory-startup', '--python-exit-code', 2, '--python', HERE / 'prop_fbx.py', '--', D, name], W / 'fbx.log', 'PROP_FBX'); t1 = time.time()
+    prop_fbx.low(D, name); prop_fbx.high(D, W / 'high.fbx'); t1 = time.time()
     mats = [l['material'] for l in json.loads((D / 'regions/legend.json').read_text())['layers']]; (W / 'kin.json').write_text(json.dumps({'kin': {m: mats for m in mats}})); shutil.copy2(ROOT / 'Pipeline/creature/uz_bake.py', W / 'bake.py')          # an island of a prop runs over several materials, so a later ray may give any of them
     for i, ray in enumerate((near, far)):          # the second ray is baked alone, and its pass laid beside the first one
         passes = [near, far][:i + 1]; now = W / ('uz' if i == 0 else 'uz-far'); shutil.rmtree(now, ignore_errors=True); shutil.rmtree(W / 'maps', ignore_errors=True)

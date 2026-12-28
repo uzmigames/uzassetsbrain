@@ -1,36 +1,43 @@
 """Before the bake: corners of a low whose tangent (MikkTSpace) is zero or not a number. UzPainter refuses the whole piece for one of them ("Normal tangents need finite nonzero xyz").
-    "<Blender 5.2>/blender.exe" -b --factory-startup --python-exit-code 2 --python check_tangents.py -- <biome folder> Name ...        about a second a piece, on the processor
+    PROPS_HOME=<biome> python check_tangents.py Name ...        well under a second a piece; ends with 2 when a piece has a bad corner
 It comes from a triangle that the normal of its corner sees edge-on, not from a thin one: pieces with hundreds of thin triangles bake well. Cure: move that point 0.5 mm along the mean of the normals round
-it, in packed.npz and low.npz."""
+it, in packed.npz and low.npz. The check is `geometry.tangents` of UzToolbox; a finished FBX: `UzAsset3D op import.fbx`, then the operation on its scene."""
 import sys
-from pathlib import Path
 
-import bpy
 import numpy as np
 
-home, *names = sys.argv[sys.argv.index('--') + 1:]
-for name in names:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    p = np.load(Path(home) / f'Props/{name}/Project/packed.npz')
-    v, f, uv = p['co'], p['tri'], p['uv']
+from prop_home import HOME, ROOT
+
+sys.path.insert(0, str(ROOT / 'Pipeline/scene'))
+import toolbox  # noqa: E402
+
+
+def document(name, v, f, uv):
+    """The low as a scene: one smooth mesh of triangles, the UV by corner. Points in single precision, as the FBX carries them."""
     n = len(f)
-    me = bpy.data.meshes.new('low')
-    me.vertices.add(len(v))
-    me.vertices.foreach_set('co', v.astype(np.float32).ravel())
-    me.loops.add(n * 3)
-    me.loops.foreach_set('vertex_index', f.astype(np.int32).ravel())
-    me.polygons.add(n)
-    me.polygons.foreach_set('loop_start', np.arange(n, dtype=np.int32) * 3)
-    me.uv_layers.new(name='UVMap').data.foreach_set('uv', uv.astype(np.float32).ravel())
-    me.polygons.foreach_set('use_smooth', np.ones(n, bool))
-    me.update(calc_edges=True)
-    me.calc_tangents(uvmap='UVMap')
-    T, N, s = np.zeros(n * 9, np.float32), np.zeros(n * 9, np.float32), np.zeros(n * 3, np.float32)
-    me.loops.foreach_get('tangent', T)
-    me.loops.foreach_get('normal', N)
-    me.loops.foreach_get('bitangent_sign', s)
-    T, N = T.reshape(-1, 3), N.reshape(-1, 3)
-    l = np.linalg.norm(T, axis=1)
-    bad = np.nonzero(~np.isfinite(l) | (l < .5) | (np.abs(s) != 1))[0]
-    print('TANGENTS', name, 'bad corners', len(bad), 'normals off', int((np.abs(np.linalg.norm(N, axis=1) - 1) > .01).sum()),
-          [('triangle', int(i // 3), 'corner', int(i % 3), 'at', v[f[i // 3, i % 3]].round(3).tolist()) for i in bad[:4]])
+    return {'schema': 'uzasset.source/2', 'units': 'metres', 'frame': 'z_up', 'name': name, 'materials': [{'name': name}], 'bones': [], 'clips': [],
+            'meshes': [{'name': name, 'positions': v.astype(np.float32).astype('<f8'), 'face_sizes': np.full(n, 3, '<u4'), 'corners': f.astype('<u4').ravel(), 'face_materials': np.zeros(n, '<u4'),
+                        'materials': [0], 'colors': [], 'uv': [{'name': 'UVMap', 'values': uv.reshape(-1, 2).astype(np.float32).astype('<f8')}]}]}
+
+
+def check(work, name, v, f, uv):
+    """The row of the report for this mesh: missing, normals_off, first."""
+    with toolbox.working(work / 'tangents') as folder:
+        _, report = toolbox.call('geometry.tangents', folder, 'bad.json', fine=(0, 2), input=document(name, v, f, uv))
+    return report['summary']['meshes'][0]
+
+
+def main(names):
+    bad = 0
+    for name in names:
+        D = HOME / f'Props/{name}/Project'
+        with np.load(D / 'packed.npz') as p:
+            row = check(D, name, p['co'], p['tri'], p['uv'])
+        bad += row['missing'] + row['normals_off']
+        print('TANGENTS', name, 'bad corners', row['missing'], 'normals off', row['normals_off'],
+              [('triangle', b['face'], 'corner', b['corner'], 'at', [round(c, 3) for c in b['at']]) for b in row['first'][:4]])
+    return 2 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

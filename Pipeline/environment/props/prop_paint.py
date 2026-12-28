@@ -16,10 +16,10 @@ import cv2
 import numpy as np
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
-from prop_home import BLENDER, HERE, HOME, NUMERIC, ROOT, UZPAINTER as UZ, swatches, table
+from prop_home import HERE, HOME, NUMERIC, ROOT, UZPAINTER as UZ, swatches, table
 FLAGS = subprocess.BELOW_NORMAL_PRIORITY_CLASS | subprocess.CREATE_NO_WINDOW
 sys.path[:0] = [str(ROOT / 'Pipeline/creature'), str(NUMERIC)]
-import paint, props
+import paint, prop_fbx, props
 ss, rgb, noise = paint.ss, paint.rgb, paint.noise; S = 4096; u = lambda p: Path(p).resolve().as_posix()
 # substance: tile of its swatch in cm, share of the flat first tones over it, share of the later layers, relief of the swatch
 SKIN = {'stone': (60, .42, .85, .20), 'crust': (45, .50, .85, .06), 'coal': (22, .45, .85, .14), 'iron': (28, .50, .85, .07), 'bronze': (24, .55, .85, .06), 'clay': (22, .55, .85, .06), 'wood': (40, .50, .80, .12), 'cloth': (16, .60, .90, .06), 'rope': (12, .45, .85, .10), 'bone': (14, .55, .85, .16), 'wax': (9, .60, .85, .05), 'paper': (20, .55, .85, .03), 'egg': (16, .82, .92, .06), 'resin': (18, .55, .85, .08),
@@ -222,7 +222,7 @@ print("RESULT" + json.dumps({"layers": made, "export": str(r.status), "message":
 def low_fbx(D, name):
     """The mesh the project of UzPainter opens; the bake clears its work folder behind it."""
     W = D / 'work'; W.mkdir(exist_ok=True)
-    if not (W / 'low.fbx').exists() or (W / 'low.fbx').stat().st_mtime < (D / 'packed.npz').stat().st_mtime: p = subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(HERE / 'prop_fbx.py'), '--', str(D), name, 'low'], capture_output=True, text=True, creationflags=FLAGS); assert p.returncode == 0, p.stdout[-600:]
+    if not (W / 'low.fbx').exists() or (W / 'low.fbx').stat().st_mtime < (D / 'packed.npz').stat().st_mtime: prop_fbx.low(D, name)
     return W / 'low.fbx'
 
 

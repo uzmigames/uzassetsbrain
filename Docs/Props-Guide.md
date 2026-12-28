@@ -93,7 +93,8 @@ through. So every layer can be changed by hand in `<Name>.uzp`. The numbers of a
 **The refined paint** (`prop_refine.py`), for a piece that is seen from close or has a story. The plain route has many flat tones over the photograph; here they tint it and do not cover it; every layer has its own
 roughness; relief at several scales; marks of use of the piece (cuts, stains, grease, worn edges); 4096. On one table: 87 layers against 41, roughness of the wood from .26 to .79 (5th to 95th percentile) against .77 to .86,
 about 4 minutes. Full recipes: wood, iron, meat, bone, hide; the other substances get their old steps as tints. Marks of use are a short function for each piece (`STORY`). Compare two paints on the same mesh and in the same
-light with `prop_closeup_blender.py`.
+light: write the piece once with each set of maps (`prop_export.py PROP_DIR NAME OUT_DIR`, the maps in `OUT_DIR/Textures`) and photograph both files with
+`UzCatalog --screenshot OUT.png --model OUT_DIR/SM_<Name>.glb --side quarter --size 1600x1200`.
 
 **In an engine without Nanite:** import `SM_<Name>.fbx` (LOD0-3 under one root: Unity makes its LOD Group from the names, Unreal its LODs) or `SM_<Name>.glb`
 (LOD0 with its maps, for Godot, which makes its own LODs). `T_<Name>_ORM` holds occlusion, roughness and metal in R, G and B. The normal maps are OpenGL

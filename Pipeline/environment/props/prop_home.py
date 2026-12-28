@@ -26,7 +26,6 @@ if not _file.is_file():
     sys.exit(f'PROPS_HOME is {HOME}, and there is no {_file}.\nCopy Pipeline/environment/props/examples/props_tables.py there and put your own pieces into it.')
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 UZPAINTER = ROOT / 'Tools/uzpainter/zig-out/bin/UzPainter.exe'
 UZCATALOG = ROOT / 'Toolbox/out/catalog/Release/UzCatalog.exe'
 UZTOOLBOX = ROOT / 'Toolbox/out/Release/UzAsset3D.exe'

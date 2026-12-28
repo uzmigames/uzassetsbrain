@@ -1,19 +1,69 @@
-"""Called by prop_bake.py and prop_final.py:   blender -b --factory-startup --python prop_fbx.py -- PROP_DIR NAME [low | high OUT_DIR]: work/low.fbx (one material, UV of packed.npz) and work/high.fbx (one material per region, in the colour of the legend, which the ID bake reads). `high OUT_DIR` writes only OUT_DIR/<Name>_High.fbx, for the delivery."""
-import bpy, json, sys, numpy as np
+"""The meshes of a prop as FBX, written by UzToolbox:   python prop_fbx.py PROP_DIR NAME [low | high OUT_DIR]          (prop_bake.py, prop_paint.py and prop_final.py call the functions)
+work/low.fbx (one material, UV of packed.npz) and work/high.fbx (one material per region, in the colour of the legend, which the ID bake reads).
+`high OUT_DIR` writes only OUT_DIR/<Name>_High.fbx, for the delivery."""
+import json
+import sys
 from pathlib import Path
-D, name, *only = sys.argv[sys.argv.index('--') + 1:]; D = Path(D).resolve(); W = D / 'work'; W.mkdir(exist_ok=True) if only[:1] != ['high'] else None
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scene'))
+import fbx  # noqa: E402
 
 
-def mesh(tag, v, f, uv=None, mat=None, legend=None, to=W):
-    bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new(tag); n = len(f); me.vertices.add(len(v)); me.vertices.foreach_set('co', v.astype(np.float32).ravel()); me.loops.add(n * 3); me.loops.foreach_set('vertex_index', f.astype(np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(n, dtype=np.int32) * 3)
-    for l in legend: m = bpy.data.materials.new(l['material']); m.use_nodes = True; c = tuple(k / 255 for k in l['rgb']) + (1.,); m.diffuse_color = c; next(k for k in m.node_tree.nodes if k.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = c; me.materials.append(m)
-    if mat is not None: me.polygons.foreach_set('material_index', mat.astype(np.int32))
-    if uv is not None: me.uv_layers.new(name='UVMap').data.foreach_set('uv', uv.astype(np.float32).ravel())
-    me.polygons.foreach_set('use_smooth', np.ones(n, bool)); me.update(calc_edges=True); assert not me.validate(), (tag, 'Blender had to repair the mesh'); o = bpy.data.objects.new(tag, me); bpy.context.scene.collection.objects.link(o); o.select_set(True); bpy.context.view_layer.objects.active = o
-    bpy.ops.export_scene.fbx(filepath=str(Path(to) / f'{tag}.fbx'), use_selection=True, object_types={'MESH'}, global_scale=1.0, apply_unit_scale=True, apply_scale_options='FBX_SCALE_UNITS', axis_forward='-Z', axis_up='Y', mesh_smooth_type='OFF', use_tspace=False, path_mode='STRIP', bake_anim=False, add_leaf_bones=False)
+def smooth(v, f):
+    """The normal of every point: that of its faces, each by the angle it has at the point."""
+    q = v[f]
+    face = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    face /= np.maximum(np.linalg.norm(face, axis=1, keepdims=True), 1e-30)
+    out = np.zeros_like(v)
+    for k in range(3):
+        a, b = q[:, (k + 1) % 3] - q[:, k], q[:, (k + 2) % 3] - q[:, k]
+        angle = np.arctan2(np.linalg.norm(np.cross(a, b), axis=1), np.einsum('ij,ij->i', a, b))
+        for c in range(3):
+            out[:, c] += np.bincount(f[:, k], angle * face[:, c], len(v))
+    size = np.linalg.norm(out, axis=1, keepdims=True)
+    return np.where(size > 1e-12, out / np.maximum(size, 1e-30), [0, 0, 1.])
 
 
-p = np.load(D / 'packed.npz'); n = 0
-if only[:1] != ['high']: mesh('low', p['co'], p['tri'], p['uv'], None, [{'material': name, 'rgb': [200, 200, 200]}])
-if only != ['low']: h = np.load(D / 'high.npz'); n = len(h['f']); mesh(f'{name}_High' if only else 'high', h['v'], h['f'], None, np.load(D / 'regions/labels.npy'), json.loads((D / 'regions/legend.json').read_text())['layers'], only[1] if only else W)
-print('PROP_FBX', len(p['tri']), n)
+def mesh(name, v, f, uv=None, region=None, slots=1):
+    """One mesh of a scene, smooth over all its points."""
+    v, f = v.astype(np.float64), f.astype(np.int32)
+    assert ((f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])).all(), (name, 'a triangle names one point twice')
+    assert len(np.unique(np.sort(f, 1), axis=0)) == len(f), (name, 'a triangle is there twice')
+    out = {'name': name, 'positions': v, 'face_sizes': np.full(len(f), 3, np.int32), 'corners': f.ravel(), 'corner_normals': smooth(v, f)[f.ravel()],
+           'materials': list(range(slots)), 'face_materials': np.zeros(len(f), np.int32) if region is None else region.astype(np.int32)}
+    if uv is not None:
+        out['uv'] = [{'name': 'UVMap', 'values': uv.reshape(-1, 2).astype(np.float32)}]
+    return out
+
+
+def scene(name, materials, meshes):
+    return {'schema': 'uzasset.source/2', 'units': 'metres', 'frame': 'z_up', 'name': name, 'materials': materials, 'bones': [], 'meshes': meshes, 'clips': []}
+
+
+def low(D, name):
+    """work/low.fbx, the mesh that the bake and the project of UzPainter open."""
+    out = Path(D) / 'work/low.fbx'
+    out.parent.mkdir(exist_ok=True)
+    with np.load(Path(D) / 'packed.npz') as p:
+        fbx.write(scene('low', [{'name': name, 'base_color': [200 / 255] * 3}], [mesh('low', p['co'], p['tri'], p['uv'])]), out, '--metres')
+    return out
+
+
+def high(D, out, tag='high'):
+    """The high with one material per region."""
+    D = Path(D)
+    legend = json.loads((D / 'regions/legend.json').read_text())['layers']
+    with np.load(D / 'high.npz') as h:
+        body = mesh(tag, h['v'], h['f'], None, np.load(D / 'regions/labels.npy'), len(legend))
+    fbx.write(scene(tag, [{'name': m['material'], 'base_color': [k / 255 for k in m['rgb']]} for m in legend], [body]), out, '--metres')
+    return Path(out)
+
+
+if __name__ == '__main__':
+    home, piece, *only = sys.argv[1:]
+    if only[:1] != ['high']:
+        print('PROP_FBX', low(home, piece))
+    if only != ['low']:
+        print('PROP_FBX', high(home, Path(only[1]) / f'{piece}_High.fbx', f'{piece}_High') if only else high(home, Path(home) / 'work/high.fbx'))

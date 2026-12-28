@@ -5,9 +5,10 @@ Project/preview.png is UzCatalog's picture and only a candidate: --publish copie
 import ctypes, json, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from prop_home import BLENDER, HERE, HOME, NUMERIC, ROOT, UZCATALOG, UZPAINTER, UZTOOLBOX
+from prop_home import HOME, NUMERIC, ROOT, UZCATALOG, UZPAINTER, UZTOOLBOX
 sys.path[:0] = [str(NUMERIC), str(ROOT / 'Pipeline/engine')]
 import numpy as np
+import prop_export, prop_fbx
 FLAGS = subprocess.BELOW_NORMAL_PRIORITY_CLASS | subprocess.CREATE_NO_WINDOW
 
 
@@ -32,7 +33,7 @@ def upright(src, dst):
 def high(name, D, F):
     h = F / f'{name}_High.fbx'
     if h.exists() and h.stat().st_mtime > max((D / k).stat().st_mtime for k in ('high.npz', 'regions/labels.npy')): return
-    r = subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(HERE / 'prop_fbx.py'), '--', str(D), name, 'high', str(F)], capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=FLAGS); assert r.returncode == 0 and 'PROP_FBX' in r.stdout, r.stdout[-900:]
+    prop_fbx.high(D, h, f'{name}_High')
 
 
 def cook(name, D, F):
@@ -43,7 +44,7 @@ def cook(name, D, F):
 def one(name):
     t0 = time.time(); D = HOME / f'Props/{name}/Project'; F = D.parent / 'Final'; T = F / 'Textures'; T.mkdir(parents=True, exist_ok=True); r = subprocess.run([sys.executable, __file__, '--lods', name], capture_output=True, text=True, creationflags=FLAGS); assert r.returncode == 0, r.stderr[-700:]; rep = json.loads(r.stdout.splitlines()[-1]); glow = 0.
     for f in (D / 'paint/out').glob(f'{name}_*.png'): (upright if f.stem.endswith('_Normal') else shutil.copy2)(f, T / f'T_{f.name}'); glow = max(glow, 4. if f.stem.endswith('Emissive') else 0)
-    shutil.copy2(D / f'paint/{name}.uzp', F / f'{name}.uzp'); r = subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(HERE / 'prop_export.py'), '--', str(D), name, str(F), str(glow)], capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=FLAGS); assert r.returncode == 0 and 'PROP_EXPORT' in r.stdout, r.stdout[-900:]; high(name, D, F); '--no-uzengine' in sys.argv or cook(name, D, F); r = subprocess.run([str(UZCATALOG), '--screenshot', str(D / 'preview.png'), '--model', str(F / f'SM_{name}.glb'), '--size', '1200x1200'], capture_output=True, text=True, creationflags=FLAGS); assert r.returncode == 0, r.stderr[-400:]; return f'FINAL {name} LODs {rep} {time.time() - t0:.0f} s'
+    shutil.copy2(D / f'paint/{name}.uzp', F / f'{name}.uzp'); prop_export.export(D, name, F, glow); high(name, D, F); '--no-uzengine' in sys.argv or cook(name, D, F); r = subprocess.run([str(UZCATALOG), '--screenshot', str(D / 'preview.png'), '--model', str(F / f'SM_{name}.glb'), '--size', '1200x1200'], capture_output=True, text=True, creationflags=FLAGS); assert r.returncode == 0, r.stderr[-400:]; return f'FINAL {name} LODs {rep} {time.time() - t0:.0f} s'
 
 
 if __name__ == '__main__':
