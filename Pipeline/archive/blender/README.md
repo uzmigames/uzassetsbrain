@@ -6,6 +6,7 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 |---|---|---|
 | `assembly/` | 6 | `Pipeline/assembly/` in numpy (`fit_*.py`), `assembled_high.py` |
 | `creature/` | 9 | the files of the same name without `_blender` in `Pipeline/creature/` (`check_views.py`, `eyes.py`, `high_fbx.py`) |
+| `engine/tests/` | 3 | nothing; the split by region is `Pipeline/engine/export_scene.py` of the studio, the poses are sampled without a scene |
 | `generation/` | 12 | `Pipeline/generation/part_high_import.py` and its tests |
 | `hair/` | 1 | nothing; hair is cards |
 | `painting/` | 15 | UzPainter and the maps of `Pipeline/creature/` |
