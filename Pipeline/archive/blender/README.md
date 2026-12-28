@@ -8,7 +8,7 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `creature/` | 9 | the files of the same name without `_blender` in `Pipeline/creature/` (`check_views.py`, `eyes.py`, `high_fbx.py`) |
 | `engine/tests/` | 3 | nothing; the split by region is `Pipeline/engine/export_scene.py` of the studio, the poses are sampled without a scene |
 | `engine/`, `engine/tests/`, `rig/humanoid_rig_stage.py` (the old engine pictures, clip and mesh exports, the humanoid rig stage) | 8 | `Pipeline/engine/export_scene.py`, `engine_export_stage.py`, `Pipeline/rig/body_rig_stage.py` |
-| `generation/` | 12 | `Pipeline/generation/part_high_import.py` and its tests |
+| `generation/` | 16 | `Pipeline/generation/part_high_import.py` and its tests; several parts in one piece (`part_high_composite.py`): every part is a high of its own, and the assembly joins them |
 | `hair/` | 1 | nothing; hair is cards |
 | `painting/` | 15 | UzPainter and the maps of `Pipeline/creature/` |
 | `qa/` | 3 | `geometry.distance --signed` of UzToolbox |

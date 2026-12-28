@@ -1,9 +1,7 @@
 """authored_glb sources: a hand-built GLB (solid hair clumps) is hash-pinned, imported without recentring or rescaling,
-never reads the Meshy credential, and composes beside an exactly reused skin."""
-import copy
+never reads the Meshy credential."""
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import unittest
@@ -17,7 +15,6 @@ REPO = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_
 import sys
 sys.path.insert(0, str(REPO))
 from Pipeline.generation import part_high_stage as stage          # noqa: E402
-from Pipeline.generation import part_high_composite as composite  # noqa: E402
 
 BLENDER = Path(stage.BLENDER)
 MAKE_GLB = r'''
@@ -61,56 +58,9 @@ class AuthoredSourceCase(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 stage.check_item(dict(self.item, **change))
 
-    def test_composite_with_reuse_and_authored_never_reads_the_meshy_key(self):
-        calls = []
-
-        def build(args, child, piece, production, st, item, refs, **kwargs):
-            calls.append((item['name'], kwargs.get('credential')))
-            for folder in ('high', 'review', 'authored'):
-                (child / folder).mkdir(exist_ok=True)
-            (child / 'high/source.blend').write_bytes(b'blend ' + item['name'].encode())
-            (child / 'authored/source.glb').write_bytes(b'glb')
-            boards = []
-            for view in item['views']:
-                board = child / f'review/source-board-{view}.png'
-                board.write_bytes(view.encode())
-                boards.append(str(board))
-            (child / 'high/import-report.json').write_text(json.dumps({
-                'status': 'pass', 'blend': str(child / 'high/source.blend'), 'glb': str(child / 'authored/source.glb'),
-                'components': [{'name': 'mesh'}]}))
-            (child / 'high/report.json').write_text(json.dumps({'status': 'pass', 'boards': boards}))
-
-        def compose(cmd, env, log, timeout):
-            out = Path(cmd[cmd.index('--out') + 1])
-            records = json.loads((out / 'composite-sources.json').read_text())['components']
-            (out / 'high').mkdir(exist_ok=True)
-            (out / 'high/c.blend').write_bytes(b'c')
-            (out / 'high/import-report.json').write_text(json.dumps(
-                {'status': 'pass', 'blend': str(out / 'high/c.blend'), 'component_sources': records}))
-            return 0, .01, False
-
-        fake = SimpleNamespace(check_item=stage.check_item, run_source=build, BLENDER='unused', run_bounded=compose,
-                               task_name=lambda p, piece: piece,
-                               meshy_session=SimpleNamespace(read_dotenv_key=lambda key: self.fail('key read')))
-        st = {'deadline': (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat()}
-        args = SimpleNamespace(submit_only=False, generate=True, finish=False)
-        first = {'method': 'composite', 'components': [
-            dict(copy.deepcopy(self.item), name='Head_Skin'), copy.deepcopy(self.item)]}
-        _, images = stage.check_item(first)
-        composite.generate(fake, args, self.root / 'a2', 'Piece', None, st, first, images, None)
-        previous = self.root / 'a2/high/report.json'
-        second = {'method': 'composite', 'components': [
-            {'method': 'reuse', 'name': 'Head_Skin', 'report': str(previous), 'report_sha256': sha(previous)},
-            copy.deepcopy(self.item)]}
-        calls.clear()
-        with patch.dict(os.environ, {}, clear=False):
-            os.environ.pop('MESHY_API_KEY', None)
-            _, images = stage.check_item(second)
-            composite.generate(fake, args, self.root / 'a3', 'Piece', None, st, second, images, None)
-        self.assertEqual(calls, [('Head_Hair', None)])
-        report = json.loads((self.root / 'a3/high/report.json').read_text())
-        self.assertEqual(report['component_sources'][0]['sha256'], sha(self.root / 'a2/components/Head_Skin/high/source.blend'))
-        self.assertEqual(len(report['boards']), 8)
+    def test_several_parts_in_one_piece_are_refused(self):
+        with self.assertRaisesRegex(ValueError, 'Every part is a high of its own'):
+            stage.check_item({'method': 'composite', 'components': [dict(self.item, name='Head_Skin'), self.item]})
 
     def test_bad_close_views_are_refused(self):
         good = {'name': 'foot', 'azimuth': 0, 'elevation': 0, 'width_m': .3, 'at': [0, 0, 0]}

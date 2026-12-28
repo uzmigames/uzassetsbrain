@@ -130,8 +130,8 @@ def source_input(plan_path, piece, attempt, production=None):
 
 def check_item(item):
     if item['method'] == 'composite':
-        from Pipeline.generation.part_high_composite import check_composite
-        return check_composite(item, check_item)
+        raise ValueError('The method composite was taken out: it joined several generated parts into one piece in a '
+                         'scene of Blender. Every part is a high of its own, and the assembly joins them')
     if item['method'] not in ('meshy', 'donor', 'modeled', 'authored_glb'):
         raise ValueError('Unsupported source method')
     if item['method'] == 'authored_glb':
@@ -323,11 +323,8 @@ def main(argv=None):
     return run_source(a, out, piece, production, st, item, images, repair, supplement)
 
 
-def run_source(a, out, piece, production, st, item, images, repair=None, supplement=None, credential=None):
-    """Execute already-authorized source work; component calls share the parent's deadline."""
-    if item['method'] == 'composite':
-        from Pipeline.generation.part_high_composite import generate
-        return generate(sys.modules[__name__], a, out, piece, production, st, item, images, repair)
+def run_source(a, out, piece, production, st, item, images, repair=None, supplement=None):
+    """Execute already-authorized source work."""
     name = task_name(production, piece)
     report = {'status': 'pending', 'piece': piece, 'method': item['method'],
               'artistic_status': 'pending', 'fit_status': 'pending',
@@ -342,7 +339,7 @@ def run_source(a, out, piece, production, st, item, images, repair=None, supplem
         report['supplemental_input'] = supplement
     session = None
     if item['method'] == 'meshy':
-        key = credential or os.environ.pop('MESHY_API_KEY', '').strip() or meshy_session.read_dotenv_key('MESHY_API_KEY')
+        key = os.environ.pop('MESHY_API_KEY', '').strip() or meshy_session.read_dotenv_key('MESHY_API_KEY')
         if not key:
             raise RuntimeError('Meshy credential missing')
         session = meshy_session.MeshySession(key, out / 'meshy', out / 'meshy/manifest.json')
