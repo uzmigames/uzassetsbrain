@@ -1,6 +1,6 @@
 ---
 name: pbr-painting
-description: Process for painting a game model from its accepted high and validated UV - material regions and ID from the high, bake checks, masks computed in 3D, layered materials in UzPainter by command line, wet creature flesh, teeth and claws, cloth, leather, metal, wood and bone, measured gloss and detail, and judging the exported maps. Use when texturing a creature, character, garment, prop or weapon, when fixing colour, relief, dirt, roughness or a material border, when running UzPainter, when checking maps or a painted render, or when making showcase stills.
+description: Process for painting a game model from its accepted high and validated UV - material regions and ID from the high, bake checks, masks computed in 3D, layered materials in UzPainter by command line, wet creature flesh, a coat of short hair, teeth and claws, cloth, leather, metal, wood and bone, measured gloss and detail, and judging the exported maps. Use when texturing a creature, character, garment, prop or weapon, when fixing colour, relief, dirt, roughness or a material border, when running UzPainter, when checking maps or a painted render, or when making showcase stills.
 ---
 
 # PBR painting
@@ -246,6 +246,53 @@ colour compare the unlit render with the reference; if that one matches, the fau
 view; a rim alone is not. Card: [painting-wide-thin-sheet-is-rough](../../../Docs/Lessons/painting-wide-thin-sheet-is-rough.md).
 
 **A glow is carried from its source:** card [painting-glow-is-cast-from-its-source](../../../Docs/Lessons/painting-glow-is-cast-from-its-source.md).
+
+## 7b. A coat of short hair
+
+A horse, ox, goat, dog or lion is not flesh and not leather. What the eye has to see: from ten metres one calm colour with the muscles in soft light; from one metre fine hairs that follow the body; nowhere a stain, a cloud or an edge that no
+photograph has. Numbers are from five accepted coats of one horse 1.7 m at the withers, 4096 map. The method holds for any such coat, the values are measured on the animal in hand. Hair with geometry is the skill `hair-and-fur`.
+
+**In this order**
+
+1. **Photographs first.** At least four of that coat, in shade or under a cloudy sky. Read Lab at named places: trunk, shoulder, back, croup, flank, neck, forearm, cannon. Sources differ, take the middle. Bay: hue 50 to 65 degrees, chroma 18 to
+   43; palomino: 63 to 80 and 23 to 44. They give colour values only and are never projected, and a repaint never starts from the hues of the refused piece (two trials kept its fault that way).
+2. **One colour field.** The colour of every texel is counted from its distance in 3D to named landmarks (eye, nostril, elbow, groin, knee, hock, fetlock), as weights that add up to one. No layer ends at a border. A brown leg goes to black over
+   about 50 cm, not 14; the edge of a white sock or blaze is broken hair by hair. Card: [painting-coat-counted-from-landmarks](../../../Docs/Lessons/painting-coat-counted-from-landmarks.md).
+3. **Calm in the large, variety in the single hair.** Measure the spread of lightness on the trunk, in percent, after a blur of 15 cm, 4 cm and 1.2 cm, and from hair to hair:
+
+   | Coat | 15 cm | 4 cm | 1.2 cm | hair to hair |
+   |---|---|---|---|---|
+   | white, accepted | 5 | 2 | 2 | 2 |
+   | dapple grey, accepted | 5 | 3 | 5 | 6 |
+   | brown, projected from painted views, made again | 20 | 11 | 5 | 4 |
+
+   Projected views bring their light and shade along as clouds ([card](../../../Docs/Lessons/painting-projected-views-bring-clouds-measure-the-calm.md)). But calm is not empty: Lab values laid at 35 places came out even, without muscles.
+4. **Single hairs** are 1 to 2 texels wide and 6 to 8 L from dark to light, along the lie of the coat. Strokes 5 to 20 mm wide in the colour read as camouflage or as a shaggy dog.
+5. **Relief as height under the hair,** over all materials: muscle, tendon, vein. A vein has to stand 2 to 2.8 mm to be seen through the coat. The relief of bare skin (pores, creases) stays out where hair grows
+   ([card](../../../Docs/Lessons/painting-smooth-animal-relief-of-skin-left-out.md), its cure is still pending).
+6. **Roughness carries the shine, on the crowns of the muscles only;** in the rest it moves by .05 at most. Measured (5th, 50th, 95th of 100): bay .41/.56/.71, white .43/.66/.75. Shine over everything looks like milk or oil; fine gloss reads as
+   white specks ([card](../../../Docs/Lessons/painting-white-specks-are-fine-gloss.md)). Dust lies as soft clouds in the hollows, weak; a constant layer of it is grey.
+7. **The way to the bare skin** (muzzle, eyelid, inside of the ear): every layer runs over the edge or fades over about 10 cm, or the muzzle looks like a cap put on. Compare the medians of every channel on both sides of the edge.
+8. **Few marks,** only where the photographs have them. Dapples have no edge: about 1 cm of blur, broken by single hairs. Brown chestnuts on a white leg read as dirt.
+
+**White.** Pale hair over dark skin: paint the skin (Lab L about 33) and lay the hair over it as cover (L 80, b 4). The skin shows at muzzle, eye, inside of the ear, groin, knees and hocks; without those places the animal is plaster. L 83 burns
+out under a studio lamp, b 6 is beige.
+
+**Black.** BaseColor about 21/20/20 of 255 on the body, 14/9/7 on the legs with lighter single hairs. Of a black coat one sees only the reflection. Matt, it returns a grey veil as strong as its own colour; roughness alone made it grey clay. What
+was accepted: roughness .43/.65/.76 together with a coloured share (metal) of .65. At .34/.47/.64 it looked wet. In a renderer that reads other channels the same maps look oiled
+([card](../../../Docs/Lessons/hair-in-a-renderer-without-hair-light-looks-wet.md)).
+
+**Several coats of one animal.** Same mesh, UV, relief and laid hairs; only colour, roughness and the dye of the long hair change, and each coat is recoloured in its layers, never a tint over the finished map
+([card](../../../Docs/Lessons/painting-variant-is-a-recoloured-stack.md)). **Paint the white one first:** it hides nothing, every fault of relief and hair is seen on it.
+
+**How it is checked**
+
+- Trials at 2048 (one or two minutes each) beside an accepted coat: the same cameras (side, quarter, foreleg, hoof, behind), two lights. Then 4096.
+- **Compare the rendered picture with the photograph, not the map:** the light of our viewer takes about a third of the chroma. A colour that is right in the map is too weak in the picture.
+- `Pipeline/creature/paint_bar.py` calls a good short coat flat: the accepted ones have 6.6 to 7.0 in the middle band of colour (floor 10) and 10.7 to 12.1 of roughness (floor 15). A coat is not repainted for that number; lay it beside
+  the accepted ones.
+- Refused, to know them again: an even brown with an orange belly and a milky shine; a dark cap on the muzzle; an orange palomino with a cream fringe.
+- Still weak on the accepted coats: the shine on the back is a little broad, and between 3 and 15 mm there is little to see.
 
 ## 8. Cloth, leather, metal, wood, books
 
