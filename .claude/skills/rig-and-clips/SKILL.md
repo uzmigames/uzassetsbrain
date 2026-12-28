@@ -39,7 +39,7 @@ stop in .68 s; turns 217, 180 and 131 degrees a second from slow to fast. Real d
 3. **Then the soles on the stirrup irons, then the hands** ([soles before arms](../../../Docs/Lessons/animation-soles-before-arms.md)). The iron belongs to the foot while it is ridden: if something moves the iron (physics, another solve), look again that
    the sole still stands on it.
 4. **The hips open wide:** past about 70 degrees the twist bone may flip; look at every frame for a jump of one frame.
-5. **The rein exists in two shapes,** held in the hand and lying on the neck, through twin bones and one weight: [card](../../../Docs/Lessons/engine-held-thing-in-two-shapes-lives-in-one-clip.md) (pending: not yet seen right in the engine).
+5. **The rein exists in two shapes,** held in the hand and lying on the neck, through twin bones and one weight: [card](../../../Docs/Lessons/engine-held-thing-in-two-shapes-lives-in-one-clip.md). In the engine by an overlay clip, not by copy nodes; measure the skinned bones in the running map.
 6. **Up and down are timed for the game:** 1.4 s up, .93 s down, and the control comes back at a mark in the clip, before its end. A clip played backwards has its contacts in the wrong order; make it again.
 7. No hard cut between pairs: one jumped 10 cm.
 
@@ -68,5 +68,5 @@ A fall is computed physics written into a clip ([card](../../../Docs/Lessons/ani
 
 All in `Pipeline/rig/` where no folder is named. A report names the pairs that were not measured.
 
-**Accepted when** idle, walk, gallop, stop, turn and death were looked at in motion from two sides, with everything worn, and once in the running map. **Not proven:** the held rein in the engine, a slope, a slalom, a long trot; layers of a skirt
+**Accepted when** idle, walk, gallop, stop, turn and death were looked at in motion from two sides, with everything worn, and once in the running map. **Not proven:** the held rein in the engine in turns and jumps, a slope, a slalom, a long trot; layers of a skirt
 simulated apart ([card](../../../Docs/Lessons/rig-cloth-layers-are-bound-to-each-other.md)).

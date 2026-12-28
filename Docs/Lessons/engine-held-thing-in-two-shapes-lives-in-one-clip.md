@@ -12,7 +12,7 @@
   "hand-accessory"
  ],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
@@ -22,7 +22,7 @@
   {
    "check": "manual-measurement",
    "cost": "medium",
-   "scope": "in the running map with the weight at 0, .5 and 1: distance of the free bones to their twins, 0 at weight 1; then the hand on the rein by eye"
+   "scope": "in the running map with the weight at 0, .5 and 1: distance of the real, skinned rein bones to their twins, 0 at weight 1, never of the twins alone; then the hand on the rein by eye"
   }
  ],
  "rule": null,
@@ -39,10 +39,14 @@ LESSON_JSON_END -->
 
 **Cause.** The tracks of a rein are baked for one case. Doubling the clips would double the set, its notifies, its events and its transitions, for a few bones.
 
-**Fix, built and not proven.** The rein has its bones as before; their tracks hold the free shape. Behind them stand twin bones, one for each, whose tracks in the same clip hold the shape in the hand. Nothing is skinned to the twins. At the end of the animation graph a copy node for each pair lays the twin over the free bone, with one weight for all.
+**Fix.** The rein has its bones as before; their tracks hold the free shape. Behind them stand twin bones, one for each, whose tracks in the same clip hold the shape in the hand. Nothing is skinned to the twins.
+For the ridden animal the twins are read out of each clip once, one whole pose a frame, and written as tracks of the **real** rein bones into an overlay clip. The animation graph lays that overlay over the gait with a layered blend for those bones, at one weight.
 The game sets one switch when the rider sits; the weight goes from 0 to 1 by itself, so that the hand takes the rein up softly. The same weight, turned round, lets the stirrups swing when no foot is in them.
 
-**State.** The clips with the twins were written and read back. The graph was generated in a dry run. That it plays right in the engine had not been seen when this card was written.
+**The way that failed.** First a copy node for each pair, at the end of the graph, was to lay the twin over the real bone. Wiring, names and bindings read back right, the twins were right to 0.0 cm and the weight was 1, and still the real bones stayed 18 to 25 cm from the fist in the running map.
+Why the nodes did nothing was not found. A graph that reads back right is no proof that it moves a bone.
+
+**State.** With the overlay the rein was 0.01 cm from its place in the fist in idle, walk and gallop, and it was looked at from both sides in the running map. Not seen yet: turns, a jump, the taking up of the rein at the mount.
 
 **Check.** Read the bones back out of the delivered files first; it is cheap and shows a twin that was cut as "bone without weight" on export. Then the running map.
 
