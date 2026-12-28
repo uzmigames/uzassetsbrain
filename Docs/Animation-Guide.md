@@ -142,6 +142,27 @@ Measured after the first blind test, on the things its judges missed. Lengths in
 - **The elbow leads, the forearm lags** and opens last; the free arm goes against the blow. After it the body sinks on for about 0.15 s, and the way back costs a step, not a slide.
 - **Muscles do not switch off:** in a death they fade over 0.3 to 0.7 s, arms first, then legs, then neck.
 
+**Small bones: hands, wrists, toes, eyes** (told by the maker of eight clips of a small clawed biped, written from this page alone and measured bone by bone; the owner has judged the first four, before these rules):
+
+- **A pose that is held is not a stop.** With hips and head written well, fingers stood for 3.4 s of a 4 s idle and toes for all of it. Fingers, toes, wrist, eyes, ears and belly each need a curve of their own.
+  Check: the longest stretch of every bone under 1.5 degrees a second. After the rules it was 0.03 to 0.6 s (a dead body aside), and 1.0 s for one finger that carries weight.
+- **One curl for the hand moves the fingers as one.** Every finger gets its own delay, size and slow drift, and is dragged by the speed of the wrist: opened by a fast hand, closed when it stops.
+  Check: likeness of the speeds of the fingers of a hand. It fell from .8 to .98 down to .2 to .75; a hand that swings at the side of a blow stayed at .9.
+- **A hand on the ground is set by its claws, not by its wrist:** the wrist low and near enough that every claw reaches the ground with the elbow still bent. A stretched arm locks, and then neither elbow nor fingers can live.
+- **Eyes are aimed at places in the room** and arrive before the head; between two places they jump and do not glide. In a hit they shut out the target for a moment, in a turn they are the last to leave it and the first back on it.
+- **Toes answer weight:** they spread and grip as the hips come over the foot, and roll off one after the other.
+
+**A body that is not a man's** (same clips):
+
+- **Weigh it first.** A head of two fifths of the body is what a bite throws, what a hit leaves behind and what falls first. The hips throw it and stop; the head goes on by itself.
+- **Write an arm knowing which frame it is in.** An aim in the frame of the chest is carried across by the turn of the trunk: a follow-through written as if the chest stood still ends behind the back.
+- **The room of the hand comes before its way.** With a head as wide as the shoulders the arm goes round it by the outside, low; test arm against head, ear and pouch in every frame, and look for the frame where the solver moved it by more than 10 degrees.
+- **A tail that strikes needs the back turned:** the hips turn about 110 degrees, wind-up the other way first, and every link goes through the blow a frame behind the one before it. The eyes stay on the target over the shoulder. The arm on the side of the blow is folded, or it reaches for the target and tells another story.
+- **The fastest point is not always the weapon.** A long tail outruns the jaws in a bite, and the times of the blow are then read from the tail. Name the weapon, and still the other loose parts before the times are measured.
+
+**A body on the ground** (same clips): contact holds both ways, nothing in the ground and nothing that should lie on it above it; a solver that only lifts leaves the hips in the air. The hands get places on the ground, each with its own time of landing and a rebound.
+A wide soft part, an ear or a membrane, is laid flat on purpose: its chain of bones can be above the ground while its edge stands 15 cm in it. A strip of cloth between the legs is thrown ahead when the hips stop; left to hang it goes into the ground in a crouch, and between two knees it needs stiffness or its loop does not close.
+
 ## 6. Loops
 
 - **Gait** (an earlier study of the same game, one-cycle clips only, checked against the speed that belongs to each clip):
@@ -174,7 +195,7 @@ Flinches are many because each side has its own. This repository asks for more v
 1. **One sentence of intent:** who hits with what, from where to where, and what it costs the body.
 2. **The times** from `--show` for body and size: four moments, begin of the blow, top speed, end of the blow, back in the idle.
 3. **Four poses of our own** for these moments, from the anatomy of our creature, a photograph, a film we may use or our own acting. Never from another game's clip.
-4. **Hips first:** their turn, their way, their drop and their speed (section 5). Then spine, head, limbs, tail and loose parts last, each with times of its own.
+4. **Hips first:** their turn, their way, their drop and their speed (section 5). Then spine, head, limbs, tail and loose parts last, each with times of its own. Fingers, toes and eyes are a step of the work and not a finish (section 5, "Small bones").
 5. **In between:** slow out of the idle, the wind-up slower towards its top but never still, the blow in 8 to 9 frames at 30 a second, a small overshoot, the way back.
 6. **Measure:** `clip_bands.py`, `motion_continuity.py` (jerks, feet), the surfaces that can meet.
 7. **Look** at speed and in consecutive frames, half a figure filling the picture, beside an accepted clip of ours.
@@ -185,7 +206,7 @@ Flinches are many because each side has its own. This repository asks for more v
 - **Feet on the ground were measured badly in the new run** (0.35 for a run where the earlier, checked study has 0.48), so the gait numbers above are the earlier ones. The bands hold no value for it.
 - **The order of the joints in a blow** is known to one frame (1/30 s), over all attacks together, not for each weapon.
 - **Movement after a landing** is counted down to 5 % of the fastest moment. A body that creeps along at that edge jumps from one side of the band to the other: look at it.
-- Fingers, faces, cloth, hair and the way over the ground were not measured. Nor was what makes a clip beautiful.
+- Fingers, faces, cloth, hair and the way over the ground were not measured in that game; what section 5 says of the small bones comes from one creature of ours. Nor was what makes a clip beautiful.
 - The kind of a clip was taken from its name; some are filed wrong, which is why percentiles over kinds of creature are used and not means.
 
 ## 10. How this page is proved, and grows

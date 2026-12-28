@@ -41,10 +41,21 @@ LESSON_JSON_END -->
 
 The value of the whole body for stillness had already lain outside its band, and was explained away in the report. It was the fault the owner saw.
 
-**Fix, not proven yet.**
+**Fix: works by measure and by the look of its maker in eight clips; the owner has not judged it yet, so it stays open.**
 - Every finger gets its own delay and its own size, from the thumb outwards; the wrist follows the forearm late and little.
 - What holds still for a pose still breathes: a small drift instead of a stop, never the same on two bones side by side.
 - Eyes lead the head; toes answer the weight that comes onto the foot.
+
+- One shared helper per part (fingers, wrist, toes, eyes), called at the end of every clip, so that no clip is written without them.
+
+| Clip | Longest standstill before | after | Likeness of the fingers before | after |
+|---|---|---|---|---|
+| Idle | fingers 3.40 s, toes 4.00 s, arm 1.03 s | 1.00 s (a claw with weight on it), .37 s, .23 s | .70 / .18 | .28 / .48 |
+| Blow | toes and eyes 1.33 s | .07 s, 0 | .98 / .80 | .92 / .49 |
+| Walk | fingers .60 s, eyes .50 s | .07 s, 0 | .89 / .92 | .21 / .33 |
+| Run | eyes .93 s | .03 s | .92 / .92 | .56 / .59 |
+
+The hand that swings beside the blow still moves as one (.92): its fingers all follow the same fast wrist.
 
 **Check.** The two measures in the head of this card, beside an accepted clip of the same kind: a mean over the body hides it. A value outside the band is a fault until a look at that bone in motion says otherwise.
 
