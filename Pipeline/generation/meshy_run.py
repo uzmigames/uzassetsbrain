@@ -2,7 +2,7 @@
 status, downloaded, imported at the contract height and shown on a clay board next to its inputs.
 
   python Pipeline/generation/meshy_run.py --out DIR --name body --images FRONT.png [BACK.png SIDE.png ...]
-         [--height-m 1.76] [--timeout-min 60] [--poll-s 20] [--glb EXISTING.glb] [--no-blender]
+         [--height-m 1.76] [--timeout-min 60] [--poll-s 20] [--glb EXISTING.glb] [--no-import]
 
 Steps, each timed into DIR/high/report.json:
   1. Meshy: 2-4 images use multi-image-to-3d (2K geometry, primary view first), one image uses image-to-3d (4K).
@@ -10,12 +10,12 @@ Steps, each timed into DIR/high/report.json:
      (Pipeline/generation/meshy_session.py). The credential comes from MESHY_API_KEY or the root .env and is never
      printed. The job is polled every --poll-s until SUCCEEDED, FAILED or CANCELED, or --timeout-min.
   2. Download the GLB into DIR/meshy/<name>/.
-  3. Blender headless (Pipeline/generation/high_import_blender.py): import, join, uniform scale to --height-m with
-     the soles at z = 0, the hip-level centre at the origin and the face toward -Y; object High; mesh measurements;
-     DIR/high/<name>.blend; clay renders at the base's framing next to each input image
+  3. Pipeline/generation/part_high_import.py --figure, on the processor: one uniform scale to --height-m with
+     the soles at z = 0, the hip-level centre at the origin and the face toward -Y; its objects keep their names; counts;
+     DIR/high/<name>.blend and high.npz; clay renders next to each input image
      (DIR/review/clay-board-<view>.png, views named front/back/side/... in the order of --images) with the silhouette
-     IoU of each pair in the report; closes of the head, hands and feet (DIR/review/close-*.png).
---glb skips Meshy (a repair of the Blender step, or a test); --no-blender stops after the download.
+     IoU of each pair in the report; closes of the head, hands and feet (DIR/review/clay-detail-*.png).
+--glb skips Meshy (a repair of the import, or a test); --no-import stops after the download.
 Exit 0 when the GLB, the .blend, the board and the closes exist; 1 when the job failed or timed out; 2 on bad input.
 The shape itself is judged by the stage's reviewer panel against the inputs, not by this tool.
 CATALOG_JSON_BEGIN
@@ -24,9 +24,9 @@ CATALOG_JSON_BEGIN
   "id": "generation-meshy-run",
   "stages": ["generation", "geometry"],
   "status": "candidate",
-  "runtime": "System Python 3 (numpy, Pillow); Meshy API credential; Blender 5.2 headless; curl",
+  "runtime": "System Python 3 (numpy, Pillow, OpenCV); Meshy API credential; UzToolbox; curl",
   "inputs": {"images": "1-4 PNG/JPEG views, primary first", "height_m": "contract height", "out": "attempt folder"},
-  "outputs": {"glb": "DIR/meshy/<name>/model.glb", "high": "DIR/high/<name>.blend", "report": "DIR/high/report.json", "board": "DIR/review/clay-board-<view>.png", "closes": "DIR/review/close-*.png"},
+  "outputs": {"glb": "DIR/meshy/<name>/model.glb", "high": "DIR/high/<name>.blend", "report": "DIR/high/report.json", "board": "DIR/review/clay-board-<view>.png", "closes": "DIR/review/clay-detail-*.png"},
   "effects": {"files": "writes DIR/meshy, DIR/high, DIR/review; spends Meshy credits once per name", "shared_app": false},
   "usage": "python Pipeline/generation/meshy_run.py --out DIR --name body --images FRONT.png BACK.png SIDE.png --height-m 1.76",
   "archetypes": ["humanoid"],
@@ -52,8 +52,8 @@ import meshy_session  # noqa: E402
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'panel'))
 import now  # noqa: E402
 
-BLENDER = Path(os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
-IMPORT_SCRIPT = ROOT / 'Pipeline/generation/high_import_blender.py'
+IMPORT_SCRIPT = ROOT / 'Pipeline/generation/part_high_import.py'
+CLOSES = {'head': (.925, .27), 'hands': (.5, .54), 'feet': (.07, .27)}          # height of the middle and size of the view, in heights of the figure
 BOARD_GAP = 16
 TERMINAL = ('SUCCEEDED', 'FAILED', 'CANCELED')
 DEFAULT_VIEWS = ('front', 'back', 'side', 'three_quarter')
@@ -103,29 +103,30 @@ def generate(out, name, images, timeout_min, poll_s, log):
     return glb, record
 
 
-def blender_import(glb, out, name, images, views, height_m, timeout_min, log):
-    """Step 3 in a private Blender; returns the import report."""
-    argv = [str(BLENDER), '-b', '--factory-startup', '--python-exit-code', '2', '--python', str(IMPORT_SCRIPT), '--', '--glb', str(glb), '--out', str(out),
+def import_high(glb, out, name, images, views, height_m, timeout_min, log):
+    """Step 3; returns the import report."""
+    closes = [{'name': part, 'azimuth': 0, 'elevation': 0, 'width_m': size * height_m, 'at': [0, 0, middle * height_m]} for part, (middle, size) in CLOSES.items()]
+    argv = [sys.executable, str(IMPORT_SCRIPT), '--glb', str(glb), '--out', str(out), '--figure', '--details', json.dumps(closes),
             '--name', name, '--height-m', str(height_m), '--images', *[str(i) for i in images], '--views', *views]
-    blender_log = out / 'high' / 'blender.log'
-    blender_log.parent.mkdir(parents=True, exist_ok=True)
+    said = out / 'high' / 'import.log'
+    said.parent.mkdir(parents=True, exist_ok=True)
     started = time.time()
-    with open(blender_log, 'w', encoding='utf8', errors='replace') as stream:
+    with open(said, 'w', encoding='utf8', errors='replace') as stream:
         try:
             run = subprocess.run(argv, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, text=True, timeout=timeout_min * 60)
         except subprocess.TimeoutExpired:
-            raise Failed(f'Blender timed out after {timeout_min} min ({blender_log})')
+            raise Failed(f'The import timed out after {timeout_min} min ({said})')
     seconds = time.time() - started
     report = out / 'high' / 'import-report.json'
     if run.returncode != 0 or not report.exists():
-        tail = blender_log.read_text(encoding='utf8', errors='replace').splitlines()[-8:]
-        raise Failed(f'Blender import failed (exit {run.returncode}): ' + ' | '.join(tail))
-    log(f'blender: {seconds:.1f} s')
+        tail = said.read_text(encoding='utf8', errors='replace').splitlines()[-8:]
+        raise Failed(f'The import failed (exit {run.returncode}): ' + ' | '.join(tail))
+    log(f'import: {seconds:.1f} s')
     return json.loads(report.read_text(encoding='utf8')), seconds
 
 
-def board(image_path, render_path, out_path):
-    """Input image left, clay render right at the same height; returns the silhouette IoU of the two figures."""
+def board(image_path, render_path, out_path, shape):
+    """Input image left, clay render right at the same height; returns the silhouette IoU of the image's figure and the mesh (`shape`, its mask)."""
     import numpy as np
     from PIL import Image
     left, right = Image.open(image_path).convert('RGB'), Image.open(render_path).convert('RGB')
@@ -135,7 +136,7 @@ def board(image_path, render_path, out_path):
     sheet.paste(left, (0, 0))
     sheet.paste(right, (left.width + BOARD_GAP, 0))
     sheet.save(out_path)
-    return silhouette_iou(figure_mask(image_path), figure_mask(render_path))
+    return silhouette_iou(figure_mask(image_path), shape)
 
 
 def figure_mask(path, threshold=24):
@@ -150,6 +151,18 @@ def figure_mask(path, threshold=24):
     m = np.linalg.norm(im - background[:, None, :], axis=2) > threshold
     k = sum(np.roll(np.roll(m, dy, 0), dx, 1).astype(np.int8) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
     return k >= 5
+
+
+def mesh_mask(co, tri, toward, height=1024):
+    """The outline of a mesh seen straight from a side, filled: from its triangles, as a clay render has shades of its own backdrop."""
+    import cv2
+    import numpy as np
+    seen = np.stack([co @ np.cross([0, 0, 1], toward), -co[:, 2]], 1)
+    seen = (seen - seen.min(0)) * height / np.ptp(seen[:, 1])
+    mask = np.zeros(np.ceil(seen.max(0)).astype(int)[::-1] + 1, np.uint8)
+    for corners in np.round(seen).astype(np.int32)[tri]:
+        cv2.fillConvexPoly(mask, corners, 1)
+    return mask > 0
 
 
 def silhouette_iou(a, b, height=1024):
@@ -180,10 +193,16 @@ def silhouette_iou(a, b, height=1024):
 
 def boards(out, imported):
     """Step 3b: DIR/review/clay-board-<view>.png per rendered view, with the silhouette IoU per view."""
+    import numpy as np
+    from part_high_import import VIEWS
     ious = {}
+    with np.load(imported['arrays']) as high:
+        co, tri = high['V'].astype(float), high['T']
     for view, pair in imported.get('renders', {}).items():
+        if not pair['image']:
+            continue
         path = out / 'review' / f'clay-board-{view}.png'
-        ious[view] = round(board(pair['image'], pair['render'], path), 4)
+        ious[view] = round(board(pair['image'], pair['render'], path, mesh_mask(co, tri, np.array(VIEWS[view]) / np.linalg.norm(VIEWS[view]))), 4)
     return ious
 
 
@@ -228,10 +247,10 @@ def main(argv=None):
     parser.add_argument('--height-m', type=float, default=1.76)
     parser.add_argument('--height-from', help="creature parts plan JSON whose top-level height_m overrides --height-m")
     parser.add_argument('--timeout-min', type=float, default=60)
-    parser.add_argument('--blender-timeout-min', type=float, default=30)
+    parser.add_argument('--import-timeout-min', type=float, default=30)
     parser.add_argument('--poll-s', type=float, default=20)
     parser.add_argument('--glb', help='existing GLB: skip Meshy')
-    parser.add_argument('--no-blender', action='store_true')
+    parser.add_argument('--no-import', action='store_true')
     parser.add_argument('--repair-dir', help='folder of repair records <name>-a<N>.json read on attempt 2 or later')
     a = parser.parse_args(argv)
     if a.height_from:
@@ -281,18 +300,15 @@ def main(argv=None):
             timings['meshy_s'] = round(time.time() - started, 1)
             report['meshy'] = {k: record.get(k) for k in ('id', 'endpoint', 'status', 'consumed_credits', 'settings', 'references', 'files')}
             report['meshy']['glb'] = str(glb)
-        if a.no_blender:
+        if a.no_import:
             report['status'] = 'pass'
         else:
-            if not BLENDER.is_file():
-                print(f'INVALID: Blender {BLENDER} missing')
-                return 2
-            imported, timings['blender_s'] = blender_import(glb, out, a.name, images, views, a.height_m, a.blender_timeout_min, log)
+            imported, timings['import_s'] = import_high(glb, out, a.name, images, views, a.height_m, a.import_timeout_min, log)
             report['high'] = imported
             report['silhouette_iou'] = boards(out, imported)
             log(f'silhouette IoU {report["silhouette_iou"]}')
             wanted = [out / 'high' / f'{a.name}.blend'] + [out / 'review' / f'clay-board-{v}.png' for v in views] + \
-                     [out / 'review' / f'close-{p}.png' for p in ('head', 'hands', 'feet')]
+                     [out / 'review' / f'clay-detail-{p}.png' for p in CLOSES]
             missing = [str(p) for p in wanted if not p.is_file()]
             report['status'] = 'pass' if not missing else 'fail'
             report['failures'] = missing

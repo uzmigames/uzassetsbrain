@@ -7,7 +7,7 @@ Launched by Pipeline/painting/toolbox_bake_stage.py after the bake wrote the set
 baked AO multiplied into the clay colour; the high gets the same clay without maps. Both are rendered with the same
 camera under the comparison standard's ref_match light (Pipeline/render/Render-Comparison-Standard.json, Cycles on
 the GPU when there is one), so a relief the bake lost shows as a difference between the two renders of a pair.
-Views: the high stage's closes (head, hands, feet: front, Pipeline/generation/high_import_blender.py framing), the head
+Views: the high stage's closes (head, hands, feet: front, the framing of the high stage), the head
 in profile with closes of the muzzle and the jaw, the full side and three-quarter. Writes <out>/<view>-{high,low}.png (the stage composes the pairs) and
 <out>/uv-triangles.npy, the set's UV triangles for the stage's coverage check.
 """

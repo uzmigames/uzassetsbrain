@@ -93,25 +93,30 @@ class MainCase(unittest.TestCase):
             self.assertEqual(meshy_run.main(['--out', str(out), '--images', str(image), '--glb', f'{tmp}/none.glb']), 2)
             glb = Path(tmp) / 'model.glb'
             glb.write_bytes(b'glb')
-            self.assertEqual(meshy_run.main(['--out', str(out), '--images', str(image), '--glb', str(glb), '--no-blender']), 0)
+            self.assertEqual(meshy_run.main(['--out', str(out), '--images', str(image), '--glb', str(glb), '--no-import']), 0)
             report = json.loads((out / 'high' / 'report.json').read_text(encoding='utf8'))
             self.assertEqual((report['status'], report['views'], report['meshy']['skipped']), ('pass', ['front'], True))
 
-    def test_blender_failure_is_a_failed_report(self):
+    def test_the_outline_of_a_mesh(self):
+        import numpy as np
+        flat = np.array([[0, 0, 0], [1, 0, 0], [1, 0, 2], [0, 0, 2]], float), np.array([[0, 1, 2]])        # half of a sheet that looks to -Y
+        front = meshy_run.mesh_mask(*flat, (0, -1, 0))
+        self.assertAlmostEqual(front.mean(), .5, 2)
+        self.assertTrue(front[512, -9] and not front[512, 9])
+        self.assertGreater(meshy_run.silhouette_iou(front, front), .99)
+        back = meshy_run.mesh_mask(*flat, (0, 1, 0))                                                       # the other way round
+        self.assertTrue(back[512, 9] and not back[512, -9])
+
+    def test_an_import_that_fails_is_a_failed_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'a1'
             image, glb = Path(tmp) / 'front.png', Path(tmp) / 'model.glb'
             image.write_bytes(b'png')
             glb.write_bytes(b'glb')
-            old = meshy_run.BLENDER
-            meshy_run.BLENDER = Path(sys.executable)          # "Blender" that exits non-zero on these arguments
-            try:
-                self.assertEqual(meshy_run.main(['--out', str(out), '--images', str(image), '--glb', str(glb), '--blender-timeout-min', '1']), 1)
-            finally:
-                meshy_run.BLENDER = old
+            self.assertEqual(meshy_run.main(['--out', str(out), '--images', str(image), '--glb', str(glb), '--import-timeout-min', '1']), 1)        # not a GLB
             report = json.loads((out / 'high' / 'report.json').read_text(encoding='utf8'))
             self.assertEqual(report['status'], 'fail')
-            self.assertIn('Blender import failed', report['failures'][0])
+            self.assertIn('The import failed', report['failures'][0])
 
 
 if __name__ == '__main__':

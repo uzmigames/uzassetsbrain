@@ -45,6 +45,7 @@ def arguments(argv=None):
     parser.add_argument('--views', required=True, nargs='+', choices=VIEWS)
     parser.add_argument('--mirror-pair', action='store_true', help='not carried over: refused')
     parser.add_argument('--preserve-transform', action='store_true', help='a GLB already in its metre coordinates: no recentring or rescaling')
+    parser.add_argument('--figure', action='store_true', help='a whole figure on its feet: soles at Z 0, hips over the origin, turned to face -Y')
     parser.add_argument('--details', type=json.loads, default=[], help='JSON list of close views: name, azimuth, elevation, width_m, at [x, y, z]')
     parser.add_argument('--count-triangles', type=int, default=0, help='taken and not needed: the whole mesh is counted in seconds')
     a = parser.parse_args(argv)
@@ -328,6 +329,17 @@ def close(detail):
 
 # ----
 
+def standing(co, height):
+    """Of a figure of that height with its lowest point at 0: the middle of its hips in X and Y, and if it looks to +Y (its head reaches further to that side)."""
+    band = co[(co[:, 2] > .50 * height) & (co[:, 2] < .56 * height)]
+    if not len(band):
+        raise ValueError('No points at the height of the hips')
+    band = band[np.abs(band[:, 0] - np.median(band[:, 0])) < .2]        # without the hands beside them
+    at = (band[:, :2].min(0) + band[:, :2].max(0)) / 2
+    head = co[co[:, 2] > .90 * height, 1] - at[1]
+    return at, bool(abs(head.min()) <= abs(head.max()))
+
+
 def main(argv=None):
     a = arguments(argv)
     out = Path(a.out).resolve()
@@ -349,8 +361,16 @@ def main(argv=None):
         raise ValueError('Cannot normalize zero height')
     scale, centre = (1., np.zeros(3)) if a.preserve_transform else (a.height_m / float(hi[2] - lo[2]), (lo + hi) / 2)
     height = float(hi[2] - lo[2]) if a.preserve_transform else a.height_m
+    turned = False
+    if a.figure:
+        centre = np.array([centre[0], centre[1], lo[2]])
+        at, turned = standing((np.concatenate([m['positions'] for m in meshes]) - centre) * scale, height)
+        centre = centre + [*at / scale, 0]
+    turn = np.array([-1, -1, 1]) if turned else np.ones(3)
     for m in meshes:
-        m['positions'] = ((m['positions'] - centre) * scale).astype(np.float32).astype(float)        # as exact as they are stored
+        m['positions'] = ((m['positions'] - centre) * scale * turn).astype(np.float32).astype(float)        # as exact as they are stored
+        if 'vertex_normals' in m:
+            m['vertex_normals'] = m['vertex_normals'] * turn
     slots, more = materials(doc, blob, high)
     document = {**toolbox.triangles(a.name, meshes[0]['positions'], meshes[0]['corners']), 'materials': slots, 'meshes': [{**m, 'corners': m['corners'].astype(np.uint32)} for m in meshes]}
     with toolbox.working(blend) as work:
@@ -375,7 +395,8 @@ def main(argv=None):
     report = {'status': 'pass', 'status_scope': 'Mechanical import and review-image creation only', 'artistic_status': 'pending', 'fit_status': 'pending', 'pivot_status': 'pending_fit',
               'mirror_pair': None, 'glb': str(Path(a.glb).resolve()), 'blend': str(blend), 'arrays': str(high / 'high.npz'),
               'normalisation': {'uniform_scale': scale, 'raw_dimensions': (hi - lo).tolist(), 'height_m': height, 'preserved_transform': a.preserve_transform,
-                                'physical_scale_status': 'authored metres' if a.preserve_transform else 'provisional', 'orientation': 'Imported orientation retained; not anatomically inferred'},
+                                'physical_scale_status': 'authored metres' if a.preserve_transform else 'provisional', 'turned_to_minus_y': turned,
+                                'orientation': 'soles at 0, hips over the origin, face to -Y' if a.figure else 'Imported orientation retained; not anatomically inferred'},
               'components': [{'name': m['node'], 'vertices': len(m['positions']), 'triangles': len(m['corners']), 'materials': [slots[i]['name'] for i in m['materials']], 'local_geometry_uv_digest': digest(m)}
                              for m in meshes],
               'bbox_m': {'min': co.min(0).tolist(), 'max': co.max(0).tolist()}, 'construction_counts': counted,
@@ -383,7 +404,7 @@ def main(argv=None):
               'detail_renders': [{'name': d['name'], 'render': str(review / f'clay-detail-{d["name"]}.png')} for d in a.details],
               'render_standard': 'clay on the processor, in the light of ref_match', 'device': 'CPU', 'not_carried': left + more + written.get('notes', [])}
     report_path.write_text(json.dumps(report, indent=2), encoding='utf-8')
-    print('PART_HIGH_SMALL HUMANOIDORT', json.dumps({'blend': str(blend), 'components': len(meshes)}))
+    print('PART_HIGH_IMPORT', json.dumps({'blend': str(blend), 'components': len(meshes)}))
 
 
 if __name__ == '__main__':

@@ -123,6 +123,20 @@ class ReadTests(ImportCase):
         self.assertEqual(['occlusion' in note for note in r['not_carried']], [True])       # the only thing without a place in a .blend; the picture still holds it
         self.assertEqual(sorted(p.name for p in (self.root / 'attempt/high/textures').iterdir()), ['Skin_Colour.png', 'bump.png', 'orm.png'])
 
+    def test_a_figure_stands_over_the_origin_and_looks_to_minus_y(self):
+        co, tri = ball(60, 16)                                             # its rings lie along Z, which is up here; a glTF has Y up and its front at +Z
+        for front in (1, -1):
+            body, nose = co * [.3, .15, .9] + [0, 0, .9], co * [.05, .1, .04] + [0, -.15 * front, 1.7]
+            both = np.concatenate([body, nose]) * 2 + [3, 5, 7]            # twice as large and in another place
+            doc, blob = empty()
+            doc['meshes'] = [{'name': 'Figure', 'primitives': [part(doc, blob, np.stack([both[:, 0], both[:, 2], -both[:, 1]], 1), np.concatenate([tri, tri + len(co)]))]}]
+            doc['nodes'] = [{'mesh': 0}]
+            eyes.save(self.glb, doc, blob)
+            r = self.run_tool('--figure', out=f'figure{front}', height='1.8')
+            self.assertEqual(r['normalisation']['turned_to_minus_y'], front < 0)
+            np.testing.assert_allclose(r['bbox_m']['min'], [-.3, -.25, 0], atol=2e-3)
+            np.testing.assert_allclose(r['bbox_m']['max'], [.3, .15, 1.8], atol=2e-3)
+
     def test_normals_stand_on_the_surface(self):
         turned_scene(self.glb)
         meshes, _ = tool.read(*eyes.load(self.glb))
