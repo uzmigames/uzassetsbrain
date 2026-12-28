@@ -8,7 +8,7 @@
  ],
  "archetypes": [],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
@@ -41,4 +41,4 @@ relief drawn from a map of the creature (three layers) cannot be made on the bal
 
 **Check.** Run that count whenever a recipe gets a new field or a second program begins to read the recipes.
 
-**Limit.** The count shows that a field is read, not that it is used rightly. The nine previews were still being made again when this was written.
+**Limit.** The count shows that a field is read, not that it is used rightly. Seen on five previews beside the old ones: three irons shine as metal, the turned swatch lies turned.
