@@ -257,6 +257,66 @@ class ChainQuadrupedClips(unittest.TestCase):
         heads = cl.evaluate(clip)[2][:, leg['toe']]
         self.assertLess(np.linalg.norm(np.diff(heads, 2, axis=0), axis=1).max(), 0.06 * self.s.height)   # and does not jump
 
+    def test_a_leg_thrown_into_another_leg_is_turned_out_of_it(self):
+        s = self.s
+        clip = cl.Clip('death', 40, False, s)
+        cl.lay(clip, cl.idle_start(s))
+        _, G, _, _ = cl.evaluate(clip)
+        bones = [s.index[b] for b in cl.TRUNK] + [b for one in s.legs.values() for b in (*one['solved'], one['foot'], one['toe'])]
+        turns = {b: G[:, b].copy() for b in bones}
+        for key, lean in ((('back', 'l'), 13.0), (('back', 'r'), -13.0)):                  # up to the middle of each other
+            leg = s.legs[key]
+            into = cl.limp_body.exp_map(np.radians(np.outer(cl.bump(clip.t, 0.2, 1.8), (0.0, lean, 0.0))))
+            for b in (*leg['solved'], leg['foot'], leg['toe']):
+                turns[b] = into @ G[:, b]
+        clip.physics = (4, 40, turns)
+        for planted in clip.planted.values():
+            planted[4:] = False
+
+        def depth():
+            found = cl.legs_inside(clip, *cl.evaluate(clip)[1:3])
+            return max((cm for pair, (cm, _) in found.items() if set(pair.split(' in ')) == {'back_l', 'back_r'}), default=0.0)
+        limit = 100 * cl.INSIDE * s.height
+        self.assertGreater(depth(), limit)
+        cl.legs_out(clip)
+        self.assertLess(depth(), limit)
+
+    def test_a_hind_leg_gets_up_round_the_belly(self):
+        """The paw goes out to the side of both places it steps between, and its shin is not folded on into the belly."""
+        s, real, seen = self.s, cl.stand_up, {}
+
+        def spy(c, at, steps, *rest):
+            real(c, at, steps, *rest)
+            seen['clip'], seen['steps'], seen['H'] = c, steps, cl.evaluate(c)[2]
+        cl.stand_up = spy
+        try:
+            cl.knockdown(s, True)
+        finally:
+            cl.stand_up = real
+        for key, (a, b) in seen['steps'].items():
+            if key[0] == 'back':
+                out = s.legs[key]['side'] * seen['clip'].ball[key][:, 0]
+                self.assertGreater(out[(a + b) // 2], max(out[a], out[b]) + 0.05 * s.height, key)
+
+    def test_the_body_rides_over_the_root_of_a_chain_it_fell_on(self):
+        s = self.s
+        clip = cl.Clip('death', 40, False, s)
+        cl.lay(clip, cl.idle_start(s))
+        own = s.verts([ch['bones'][0] for ch in s.chains])
+
+        def low():
+            _, G, H, _ = cl.evaluate(clip)
+            return np.array([cl.skin(s, G, H, f, own)[:, 2].min() for f in range(clip.frames + 1)])
+        clip.move[:, 2] -= (low()[0] + 0.04 * s.height) * cl.bump(clip.t, 0.2, 0.8)
+        turned = {b: r.copy() for b, r in clip.rot.items()}
+        before = clip.move[:, 2].copy()
+        self.assertLess(low().min(), -0.03 * s.height)
+        cl.over_roots(clip)
+        self.assertGreater(low().min(), -0.014 * s.height - 0.0045)
+        self.assertLess(np.abs(np.diff(clip.move[:, 2] - before)).max(), 0.01 * s.height)  # no jolt
+        for b, r in turned.items():
+            np.testing.assert_array_equal(clip.rot[b], r)
+
     def test_the_trunk_that_falls_is_as_wide_as_its_skin(self):
         s, body, plain = self.s, cl.Flesh(self.s, cl.TRUNK), cl.limp_body.Body(self.s, cl.TRUNK)
         for i, name in enumerate(body.names):

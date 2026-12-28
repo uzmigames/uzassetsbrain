@@ -888,38 +888,60 @@ class Flesh(limp_body.Body):
         return low, high, slack
 
 
+def way_out(P, H, legs, free, inside):
+    """{leg: turn about its shoulder or hip, as a vector} that takes what is inside (Contacts.ways) out, the least turn that
+    does; of two legs in each other both go half the way. free: {leg: share of the leg that a turn moves}."""
+    pulls = {}
+    for (limb, part), (verts, way) in inside.items():
+        far, key, other = np.linalg.norm(way, axis=1), tuple(limb.split('_')), tuple(part.split('_'))
+        deep = far > 0.25 * np.partition(far, -limb_contacts.FEW)[-limb_contacts.FEW]
+        verts, way = verts[deep], way[deep]
+        half = 0.5 if free[key] > 0 and free.get(other, 0.0) > 0 else 1.0
+        for leg, push in ((key, way), (other, -way)):
+            if free.get(leg, 0.0) > 0:
+                pulls.setdefault(leg, []).append((P[verts] - H[legs[leg]['solved'][0]], half * push))
+    out = {}
+    for leg, found in pulls.items():
+        arm, push = (np.concatenate(v) for v in zip(*found))
+        far = np.maximum(np.linalg.norm(push, axis=1), 1e-9)
+        lever = np.cross(arm, push / far[:, None])                 # how far a turn about each axis takes a vertex its way out
+        pull = (lever * far[:, None]).T @ lever
+        turned = np.linalg.solve(pull + (0.02 * np.trace(pull) + 1e-12) * np.eye(3), (lever * far[:, None]).T @ far)
+        out[leg] = turned * min(1.0 / max(free[leg], 0.3), 0.35 / max(np.linalg.norm(turned), 1e-9))
+    return out
+
+
 def legs_out(c, rounds=8, wide=2.5):
     """Where nothing steers a leg - it is thrown by a fall, or carried in its joints on the way up - its skin can still run into
-    the body. There the whole leg is turned about its shoulder or hip, the short way out and no further than it needs; the
-    turn comes and goes over the frames around."""
+    the body or another leg. There the whole leg is turned about its shoulder or hip, the short way out and no further than
+    it needs; the turn comes and goes over the frames around. A turn can push a leg into something else: the best of the
+    rounds is what stays."""
     s, n = c.skeleton, c.frames + 1
     f, (first, last, turns) = np.arange(n), c.physics
     thrown = (f >= first) & (f <= last)
     free = {key: np.where(thrown, 1.0, c.given[key][0] if key in c.given else 0.0) for key in s.legs}
     enough = 0.6 * INSIDE * s.height
     ask = set(np.flatnonzero(np.max(list(free.values()), axis=0) > 0))
-    for _ in range(rounds):
+    depth, best = np.zeros(n), None
+    for done in range(rounds + 1):
         _, G, H, _ = evaluate(c)
-        out, deep = {key: np.zeros((n, 3)) for key in s.legs}, set()
+        out = {key: np.zeros((n, 3)) for key in s.legs}
         for k in ask:
-            P = skin(s, G, H, k)
+            P, now, inside, depth[k] = skin(s, G, H, k), {key: free[key][k] for key in s.legs}, {}, 0.0
             for (limb, part), (verts, way) in s.contacts().ways(P).items():
-                key, far = tuple(limb.split('_')), np.linalg.norm(way, axis=1)
-                if part not in ('trunk', 'cage', 'head') or len(far) < limb_contacts.FEW or free[key][k] <= 0:
+                if len(verts) < limb_contacts.FEW or max(now[tuple(limb.split('_'))], now.get(tuple(part.split('_')), 0.0)) <= 0:
                     continue
-                far_in = np.partition(far, -limb_contacts.FEW)[-limb_contacts.FEW]
-                if far_in <= enough:
-                    continue
-                worst = far >= far_in
-                arm, go = P[verts[worst]] - H[k, s.legs[key]['solved'][0]], way[worst] / far[worst, None]
-                axis = np.cross(arm, go).sum(0)
-                axis /= max(np.linalg.norm(axis), 1e-9)
-                lever = max(float((np.cross(axis, arm) * go).sum(1).mean()), 0.08 * s.height)
-                angle = min((far_in - 0.5 * enough) / lever / max(free[key][k], 0.3), 0.35)
-                if angle > np.linalg.norm(out[key][k]):
-                    out[key][k] = angle * axis
-                deep.add(k)
-        if not deep:
+                far_in = np.partition(np.linalg.norm(way, axis=1), -limb_contacts.FEW)[-limb_contacts.FEW]
+                depth[k] = max(depth[k], far_in)
+                if far_in > 0.5 * enough:
+                    inside[limb, part] = verts, way
+            if depth[k] > enough:
+                for key, turned in way_out(P, H[k], s.legs, now, inside).items():
+                    out[key][k] = turned
+        left = float((np.maximum(depth - enough, 0) ** 2).sum())
+        if best is None or left < best[0]:
+            best = left, {b: t.copy() for b, t in turns.items()}, {key: bent.copy() for key, (_, bent) in c.given.items()}
+        if not left or done == rounds:
             break
         for key, leg in s.legs.items():
             bell = np.exp(-0.5 * ((f[:, None] - f[None]) / wide) ** 2)
@@ -934,7 +956,10 @@ def legs_out(c, rounds=8, wide=2.5):
                 share, bent = c.given[key]
                 above = G[:, s.parent[leg['solved'][0]]]
                 bent[:, 0] = np.swapaxes(above, 1, 2) @ turned @ above @ bent[:, 0]
-        ask = {j for k in deep for j in range(k - 6, k + 7) if 0 <= j < n}
+        ask = {j for k in np.flatnonzero(depth > enough) for j in range(k - 6, k + 7) if 0 <= j < n}
+    turns.update(best[1])
+    for key, bent in best[2].items():
+        c.given[key][1][:] = bent
 
 
 def let_go(c, at, muscle, aim=None, until=None, travels=False, **how):
@@ -1248,12 +1273,15 @@ def stand_up(c, at, steps, home_steps, roll, front, rear):
         go = keys(f, (a, 0), (a + 0.8 * (b - a), 1))               # over its place first, then set down
         up = np.where((f > a) & (f < b), np.sin(np.pi * np.clip((f - a) / (b - a), 0, 1)), 0.0)
         c.ball[key][:, 2] += 0.05 * s.height * up
+        if key[0] == 'back':                                       # round the belly, not through it
+            c.ball[key][:, 0] += 0.12 * leg['side'] * s.height * up
         bones = [*leg['solved'], leg['foot'], leg['toe']]
         turns = np.stack([between(D[a, k], stood[:, k], go) for k in bones], 1)
         carried = (0.0, -12.0, 58.0) if key[0] == 'front' else (-14.0, 8.0, 0.0)    # clear of the ground, the wrist hanging
+        share = (0.2, 0.2, 0.6)                                    # it lies folded already: more in the upper joints presses the shin into the belly
         for k, most in enumerate(leg['fold'][:3]):
             aside = -14.0 * leg['side'] * up if key[0] == 'back' and not k else 0.0      # and a hind leg clear of the belly
-            turns[:, k] = turns[:, k] @ turn((0.6 * most + carried[k]) * up, aside)
+            turns[:, k] = turns[:, k] @ turn((share[k] * most + carried[k]) * up, aside)
         c.given[key] = (np.where((f > a) & (f < b), 1 - keys(f, (a + 0.6 * (b - a), 0), (b, 1)), 0.0), turns)
         c.planted[key][:] = np.where(after, (f >= b) & way.planted[key], c.planted[key])
         c.markers.append({'name': f'footstep_{key[0]}_{key[1]}', 'frame': int(b)})
@@ -1943,20 +1971,33 @@ def lift_legs(c, rounds=5, last=True, elbows=True):
         c.move[:, 2] += push.max(1) * k * k * (3 - 2 * k) - ridden
 
 
-def over_elbows(c, rounds=4):
-    """The body rides up over a foreleg whose elbow would be pressed through the ground while it lets itself down."""
+def ride_over(c, bones, allowed, rounds=4):
+    """The body rides up over those of its bones whose skin would be pressed further than allowed (metres) through the
+    ground."""
     s = c.skeleton
     if s.mesh is None:
         return
-    elbows = s.verts([s.names[b] for key, leg in s.legs.items() if key[0] == 'front' for b in leg['solved'][:2]])
+    own = s.verts(bones)
     f = np.arange(c.frames + 1)
     near = np.exp(-0.5 * ((f[:, None] - f[None]) / 4.0) ** 2)
     for _ in range(rounds):
         _, G, H, _ = evaluate(c)
-        sunk = np.array([max(0.0, -float(skin(s, G, H, k, elbows)[:, 2].min()) - 0.006 * s.height) for k in f])
+        sunk = np.array([max(0.0, -float(skin(s, G, H, k, own)[:, 2].min()) - allowed) for k in f])
         if sunk.max() < 0.004:
             break
         c.move[:, 2] += (near * sunk[None]).max(1)
+
+
+def over_elbows(c):
+    """The body rides up over a foreleg whose elbow would be pressed through the ground while it lets itself down."""
+    s = c.skeleton
+    ride_over(c, [s.names[b] for key, leg in s.legs.items() if key[0] == 'front' for b in leg['solved'][:2]], 0.006 * s.height)
+
+
+def over_roots(c):
+    """A body that fell on the root of a chain lies on it: the fall is measured on the body alone, and a root cannot turn
+    out of the way as the rest of the chain does. It may be pressed in as far as a lying chain."""
+    ride_over(c, [ch['bones'][0] for ch in c.skeleton.chains], 0.014 * c.skeleton.height)
 
 
 def over_ground(c, rounds=3):

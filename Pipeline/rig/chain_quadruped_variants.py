@@ -384,6 +384,7 @@ def perish(c, at, gone, trunk=9.0, head=7.0, spasm=None, chains=(8, 30, 40), hol
     a, b, d = chains
     q.loosen(c, q.flow(f, (0, 0), (a + 2, 0), (b + 4, 1), (c.frames, 1)), lead=0.0)
     q.drape(c, q.flow(f, (0, 0), (a, 0), (b, 0.95), (d, 1), (c.frames, 1)), hz=(3.6, 1.4), ends=(0.0, 0.0))
+    q.over_roots(c)
     c.joins = {'start': ('idle', 0)}
     c.mark('remove_collidability', 7 / c.frames)
     c.mark('land', c.facts['physics']['impact'] / c.frames)
