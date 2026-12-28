@@ -88,7 +88,7 @@ class RecipeInitCase(unittest.TestCase):
                 image(creature / refs[view], (index * 30, 0, 0))
             for name in ('parts_plan', 'contract'):
                 refs[name] = f'Concept/{name}.json'
-                (creature / refs[name]).write_text('{}', encoding='utf8')
+                (creature / refs[name]).write_text('{"construction_counts": {"legs": 4}}', encoding='utf8')
             run.init(str(creature), path.stem, ['00-Body:body:Body'], [f'{k}={v}' for k, v in refs.items()])
             p = run.Production(creature)
             self.assertEqual([(piece, stage) for piece, stage, _ in p.available()], [('00-Body', 'source')], path.stem)

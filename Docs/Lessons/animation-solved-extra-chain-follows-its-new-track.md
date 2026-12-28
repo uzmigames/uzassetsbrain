@@ -14,7 +14,7 @@
  "checks": [
   {
    "check": "visual",
-   "cost": "low",
+   "cost": "cheap",
    "scope": "every costume of the piece in the fastest clip, with and without the figure that holds it: the cord ends where its bone ends"
   }
  ],

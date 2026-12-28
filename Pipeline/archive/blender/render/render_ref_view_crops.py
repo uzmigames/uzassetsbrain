@@ -3,7 +3,7 @@ under the ref_match standard. It is the render for the "same as the reference" g
 CATALOG_JSON_BEGIN
 {
   "schema": 2,
-  "id": "render-ref-view-crops",
+  "id": "render-ref-view-crops-blender",
   "stages": ["render", "qa", "fit", "painting"],
   "status": "candidate",
   "runtime": "Blender 5.2 in the background; Cycles; Pipeline/render/blender_render_standard.py",
