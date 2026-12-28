@@ -19,7 +19,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
 
 0. **Real references** (30 min). Photographs of the real animal, body, garment or thing, side, front and back, several individuals; for a creature that does not exist, part by part (a bat for the wing, a goat for the leg). The ratios that carry the form are measured as a
    range, go into the prompt, and the approved views and the high are measured against them. Outside the range is corrected or said to be on purpose. For study only: note source and licence, no photograph becomes a texture.
-1. **References** (45 min). Skill `reference-package`. The concept in the project standard (light-grey ground, soft light), then the rest pose from front, back, left and right, every picture by GPT; for a humanoid it is the rest pose of the engine's own mannequin, traced from a pose render ([section 6](Concept-Prompt-Base.md)). The owner approves them. The
+1. **References** (45 min). Skill `reference-package`. The concept in the project standard (light-grey ground, soft light), then the rest pose from front, back, left and right, every picture by GPT; for a humanoid it is the rest pose of the engine's own mannequin, traced from a pose render ([section 6](Concept-Prompt-Base.md)). For an animal or a figure of real build the views are measured against photographs first: skill `body-anatomy`. The owner approves them. The
    four approved views go once more through GPT as unpainted clay with the same outline, only the colour taken away, nothing added or deepened: these are what the generator reads.
    **Pre-high** (15 min at most, beside the approval): the volumes of the creature at true size in simple shapes with flat colours, `Docs/sketch/sketch.glb`, shown in UzCatalog until the high replaces it. No review; the high never
    waits for it and is never made from it.
@@ -53,11 +53,12 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
 7. **Paint** (no limit of time or rounds: it ends beside the approved pieces). Skill `pbr-painting`; near-human skin by the [Near-Human-Guide](Near-Human-Guide.md), light first. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
    BaseColor and the lit PBR at game framing. The baked ID must equal the labels of the high; tints never flatten roughness or variation.
    **Steps 7, 8 and the clips of step 9 run at the same time:** the rig starts when the low and its UV pass, the clips start when the rig is ready, both while the paint is being made.
-   **Fur or feathers** are a step beside these, by an agent of its own from the minute the low passes: cards or groom per region, pictures with and without it, cheaper levels, tried on the clips. Decided with the references and
+   **Hair, fur or feathers** (skill `hair-and-fur`) are a step beside these, by an agent of its own from the minute the low passes: cards or groom per region, pictures with and without it, cheaper levels, tried on the clips. Decided with the references and
    written in the creature's `Docs/hair.json`.
-8. **Rig** (20 min). By archetype (humanoid on the Unreal skeleton; quadruped, serpent, winged, tailed, six-legged by their own scripts in [Pipeline/rig/](../Pipeline/rig/README.md)). Tails and wings straight in the rest pose.
+8. **Rig** (20 min). Skill `rig-and-clips`. By archetype (humanoid on the Unreal skeleton; quadruped, serpent, winged, tailed, six-legged by their own scripts in [Pipeline/rig/](../Pipeline/rig/README.md)). Tails and wings straight in the rest pose.
    Poses of the range of motion are rendered and looked at.
-9. **Clips and engine** (clips beside the paint; engine 20 min).
+9. **Clips and engine** (clips beside the paint; engine 20 min). Skill `rig-and-clips`.
+   - **A small build into the engine early:** the body, one worn piece, idle and walk, as soon as those two are accepted. Faults of scale, bones, hair and materials show there and cost little; after the whole set they cost every clip.
    - **The set, all in place, with speeds and turn rates declared:** idle, walk, walk_backward, walk_turn_left/right, run, run_turn_left/right, turn_left/right, jump_start/loop/land, swim_idle, swim_forward, swim_turn_left/right,
      sleep_enter/loop/exit, attacks, flinches, hit_reaction, knockdowns, death.
    - **The walk first and alone,** from a body of the same kind (a slender humanoid from captured human motion, a heavy biped from a heavy biped), looked at in consecutive frames beside that start and accepted. Then idle and run; then the groups (attacks, breaks, passages,
