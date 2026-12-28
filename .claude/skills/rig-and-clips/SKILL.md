@@ -5,7 +5,7 @@ description: Process for the skeleton, weights and clips of a creature or charac
 
 # Rig and clips
 
-Most of this was accepted on a barded horse and its rider: 128 bones and helpers, 117 clips of the animal, 313 pairs with the rider. Read before a clip: [Animation-Guide](../../../Docs/Animation-Guide.md) (times, joints, weight, loops),
+Most of this was accepted on a saddled horse and its rider: 128 bones and helpers, 117 clips of the animal, 313 pairs with the rider. Read before a clip: [Animation-Guide](../../../Docs/Animation-Guide.md) (times, joints, weight, loops),
 [Gates/rig.md](../../../Docs/Gates/rig.md), the [archetype](../../../Docs/Archetypes/) of the body. This file is the order, and what clothes, tack and a second body add.
 
 ## 1. Order
