@@ -45,6 +45,20 @@ LESSON_JSON_END -->
 
 ## An anim getter is refused in the event graph (5.9)
 - **Symptom:** "`AnimGetter|GetCurrentStateName@Main` cannot be placed in graph EventGraph", although the documentation of the text form names the event graph. A dry run of the text does not see it.
-- **Cause:** the plain Blueprint writer does not place these nodes there, compiled machine or not; the writer for animation blueprints takes no `event`.
-- **Fix:** open. Plan the graph so that only transition rules ask for the state or the time of a player.
+- **Cause:** the node class allows itself only in the AnimGraph and in transition rules, never in an event graph; no way of writing it changes that. The plain function calls (state name or time left by number) are refused by the text writer too.
+- **Fix:** let the graph itself say where it is. A Blueprint interface with one function `ReadState(Context, Node)`, both structures by reference, implemented by the animation blueprint and written thread safe; it is set as "On Update" (`update_function`) of the
+  players inside the states and copies the state of the tagged machine into a variable. The event graph reads the variable, and the clock of a player through its tag (`AnimNodeReference|<Tag>`, `ConvertToBlendSpacePlayerPure`, `GetAccumulatedTime`, 0 to 1 for a blend space). Tags and bindings are set in Python; the text form has no word for them.
+  Bind the players, not the machine: they are updated after the machine has changed its state, so the variable is not a picture late.
 - **Check:** before a graph is designed, write one node of each kind into an empty blueprint in the editor.
+
+## A test in the running map passed with an empty list (5.9)
+- **Symptom:** the play in the map reported no failure, and the attacks had never been played.
+- **Cause:** `EditorAssetLibrary.list_assets` returns nothing while the map is playing, so the loop over the montages had no turn.
+- **Fix:** ask the asset registry for the list.
+- **Check:** every test writes how many things it tried, and none is a failure.
+
+## A module of the Control Rig that does nothing (5.9)
+- **Symptom:** a module of one's own, last in the modular rig, builds without an error and moves nothing.
+- **Cause:** two were found, and curing both was not enough: a module taken out of the plan stays in the asset until it is deleted by name; a module whose own connector is not connected is skipped, which is one warning in the log and no error.
+- **Fix:** open. Delete the old modules, connect the module's root, then see in a small test if it moves a bone at all.
+- **Check:** before a rule is written into a module, one plain Set Transform in it, on the rig loaded and not saved: minutes, where the whole build takes most of an hour. Turn the control, not the bone: the solve writes the bone again.
