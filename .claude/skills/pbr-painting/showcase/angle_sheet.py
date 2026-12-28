@@ -1,37 +1,53 @@
-"""Inside Blender (headless): Workbench thumbnails of the posed low from many camera directions, to pick showcase angles.
-  blender -b --factory-startup --python angle_sheet.py -- --low LOW.blend --pose POSE.npy --out DIR"""
+"""Clay pictures of the posed low from twelve directions, to pick the angles of a showcase; drawn by UzToolbox, without a window.
+  python angle_sheet.py --low LOW --pose POSE.npy --out DIR
+LOW: the document or .blend with the mesh <Name>_Low; POSE: from pose_export.py, with its rest.npy beside it. Writes az<azimuth>_el<elevation>.png, 270 = straight in front (-Y)."""
 import argparse
-import math
 import sys
 from pathlib import Path
 
-import bpy
 import numpy as np
-from mathutils import Vector
 
-p = argparse.ArgumentParser()
-p.add_argument('--low', required=True); p.add_argument('--pose', required=True); p.add_argument('--out', required=True)
-a = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
-a.low, a.pose, a.out = (str(Path(f).resolve()) for f in (a.low, a.pose, a.out))
-out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-bpy.ops.wm.open_mainfile(filepath=a.low)
-low = next(o for o in bpy.data.objects if o.type == 'MESH' and o.name.endswith('_Low'))
-W = np.array([low.matrix_world @ x.co for x in low.data.vertices])
-R = np.load(Path(a.pose).with_name('rest.npy')); P = np.load(a.pose) + (W - R).mean(0)
-P = (np.c_[P, np.ones(len(P))] @ np.array(low.matrix_world.inverted()).T)[:, :3]
-low.data.vertices.foreach_set('co', P.astype(np.float32).ravel()); low.data.update()
-v = np.array([low.matrix_world @ x.co for x in low.data.vertices]); lo, hi = v.min(0), v.max(0)
-c = Vector((lo + hi) / 2); size = float((hi - lo).max())
-scene = bpy.context.scene
-scene.render.engine = 'BLENDER_WORKBENCH'; scene.render.resolution_x, scene.render.resolution_y = 640, 360
-scene.display.shading.light = 'MATCAP'
-cd = bpy.data.cameras.new('Cam'); cd.lens = 35
-cam = bpy.data.objects.new('Cam', cd); scene.collection.objects.link(cam); scene.camera = cam
-aim = Vector((c[0], c[1], lo[2] + 0.45 * (hi[2] - lo[2])))
-for az in (200, 225, 250, 290, 315, 340):   # azimuth in degrees around Z, 270 = straight in front (-Y)
-    for el in (8, 30):
-        d = Vector((math.cos(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(el))))
-        cam.location = aim + d * size * 1.9
-        cam.rotation_euler = (aim - cam.location).to_track_quat('-Z', 'Y').to_euler()
-        scene.render.filepath = str(out / f'az{az:03d}_el{el:02d}.png'); bpy.ops.render.render(write_still=True)
-print('SHEET done')
+PIPELINE = Path(__file__).resolve().parents[4] / 'Pipeline'
+sys.path.insert(0, str(PIPELINE / 'scene'))
+import fbx  # noqa: E402
+import toolbox  # noqa: E402
+
+
+def cameras(points):
+    low, high = points.min(0), points.max(0)
+    aim, size, out = np.array([*(low + high)[:2] / 2, low[2] + .45 * (high[2] - low[2])]), float((high - low).max()), {}
+    for azimuth in (200, 225, 250, 290, 315, 340):
+        for elevation in (8, 30):
+            a, e = np.radians([azimuth, elevation])
+            toward = np.array([np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)])
+            out[f'az{azimuth:03d}_el{elevation:02d}'] = {'eye': (aim + toward * size * 1.9).tolist(), 'target': aim.tolist(), 'lens': 35, 'size': [640, 360]}
+    return out
+
+
+def run(low, pose, out):
+    pose, out = Path(pose).resolve(), Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    with toolbox.working(out / 'sheet') as work:
+        scene = fbx.load(low, work)
+        mesh = next((m for m in scene['meshes'] if m.get('node', m['name']).endswith('_Low')), None)
+        if mesh is None:
+            raise SystemExit(f"SHEET refused: no mesh <Name>_Low in {low}, only {[m.get('node', m['name']) for m in scene['meshes']]}")
+        rest, points = np.load(pose.with_name('rest.npy')), np.load(pose)
+        if len(points) != len(mesh['positions']):
+            raise SystemExit(f"SHEET refused: the pose has {len(points)} vertices, the low {len(mesh['positions'])}")
+        points = points + (np.asarray(mesh['positions'], float) - rest).mean(0)
+        shown = toolbox.triangles(mesh['name'], points, mesh['corners'], face_sizes=mesh['face_sizes'])
+        views = cameras(points)
+        folder, _ = toolbox.call('geometry.picture', work, '', input=shown, cameras={'cameras': views})
+        for name in views:
+            (folder / f'{name}.png').replace(out / f'{name}.png')
+    print('SHEET done')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('--low', required=True)
+    p.add_argument('--pose', required=True)
+    p.add_argument('--out', required=True)
+    a = p.parse_args()
+    run(a.low, a.pose, a.out)

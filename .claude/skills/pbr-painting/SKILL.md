@@ -366,10 +366,10 @@ Take the line of the stitching out of the dark accents and of the dirt, so that 
 
 ## 11. Showcase stills
 
-Scripts in `showcase/`, in headless Blender (`blender -b --factory-startup --python <script> -- ...`), on the graphics card:
+Scripts in `showcase/`. The first two are plain Python and draw with UzToolbox on the processor; the other two trace paths of light in headless Blender (`blender -b --factory-startup --python <script> -- ...`), on the graphics card:
 
-1. `pose_export.py -- ANIM.blend OUT action:frame ...`: the vertices of the skinned low at the chosen frames, with a thumbnail of each. A technical rest pose is a bad picture.
-2. `angle_sheet.py -- --low LOW.blend --pose POSE.npy --out DIR`: twelve angles. **Choose the camera from the sheet, never by guess.**
+1. `python pose_export.py ANIM OUT clip:frame ...`: the vertices of the skinned low at the chosen frames of its clips (a `.uzsource` or a `.blend`; the first frame is 0), with a thumbnail of each. A technical rest pose is a bad picture.
+2. `python angle_sheet.py --low LOW --pose POSE.npy --out DIR`: twelve angles. **Choose the camera from the sheet, never by guess.**
 3. `render_art.py -- --low LOW.blend --maps DIR --out DIR --pose POSE.npy`: four stills (low angle, head close-up, silhouette, game view) with haze (off in the game view), a cool rim, a warm key and, with `--glow`, the light of a glowing core. AgX Punchy, dither
    1.5: 8-bit haze shows bands without it. The low must have the vertex order of the posed mesh; the script checks it and refuses otherwise.
 4. `render_showcase.py -- --low LOW.blend --maps DIR --out DIR`: two plain views in game light.
