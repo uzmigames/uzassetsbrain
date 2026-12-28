@@ -21,7 +21,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-10-09"
@@ -38,3 +38,5 @@ LESSON_JSON_END -->
 **Check.** Compare the hash of the support that is in the assembly with the one written down for each piece that rests on it. If they differ, the fit is reviewed before any other stage.
 
 **Seen again on a clothed character.** A cape was generated and fitted again after the fits of tunic and pants had passed, and a stale cut stayed on the sleeves while the layers crossed. Every fit that changes a layer others touch reopens the covered cuts that depend on it; the whole assembly is then audited in one flat-colour scene ([assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md)).
+
+**Seen again with weights.** A piece that takes the weights of a cloth, made by another worker, is stale when those weights change. The page of the piece names the file of the weights and its time.

@@ -26,7 +26,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -41,3 +41,9 @@ LESSON_JSON_END -->
 **Fix.** A lock is told only to which side it is combed. Then it falls as a thin rod that cannot be stretched, rests on head, horns, ears, clothes and body, and keeps its thickness against the others. The wave is laid on the fallen line afterwards, another one for every lock. The lines are looked at as tubes before any card is made. Cards and movement on the fallen shape were still being tried when this was written.
 
 **Mind.** A field that says "inside the body" can be wrong in the open air behind thin skins such as wings; it threw locks 5 to 10 cm aside. A depth that cannot be is not believed.
+
+## Short hair does not fall: it stands as a bent rod
+- **Symptom:** hair of a hand's length came out of the settling step lying flat, like long hair.
+- **Cause:** the step lets every lock fall by its weight and holds no stiffness for so short a lock.
+- **Fix:** let short hair stand as a rod bent by its own weight (length of about 7.6 cm here), then clear it of the body.
+- **Check:** the lines rise more than 0.7 of their length.

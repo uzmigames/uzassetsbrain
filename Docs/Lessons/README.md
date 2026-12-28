@@ -132,6 +132,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-band-offset-straight-down-from-a-steep-edge-is-squeezed](geometry-band-offset-straight-down-from-a-steep-edge-is-squeezed.md): a braid 9 mm wide, set 30 mm straight down from an arched top edge, was 1.5 mm wide where the arc falls steeply and baked as a dotted line of black specks.
 - [geometry-relief-of-ornament-is-measured-beside-the-picture-before-the-bake](geometry-relief-of-ornament-is-measured-beside-the-picture-before-the-bake.md): rims 4 mm high and a twig of 1 mm passed as form and looked like drawn-on sheet metal once painted; lay the bare clay beside the picture at one size and measure both.
 - [geometry-drape-is-smoothed-in-height-and-in-side-distance](geometry-drape-is-smoothed-in-height-and-in-side-distance.md): a flank plate kept a crease because only its side distance was smoothed, not the height; smooth both and walk the outline on the smoothed surface.
+- [geometry-cloth-faces-are-wound-with-their-normals](geometry-cloth-faces-are-wound-with-their-normals.md): a two-sided cloth wound against its normals draws nearly black; test it.
 
 ### Fit and coverage
 
@@ -243,6 +244,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-locks-roll-over-on-two-rails](hair-locks-roll-over-on-two-rails.md): give a simulated strip a third line of points above it and bind it softly to its neighbours, or it rolls over.
 - [hair-measure-only-as-far-as-the-hair-reaches](hair-measure-only-as-far-as-the-hair-reaches.md): a band of bare skin wider than the hair judged hardly sees it; count as far as the hair goes, part by part, and let the picture judge.
 - [hair-four-joints-are-fitted-not-cut](hair-four-joints-are-fitted-not-cut.md): roots given the weights of the skin leave it when the mix is cut to the four heaviest joints; fit four joints over poses, and measure the stretch of the skin first: where it is long, the binding closes nothing.
+- [hair-cards-of-a-new-piece-stay-in-the-half-of-the-sheet-dyed-for-them](hair-cards-of-a-new-piece-stay-in-the-half-of-the-sheet-dyed-for-them.md): a coat dye writes over one half of the hair sheet; lay the cards of a new piece in the other, and let the script refuse the rest.
+- [hair-that-lies-on-a-skinned-cloth-takes-the-weights-of-the-cloth](hair-that-lies-on-a-skinned-cloth-takes-the-weights-of-the-cloth.md): a fifth of a hair chain sank plaits into the cloth while grazing; judge in the model's own clips.
 
 ### Render and pictures
 
@@ -258,6 +261,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [render-tone-each-sample-before-coverage](render-tone-each-sample-before-coverage.md): light hair against the light: film curve on each sample first, then coverage; look at it in motion.
 - [render-narrow-eye-light-and-missing-map-of-a-coat](render-narrow-eye-light-and-missing-map-of-a-coat.md): a narrow eye lamp gathers its watts on the head and burns it, one to two watts are enough; a coat with a map missing gets none and draws dark with glitter: check both before the paint is blamed.
 - [render-camera-square-to-a-hanging-cloth-hides-its-folds](render-camera-square-to-a-hanging-cloth-hides-its-folds.md): square to the cloth, soft folds vanish and a board looks folded by its shading: count and measure the folds, and add one low grazing view along the hem.
+- [render-worn-hair-is-judged-in-the-viewer-with-the-choice-worn](render-worn-hair-is-judged-in-the-viewer-with-the-choice-worn.md): picture it in the viewer with the choice worn and with nothing worn.
 
 ### Rig, pose and animation
 
@@ -321,6 +325,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md): a strange colour goes when one light goes: find which before repainting.
 - [low-level-close-up-slits-and-black-patches](low-level-close-up-slits-and-black-patches.md): a level with a bright slit has a steep sliver, one with black patches has undersides that came through; look at it from near.
 - [low-level-matched-by-place-not-by-uv](low-level-matched-by-place-not-by-uv.md): lay a level on the finished model by place alone; hair and fringes may have got other UVs than their low.
+- [low-levels-of-a-braid-are-built-from-its-lines](low-levels-of-a-braid-are-built-from-its-lines.md): the thinning of loose strips does not fit a braid; build each level from the lines.
 - [engine-what-hangs-out-of-the-box-keeps-an-old-shadow](engine-what-hangs-out-of-the-box-keeps-an-old-shadow.md): a tail tip lit in one block with a straight edge is stale virtual shadow outside the component's box; scale the box of that piece by what the clips measure, and photograph poses in sequence.
 - [engine-python-has-no-numpy](engine-python-has-no-numpy.md): record inside Unreal as JSON and compute outside it.
 - [low-one-lod-maker-per-level](low-one-lod-maker-per-level.md): name one LOD maker per level instead of loosening the limit.
@@ -400,3 +405,5 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-derived-file-lies-under-the-content-it-was-made-from](tooling-derived-file-lies-under-the-content-it-was-made-from.md): results under the hash of their inputs, one move into the store, a lock per result; a changed piece then costs only itself.
 - [tooling-test-hurries-a-thread-that-may-drop](tooling-test-hurries-a-thread-that-may-drop.md): a test that fails only on a busy computer waits for a state of the program, never for a fixed pause.
 - [tooling-workflow-line-is-tried-in-its-own-shell](tooling-workflow-line-is-tried-in-its-own-shell.md): a comma outside quotes is a list in PowerShell; try a changed workflow line with the shell of the runner before the push.
+- [tooling-a-script-imported-by-a-build-loads-its-heavy-tools-late](tooling-a-script-imported-by-a-build-loads-its-heavy-tools-late.md): load heavy libraries in the function that needs them, or the build that imports the script takes them too.
+- [tooling-a-piped-test-reports-the-exit-of-the-last-command](tooling-a-piped-test-reports-the-exit-of-the-last-command.md): a failing test piped into tail exits 0; use pipefail or a log and $?.

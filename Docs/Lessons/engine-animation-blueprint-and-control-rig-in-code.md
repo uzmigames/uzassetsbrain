@@ -22,7 +22,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-22"
@@ -62,3 +62,5 @@ LESSON_JSON_END -->
 - **Cause:** two were found, and curing both was not enough: a module taken out of the plan stays in the asset until it is deleted by name; a module whose own connector is not connected is skipped, which is one warning in the log and no error.
 - **Fix:** open. Delete the old modules, connect the module's root, then see in a small test if it moves a bone at all.
 - **Check:** before a rule is written into a module, one plain Set Transform in it, on the rig loaded and not saved: minutes, where the whole build takes most of an hour. Turn the control, not the bone: the solve writes the bone again.
+- **Cause, most likely (5.9):** a module reaches a bone only through a connector of its own, and a new connector exists only after a full `compile_blueprint`, not after `recompile_vm`. A module asset that exists is kept by the build: after a change of the function that writes it, delete the asset first. The working way here was one constraint inside a module that already drives the limb.
+- **Check:** turn the control on the rig that is loaded and not saved, 1 to 2 minutes, before a build of 18 to 50 minutes.
