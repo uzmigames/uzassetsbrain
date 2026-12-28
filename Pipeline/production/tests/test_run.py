@@ -416,10 +416,21 @@ class RunCase(unittest.TestCase):
             if path.endswith('png'):
                 image(creature / path, (index * 30, 0, 0))
             else:
-                (creature / path).write_text(json.dumps({'height_m': 1.8, 'pieces': {}}))
+                (creature / path).write_text(json.dumps({'height_m': 1.8, 'pieces': {}, 'construction_counts': {'legs': 2, 'arms': 2}}))
             refs.append(f'{name}={path}')
         run.init(str(creature), 'creature', ['00-Body:body:Body'], refs)
         self.assertEqual([(piece, stage) for piece, stage, _ in run.Production(creature).available()], [('00-Body', 'source')])
+
+    def test_the_default_recipe_refuses_a_contract_that_does_not_count_the_legs(self):
+        source = HERE.parents[1] / 'recipes/creature.json'
+        (self.recipes / source.name).write_text(source.read_text(encoding='utf-8'), encoding='utf-8')
+        creature, refs = self.dir / 'Creatures/Undead/Walker', []
+        for name in json.loads(source.read_text(encoding='utf-8'))['required_refs']:
+            (creature / 'Concept').mkdir(parents=True, exist_ok=True)
+            (creature / f'Concept/{name}.json').write_text(json.dumps({'height_m': 1.8}))
+            refs.append(f'{name}=Concept/{name}.json')
+        with self.assertRaisesRegex(run.Invalid, 'kind of body'):
+            run.init(str(creature), 'creature', ['00-Body:body:Body'], refs)
 
     def test_a_mount_brings_its_saddle_and_its_rider_a_lance_after_the_body(self):
         source = HERE.parents[1] / 'recipes/creature.json'
@@ -430,7 +441,7 @@ class RunCase(unittest.TestCase):
             if path.endswith('png'):
                 image(creature / path, (index * 30, 0, 0))
             else:
-                (creature / path).write_text(json.dumps({'height_m': 1.8, 'pieces': {}}))
+                (creature / path).write_text(json.dumps({'height_m': 1.8, 'pieces': {}, 'construction_counts': {'legs': 4}}))
             refs.append(f'{name}={path}')
         run.init(str(creature), 'creature', ['20-Saddle:hard_part:Saddle', '10-Lance:hand_item:Lance', '00-Body:body:Body'], refs)
         p = run.Production(creature)

@@ -97,6 +97,21 @@ class RecordCase(unittest.TestCase):
         self.assertFalse(body_gate.applies(r, 'weapon', 'low_uv', False))
         self.assertFalse(body_gate.applies(dict(r, archetype='quadruped_factory_v1'), 'body', 'low_uv', False))
 
+    def test_the_one_recipe_goes_by_the_body_of_the_contract(self):
+        """Every kind of body, each with the planted fault: nobody made a dummy, nobody looked."""
+        r = dict(archetype='creature', slice_kind='body')
+        f = self.c / 'contract.json'
+        for held, body in ((True, dict(legs=2, arms=2)), (True, dict(legs=2)), (True, dict(legs=2, wings=2, arms=0)), (True, dict(legs=0, arms=2)), (True, dict(legs=4, arms=2)),
+                           (False, dict(legs=4)), (False, dict(legs=6, arms=0)), (False, dict(legs=0, tails=1)),
+                           (True, dict(heads=1)), (True, dict(legs='two')), (True, dict(legs=True))):
+            f.write_text(json.dumps(dict(construction_counts=body)))
+            for stage in ('source', 'low_uv'):
+                self.assertEqual(body_gate.applies(r, 'body', stage, False, f), held, (body, stage))
+            self.assertFalse(body_gate.applies(r, 'body', 'low_uv', True, f))
+            self.assertFalse(body_gate.applies(r, 'hand_item', 'low_uv', False, f))
+        self.assertTrue(body_gate.applies(r, 'body', 'source', False, self.c / 'none.json'))
+        self.assertTrue(body_gate.applies(r, 'body', 'source', False))
+
 
 @unittest.skipUnless(hasattr(run.Production, 'body_form'), 'the door in run.py waits for a yes: Docs/analysis/anatomy/03-the-gate.md')
 class RunnerCase(unittest.TestCase):
@@ -131,6 +146,19 @@ class RunnerCase(unittest.TestCase):
         self.assertIn('no look at the bare body', str(held.exception))
         body_gate.sign(p.creature, 'maker', 'fable', note='goat legs and claws beside photographs of goats', animal=True)
         p.body_form('00-Body', 'bake')
+
+    def test_the_runner_reads_the_body_from_the_contract_of_the_one_recipe(self):
+        p = self.prod()
+        p.recipe, p.refs = dict(p.recipe, archetype='creature'), dict(p.refs, contract='Concept/contract.json')
+        contract = p.creature / 'Concept/contract.json'
+        for body, held in ((dict(legs=2, arms=2), True), (dict(legs=2, wings=2), True), (dict(legs=4), False), (dict(legs=0, arms=0), False)):
+            contract.write_text(json.dumps(dict(construction_counts=body)))
+            for stage, says in (('source', 'no dummy'), ('bake', 'no look at the bare body')):
+                if held:
+                    with self.assertRaisesRegex(run.Blocked, says):
+                        p.body_form('00-Body', stage)
+                else:
+                    p.body_form('00-Body', stage)
 
 
 if __name__ == '__main__':

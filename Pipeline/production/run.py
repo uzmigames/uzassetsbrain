@@ -1537,7 +1537,7 @@ class Production:
         """Legs and hands of a two-legged body: a dummy with real measures before the high, a look at the bare clay after it (body_gate.py)."""
         kind = next(p['kind'] for p in self.pieces if p['id'] == piece)
         opened = any(e['action'] == 'open' for e in self.lifetime(piece, stage))
-        if body_gate.applies(self.recipe, kind, stage, opened):
+        if body_gate.applies(self.recipe, kind, stage, opened, self.creature / self.refs['contract'] if 'contract' in self.refs else None):
             left = (body_gate.guide_missing if stage == 'source' else body_gate.missing)(self.creature)
             if left:
                 raise Blocked(f'{piece}/{stage}: legs and hands first (Pipeline/production/body_gate.py): ' + '; '.join(left))
@@ -2984,6 +2984,8 @@ def init(creature, recipe_name, pieces, refs, not_applicable=()):
     for name in recipe.get('required_refs', []):
         if name not in ref_map or not (creature / ref_map[name]).is_file():
             raise Invalid(f'reference {name!r} missing (--ref {name}=Concept/...)')
+    if body_gate.one_recipe(recipe) and ('contract' not in ref_map or body_gate.counts(creature / ref_map['contract']) is None):
+        raise Invalid('the contract does not say the kind of body: construction_counts with "legs" and, where there are any, "arms" (whole numbers)')
     archived = [a for kind in recipe['kinds'].values() for s in kind['stages'] for a in archived_tools(s)]
     if archived:
         new = recipe_replacement(recipe_path)
