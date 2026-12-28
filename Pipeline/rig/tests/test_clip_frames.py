@@ -153,7 +153,7 @@ class ClipFrames(unittest.TestCase):
 
     def test_a_colour_of_the_vertices_lands_in_the_palette(self):
         colours = np.array([[1, 0, 0]] * 3 + [[0, .2140411, 1]] * 3, float)                   # linear; .214 is the middle grey of sRGB
-        mesh = frames.coloured({'triangles': np.arange(6, dtype=np.uint32)}, colours, self.out / 'palette.png')
+        mesh = frames.coloured({'corners': np.arange(6, dtype=np.uint32)}, colours, self.out / 'palette.png')
         picture = cv2.imdecode(np.fromfile(self.out / 'palette.png', np.uint8), cv2.IMREAD_COLOR)[..., ::-1]
         uv = np.asarray(mesh['uv'][0]['values']).reshape(-1, 2)
         seen = picture[((1 - uv[:, 1]) * picture.shape[0]).astype(int), (uv[:, 0] * picture.shape[1]).astype(int)]
