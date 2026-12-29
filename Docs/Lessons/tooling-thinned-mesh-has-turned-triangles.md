@@ -35,4 +35,6 @@ LESSON_JSON_END -->
 
 **Fix.** Keep, for each new corner, the sum of the directions of the old triangles round it. A new triangle that looks against that sum gets two corners exchanged. 118 were left on the same head, not seen by eye.
 
+**The same black from another side.** Tubes made by script, such as the clay mass of hair, can be wound inside out as a whole: they are drawn as dark strips that look like cracks or bald gaps. The sign of the volume of one closed tube tells it; negative means that every triangle is turned.
+
 **Check.** Before a high is repaired for dots, look at the same place on the mesh that was not thinned. Dots only on the light copy belong to the thinning, and the sculpture is left alone. Dots on both are turned triangles or pin holes of the high itself, and they are closed in its cleaning.
