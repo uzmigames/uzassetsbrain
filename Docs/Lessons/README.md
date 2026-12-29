@@ -122,6 +122,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-late-part-carries-labels-by-parent-face](geometry-late-part-carries-labels-by-parent-face.md): add a forgotten part as closed shells; each new face carries the label and UV of its parent.
 - [geometry-layer-under-overhang-shadow](geometry-layer-under-overhang-shadow.md): a layer that looks too dark may sit too deep; move it to its place before touching the paint.
 - [geometry-layers-before-uv](geometry-layers-before-uv.md): missing layers and thickness are cured in the mesh; no UV and no normal map brings them back.
+- [geometry-marks-from-the-guide-are-measured-again-on-the-generated-mesh](geometry-marks-from-the-guide-are-measured-again-on-the-generated-mesh.md): marks for a cut read off the guide were 1 to 2 cm off on the generated mesh; measure them again after placing.
 - [geometry-mirror-the-good-half](geometry-mirror-the-good-half.md): a symmetric new piece is its good half mirrored, not the lopsided one of the generator.
 - [geometry-openings-per-layer](geometry-openings-per-layer.md): find out to which layer an opening belongs in the reference before closing it.
 - [geometry-parametric-shell-construction](geometry-parametric-shell-construction.md): zip the borders of a cap by length, run bands on a field, and rest the rim on the whole support.
@@ -144,6 +145,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-depth-measured-on-bone](fit-depth-measured-on-bone.md): the front views place a shoulder pad left, right, up and down; its depth is measured on the bone.
 - [fit-clearance-penetration-scope](fit-clearance-penetration-scope.md): a smallest distance does not say whether two pieces touch, cross or cover on purpose; write down its scope.
 - [fit-clothing-stack-cut-at-surface](fit-clothing-stack-cut-at-surface.md): move the clothes as one stack until the body sits inside, then cut the body just under the cloth.
+- [fit-each-worn-layer-is-built-on-the-layer-below-it](fit-each-worn-layer-is-built-on-the-layer-below-it.md): felt laid on a plated body broke at its edge; it takes its form from the calm blanket.
 - [coverage-multipose-widened-tunic](coverage-multipose-widened-tunic.md): look at the coverage cut in several poses, and check the stack before blaming the cloth.
 - [fit-eyeball-deep-under-the-brow](fit-eyeball-deep-under-the-brow.md): an eyeball sits deep, its centre above the visible iris, so that the brow covers its top.
 - [fit-instances-and-derived-cut-in-the-rigid-gate](fit-instances-and-derived-cut-in-the-rigid-gate.md): a pair gets one rigid transform per side; a covered cut is proved by a map back to the source faces.
