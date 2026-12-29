@@ -420,6 +420,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-a-document-is-rewritten-from-the-route](process-a-document-is-rewritten-from-the-route.md): write down the route of today first, compare every chapter with it, and rewrite what rests on the old one.
 - [live-entry-stands-still-when-agents-must-remember](live-entry-stands-still-when-agents-must-remember.md): give the putting together of many pieces to one script that watches, not to the memory of every worker.
 - [owner-directed-stage-continuation](owner-directed-stage-continuation.md): the newest word of the owner on scope wins; record it as their decision, never as a passed review.
+- [process-agent-pinned-to-a-refused-model-never-runs-again](process-agent-pinned-to-a-refused-model-never-runs-again.md): an agent keeps the model of the conversation it started in; after a change of model it is refused forever, and a new agent takes over from the disk.
 
 ### Operation
 
