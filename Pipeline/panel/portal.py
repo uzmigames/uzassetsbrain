@@ -28,8 +28,10 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'Pipeline/production'))
 sys.path.insert(0, str(HERE))
+sys.path.append(str(ROOT / 'Pipeline/render'))
 sys.path.append(str(ROOT))
 import glb_preview  # noqa: E402
+import gpu_turn  # noqa: E402
 import blend as blend_file  # noqa: E402  (Pipeline/scene, which glb_preview puts on the path)
 import game_mesh  # noqa: E402
 import map_steps  # noqa: E402
@@ -69,11 +71,10 @@ def creature_dirs():
 
 GLB = HERE / 'cache' / 'glb'
 SETS = HERE / 'cache' / 'sets'   # the 3D sets of the screenshots, by family, creature and picture (Pipeline/screenshots)
-BLENDER = os.environ.get('UZ_BLENDER') or 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 PREVIEW_MAKER, DOCUMENT_MAKER = HERE / 'glb_preview.py', ROOT / 'Pipeline/scene/blend.py'
 DOCUMENTS = 40   # of .blend files are kept in cache/scenes, the last ones used
 HAIR_MAKER, CARD_MAKER = HERE / 'hair_mesh.py', HERE / 'card_mesh.py'
-PHOTOGRAPHER = ROOT / 'Pipeline/screenshots/photograph.py'
+VIEWER = ROOT / 'Toolbox/out/catalog/Release/UzCatalog.exe'
 SCENE_MAKER, LEVEL_MAKER, LOOK, GAME = HERE / 'props_scene.py', HERE / 'level_scene.py', HERE / 'stone_look.py', HERE / 'game_mesh.py'
 SKETCH_MAKER = HERE / 'sketch_scene.py'
 SCENES = 'catalog.json'   # in the folder of an environment: the scenes it is shown in
@@ -1275,8 +1276,8 @@ def photographs(cdir):
 
 
 def take_photograph(name, view):
-    """The final picture of a kept view: its camera on the set of one of the pictures, in 4K by the path tracer. It takes
-    the place of the quick one the viewer kept. 0 made, 1 not."""
+    """The final picture of a kept view: its camera on the set of one of the pictures, in 4K by UzCatalog with all its
+    rounds of light. It takes the place of the quick one the viewer kept. 0 made, 1 not."""
     folder = ROOT / name / 'Screenshots'
     listing = folder / 'views.json'
     wanted = next((v for v in json.loads(listing.read_text(encoding='utf8'))['views'] if v['name'] == view), None)
@@ -1284,7 +1285,12 @@ def take_photograph(name, view):
         return 1
     file = folder / f'{view}.png'
     before = stat_sig(file)
-    run = subprocess.run([BLENDER, '-b', '--factory-startup', '--python-exit-code', '1', '-P', str(PHOTOGRAPHER), '--', folder.parent.relative_to(ROOT / 'Creatures').as_posix(), '--view', str(listing), view])
+    os.environ['GPU_TURN_ALWAYS'] = '1'                          # who sits in front of UzCatalog has just asked for it
+    gpu_turn.take(name='own view')
+    try:
+        run = subprocess.run([str(VIEWER), '--root', str(ROOT), '--screenshot', str(file), '--model', folder.parent.relative_to(ROOT / 'Creatures').as_posix(), '--shot', view, '--size', '3840x2160'], timeout=900)
+    finally:
+        gpu_turn.give()
     good = run.returncode == 0 and stat_sig(file) != before
     data = json.loads(listing.read_text(encoding='utf8'))      # read again: another view may have been kept meanwhile
     next(v for v in data['views'] if v['name'] == view)['state'] = 'done' if good else 'failed'

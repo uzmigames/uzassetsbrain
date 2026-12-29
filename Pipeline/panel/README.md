@@ -166,7 +166,7 @@ A finished creature whose biome has a map gets a small set of its own, for adver
 - **Tab `screenshots`,** beside `model` and `process`: the 3D set of a photograph, live, with the model in it; the photographs on the right. A click on one flies the camera to where it was
   taken; a double click opens it at full size.
 - **The camera is free:** drag turns, the right button moves, the wheel comes nearer, a double click sets the focus; lens, aperture and light are above the picture.
-- **`take a picture`** keeps the view at once and lets Blender make the final one in 4K in the background (`portal.py --photograph`, one at a time, about eight minutes).
+- **`take a picture`** keeps the view at once; the final one in 4K, with all rounds of light, is made by UzCatalog itself in the background (`portal.py --photograph`, one at a time, in its turn of the card).
 - **Which creatures have it:** those whose steps are all done, whose biome has a map (`Environments/biomes.json`) and whose scene is set up: a `Screenshots/scene.json` with at least
   one set or picture made. Where the 3D sets are not on this machine it shows the pictures alone.
 - **What it reads:** `Creatures/<Family>/<Name>/Screenshots/scene.json` (the set, and the pictures with their titles) and `views.json` (those the owner took), and the sets in `cache/sets/`.

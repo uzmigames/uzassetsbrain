@@ -677,11 +677,14 @@ class CatalogIndexCase(unittest.TestCase):
         self.assertEqual((lair['set'], 'own' in lair), ('Pipeline/panel/cache/sets/Demons/Test/01-lair.uzset', False))
         self.assertEqual((own['name'], own['own'], own['state'], own['set'], own['lens']), ('My view 1', True, 'waiting', lair['set'], [0] * 10))
 
-        def blender(call, **_):                                  # the final picture takes the place of the quick one
+        def viewer(call, **_):                                   # the final picture takes the place of the quick one
             (self.root / 'Creatures/Demons/Test/Screenshots/view-1.png').write_bytes(b'final')
             return subprocess.CompletedProcess(call, 0)
-        with patch.object(portal.subprocess, 'run', blender):
+        turn = patch.object(portal, 'gpu_turn').start()          # the card is not waited for here
+        self.addCleanup(patch.stopall)
+        with patch.object(portal.subprocess, 'run', viewer):
             self.assertEqual(portal.take_photograph('Creatures/Demons/Test', 'view-1'), 0)
+        self.assertEqual((turn.take.call_count, turn.give.call_count), (1, 1))
         self.assertEqual(json.loads((self.root / kept).read_text(encoding='utf8'))['views'][0]['state'], 'done')
         with patch.object(portal.subprocess, 'run', lambda call, **_: subprocess.CompletedProcess(call, 1)):
             self.assertEqual(portal.take_photograph('Creatures/Demons/Test', 'view-1'), 1)
