@@ -344,6 +344,10 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-soft-layer-under-plates-takes-the-weights-of-the-skin](rig-soft-layer-under-plates-takes-the-weights-of-the-skin.md): mail solved to keep its own length opened a bare neck in every grazing clip; with the weights of the skin below it the opening fell to under a third.
 - [rig-cord-keeps-more-distance-than-its-own-radius](rig-cord-keeps-more-distance-than-its-own-radius.md): a rein or a rope is solved as a line but drawn as a tube; measure the radius first and ask for the radius and a margin.
 - [rig-converted-clip-older-than-its-mended-source](rig-converted-clip-older-than-its-mended-source.md): a fault only the engine shows can be an old copy; convert again and compare byte by byte before an import.
+- [rig-weights-of-a-stand-in-bring-its-hard-edges](rig-weights-of-a-stand-in-bring-its-hard-edges.md): weights from the nearest point of a stand-in tear the scales of a new head; one row a scale, an even passage between, the inside of the mouth with its floor.
+- [animation-a-fall-touches-the-ground-with-the-shape-that-is-shown](animation-a-fall-touches-the-ground-with-the-shape-that-is-shown.md): after a new head or armour the contact points of a fall are taken anew from every shown stiff piece.
+- [rig-gap-at-the-end-of-the-lid-axis-closes-by-moving](rig-gap-at-the-end-of-the-lid-axis-closes-by-moving.md): a gap at the corner of the shut eye closes by moving the lid; turning it further does nothing there.
+- [rig-left-over-tracks-of-old-bones-pull-the-new-head](rig-left-over-tracks-of-old-bones-pull-the-new-head.md): give the share of bones that the new head does not use to its skull and jaw.
 
 ### Engine
 
