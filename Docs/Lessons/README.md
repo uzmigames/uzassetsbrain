@@ -257,6 +257,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-four-joints-are-fitted-not-cut](hair-four-joints-are-fitted-not-cut.md): roots given the weights of the skin leave it when the mix is cut to the four heaviest joints; fit four joints over poses, and measure the stretch of the skin first: where it is long, the binding closes nothing.
 - [hair-cards-of-a-new-piece-stay-in-the-half-of-the-sheet-dyed-for-them](hair-cards-of-a-new-piece-stay-in-the-half-of-the-sheet-dyed-for-them.md): a coat dye writes over one half of the hair sheet; lay the cards of a new piece in the other, and let the script refuse the rest.
 - [hair-that-lies-on-a-skinned-cloth-takes-the-weights-of-the-cloth](hair-that-lies-on-a-skinned-cloth-takes-the-weights-of-the-cloth.md): a fifth of a hair chain sank plaits into the cloth while grazing; judge in the model's own clips.
+- [hair-big-mass-is-a-volume-before-it-is-locks](hair-big-mass-is-a-volume-before-it-is-locks.md): trace the mass as a volume over the picture, then lay the locks in its layers; locks that only fall, or wider cards, never build it.
 
 ### Render and pictures
 
