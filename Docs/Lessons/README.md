@@ -323,6 +323,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-loose-cloth-needs-length-and-depth-together](rig-loose-cloth-needs-length-and-depth-together.md): a cloth pushed out of the legs place by place passes the depth and is torn; hold lengths and depth in one solve, judge the edges first.
 - [rig-soft-layer-under-plates-takes-the-weights-of-the-skin](rig-soft-layer-under-plates-takes-the-weights-of-the-skin.md): mail solved to keep its own length opened a bare neck in every grazing clip; with the weights of the skin below it the opening fell to under a third.
 - [rig-cord-keeps-more-distance-than-its-own-radius](rig-cord-keeps-more-distance-than-its-own-radius.md): a rein or a rope is solved as a line but drawn as a tube; measure the radius first and ask for the radius and a margin.
+- [rig-converted-clip-older-than-its-mended-source](rig-converted-clip-older-than-its-mended-source.md): a fault only the engine shows can be an old copy; convert again and compare byte by byte before an import.
 
 ### Engine
 
