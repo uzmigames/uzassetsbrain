@@ -388,6 +388,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-shut-lips-share-the-nearest-point](export-shut-lips-share-the-nearest-point.md): weights taken from the nearest point glue lips and lids that are shut at rest; carry them corner by corner and count the bridging triangles.
 - [fbx-geometry-probe-disable-texture-search](fbx-geometry-probe-disable-texture-search.md): switch the image search off when an FBX is read only for its geometry.
 - [export-stops-at-a-piece-it-does-not-know](export-stops-at-a-piece-it-does-not-know.md): new saddles, manes and bridles came in after the export was written; it names every piece it knows, stops at any other and at an unpainted one, and never renumbers a choice.
+- [export-a-set-is-what-the-piece-adds-not-every-bone-of-its-skin](export-a-set-is-what-the-piece-adds-not-every-bone-of-its-skin.md): feet beside the stirrups after a repack; pieces bound to another saddle's bone list took over its irons.
 - [export-look-at-every-picture-before-a-package-leaves](export-look-at-every-picture-before-a-package-leaves.md): a check of names and paths let internet photographs and pictures of another game into a package; one contact sheet of all pictures before packing.
 
 ### Review and QA
@@ -429,6 +430,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-shell-heredoc-mangles-backslashes](process-shell-heredoc-mangles-backslashes.md): patch files with a script file or the editor; a heredoc turns `\b` into a byte.
 - [operation-background-paths-and-saving](operation-background-paths-and-saving.md): absolute paths, and a look at the file after every export that runs without a window.
 - [operation-cleanup-asks-every-reader-of-a-cache](operation-cleanup-asks-every-reader-of-a-cache.md): a cleanup that asked one list deleted models that saved photo sets still named; ask everything that names a file.
+- [operation-a-hold-on-all-scratch-stops-every-cleanup](operation-a-hold-on-all-scratch-stops-every-cleanup.md): one hold on all cleaning stood for days and the project reached 794 GB; a hold is one folder with a reason, lifted on delivery.
 - [operation-deletion-list-by-folder-hides-originals](operation-deletion-list-by-folder-hides-originals.md): a list by folder names called current projects and highs "old rounds"; sum by file ending first, and delete only what the question described.
 - [operation-recovery-before-cleanup](operation-recovery-before-cleanup.md): make the maps again from what will be kept before deleting the rest.
 - [operation-delivered-folder-hides-paused-remake](operation-delivered-folder-hides-paused-remake.md): a delivery says nothing about scratch; paused work holds itself with `HOLD.md` before anything is cleaned.
