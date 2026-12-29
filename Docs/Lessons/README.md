@@ -252,6 +252,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 ### Hair, fur, feathers
 
 - [hair-cards-after-the-high](hair-cards-after-the-high.md): keep hair out of the views; make it afterwards from guide curves, cards and an atlas of strands.
+- [hair-style-drawn-as-guide-locks-not-calculated](hair-style-drawn-as-guide-locks-not-calculated.md): trace the main locks over the concept before any card and fill the hair between them; a lock drawn as a whole arc reads as a hoop, and the widths come from the accepted hair of the same kind.
 - [hair-black-ribbons-need-counted-depth](hair-black-ribbons-need-counted-depth.md): gather lines into locks that narrow to a point, bake the sheet from strands, count how deep each corner lies; near-black base colour.
 - [hair-fringe-out-of-a-coat-needs-a-length-field](hair-fringe-out-of-a-coat-needs-a-length-field.md): no upper edge: length as a field that starts at the coat, thin hairs before the locks, cells without a full first row, a closed layer under the locks, the root in the colour of the painted limb taken darker; count before a layer is blamed for a patch.
 - [hair-cards-no-smoother-than-the-skin-under-them](hair-cards-no-smoother-than-the-skin-under-them.md): give cards the roughness of the paint under them or more; a flat card has no relief that breaks the light.
