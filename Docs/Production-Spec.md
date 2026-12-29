@@ -87,7 +87,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
 - **Two reviews, one reviewer and one round each:** G1 (the high) and the painted model. Everything else is numeric and automatic, with a look by the producer (layout, baked low, lit ID, range of motion).
 - **Only two reasons fail:** it breaks the next stage, or at game distance it is not the creature of the concept. The rest is one line in the occurrence register. A failure orders one repair (three points at most, 30 minutes) and
   the repaired version goes on. The runner does this by itself (`lean_review.py`).
-- **The regions and the low start while the high is being reviewed.**
+- **The regions and the low start while the high is being reviewed,** in the minute the bare high stands, each with an agent of its own; so do the first mass of the hair and the joints of the skeleton. All four need only the high. Put one behind the other in one agent, they cost half an hour of standing still (seen 2026-12-29).
 - **Table of faults** before the owner looks and before `Final/`: the dressed figure up close in some 45 fixed places, with paint and in clay, once more without hair and wings. Place, fault, cause, cure, state. What is seen at game framing is cured, the rest stays with its reason.
 - **A gate that fails twice changes the technique,** it does not restart the creature.
 
