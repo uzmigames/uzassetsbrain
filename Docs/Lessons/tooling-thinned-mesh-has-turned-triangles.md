@@ -1,0 +1,38 @@
+<!-- LESSON_JSON_BEGIN
+{
+ "schema": 2,
+ "id": "tooling-thinned-mesh-has-turned-triangles",
+ "title": "Black dots on a thinned high: the thinning turned small triangles over in the narrow folds",
+ "stages": [
+  "high",
+  "tooling"
+ ],
+ "archetypes": [
+  "all"
+ ],
+ "cause": "confirmed",
+ "fix": "validated",
+ "checks": [
+  {
+   "check": "test_live.Live.test_a_thinned_fold_has_no_triangle_turned_over",
+   "cost": "cheap",
+   "scope": "python -m unittest discover -s Pipeline/production/tests -p test_live.py; at most 2 % of the triangles of a finely folded sheet may look against their surface"
+  }
+ ],
+ "rule": null,
+ "sources": [],
+ "recurrences": 1,
+ "status": "active",
+ "author": "UzAssetsBrain",
+ "date": "2026-12-28"
+}
+LESSON_JSON_END -->
+# Black dots on a thinned high: the thinning turned small triangles over in the narrow folds
+
+**Symptom.** A high of many millions of triangles is made lighter for the viewer. On the grey clay stand small black dots, most of them in folds and at the edges of plates. They look like holes or dirt in the sculpture.
+
+**Cause.** The quick thinning joins all corners that lie in one small cube. In a fold narrower than the cube a triangle can come out with its corners in the opposite order. It then looks inwards, and the viewer draws it black. On one head it was 12,336 of 611,962 triangles.
+
+**Fix.** Keep, for each new corner, the sum of the directions of the old triangles round it. A new triangle that looks against that sum gets two corners exchanged. 118 were left on the same head, not seen by eye.
+
+**Check.** Before a high is repaired for dots, look at the same place on the mesh that was not thinned. Dots only on the light copy belong to the thinning, and the sculpture is left alone. Dots on both are turned triangles or pin holes of the high itself, and they are closed in its cleaning.

@@ -425,3 +425,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-workflow-line-is-tried-in-its-own-shell](tooling-workflow-line-is-tried-in-its-own-shell.md): a comma outside quotes is a list in PowerShell; try a changed workflow line with the shell of the runner before the push.
 - [tooling-a-script-imported-by-a-build-loads-its-heavy-tools-late](tooling-a-script-imported-by-a-build-loads-its-heavy-tools-late.md): load heavy libraries in the function that needs them, or the build that imports the script takes them too.
 - [tooling-a-piped-test-reports-the-exit-of-the-last-command](tooling-a-piped-test-reports-the-exit-of-the-last-command.md): a failing test piped into tail exits 0; use pipefail or a log and $?.
+- [tooling-thinned-mesh-has-turned-triangles](tooling-thinned-mesh-has-turned-triangles.md): black dots on the light copy of a high come from the thinning; compare with the full mesh before the sculpture is repaired.
