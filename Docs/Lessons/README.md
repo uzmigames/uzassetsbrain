@@ -115,6 +115,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-backface-is-not-thickness](geometry-backface-is-not-thickness.md): Two Sided draws the back of a sheet but gives it no thickness; model the layer.
 - [geometry-boundary-tangents](geometry-boundary-tangents.md): a patch takes the outgoing tangents of its border as well as the positions, or the seam shows.
 - [geometry-clean-leather-strap](geometry-clean-leather-strap.md): build a strap again as a clean band with a straight UV; do not remap an irregular one.
+- [geometry-borrowed-relief-is-limited-and-crosses-no-step](geometry-borrowed-relief-is-limited-and-crosses-no-step.md): relief borrowed for a regrown patch is limited, and its donor patch crosses no step.
 - [geometry-filtered-loop-order](geometry-filtered-loop-order.md): after points are dropped from a closed loop, start the loop again at the gap before sweeping it.
 - [geometry-intersections-explicit-coverage](geometry-intersections-explicit-coverage.md): a manifold mesh can still cross itself; test the changed faces against the whole mesh.
 - [geometry-late-part-carries-labels-by-parent-face](geometry-late-part-carries-labels-by-parent-face.md): add a forgotten part as closed shells; each new face carries the label and UV of its parent.
