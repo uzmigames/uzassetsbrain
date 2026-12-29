@@ -32,4 +32,5 @@ Nothing living calls them, and nothing new should. They lie under the path that 
 | `showcase/` | 2 | the files of the same name in the skill `pbr-painting/showcase/` |
 | `painting/garment_blender_io.py` | 1 | `Pipeline/painting/garment_io.py`; the bake is `bake.maps` of UzToolbox or UzPainter |
 | `rig/grip_anat.py` | 1 | `Pipeline/rig/grip_angles.py` |
+| `smart-materials/make_ball.py` | 1 | `SmartMaterials/_ball/make_ball.py`: another form, its low, UV and bake without Blender |
 | `screenshots/realtime.py` | 1 | `Pipeline/screenshots/compose.py` with `set_parts.py`, and the operation `geometry.footing` for a creature on a piece |

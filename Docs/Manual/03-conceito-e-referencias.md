@@ -242,7 +242,7 @@ Para comparar proporções, amplie a referência e use uma régua comum: a largu
 
 Meça a imagem de entrada antes de gerar. No teste de uma mão, o gerador ignorou a proporção pedida em texto e copiou a silhueta errada da imagem. Como só o comprimento estava errado, comprimir a imagem no eixo corrigiu a proporção.
 
-Vistas geradas separadamente não são projeções exatas umas das outras. Alinhe escala e chão no Blender e confira os volumes em 3D.
+Vistas geradas separadamente não são projeções exatas umas das outras. Alinhe escala e chão na cena e confira os volumes em 3D.
 
 ## Armadilhas
 

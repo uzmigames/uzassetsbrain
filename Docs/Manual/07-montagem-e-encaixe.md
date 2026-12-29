@@ -40,7 +40,7 @@ Cada peça gerada chega com escala própria, em geral com o maior eixo perto de 
 
 - **Volume de manequim.** Uma túnica chegou com 71 cm de profundidade para um corpo de 33 cm. Escale pela altura alvo, não por um fator global.
 - **Eixo errado.** Um livro, escalado em Z, saiu com 0,93 m. O certo era medir eixo a eixo: 24 × 17 × 6,2 cm.
-- **Rotação ignorada.** O importador glTF do Blender deixa o objeto em modo quaternion. Mude o modo de rotação para XYZ antes de girar, ou a rotação não pega.
+- **Eixo trocado.** Um GLB tem o eixo +Y para cima; o projeto usa +Z. Leia o arquivo com `Pipeline/scene/glb.py` ou com a UzToolbox, que já fazem a conversão, e confira a altura no eixo Z antes de girar qualquer coisa.
 
 Depois de importar ou trocar o arquivo de origem, meça de novo a caixa em metros, a unidade, a escala do objeto e a convenção de eixos. Não reaproveite a medida da fonte anterior. Leia a caixa só depois de atualizar a cena, porque a matriz de um objeto recém-importado ainda está desatualizada. Faça as contas com essa matriz aplicada: a fonte guarda nela a escala de importação (cerca de 0,13 num par de mãos), e uma busca de encaixe que leu as coordenadas cruas mediu tudo errado (lição 27).
 
@@ -102,7 +102,7 @@ O portão de encaixe rígido é a checagem que compara a peça montada com a fon
 
 **Regra:** item de mão tem a origem no centro da empunhadura; item de cabeça tem a origem no centro da faixa que assenta na cabeça, já no tamanho equipado. **Por quê:** o ponto de encaixe da mão no rig posiciona o item só com a palma e a orientação da mão, sem ajuste por personagem.
 
-A convenção é eixo do item em +Z no Blender, rumo à ponta de uso; frente em −Y; transformada identidade; metros. Exemplos medidos:
+A convenção é eixo do item em +Z, rumo à ponta de uso; frente em −Y; transformada identidade; metros. Exemplos medidos:
 
 | Item | Origem |
 |---|---|

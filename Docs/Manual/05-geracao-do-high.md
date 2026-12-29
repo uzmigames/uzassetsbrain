@@ -184,7 +184,7 @@ A regeneração, em qualquer gerador, usa pasta e registro próprios. O registro
 
 ## Confira os arquivos e a escala
 
-Antes de importar, compare a malha de frente, de costas e dos dois lados com as referências. Isso custa menos do que descobrir o erro no Blender. A prévia é um filtro; ela não substitui o G1.
+Antes de importar, compare a malha de frente, de costas e dos dois lados com as referências. Isso custa menos do que descobrir o erro depois de importar. A prévia é um filtro; ela não substitui o G1.
 
 Os três geradores entregam GLB; o Meshy, também OBJ. A inspeção confere cabeçalho, buffers e contagens de triângulos, vértices e materiais. Isso prova a estrutura do arquivo, não a anatomia. Trabalhe em cópias e preserve os originais densos.
 

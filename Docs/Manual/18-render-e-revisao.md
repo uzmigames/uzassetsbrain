@@ -6,17 +6,17 @@ O render de revisão é a imagem que sustenta uma decisão visual: a peça, em c
 
 Num personagem de várias peças, o livro parecia mais escuro que a túnica e o chapéu, e ninguém sabia dizer se a falha estava na pintura ou na luz. A causa era simples: cada peça tinha a sua iluminação. Com luzes diferentes, imagens lado a lado não provam nada.
 
-**Regra:** todas as peças e todas as etapas usam o mesmo padrão de render, no Blender. **Por quê:** só com a mesma luz, a mesma exposição e a mesma câmera dá para separar uma mudança de pintura de uma mudança de iluminação.
+**Regra:** todas as peças e todas as etapas usam o mesmo padrão de imagem, no UzCatalog. **Por quê:** só com a mesma luz, a mesma exposição e a mesma câmera dá para separar uma mudança de pintura de uma mudança de iluminação.
 
 **Regra:** a luz de comparação é calibrada uma vez por personagem, a partir das referências dele, nunca por peça. **Por quê:** ajustar a luz para agradar uma peça destrói a comparação com as outras e esconde defeito real. Se a peça diverge sob essa luz, o erro está na pintura ou na geometria.
 
 ## O padrão comum
 
-O UzPainter entrega os mapas; quem mostra a peça para julgamento é o Blender, com o Cycles, o renderizador dele. Dois termos antes da tabela: HDRI é a imagem de ambiente usada como fonte de luz; EV é o valor de exposição, e 0 EV é o neutro.
+O UzPainter entrega os mapas; quem mostra a peça para julgamento é o UzCatalog, sem janela. O padrão está em `Pipeline/render/Render-Comparison-Standard.json`. Dois termos antes da tabela: HDRI é a imagem de ambiente usada como fonte de luz; EV é o valor de exposição, e 0 EV é o neutro.
 
-O UzPainter também fotografa a peça pintada, com o comando `look`, e lê o mesmo arquivo do padrão com `--light`. Isso serve para achar defeito durante a pintura. O julgamento continua na prancha do Blender.
+O UzPainter também fotografa a peça pintada, com o comando `look`, e lê o mesmo arquivo do padrão com `--light`. Isso serve para achar defeito durante a pintura. O julgamento é na prancha do UzCatalog.
 
-| Controle | Valor no Blender |
+| Controle | Valor do padrão |
 |---|---|
 | Cor | Linear Rec.709, saída sRGB Standard |
 | Exposição | 0 EV; força do World em 1 |
@@ -148,7 +148,7 @@ Faça cerca de dez fotos, sem repetir ângulo nem ideia: corpo inteiro, rosto de
 
 O cenário é um arquivo de dados com as peças, as luzes, as câmeras e as poses. O UzCatalog o desenha em segundos. Na própria aba dá para arrastar, girar, trazer e tirar peças, trocar a animação e o quadro da criatura e mexer em cada lâmpada. O botão `keep the changes` grava o arquivo e refaz a foto da lista.
 
-**Regra:** cenário se monta no visualizador, nunca no Blender. **Por quê:** no Blender, cada ajuste custa um render, e cinco renders ao mesmo tempo já travaram o computador.
+**Regra:** cenário se monta no visualizador, nunca pela foto final. **Por quê:** na foto final, cada ajuste custa minutos de render, e cinco renders ao mesmo tempo já travaram o computador.
 
 ### Ilumine como fantasia sombria
 
@@ -160,7 +160,7 @@ O cenário é um arquivo de dados com as peças, as luzes, as câmeras e as pose
 
 ### Tire a foto final
 
-O visualizador tira a foto rápida, em 1920 por 1080, na hora. A final sai do Blender em 4K, com a luz calculada por traçado de raios, uma por vez e em segundo plano. Cada uma leva cerca de oito minutos numa RTX 4090. Só renderize em 4K o cenário que já foi olhado no visualizador, e olhe cada foto em tamanho real, por partes.
+O visualizador tira a foto rápida, em 1920 por 1080, na hora. A final ainda sai do Blender em 4K, a única etapa que o usa,, com a luz calculada por traçado de raios, uma por vez e em segundo plano. Cada uma leva cerca de oito minutos numa RTX 4090. Só renderize em 4K o cenário que já foi olhado no visualizador, e olhe cada foto em tamanho real, por partes.
 
 Se a loja pedir imagem do jogo rodando, diga que estas foram feitas fora da engine.
 

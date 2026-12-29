@@ -155,7 +155,7 @@ Cada card segue o corpo pelo ponto onde a raiz se prende: os vértices dele rece
 
 Renderize frente, costas, perfil e três quartos, mais closes das raízes. Faça isso desde a primeira prova, com a frente no mesmo enquadramento da referência: no teste, a frente já convencia quando o perfil ainda estava errado. Onde a referência não mostra as costas, compare com fotos de cabelo real.
 
-A foto rápida do UzPainter ainda ignora a opacidade, por isso o cabelo se fotografa no Blender. Desligue o filtro de ruído do render, que derrete os fios em cera, e use mais amostras no lugar dele.
+O cabelo se olha no UzCatalog, na criatura pintada e na mesma luz da pele: ele desenha a opacidade dos cards e o brilho que corre pelo fio. A foto rápida do UzPainter ainda ignora a opacidade e não serve para isso.
 
 Procure nesta ordem:
 

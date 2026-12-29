@@ -69,7 +69,7 @@ In `SmartMaterials/<Theme>/`:
 
 At the root: `build_uzp.py`, `make_index.py` and `_ball/`, the shader ball.
 
-- **The ball, once:** `Tools/mesh-venv/Scripts/python.exe SmartMaterials/_ball/make_ball.py` makes the mesh and its bake with Blender.
+- **The ball, once:** `Tools/mesh-venv/Scripts/python.exe SmartMaterials/_ball/make_ball.py` makes the mesh and its bake with UzToolbox. A `symbol.png` of your own beside the script is raised in the medallion.
 - **Project and preview of a material:** `python SmartMaterials/build_uzp.py Name [Name ...]`, the name without its theme, one at a time, no window. It looks for the swatches in `<Name>/swatches/`, or in the folder given with
   `--swatches DIR`, and names the ones that are missing.
 - **What a `.uzp` cannot do yet:** go into another project. UzPainter has no smart material format; a creature is painted from `material.json`.

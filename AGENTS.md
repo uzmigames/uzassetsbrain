@@ -53,7 +53,7 @@ One folder each in `.claude/skills/`. Claude Code loads them by itself, Codex fr
 | UzPainter | UV, bake, masks, paint, maps, without a window | `Tools/uzpainter/zig-out/bin/UzPainter.exe --help` |
 | UzCatalog | the viewer the owner looks at | `Toolbox/out/catalog/Release/UzCatalog.exe` |
 | Scripts | one folder per stage | [Pipeline/README.md](Pipeline/README.md); find one: `python Pipeline/catalog/catalog.py search WORDS` |
-| MCP servers | UzPainter, UzToolbox, Blender, Unreal, rulebook | [Docs/MCP.md](Docs/MCP.md) |
+| MCP servers | UzPainter, UzToolbox, Unreal, rulebook | [Docs/MCP.md](Docs/MCP.md) |
 | Specialists | five subagents: modelling, texturing, rigging and animation, engine, process | [.claude/agents/](.claude/agents/) |
 
 ## Where things go

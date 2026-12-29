@@ -118,7 +118,7 @@ Termos em ordem alfabética, com uma definição curta e o capítulo que explica
 
 **Marcador.** Evento nomeado num quadro do clipe, que o jogo escuta: passo, contato do ataque, impacto, batida do corpo no chão (Capítulo 14).
 
-**MCP (Model Context Protocol).** Protocolo pelo qual os agentes operam Blender, Unreal e as outras ferramentas, sem mouse nem teclado (Capítulo 20).
+**MCP (Model Context Protocol).** Protocolo pelo qual os agentes operam a Unreal e as outras ferramentas, sem mouse nem teclado (Capítulo 20).
 
 **Meshy.** Serviço pago que gera 3D a partir de imagens. Entra só quando o Direct3D-V3 e o TRELLIS.2 não bastam (Capítulo 5).
 
@@ -188,7 +188,7 @@ Termos em ordem alfabética, com uma definição curta e o capítulo que explica
 
 **Retopologia.** Construção do low a partir do high, por simplificação, voxel ou reconstrução das partes (Capítulo 8).
 
-**Rigify.** Extensão do Blender que gera o control rig a partir de um esqueleto gabarito (Capítulo 13).
+**Rigify.** Extensão do Blender que gerava o control rig dos primeiros humanoides; arquivada (Capítulo 13).
 
 **ROM (amplitude de movimento).** Conjunto de poses extremas que testa pesos e cobertura (Capítulo 13).
 

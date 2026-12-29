@@ -33,20 +33,19 @@ O projeto não fica no git, por ser binário. Tudo que os scripts geram pode ser
 
 ## Exportar de uma cópia corrigida
 
-O exportador abre o rig no Blender sem janela, só para leitura, e trabalha numa cópia. A fonte precisa ser um arquivo permanente. Ele recusa fontes da pasta temporária, porque uma composição já se perdeu assim.
+A exportação (`Pipeline/engine/export_scene.py`) lê o rig do documento de cena (`.uzsource`), sem abrir janela, e trabalha numa cópia. A fonte precisa ser um arquivo permanente. Ele recusa fontes da pasta temporária, porque uma composição já se perdeu assim.
 
 Na cópia, a pose é zerada e saem só os ossos de deformação, sem os ossos terminais automáticos (leaf bones). O objeto da armadura se chama `Armature`, porque a Unreal elimina esse objeto e joga as transformações dele no osso raiz. É aí que nasce o defeito clássico: um FBX em metros chega com o `root` em escala 100 e girado 90°, e os pontos de encaixe saem cem vezes menores.
 
-A correção, sempre na cópia:
+A correção é feita pelo próprio exportador, sempre na cópia:
 
-1. Cena com escala de unidade 0,01.
-2. Armadura e malhas recebem juntas escala 100, aplicada.
-3. O `root`, que não carrega pesos, é girado para +Y com rolagem zero. Assim a matriz de descanso dele é a identidade: sem deslocamento, giro ou escala extra.
-4. Exportação com a opção `FBX_SCALE_UNITS`.
+1. O arquivo sai em centímetros, com ossos e malhas na mesma escala.
+2. O `root`, que não carrega pesos, fica com a matriz de descanso na identidade: sem deslocamento, giro ou escala extra.
+3. O FBX é escrito por `Pipeline/scene/fbx.py` e lido de volta antes de valer.
 
-**Regra:** confira a pose lida dentro da Unreal, nunca por reimportação no Blender. **Por quê:** o Blender desfaz a própria conversão e esconde o defeito (lição 61). Num rig novo, confirme antes que o `root` não tem pesos.
+**Regra:** confira a pose lida dentro da Unreal, nunca só pela releitura do arquivo no programa que o escreveu. **Por quê:** quem escreveu desfaz a própria conversão e esconde o defeito (lição 61). Num rig novo, confirme antes que o `root` não tem pesos.
 
-Do Blender para a Unreal, a posição vira `(x, −y, z) × 100`, de metros para centímetros. Num esqueleto humanoide, o erro medido foi de 0,0 cm em pelve, cabeça, mãos e pé. Junto do FBX sai um arquivo de descanso com as matrizes dos ossos, os slots de material e as dimensões, usado para converter pontos de encaixe e conferir a importação. Os níveis de detalhe (LOD) pedidos pela classe da criatura (Capítulo 8) saem na mesma exportação, um arquivo por nível.
+Da cena para a Unreal, a posição vira `(x, −y, z) × 100`, de metros para centímetros. Num esqueleto humanoide, o erro medido foi de 0,0 cm em pelve, cabeça, mãos e pé. Junto do FBX sai um arquivo de descanso com as matrizes dos ossos, os slots de material e as dimensões, usado para converter pontos de encaixe e conferir a importação. Os níveis de detalhe (LOD) pedidos pela classe da criatura (Capítulo 8) saem na mesma exportação, um arquivo por nível.
 
 ### Criatura montada por partes
 
@@ -66,7 +65,7 @@ Dois comportamentos do Interchange, o importador da Unreal, pedem cuidado:
 - **Ele cria um material vazio por slot**, e alguns slots ficam presos neles. Atribua as instâncias certas por último e releia depois de salvar.
 - **Ele conserva a pose antiga** quando se reimporta sobre um esqueleto existente. Apague antes a pasta de malhas gerada. A exclusão só pode atingir conteúdo gerado e recuperável, nunca trabalho editado à mão.
 
-A conferência compara o que a Unreal leu com o que saiu do Blender:
+A conferência compara o que a Unreal leu com o que saiu da cena:
 
 | Item | Passa quando |
 |---|---|
@@ -167,7 +166,7 @@ Os sons partem de um plano da criatura, `Audios/plan.json`, com um item por clip
 
 ## Portão G2 e render de preview
 
-O G2 é o último portão da criatura. Quem produz olha a malha importada, não a do Blender, no enquadramento do jogo e em sete poses: o descanso e seis do teste de amplitude (Capítulo 13). O dono confere a primeira criatura e, depois, uma amostra. A pergunta tem três partes: a identidade, a proporção e a pintura batem com o canônico? Todo material está no lugar? A pele cobre tudo quando a criatura se move?
+O G2 é o último portão da criatura. Quem produz olha a malha importada na Unreal, não a da cena, no enquadramento do jogo e em sete poses: o descanso e seis do teste de amplitude (Capítulo 13). O dono confere a primeira criatura e, depois, uma amostra. A pergunta tem três partes: a identidade, a proporção e a pintura batem com o canônico? Todo material está no lugar? A pele cobre tudo quando a criatura se move?
 
 O nível de preview nasce do modelo Basic da Unreal, com a criatura na origem e sem luz criada por script. Uma versão com luzes roteirizadas deu uma cena ruim e foi descartada.
 
@@ -181,7 +180,7 @@ Espere a compilação das texturas antes de renderizar; um teste pegou a versão
 
 **Itens rígidos.** A origem do item de mão fica no centro da empunhadura, sobre o eixo da peça, para o mesmo item entrar na mão de qualquer personagem.
 
-| Convenção | Blender | glTF |
+| Convenção | Projeto | glTF |
 |---|---|---|
 | Ponta da peça | +Z | +Y |
 | Frente | −Y | +Z |
@@ -204,7 +203,7 @@ A pasta é feita assim que low, pintura, rig e clipes estão prontos, sem espera
 | Animações | Os clipes em FBX e o registro deles, em `animations/` |
 | Sons | Os arquivos nivelados, em `Audios/`, quando a criatura tem |
 | Conjunto da UzEngine | `.uzmesh`, esqueleto, `.uztexture` e `.uzmat`, em `uzengine/`, quando ele é usado |
-| Montagem do Blender | O arquivo de montagem, só em modelo de várias partes |
+| Montagem | O documento de cena da montagem, só em modelo de várias partes |
 | Projeto de pintura | O projeto editável do UzPainter |
 | Registros | Dados da pose de descanso e um manifesto com a origem e a assinatura (hash) de cada arquivo |
 

@@ -110,7 +110,7 @@ def build(name, folder=None):
     r = json.loads(line[6:]); (d / 'uzp-report.json').write_text(json.dumps({'tool': 'UzPainter, evaluator profile uzp-production-1', 'size': size, **{k: r[k] for k in ('layers', 'left_out')}}, indent=1) + '\n', encoding='utf8')
     maps = {'Body': {k.lower(): u(out / f'{k}.png') for k in ('BaseColor', 'Normal', 'ORM', 'AO') + (('Emissive',) if any('emissive' in l for l in M['layers']) else ())}}; glb = d / f'{name}.glb'
     glb_preview.make(HERE / '_ball/Ball.glb', glb, maps)
-    p = subprocess.run([str(CATALOG), '--screenshot', str(d / 'preview.png'), '--model', str(glb), '--size', '1200x1200'], **quiet)
+    p = subprocess.run([str(CATALOG), '--screenshot', str(d / 'preview.png'), '--model', str(glb), '--size', '1200x1200', *(['--eye', BALL['eye']] if 'eye' in BALL else [])], **quiet)
     if p.returncode: raise SystemExit(f'{name} FAILED {CATALOG.name} ' + (p.stdout + p.stderr)[-2500:])
     glb.with_suffix('.json').unlink(missing_ok=True)  # the exporter's own note, of no use here
     print(f'{name}: {len(r["layers"])} layers, {uzp.stat().st_size / 1e6:.1f} MB, left out:', [x['layer'] + ': ' + x['reason'] for x in r['left_out']], flush=True)

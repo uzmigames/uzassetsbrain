@@ -245,7 +245,7 @@ Uma lista por capítulo, com o número do capítulo: a B.9 é a da UV, o Capítu
 - [ ] Os sons, quando há, estão em `Final/Audios/` e tocam pelas animações na engine.
 - [ ] G2: quem produz olhou o render da Movie Render Queue em sete poses, no enquadramento do jogo, com identidade, pintura e cobertura da pele aprovadas.
 - [ ] Itens com origem na empunhadura encaixam na palma; roupas seguem o corpo sem esticar **(rota P)**.
-- [ ] A pasta `Final/` tem low e high em FBX, níveis de detalhe, texturas, animações, projeto de pintura e, em modelo de várias partes, a montagem do Blender.
+- [ ] A pasta `Final/` tem low e high em FBX, níveis de detalhe, texturas, animações, projeto de pintura e, em modelo de várias partes, a montagem.
 - [ ] Quando a UzEngine é usada, a pasta `Final/` tem o conjunto dela, com o que ainda não está pronto registrado no manifesto.
 - [ ] As ocorrências da criatura foram conferidas antes da entrega.
 - [ ] O UzCatalog mostra `finished`, e o `preview.png` está na raiz da pasta da criatura.

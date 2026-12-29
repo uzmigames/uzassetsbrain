@@ -96,9 +96,9 @@ Duas chaves do plano ajudam aqui, quando o arquivo de peças diz o material de c
 
 O cabelo em cards não entra no bake. Ele não tem high de onde projetar, e os mapas vêm do atlas de fios (Capítulo 12).
 
-### Máscaras transferidas no Blender
+### Máscaras transferidas do high
 
-Uma máscara semântica marcada no high, como costura ou um tipo de couro, pode ser transferida pelo bake de emissão do Blender, do high selecionado para o low ativo. Crie uma imagem por máscara, na resolução final, marcada como dado (`Non-Color`) e não como cor. Grave em 16 bits, com padding (a extensão dos valores além da borda das ilhas).
+Uma máscara semântica marcada no high, como costura ou um tipo de couro, passa do high para o low pela mesma busca de superfície do bake: `Pipeline/painting/garment_material_masks.py` lê o low e o high por `garment_io.py`. Crie uma imagem por máscara, na resolução final, marcada como dado (`Non-Color`) e não como cor. Grave em 16 bits, com padding (a extensão dos valores além da borda das ilhas).
 
 ## Diagnostique o AO antes de usar
 

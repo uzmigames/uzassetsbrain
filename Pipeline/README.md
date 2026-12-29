@@ -26,4 +26,4 @@ The scripts of the pipeline, one folder per stage. How a piece moves through the
 **Rules.** A reusable script has no version in its name and takes piece and files as arguments; a script for one occasion stays in `_tmp/` or in the creature's folder. Comments, docstrings and messages are in English. A script that switches the
 graphics card on waits for its turn (`render/gpu_turn.py`).
 
-**Tests.** `python -m unittest discover -s Pipeline/<folder>/tests`. Those of `rig/` and `engine/` need the build of `Toolbox/`; those that start Blender find it by `UZ_BLENDER`.
+**Tests.** `python -m unittest discover -s Pipeline/<folder>/tests`. Those of `rig/` and `engine/` need the build of `Toolbox/`. No test starts Blender.

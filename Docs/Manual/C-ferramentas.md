@@ -10,7 +10,7 @@ python Pipeline/catalog/catalog.py search TERMOS
 
 O catálogo também diz o estado de cada uma: **candidata** (existe e foi usada, ainda não comprovada numa entrega aceita), **validada tecnicamente**, **histórica** (mantida como registro, não use) ou **descontinuada**.
 
-Um script reutilizável não tem versão no nome e recebe a peça e os arquivos como argumentos. Um script de uso único fica em `_tmp/` e some em 24 horas. Scripts de Blender rodam em processo privado, sem janela.
+Um script reutilizável não tem versão no nome e recebe a peça e os arquivos como argumentos. Um script de uso único fica em `_tmp/` e some em 24 horas. Script novo não usa o Blender; só a foto final em 4K ainda passa por ele, sem janela.
 
 ## C.1 Conceito, geração e inspeção (Capítulos 3 a 5)
 
@@ -112,7 +112,7 @@ Um script reutilizável não tem versão no nome e recebe a peça e os arquivos 
 |---|---|
 | [`UzPainter`](https://github.com/uzmigames/uzpainter) | O programa de pintura, por linha de comando: `Tools/uzpainter/zig-out/bin/UzPainter.exe --help`. |
 | [`creature/uz_paint.py`](../../Pipeline/creature/uz_paint.py) | Pinta uma criatura no UzPainter a partir de dois arquivos de dados, passo a passo, e para no primeiro que falhar. Também põe no UzCatalog a pintura em andamento. |
-| [`creature/paint_look.py`](../../Pipeline/creature/paint_look.py), `paint_record.py` | Pranchas da pintura no Blender a partir dos mapas exportados; registro do que foi pintado, com os mapas medidos. |
+| [`creature/paint_look.py`](../../Pipeline/creature/paint_look.py), `paint_record.py` | Pranchas da pintura a partir dos mapas exportados; registro do que foi pintado, com os mapas medidos. |
 | [`creature/masklib.py`](../../Pipeline/creature/masklib.py) | Contas em 3D para máscaras de feição: ruído, transição, rachadura e árvore de veias. |
 | [`painting/painter_mcp_client.py`](../../Pipeline/painting/painter_mcp_client.py), `paint_spec.py` | A guarda da rota, que só deixa pintar uma criatura dentro da tentativa aberta no controlador, e o contrato da pintura. |
 | [`archive/blender/render/painted_board_blender.py`](../../Pipeline/archive/blender/render/painted_board_blender.py) | Prancha de revisão de uma criatura pintada a partir dos mapas exportados: iluminado, BaseColor sem luz e closes; cabelo com opacidade. |

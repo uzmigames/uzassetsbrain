@@ -24,9 +24,9 @@ Diagnosticar um problema não dá posse do conserto; combine a passagem antes de
 
 Só uma sessão usa um programa aberto por vez. A trava, um registro de uso exclusivo, protege esse acesso. Ela não dá posse de arquivos nem autorização para apagar.
 
-**Blender aberto.** Quem vai alterar a cena avisa, trabalha, salva e libera. Ler a cena ou capturar uma imagem não exige exclusividade. O processo privado, sem janela, também não, se lê só arquivos salvos e estáveis, não toca a instância aberta e escreve só no próprio rascunho ou em versões novas da sua frente.
+**Blender aberto.** Nenhuma etapa da produção passa mais por um Blender aberto.
 
-**Blender na placa de vídeo.** Render e bake esperam a vez em `gpu_turn.py` (Capítulo 20). No máximo dois por sessão: um trabalhando e um na fila, porque cada um segura a própria cena na memória.
+**Placa de vídeo.** Gerar, assar mapas e fotografar esperam a vez em `gpu_turn.py` (Capítulo 20). No máximo dois trabalhos por sessão: um trabalhando e um na fila.
 
 **Unreal.** O projeto é um só, e duas sessões nele ao mesmo tempo se atropelam. Os scripts de `Pipeline/engine/` pegam e devolvem a trava sozinhos. Nada se altera enquanto alguém joga no editor.
 

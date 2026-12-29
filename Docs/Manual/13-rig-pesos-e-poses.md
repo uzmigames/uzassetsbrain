@@ -58,7 +58,7 @@ A pose de descanso (rest pose) é a pose em que a malha se liga ao esqueleto. No
 
 Um desvio pequeno do high aceito não pede outra geração. Ele se corrige na pose de que as animações partem (Capítulo 14).
 
-As convenções no Blender são fixas:
+As convenções do projeto são fixas:
 
 - Z para cima, frente em −Y, metros, lado esquerdo da criatura em +X, `root` na origem.
 - No esqueleto humanoide, eixo Y ao longo do osso e eixo Z do osso voltado para a frente nos membros e na coluna; joelho e cotovelo dobram em torno do X local.
@@ -117,18 +117,9 @@ Olhe cotovelos, joelhos, ombros, punhos, dedos e quadris. Procure volume que som
 
 **Regra:** toda pose feita à mão passa pelo control rig, a camada de controles sobre o esqueleto, nunca girando os ossos de exportação. **Por quê:** sem controles e sem limites, qualquer rotação é aceita, e é assim que surgem ossos torcidos, mão virada e polegar fora do arco de movimento.
 
-Para humanoides no Blender, são duas armaduras. A primeira é o esqueleto de exportação, limpo e com os nomes da Unreal. A segunda é o control rig, gerado pelo Rigify a partir de um metarig (esqueleto gabarito) encaixado sobre os mesmos ossos. O Rigify entrega IK e FK prontos: IK move a cadeia pelo alvo da mão ou do pé; FK, a cinemática direta, gira osso por osso. A Epic usa a mesma arquitetura na ponte dela entre Unreal e Rigify.
+Os clipes são contas sobre os ossos e rodam por script (Capítulo 14), sem control rig no caminho. O control rig com Rigify, dos primeiros humanoides, está arquivado em `Pipeline/archive/blender/rig/`.
 
-Quatro pontos fazem isso funcionar:
-
-1. O metarig é cópia exata dos ossos.
-2. Os ossos de saída são filhos dos ossos de deformação do Rigify, mas com a rolagem (roll, o giro do osso em torno do próprio eixo) do esqueleto de exportação. O Rigify refaz a rolagem dos membros, e copiar direto torceria a malha.
-3. Os controles dos dedos têm limite de dobradiça, em um ou dois eixos.
-4. Depois do vínculo, a pose de descanso continua idêntica: diferença menor que 0,01 mm por osso.
-
-Na exportação, o movimento dos controles é gravado (bake) no esqueleto de exportação.
-
-O Control Rig que a criatura leva para a Unreal é outro objeto, descrito no Capítulo 15. As animações do quadrúpede são escritas em código, sem control rig no Blender (Capítulo 14).
+O Control Rig que a criatura leva para a Unreal é outro objeto, descrito no Capítulo 15. As animações do quadrúpede são escritas em código, sem control rig (Capítulo 14).
 
 ## Pose por referência
 
@@ -143,7 +134,7 @@ Este método reproduz, pelo rig, a pose de uma imagem: a do conceito, com itens 
 
 ## Sockets e equipamento de jogador (rota P)
 
-Socket é o ponto de encaixe de um item num osso, com posição e orientação próprias. Os três padrões são `hand_r_weapon`, `hand_l_weapon` e `head_hat`. Eles vivem num arquivo de dados com nome, osso pai e matriz local. O Blender prende o item com essa matriz, e a Unreal cria os sockets a partir do mesmo arquivo. Como o padrão é único, o item serve em qualquer corpo com o esqueleto.
+Socket é o ponto de encaixe de um item num osso, com posição e orientação próprias. Os três padrões são `hand_r_weapon`, `hand_l_weapon` e `head_hat`. Eles vivem num arquivo de dados com nome, osso pai e matriz local. A cena prende o item com essa matriz, e a Unreal cria os sockets a partir do mesmo arquivo. Como o padrão é único, o item serve em qualquer corpo com o esqueleto.
 
 **Regra:** posicione o item pela matriz da pega em relação ao osso, nunca pela posição que ele tinha no mundo na pose original. **Por quê:** com o item preso ao mundo, mudar a coluna deixou uma varinha 109 mm fora da mão.
 

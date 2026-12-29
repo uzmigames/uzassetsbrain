@@ -9,7 +9,7 @@ Este capítulo mostra os programas da produção, como os agentes os operam, ond
 | Direct3D-V3 1.1 | Gera o high de criaturas, personagens, equipamento e itens de mão, no próprio computador e sem crédito (Capítulo 5) |
 | TRELLIS.2 | Gera os objetos de cenário a partir de uma foto, no próprio computador e sem crédito (Capítulo 25); é também a segunda opção para o high |
 | Meshy | Serviço pago que gera 3D; só entra quando os dois geradores locais não bastam (Capítulo 5) |
-| Blender 5.2 | Montagem, medição, rig, animação, validação e exportação, quase sempre sem janela |
+| Blender 5.2 | Só a foto final em 4K do cenário (`Pipeline/screenshots/photograph.py`), sem janela; o resto passou para a UzToolbox, e script novo não o usa |
 | UzToolbox (`UzAsset3D.exe`) | Mede malha e UV, simplifica, faz o bake e gera arquivos de entrega |
 | UzCatalog | Mostra as criaturas e os cenários, prontos e em andamento; vem com o UzToolbox (Capítulo 18) |
 | UzPainter | UV do low, bake dos sete mapas, máscaras, pintura editável e exportação, por linha de comando (Capítulos 9 a 11) |
@@ -28,13 +28,12 @@ MCP (Model Context Protocol) é a ponte que deixa um agente operar um programa p
 |---|---|---|
 | `uzpainter` | Olhar por dentro de um projeto de pintura e fazer pequenas mudanças | O UzPainter compilado |
 | `uztoolbox` | As operações do UzToolbox, com os relatórios | O UzToolbox compilado |
-| `blender` | Ver e testar algo num Blender aberto | Blender aberto, com o complemento ligado (porta 9876) |
 | `unreal` | O editor aberto: assets, cenas, Blueprints, imagens | Unreal aberta com `Unreal/Brain.uproject` (`http://localhost:8000/mcp`) |
 | `rulebook` | Tarefas que atravessam várias sessões | Node |
 
 O trabalho repetido não passa pela ponte: bake, pintura e exportação rodam pela linha de comando, sem janela. Os detalhes de cada uma estão em [`Docs/MCP.md`](../MCP.md).
 
-Duas pegadinhas. O Python de dentro do Blender tem numpy, mas não scipy; script que precisa de scipy roda no Python do sistema. E o encerramento do cliente da ponte não prova que a operação terminou: confirme que o trabalho interno acabou e que o arquivo foi gravado antes de anunciar o resultado.
+Uma pegadinha: o encerramento do cliente da ponte não prova que a operação terminou: confirme que o trabalho interno acabou e que o arquivo foi gravado antes de anunciar o resultado.
 
 **Regra:** antes de escrever um script para uma etapa, veja se o UzToolbox já tem a operação, ou se `Pipeline/` já tem o script. **Por quê:** o que existe já foi testado, preserva as fontes e escreve o relatório; um script novo começa sem nada disso. Para procurar por palavra: `python Pipeline/catalog/catalog.py search PALAVRAS`.
 
@@ -56,17 +55,19 @@ O instalador os traz com `-Props3D` (só o TRELLIS.2) ou `-Creatures3D` (os dois
 
 ## Blender sem janela
 
-O processo privado do Blender roda em segundo plano, com a configuração de fábrica, sem carregar a ponte compartilhada. Ele lê arquivos salvos e estáveis e grava só as saídas da própria tarefa. Três cuidados:
+Esta parte vale só para a foto final em 4K, que ainda espera uma função da UzToolbox. Script novo não usa o Blender.
+
+O processo privado do Blender roda em segundo plano, com a configuração de fábrica. Ele lê arquivos salvos e estáveis e grava só as saídas da própria tarefa. Três cuidados:
 
 1. Use caminho absoluto em entrada, saída e render. Com caminho relativo, imagens já foram parar em `C:\`.
 2. Desligue a cópia de segurança e a prévia do arquivo (`save_version=0` e `file_preview_type='NONE'`), que só acumulam lixo.
 3. Encerre os processos que você abriu, e só eles.
 
-**Regra:** um Blender por vez na placa de vídeo. **Por quê:** cinco renders lado a lado ocuparam 23,7 GB da placa e deixaram o computador sem uso, e não terminaram antes. A trava é `Pipeline/render/gpu_turn.py`: o render espera a vez. Os scripts do repositório já a usam; um script seu chama `gpu_turn.queue()` ao ligar a placa, e `gpu_turn.bake(...)` no lugar do bake do Blender.
+**Regra:** um trabalho por vez na placa de vídeo. **Por quê:** cinco renders lado a lado ocuparam 23,7 GB da placa e deixaram o computador sem uso, e não terminaram antes. A trava é `Pipeline/render/gpu_turn.py`: o render espera a vez. Os scripts do repositório já a usam; um comando seu entra na fila por ela.
 
 **Regra:** nenhuma ferramenta abre janela do Blender ou da Unreal por conta própria, nem controla mouse, teclado ou foco. **Por quê:** o dono trabalha na mesma máquina. O resultado se acompanha pelo UzCatalog e pela imagem de prévia da criatura (Capítulo 18). A pintura também roda sem janela.
 
-Quando o dono pede o Blender ligado à ponte, a sessão nunca é reiniciada com a configuração de fábrica, porque isso desliga a ponte. O uso dos programas compartilhados está no Capítulo 21.
+O uso dos programas compartilhados está no Capítulo 21.
 
 ## A caixa de ferramentas: UzToolbox
 
@@ -106,7 +107,7 @@ Os testes dele pedem também o PowerShell 7.
 Conheça os limites antes de confiar:
 
 - Relatório do UzToolbox é diagnóstico, nunca aprovação artística nem liberação de etapa. Quem move a criatura é o controlador de produção.
-- Ele não escreve FBX; a exportação passa pelo Blender sem janela.
+- O FBX é escrito do documento de cena por `Pipeline/scene/fbx.py`, sem Blender.
 - As cartas automáticas de UV não servem como UV final (Capítulo 9).
 - A retopologia por voxels só aceita sólido fechado. Camada fina, vão estreito e dedo podem sumir ou se fundir, então a contagem de partes continua obrigatória.
 - A simplificação já colou a frente e o verso de um tecido fino numa mesma aresta. A operação hoje detecta isso, trava a região e refaz.
@@ -189,7 +190,7 @@ A limpeza automática só alcança o rascunho; uma vez ela tocou em tentativas r
 3. Traga à parte os arquivos pesados das criaturas em andamento e confira quais entradas a etapa atual pede.
 4. Rode a consulta de estado da criatura (Capítulo 17) antes de retomar. Não reconstrua o estado de memória.
 
-Blender e Unreal instalados fora do lugar de costume se indicam pelas variáveis `UZ_BLENDER` e `UZ_UNREAL_EDITOR`, com o caminho do executável.
+A Unreal instalada fora do lugar de costume se indica pela variável `UZ_UNREAL_EDITOR`, com o caminho do executável. `UZ_BLENDER` faz o mesmo para o Blender e só serve à foto final em 4K.
 
 ## Armadilhas
 
