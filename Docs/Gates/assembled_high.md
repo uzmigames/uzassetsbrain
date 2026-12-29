@@ -6,6 +6,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | by eye | a look into the open mouth from five sides: one row of teeth on every ridge, no gum outside of the lips | [assembly-the-head-keeps-its-own-tooth-ridges](../Lessons/assembly-the-head-keeps-its-own-tooth-ridges.md) |
 | cheap | by eye | a look into the open mouth from the front, the side and below; closed by the jaw bone, the lips meet along the whole line | [references-a-mouth-that-opens-is-generated-open](../Lessons/references-a-mouth-that-opens-is-generated-open.md) |
 | cheap | measure | before the join: slices and the top profile of both skins over each other, the seam where they agree within 2 cm; after it the seam in clay from left, right, behind, above and below | [assembly-a-head-made-apart-needs-the-neck-of-the-body](../Lessons/assembly-a-head-made-apart-needs-the-neck-of-the-body.md) |
 | cheap | by eye | flat-colour full views and the coloured hotspot closes (outside, front, back) of every pair before the assembled-high review | [assembly-flat-colour-overlap-audit](../Lessons/assembly-flat-colour-overlap-audit.md) |

@@ -110,6 +110,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 ### Regions
 
 - [painting-glow-is-cast-from-its-source](painting-glow-is-cast-from-its-source.md): a painted glow falls on what sees the fire, not on what is near it; a thin rib gets its ID from its shape.
+- [regions-a-second-strokes-file-needs-its-own-view-names](regions-a-second-strokes-file-needs-its-own-view-names.md): two files of strokes with a view of the same name throw the strokes of one through the camera of the other.
 
 ### Geometry
 
@@ -160,6 +161,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 - [references-a-mouth-that-opens-is-generated-open](references-a-mouth-that-opens-is-generated-open.md): a head whose mouth opens in a clip is drawn, generated and kept open; the inside of the mouth is a model of its own.
 - [assembly-a-head-made-apart-needs-the-neck-of-the-body](assembly-a-head-made-apart-needs-the-neck-of-the-body.md): the neck of the head's pictures is drawn as wide as the body's at the seam; the join runs where both skins agree within 2 cm.
+- [assembly-the-head-keeps-its-own-tooth-ridges](assembly-the-head-keeps-its-own-tooth-ridges.md): a palate or tongue made apart is trimmed inside the ridges of the head; the head keeps its own teeth, gums and fangs.
 - [assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md): fits that pass alone can cross together; audit the whole assembly with one flat colour per piece.
 - [assembly-owner-correction-must-be-registered](assembly-owner-correction-must-be-registered.md): before assembling, list the corrections ordered since the last one and the registered file that holds each.
 - [assembly-placement-review-reference-side-by-side](assembly-placement-review-reference-side-by-side.md): have somebody else judge the placement beside the reference and answer in millimetres and degrees.

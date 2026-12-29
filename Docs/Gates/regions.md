@@ -6,6 +6,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | measure | the names of the views in all strokes files together: none stands twice with another camera | [regions-a-second-strokes-file-needs-its-own-view-names](../Lessons/regions-a-second-strokes-file-needs-its-own-view-names.md) |
 | cheap | measure | face order and positions of the registered high against the high the labels and the low were made from; bounding box unchanged; connected parts counted | [geometry-late-part-carries-labels-by-parent-face](../Lessons/geometry-late-part-carries-labels-by-parent-face.md) |
 | cheap | by eye | clay close-ups of the new part from the front and from both sides: no gap between the shells and the surface that was raised round them | [geometry-late-part-carries-labels-by-parent-face](../Lessons/geometry-late-part-carries-labels-by-parent-face.md) |
 | cheap | by eye | the Emissive map on the model alone, from outside: no light on skin that does not see the source | [painting-glow-is-cast-from-its-source](../Lessons/painting-glow-is-cast-from-its-source.md) |
