@@ -367,6 +367,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-shut-lips-share-the-nearest-point](export-shut-lips-share-the-nearest-point.md): weights taken from the nearest point glue lips and lids that are shut at rest; carry them corner by corner and count the bridging triangles.
 - [fbx-geometry-probe-disable-texture-search](fbx-geometry-probe-disable-texture-search.md): switch the image search off when an FBX is read only for its geometry.
 - [export-stops-at-a-piece-it-does-not-know](export-stops-at-a-piece-it-does-not-know.md): new saddles, manes and bridles came in after the export was written; it names every piece it knows, stops at any other and at an unpainted one, and never renumbers a choice.
+- [export-look-at-every-picture-before-a-package-leaves](export-look-at-every-picture-before-a-package-leaves.md): a check of names and paths let internet photographs and pictures of another game into a package; one contact sheet of all pictures before packing.
 
 ### Review and QA
 
