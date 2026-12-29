@@ -13,7 +13,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -37,3 +37,16 @@ its range moved together with the factor. The coloured shine of the strand lifts
 judged in and the other light is named with its number.
 
 **Where it ends.** For hair that is the coat grown long the factor was not the cure: set for one light it was wrong in the other on the next coat too. Such hair takes the light of the coat itself ([hair-grown-from-a-coat-is-lit-as-the-coat](hair-grown-from-a-coat-is-lit-as-the-coat.md)); the factor from the picture stays the way for hair that keeps the hair light.
+
+**Third time, on a coat of two tones (2026-12-29).** On another creature the cards stood in one pale tone everywhere, far lighter than the painted body, although the approved picture shows pale hair only as the smaller share.
+Measured on that picture, the share of hair more than twice as light as the paint beside it ran from a twentieth (the ends of the tail) to four fifths (the crown of the mane), and the mane on the neck stood at three quarters
+of the paint. The cause was not the factor: the sheet had no dark tone of the paint's family at all, and nearly every outer lock lay on a pale cell. One factor over the sheet cannot cure that. The sheet gets a dark base
+tone, a darker one for the depth and pale cells with a dark root, and every lock is dealt its tone by region, layer and the bone under its root, with the share of pale locks of each place taken from the picture, not by feel.
+Whether a place has arrived is said by the check in the rendered picture, never by the dye.
+
+**The check is a tool now:** `Pipeline/hair/tone_check.py`, the places and ranges of a creature in `Pipeline/hair/tones/`. What its first version taught:
+- **A box fixed in the picture measured the empty background** on several places and called it good. A place is named by the bones its hair rides and found in a flat render of the same camera (the body one colour, that hair
+  another); too little hair or paint there is a refusal, not a pass.
+- **Ranges set by feel** (.2 to 3) let a pale hair through and failed an accepted black mane. Ranges are taken from the accepted piece's own picture, or from the ratios of the approved concept, with a band round them.
+- **The median does not see streaks:** the share of hair pixels more than twice as light as the paint is a second number for each place.
+- **A body without its paint is refused:** a tone judged on a grey body says nothing about the painted one.

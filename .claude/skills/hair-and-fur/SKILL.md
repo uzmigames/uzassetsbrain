@@ -38,6 +38,8 @@ the mane starts; the hair falls to both sides and down, not to one; the tuft of 
 **Set it in the rendered picture, never in the map:** same light, one box on the hair and one on the coat, median in linear light. Photographs of white horses: mane .82 to .86 times the coat and 4 to 7 b (Lab) warmer, tail .23 to .66. To reach it the map
 went from 1.11 to .78 of the coat. A white mane as white as the coat looks like a toy. Black hair starts at .0085 (linear); at .03 it turns grey. Cards: [tone](../../../Docs/Lessons/hair-tone-is-set-in-the-rendered-picture.md),
 [white on white](../../../Docs/Lessons/hair-white-on-a-white-coat-stands-below-the-coat.md). Judge in two lights: under a strong key hair came out 1.3 to 1.75 times the coat, in even light .7 to .8.
+**The check is a tool, run before any hair is shown:** `python Pipeline/hair/tone_check.py MODEL.glb --ratios Pipeline/hair/tones/<creature>.json`, on the painted body only (a grey one is refused). A place is named by the bones its hair rides; ranges come
+from an accepted picture (`--accept`) or the approved concept (`--concept --accept`), never by feel. A coat of two tones is a share of pale locks on a dark base of the paint's family, counted on the concept, not one factor over the sheet.
 
 ## 4. Movement
 
