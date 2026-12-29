@@ -27,10 +27,10 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
- "date": "2026-12-27"
+ "date": "2026-12-29"
 }
 LESSON_JSON_END -->
 # Seat a rider by the surfaces of leg and saddle, in every clip, and time getting on and off for the game
@@ -81,3 +81,15 @@ LESSON_JSON_END -->
 - A hand that falls short is measured in reach first. At full length of the arm take a nearer hold for these frames; do not pull the trunk, which carries the legs that were already right.
 
 **Check.** Skin of the palm to the surface of the saddle, every second frame while he should hold: under 3 cm. One close picture for each hold and saddle.
+
+## A rider without a saddle
+
+**Symptom.** On an animal without a saddle thighs and shins lay 13 to 16 cm inside its flank, with the bones up to 9 cm inside, and the knees were nearly straight.
+
+**Cause.** Without irons the foot had a place written down for the average animal, and the knee a fixed angle: the leg went where the saddle would have pushed it out. The check misled as well: it measured level, out to the widest point of the body, and gave 15 to 17 cm to a leg that lay under the belly line and to one that was inside alike.
+
+**Fix.**
+- Find the place of the hanging foot on the skin of the animal: try places of the ankle and angles of the knee, take the one where thigh and shin, with the thickness of the limb, touch the skin along their whole length. Do it for the animal at rest and for the back at its highest in the gallop.
+- Measure the depth square to the skin, with a sign (inside, outside), at several points along thigh and shin, in frames of every gait.
+
+**Check.** Skin of the leg between 2 cm off and 1 cm in the flank at stand, walk, trot, canter and gallop, the bones outside; knees at 120 to 140 degrees. Seen on two animals of different width.
