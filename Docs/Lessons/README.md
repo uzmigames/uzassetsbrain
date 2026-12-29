@@ -239,6 +239,10 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-coat-counted-from-landmarks](painting-coat-counted-from-landmarks.md): the coat of a smooth animal is one colour field counted from landmarks; mane, tail and feet are dyed against it and measured.
 - [painting-projected-views-bring-clouds-measure-the-calm](painting-projected-views-bring-clouds-measure-the-calm.md): the accepted white coat was four times calmer over a hand's breadth than the brown one projected from views; count the spread of lightness at 15 cm, 4 cm, 1.2 cm and hair by hair.
 - [painting-recipe-field-that-the-builder-never-reads](painting-recipe-field-that-the-builder-never-reads.md): count the fields of the recipes against those the builder reads; what cannot be made is named in the report.
+- [painting-one-relief-one-strength](painting-one-relief-one-strength.md): all materials write one height map in millimetres with one strength; two that do not agree draw a step at their border.
+- [painting-the-approved-picture-is-measured-with-the-rule-of-the-bar](painting-the-approved-picture-is-measured-with-the-rule-of-the-bar.md): before a number is chased, picture and paint are measured with the same rule in the same zones; it tells which band is really missing.
+- [painting-bark-on-large-leaves-two-to-one](painting-bark-on-large-leaves-two-to-one.md): a photograph at its own size puts small shingles on a large leaf; two to one along the fibre holds, three to one shreds, one tone per leaf.
+- [painting-light-rim-lies-on-the-crest-of-the-lip](painting-light-rim-lies-on-the-crest-of-the-lip.md): a line at the border of the region hides under a blunt lip; measure the bend by distance and paint the crest.
 
 ### Hair, fur, feathers
 
