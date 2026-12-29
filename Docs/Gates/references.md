@@ -6,6 +6,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | measure | a part made apart: width and height at the planned seam, in its own pictures and in those of the whole, at one scale | [assembly-a-head-made-apart-needs-the-neck-of-the-body](../Lessons/assembly-a-head-made-apart-needs-the-neck-of-the-body.md) |
 | cheap | measure | the table of heights and girths in Docs/Near-Human-Guide.md, section 4, on the bare clay | [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md) |
 | cheap | by eye | clay beside photographs of real legs and hands from the same sides, point by point of the look list | [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md) |
 | cheap | `production-run` | run.py references: the package of pictures and the contract are registered before the first 3D stage | [production-run-current-stage-before-prerequisite-expansion](../Lessons/production-run-current-stage-before-prerequisite-expansion.md) |
@@ -23,3 +24,4 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | before a missing piece is built: the names of the parts and the switches of the builder, and what the brief puts out of scope | [references-piece-that-seems-missing-is-looked-up-in-the-switches-first](../Lessons/references-piece-that-seems-missing-is-looked-up-in-the-switches-first.md) |
 | cheap | measure | angle at the hock, dip of the back under the line from withers to croup, stifle to hock, and the place of the hock against the buttock, in the side view, beside at least four photographs of the same type of animal | [reference-approved-animal-view-is-measured-against-real-ones](../Lessons/reference-approved-animal-view-is-measured-against-real-ones.md) |
 | cheap | by eye | the prompts of concept, rest view and clay read together: no word that asks for calm or smooth in more than one of them | [reference-approved-animal-view-is-measured-against-real-ones](../Lessons/reference-approved-animal-view-is-measured-against-real-ones.md) |
+| cheap | measure | clefts of every foot counted and their place read in the front and in the side picture, laid beside each other at one scale | [generation-views-that-disagree-about-a-cleft-give-a-third-claw](../Lessons/generation-views-that-disagree-about-a-cleft-give-a-third-claw.md) |

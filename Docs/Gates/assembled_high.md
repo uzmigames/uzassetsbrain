@@ -6,6 +6,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | measure | before the join: slices and the top profile of both skins over each other, the seam where they agree within 2 cm; after it the seam in clay from left, right, behind, above and below | [assembly-a-head-made-apart-needs-the-neck-of-the-body](../Lessons/assembly-a-head-made-apart-needs-the-neck-of-the-body.md) |
 | cheap | by eye | flat-colour full views and the coloured hotspot closes (outside, front, back) of every pair before the assembled-high review | [assembly-flat-colour-overlap-audit](../Lessons/assembly-flat-colour-overlap-audit.md) |
 | cheap | measure | before opening an assembly attempt: for each correction ordered since the last accepted assembly, the piece, the registered fit attempt that carries it and its hash in assembly-manifest.json | [assembly-owner-correction-must-be-registered](../Lessons/assembly-owner-correction-must-be-registered.md) |
 | cheap | by eye | the state report lists the registered source of every piece and which ordered corrections are in and which are not | [assembly-owner-correction-must-be-registered](../Lessons/assembly-owner-correction-must-be-registered.md) |

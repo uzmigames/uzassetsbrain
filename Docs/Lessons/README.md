@@ -105,6 +105,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [generation-commit-memory-is-not-free-ram](generation-commit-memory-is-not-free-ram.md): the guard counts what Windows can promise, RAM plus page file; when a run ends for memory beside free RAM, enlarge the page file.
 - [generation-torn-small-shells-taken-from-the-sibling](generation-torn-small-shells-taken-from-the-sibling.md): thin fingers may come out with torn shells; take the hands of the sibling and let the own wrist go over into them, never a plane cut at the cuff.
 - [geometry-whole-body-in-one-generation-is-too-plain](geometry-whole-body-in-one-generation-is-too-plain.md): a large body needs generations by region like its head; judge the bare high beside the piece the owner named as the bar, not only beside its picture.
+- [generation-views-that-disagree-about-a-cleft-give-a-third-claw](generation-views-that-disagree-about-a-cleft-give-a-third-claw.md): compare the clefts of every foot in the front and the side picture; a generator believes both and cuts both.
 
 ### Regions
 
@@ -154,6 +155,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Assembled high
 
+- [assembly-a-head-made-apart-needs-the-neck-of-the-body](assembly-a-head-made-apart-needs-the-neck-of-the-body.md): the neck of the head's pictures is drawn as wide as the body's at the seam; the join runs where both skins agree within 2 cm.
 - [assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md): fits that pass alone can cross together; audit the whole assembly with one flat colour per piece.
 - [assembly-owner-correction-must-be-registered](assembly-owner-correction-must-be-registered.md): before assembling, list the corrections ordered since the last one and the registered file that holds each.
 - [assembly-placement-review-reference-side-by-side](assembly-placement-review-reference-side-by-side.md): have somebody else judge the placement beside the reference and answer in millimetres and degrees.
