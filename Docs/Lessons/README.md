@@ -155,6 +155,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Assembled high
 
+- [references-a-mouth-that-opens-is-generated-open](references-a-mouth-that-opens-is-generated-open.md): a head whose mouth opens in a clip is drawn, generated and kept open; the inside of the mouth is a model of its own.
 - [assembly-a-head-made-apart-needs-the-neck-of-the-body](assembly-a-head-made-apart-needs-the-neck-of-the-body.md): the neck of the head's pictures is drawn as wide as the body's at the seam; the join runs where both skins agree within 2 cm.
 - [assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md): fits that pass alone can cross together; audit the whole assembly with one flat colour per piece.
 - [assembly-owner-correction-must-be-registered](assembly-owner-correction-must-be-registered.md): before assembling, list the corrections ordered since the last one and the registered file that holds each.

@@ -25,6 +25,8 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
    waits for it and is never made from it.
 1b. **Complexity analysis and plan of the parts** (30 min, then the pictures of the parts), always, before any generation. Per region: its pixels in the view of the whole, its detail, its pixels in a frame of its own, the decision, the cut, the minutes.
    - The head is always apart; then what is ornate, thin or small: wings, outfit, collar, boots, hands, tail. A part that gains nothing stays with its neighbour. Every visible place belongs to a part.
+   - **Does any clip open the mouth (bite, roar, speech)? Then the head's views show it open,** the jaw turned down about 30 degrees, and its inside (palate, gums, teeth, tongue) is a part of its own with its own concept, views and generation. The model rests with
+     its mouth open to the end; the jaw bone closes it in the clips. Never cut open a sealed mouth on the low. [Card](Lessons/references-a-mouth-that-opens-is-generated-open.md).
    - Cuts where the seam is hidden (collar, belt, cuff, boot top), along the construction, with an overlap.
    - Four views for each part by GPT from the approved ones, filling the frame, without a new design; then clay. Check them against the whole and each other: same stance, one height for every edge in all four, nails only on the back of the hand.
    - The owner sees one sheet before the first generation: the whole with a coloured frame per part, below one row per part, four sides in colour and four in clay, with gain and minutes.

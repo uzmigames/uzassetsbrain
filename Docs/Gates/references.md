@@ -6,6 +6,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 
 | Cost | How | What to look at | Card |
 |---|---|---|---|
+| cheap | by eye | does any clip open the mouth (bite, roar, speech)? Then the head's views show it open, both rows of teeth free | [references-a-mouth-that-opens-is-generated-open](../Lessons/references-a-mouth-that-opens-is-generated-open.md) |
 | cheap | measure | a part made apart: width and height at the planned seam, in its own pictures and in those of the whole, at one scale | [assembly-a-head-made-apart-needs-the-neck-of-the-body](../Lessons/assembly-a-head-made-apart-needs-the-neck-of-the-body.md) |
 | cheap | measure | the table of heights and girths in Docs/Near-Human-Guide.md, section 4, on the bare clay | [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md) |
 | cheap | by eye | clay beside photographs of real legs and hands from the same sides, point by point of the look list | [body-legs-and-hands-before-uv](../Lessons/body-legs-and-hands-before-uv.md) |
