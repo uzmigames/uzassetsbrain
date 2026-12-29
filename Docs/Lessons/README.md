@@ -102,6 +102,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-a-piece-that-is-cut-keeps-its-inner-walls](fit-a-piece-that-is-cut-keeps-its-inner-walls.md): `clean.py --closed` before any cut or joining; rings of a tower meet by their corner lines.
 - [generation-furniture-from-its-front-alone-has-invented-legs](generation-furniture-from-its-front-alone-has-invented-legs.md): a thing on legs gets its side and its back as pictures; look at six sides before it is praised.
 - [generation-long-body-perspective-shrinks-hind-legs](generation-long-body-perspective-shrinks-hind-legs.md): a long body from four flat views needs a camera of about 4 degrees; measure every pair of legs before anything is built on the body.
+- [generation-commit-memory-is-not-free-ram](generation-commit-memory-is-not-free-ram.md): the guard counts what Windows can promise, RAM plus page file; when a run ends for memory beside free RAM, enlarge the page file.
 - [generation-torn-small-shells-taken-from-the-sibling](generation-torn-small-shells-taken-from-the-sibling.md): thin fingers may come out with torn shells; take the hands of the sibling and let the own wrist go over into them, never a plane cut at the cuff.
 - [geometry-whole-body-in-one-generation-is-too-plain](geometry-whole-body-in-one-generation-is-too-plain.md): a large body needs generations by region like its head; judge the bare high beside the piece the owner named as the bar, not only beside its picture.
 
