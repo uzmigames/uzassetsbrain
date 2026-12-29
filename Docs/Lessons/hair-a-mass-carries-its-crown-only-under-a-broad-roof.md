@@ -10,11 +10,12 @@
  "checks": [
   {"check": "manual-measurement", "cost": "cheap", "scope": "by band along the body: the top of the lines against the top of the mass and of the bald body, before any card is made"},
   {"check": "automated-test", "cost": "cheap", "scope": "on a lying cylinder with a clay mass: the outer lines lie farther from the skin than the inner ones, none stands as a rod, no curve is longer than its hair"},
-  {"check": "visual", "cost": "cheap", "scope": "the mass alone from the front, beside the concept, before the lines fall: a tent in front view gives a curtain"}
+  {"check": "visual", "cost": "cheap", "scope": "the mass alone from the front, beside the concept, before the lines fall: a tent in front view gives a curtain"},
+  {"check": "manual-measurement", "cost": "cheap", "scope": "across the head by lane from the middle outward: the top of the skull, of the mass and of the lines, beside the room between the horns that the crown has to fill, before any line is grown"}
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-29"
@@ -44,3 +45,9 @@ tack behind the mane stay free without a box for each of them.
 outside that grid: the distance to the mass was 0 over the top of its grid, and the lines that rose highest counted as inside. Pad the grid before measuring.
 
 **What it did not cure.** With the broad roof the crown stood, but as cards it was untidy: locks lay in long arcs across the crown and read as loose loops. The cause was not looked for. The mass gave the crown its height; it was not seen to give the locks their order. Look at the cards of the crown close, beside the reference, before the piece is shown.
+
+## Second time: a mass sculpted from a three-quarter picture was a ridge across the head
+- **Symptom:** the lines of a crown were grown through a mass that a generator had sculpted from a three-quarter picture. From the side and from three quarters they read as the reference. From the front they met in one point; once every line was held in its own lane they stood as an upright sheaf 25 to 30 cm wide, between horns that leave about 80 cm. Three runs on the lines turned the point into the sheaf and changed nothing else.
+- **Cause:** the mass, not the lines. By lane of 5 cm from the middle outward the mass stood 22, 22, 18, 9, 4 and 4 cm over the top of the skull: a ridge about 30 cm wide, between the small inner horns. The lines followed it within 3 cm out to 25 cm from the middle. A three-quarter picture shows the height of a crown and not its width, and the generator made the width narrow; the reference is a round dome that fills the room between the big horns and lies over their roots.
+- **Fix:** pending. The volume over the head is made broad before any lock: as wide as the room between the horns, as high as the middle profile of the sculpted mass, falling round to the roots of the horns, measured on the front view of the concept. The side profile of the sculpted mass was right and is kept. Then the locks are laid on it.
+- **Check:** the table by lane across the head (top of the skull, of the mass, later of the lines, and the room that the reference fills) before a line is grown. It takes seconds and was printed here only after three runs, because side and three quarters looked right; the look at the mass alone from the front, which this card asks for, had been left out for the same reason.
