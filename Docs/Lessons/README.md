@@ -262,6 +262,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-cards-of-a-new-piece-stay-in-the-half-of-the-sheet-dyed-for-them](hair-cards-of-a-new-piece-stay-in-the-half-of-the-sheet-dyed-for-them.md): a coat dye writes over one half of the hair sheet; lay the cards of a new piece in the other, and let the script refuse the rest.
 - [hair-that-lies-on-a-skinned-cloth-takes-the-weights-of-the-cloth](hair-that-lies-on-a-skinned-cloth-takes-the-weights-of-the-cloth.md): a fifth of a hair chain sank plaits into the cloth while grazing; judge in the model's own clips.
 - [hair-big-mass-is-a-volume-before-it-is-locks](hair-big-mass-is-a-volume-before-it-is-locks.md): trace the mass as a volume over the picture, then lay the locks in its layers; locks that only fall, or wider cards, never build it.
+- [hair-card-keeps-the-shape-of-its-cell](hair-card-keeps-the-shape-of-its-cell.md): widen a hair card towards the shape of its strand cell and lay fewer of them; a cell drawn 1 to 8 on a card of 1 to 26 is a closed ribbon.
 
 ### Render and pictures
 
