@@ -106,6 +106,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [generation-torn-small-shells-taken-from-the-sibling](generation-torn-small-shells-taken-from-the-sibling.md): thin fingers may come out with torn shells; take the hands of the sibling and let the own wrist go over into them, never a plane cut at the cuff.
 - [geometry-whole-body-in-one-generation-is-too-plain](geometry-whole-body-in-one-generation-is-too-plain.md): a large body needs generations by region like its head; judge the bare high beside the piece the owner named as the bar, not only beside its picture.
 - [generation-views-that-disagree-about-a-cleft-give-a-third-claw](generation-views-that-disagree-about-a-cleft-give-a-third-claw.md): compare the clefts of every foot in the front and the side picture; a generator believes both and cuts both.
+- [generation-a-part-sculpted-from-a-crop-is-laid-outline-on-outline](generation-a-part-sculpted-from-a-crop-is-laid-outline-on-outline.md): a generator completes what a crop cuts off, so the box of the sculpture is not the box of the crop; fit outline on outline inside the window of the crop, then in 3D from several turns; look at its front and far side before building on it
 
 ### Regions
 
@@ -270,6 +271,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-big-mass-is-a-volume-before-it-is-locks](hair-big-mass-is-a-volume-before-it-is-locks.md): trace the mass as a volume over the picture, then lay the locks in its layers; locks that only fall, or wider cards, never build it.
 - [hair-card-keeps-the-shape-of-its-cell](hair-card-keeps-the-shape-of-its-cell.md): widen a hair card towards the shape of its strand cell and lay fewer of them; a cell drawn 1 to 8 on a card of 1 to 26 is a closed ribbon.
 - [hair-a-mass-carries-its-crown-only-under-a-broad-roof](hair-a-mass-carries-its-crown-only-under-a-broad-roof.md): lines leave a clay mass by its nearest face, so a mass that is a tent from the front sheds them as a flat curtain; give it a broad roof, comb backward, and bound every curve by the length of its hair
+- [hair-lines-grown-through-a-sculpted-mass-keep-their-lane](hair-lines-grown-through-a-sculpted-mass-keep-their-lane.md): lines drawn toward the mean of their lock meet in one point from the front; no line nearer to the middle than its root, a lock fans out toward its tips; a line is free only after it was under the mass, an end that rises is cut; lanes do not cure a narrow mass
 
 ### Render and pictures
 
@@ -461,3 +463,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-a-piped-test-reports-the-exit-of-the-last-command](tooling-a-piped-test-reports-the-exit-of-the-last-command.md): a failing test piped into tail exits 0; use pipefail or a log and $?.
 - [tooling-thinned-mesh-has-turned-triangles](tooling-thinned-mesh-has-turned-triangles.md): black dots on the light copy of a high come from the thinning; compare with the full mesh before the sculpture is repaired.
 - [tooling-two-smooth-steps-with-another-order-of-arguments](tooling-two-smooth-steps-with-another-order-of-arguments.md): a mask for one part that covers the whole piece comes from a helper whose arguments are counted the other way round.
+- [tooling-hair-tools-import-order-and-order-of-answers](tooling-hair-tools-import-order-and-order-of-answers.md): import the settling module before NumPy, give the look lines or cards, read the answers of the clearing in their order; count the points inside the body by place along the line
