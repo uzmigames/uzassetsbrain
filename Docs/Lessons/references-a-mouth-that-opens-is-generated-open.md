@@ -44,6 +44,12 @@ LESSON_JSON_END -->
 2. The inside (palate, gums, rows of teeth, tongue) gets its own pictures and its own generation, and is set into the head on the high.
 3. The model rests with its mouth open, through low, UV, bake and weights. The jaw bone closes it in the clips. To close a mouth that is there is easy; to make an inside afterwards is not.
 
+**The pictures of the inside, what went wrong first.**
+- *The palate looked up and could not be read by four level cameras.* Upper and lower piece each stand on their throat end, front teeth up: front view = straight onto the palate or the tongue, back view = the plain side that hides in the skull or jaw.
+- *The hidden side showed the open face again,* because the finished front was given as its reference and was copied. Each side gets its own guide; the back takes the finished back of the other piece, for the material only.
+- *The tongue came out as creased leather.* The prompt names the tongue by itself: smooth, wet, a soft middle groove, no scales, cells or leather.
+- Lay the outline of both pieces over the jaws of the approved side view before anything is shown.
+
 **State.** The cause is seen; the route is the practice of the trade as the owner of the project told it, and it is being used for the first time on the same creature. Not proven here yet.
 
 **Check.** The question about the clips before the pictures of the head; a look into the mouth on the bare high; the lips along the whole line when the jaw bone closes it.
