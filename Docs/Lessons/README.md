@@ -316,6 +316,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-rigid-load-comes-off-in-a-fall](animation-rigid-load-comes-off-in-a-fall.md): a stiff load on a falling animal has a bone of its own and tears off; on the saddle it goes into the ground.
 - [animation-passages-are-clips-not-blends](animation-passages-are-clips-not-blends.md): starts, stops and changes of gait are clips of their own; blends carry on the inertia elsewhere.
 - [animation-ridden-mount-follows-the-code](animation-ridden-mount-follows-the-code.md): a steered body is moved by the code and dressed by the clips; controls are measured from the key to the effect.
+- [rig-hands-on-reins-go-with-the-head-of-the-mount](rig-hands-on-reins-go-with-the-head-of-the-mount.md): hands placed from the saddle alone lose the reins when the neck stretches; the palm is pulled toward the bit ring.
 - [animation-seated-figure-against-the-seat-surface](animation-seated-figure-against-the-seat-surface.md): a seat is judged by the surfaces of leg, saddle and strap in every clip; control returns when he sits or lands.
 - [animation-clip-ends-inherit-the-solved-pose](animation-clip-ends-inherit-the-solved-pose.md): clips that meet in a pose must also share the turn the solver chose there.
 - [animation-fault-at-the-peak-is-born-in-the-start-posture](animation-fault-at-the-peak-is-born-in-the-start-posture.md): hands in the saddle at the peak were in it in the start posture already; measure the ends and the plain gaits first.
@@ -457,3 +458,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-a-script-imported-by-a-build-loads-its-heavy-tools-late](tooling-a-script-imported-by-a-build-loads-its-heavy-tools-late.md): load heavy libraries in the function that needs them, or the build that imports the script takes them too.
 - [tooling-a-piped-test-reports-the-exit-of-the-last-command](tooling-a-piped-test-reports-the-exit-of-the-last-command.md): a failing test piped into tail exits 0; use pipefail or a log and $?.
 - [tooling-thinned-mesh-has-turned-triangles](tooling-thinned-mesh-has-turned-triangles.md): black dots on the light copy of a high come from the thinning; compare with the full mesh before the sculpture is repaired.
+- [tooling-two-smooth-steps-with-another-order-of-arguments](tooling-two-smooth-steps-with-another-order-of-arguments.md): a mask for one part that covers the whole piece comes from a helper whose arguments are counted the other way round.
