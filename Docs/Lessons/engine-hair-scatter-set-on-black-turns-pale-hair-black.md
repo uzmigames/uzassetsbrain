@@ -20,7 +20,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-27"
@@ -38,7 +38,7 @@ A sheet of the engine's pictures alone was passed as good: a white animal with a
 
 **Fix.**
 - No lighting channels for a row of variants: set them so far apart that the reach of a lamp ends before the next one.
-- Black and brown manes keep the shading model Hair with scatter .03. Pale manes get a parent material with the default lit model, matt, masked, two-sided, the normal multiplied by the sign of the side so that the back of a card is lit like its front, and a brightness of their own (about 1.6).
+- Black and brown manes keep the shading model Hair with scatter .03, if the picture beside the viewer agrees. A red-brown mane came out nearly black in it on the next animal; the matt material of the pale manes, brightness 1.55 for mane and tail and 1 for belly and fetlocks, gave its brown back. Pale manes get a parent material with the default lit model, matt, masked, two-sided, the normal multiplied by the sign of the side so that the back of a card is lit like its front, and a brightness of their own (about 1.6).
 - A number tried on a material instance in the editor stays for the next trial. Put it back first, or the winner is judged with a number that nobody wrote down.
 
 **Check.** The palest and the darkest variant beside the viewer's picture, same camera, same saddle, mean colour of cheek, neck, mane and tail on both sides. Before any number of a material is touched: one picture with the sky light off. What is pure black there gets no lamp, and no material number cures it.

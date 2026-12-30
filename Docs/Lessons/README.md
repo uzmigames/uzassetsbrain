@@ -372,6 +372,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-pose-test-must-not-play-compressed-data](engine-pose-test-must-not-play-compressed-data.md): test poses with every key stored; the codec's error can be larger than the limit.
 - [engine-a-shared-state-lasts-as-long-as-the-longer-clip](engine-a-shared-state-lasts-as-long-as-the-longer-clip.md): mount and rider share one state; its length is the longer of the two clips, or the other is cut.
 - [engine-a-clip-is-judged-in-the-running-map](engine-a-clip-is-judged-in-the-running-map.md): off screen the editor's own world shows the rest while the clip is sound; play it in the running map and compare the bones.
+- [engine-bone-tracks-by-script-mirror-one-axis](engine-bone-tracks-by-script-mirror-one-axis.md): bones through an FBX reach the engine as (x, -y, z) from their parent; a pose test measures against the clip that runs.
 - [engine-blurred-coat-is-streaming-switched-off](engine-blurred-coat-is-streaming-switched-off.md): a blurred texture in a picture is streaming; load the mips before the shot.
 - [engine-hair-scatter-set-on-black-turns-pale-hair-black](engine-hair-scatter-set-on-black-turns-pale-hair-black.md): with the sky light off, what is pure black gets no lamp (lighting channels are lost when a Blueprint is built again); pale manes are lit as a matt surface, not by the hair model.
 - [engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md): a strange colour goes when one light goes: find which before repainting.
