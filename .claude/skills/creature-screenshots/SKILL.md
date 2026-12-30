@@ -19,7 +19,8 @@ The standard look is dark fantasy, `DARK` in `Pipeline/screenshots/stage.py`: on
    takes its quick picture (`--sets` leaves the pictures of the list old: not for a result that is shown). Look at each one, correct it in the tab (`change the scene`) or in the file, until it is right: whole body, eyes to the lens, on or beside something, footlights on.
    **A pale or a black coat, a set by day, dust:** the power of the lamps is in the guide, "Pale and black coats, night and day".
    **Every coat and every worn piece has all its maps in the set,** and after any new paint the set is laid out again; look at the live set too, not only at the still.
-6. **Show it to the owner in UzCatalog:** the tab appears by itself once a set is made.
+6. **Show it to the owner in UzCatalog, only at the level of the best published set.** Lay the new picture beside the best ones at one size: is it the weakest, go on working. Clay, blockouts and technical tests are never shown as photographs, not even as a step.
+   The tab hides a set until `scene.json` carries `"released": {"on", "by", "beside"}`, `beside` being the picture it was compared with.
 7. **Then the 4K pictures** with `photograph.py` in Blender, in the background, through the lock of the card (at most two Blenders open), each looked at in full size; or the live set drawn by
    UzCatalog at 3840x2160, which was accepted once for a set by night and by day. No lamp may stand in the frame.
 8. **Write down** what was new in the guide, commit `scene.json` (pictures and sets are not in git), clean `_tmp/`.

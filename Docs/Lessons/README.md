@@ -428,6 +428,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-a-permission-given-twice-is-a-standing-one](process-a-permission-given-twice-is-a-standing-one.md): the second yes to the same kind of spending becomes a rule with a limit; act inside it and report the cost.
 - [process-no-work-ahead-on-a-stand-in](process-no-work-ahead-on-a-stand-in.md): find the step that everything else waits for and see it running before any work on a stand-in.
 - [process-start-from-the-approved-piece](process-start-from-the-approved-piece.md): name the approved piece in the brief, keep its structure, make one before many, and lay the result beside it.
+- [process-a-new-model-invents-steps-unless-the-sheet-says-what-is-not-made](process-a-new-model-invents-steps-unless-the-sheet-says-what-is-not-made.md): write the closed list of pictures and steps, name the prompt to copy, and say who may choose; a sheet that only says what to do is filled up.
 - [process-a-document-is-rewritten-from-the-route](process-a-document-is-rewritten-from-the-route.md): write down the route of today first, compare every chapter with it, and rewrite what rests on the old one.
 - [live-entry-stands-still-when-agents-must-remember](live-entry-stands-still-when-agents-must-remember.md): give the putting together of many pieces to one script that watches, not to the memory of every worker.
 - [owner-directed-stage-continuation](owner-directed-stage-continuation.md): the newest word of the owner on scope wins; record it as their decision, never as a passed review.
