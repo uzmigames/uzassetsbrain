@@ -21,7 +21,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-28"
@@ -36,4 +36,6 @@ LESSON_JSON_END -->
 **Fix.** On the mesh: the outer claw is taken out and the mirror of the clean inner one stands in its place, the mirror plane upright in the true cleft, so that both shapes are equal on it and no seam comes; towards the skin ring the two forms run into each other. It cost a quarter of an hour, a new generation of the whole body would have cost more.
 Before it, and cheaper: crop the feet out of the front and the side picture, lay them beside each other at one scale and correct the picture whose cleft is off.
 
-**Check.** Count claws, toes and clefts in every picture and again on the mesh from the front, from the side and from below, before the part is placed.
+**Seen again, on a head (30 December).** Three bulbs stood under the nostrils of a generated head. The front clay had eyes, nostrils, mouth and chin 28 to 66 rows of 1024 lower than the side clay, and the generator built both. The check of the views had passed: it compares outlines, and the outlines were the same. The rows of the front and back picture were moved to the heights of the side picture, without a change of width, before the second generation; its result was not yet seen when this was written.
+
+**Check.** On a head, write down the row of eyes, nostrils, mouth corner and chin in the front and in the side picture at one scale; more than about 1 % of the height apart is corrected before the generation. An equal outline proves nothing about what lies inside it. Count claws, toes and clefts in every picture and again on the mesh from the front, from the side and from below, before the part is placed.
