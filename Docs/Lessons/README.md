@@ -210,6 +210,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [bake-hits-foretold-on-the-processor](bake-hits-foretold-on-the-processor.md): random points on the low, a ray both ways, the nearest crossing; a minute on the processor foretells the hit fraction of a bake of thin sheets.
 - [bake-low-under-half-the-thickness-meets-the-underside](bake-low-under-half-the-thickness-meets-the-underside.md): the baker takes the nearest skin; a chord of the low that sinks through half a thin cloth meets the underside and misses. Grid along the folds, the face lifted, and only then more points.
 - [bake-sculpted-weave-under-four-texels-reads-as-plaster](bake-sculpted-weave-under-four-texels-reads-as-plaster.md): a herringbone of 3.4 mm sculpted into the high was 3.5 texels a thread and came out as rough plaster; folds and seams carry the form, the weave comes from the material.
+- [bake-swinging-pieces-print-no-shade](bake-swinging-pieces-print-no-shade.md): flaps, stirrups and straps stay out of the occlusion bake of the cloth below; a smaller piece in place of a larger one uncovers its printed shade as a black wedge.
 
 ### Painting
 
