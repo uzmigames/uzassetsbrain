@@ -41,8 +41,11 @@ LESSON_JSON_END -->
 | back against front, one piece (ear, leg, saddle) | 0.88 to 1.13 |
 | clay against its own colour view | 0.95 to 1.05 |
 | one side over the mirror of the other | at least 0.80 |
+| rows near the top where the front shows a pair apart and the side shows it apart too | under 0.25 |
 
 **Tried on** six bodies whose highs were accepted: two horses 1.039 and 0.970, two humanoid demons 1.001 and 0.980, a pig 0.989, a goat 1.007; clay against colour 0.995 to 1.021. Refused: the pack animal 1.232, its load 0.929, and a two-legged riding bird 0.799. Some older bodies lie outside (0.850 to 0.939) and still became good models: the limit asks for a corrected picture, it does not say that a finished high is bad.
+
+**One of each pair in the side view.** A long-eared animal was generated with four ears: its side view showed the far ear beside the near one, and the generator built both pairs. A side view is seen strictly level: one ear, one horn, one nostril, one half of the lip; the far one lies behind it. A far part in the picture is taken out by a script, no new picture is needed. The script refuses such a set since 2026-12-30; what really stands apart (horns turned forward, several tentacles a side) is named in the note of the board as `"pair_apart_in_the_side": "what and why"`.
 
 **Not a fault:** a pose that differs on purpose (a turned head, a tail to one side). It is said in the note of the board as `"front_and_back_differ": "what differs and why"`, not by a wider limit.
 
