@@ -18,7 +18,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -26,7 +26,7 @@
 LESSON_JSON_END -->
 # A permission given twice is written down as a standing one, with its limit, or every new session asks for it again
 
-**Symptom.** Both free ways to make a picture were down. The session stopped and asked whether it might use the paid one, for two pictures. The owner had allowed that service before, more than once, and was annoyed to be asked again.
+**Symptom.** Both free ways to make a picture were down. The session stopped and asked whether it might use the paid one, for two pictures. The owner had allowed that service before, more than once, and was annoyed to be asked again. It happened once more: a back view sat waiting on a fresh question for two credits, and the session that should have kept the order moving had nobody on it.
 
 **Cause.** The rule named the service but said "the price goes to the owner first, each time", and the step-by-step guide said "wait". The earlier yes was kept as a story about one job, not as a permission. The command for it lay inside the script of another project piece.
 
