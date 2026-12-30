@@ -73,7 +73,7 @@ A stone of the kit is an `.npz` with `v` (points in metres), `f` (triangles), `n
 
 A creature with a trade or a habit deserves a place that shows it, and what the biome already has may not tell it.
 
-1. **One picture of the place and one of each prop, by GPT,** shown before anything is generated. The picture of the place is the target of mood and arrangement; the pictures of the props decide the shape of each piece.
+1. **One picture of the place and one of each prop, by GPT,** shown before anything is generated. They lie with the biome, never with the creature, or they show on its page: the place in `Environments/<Name>/Concept/`, a prop in `Environments/<Name>/Concept/Props/<Prop>.png` (its other sides `<Prop>-left.png`, `-right`, `-back`). The picture of the place is the target of mood and arrangement; the pictures of the props decide the shape of each piece.
 2. **The set is built with the stand-ins** (`Project/kit/SM_Prop_<Name>.npz`), as soon as shape and substances exist. Bake and paint go on beside it. `prop()` takes the painted piece by itself when its
    `Final/` exists; then the sets are laid out again.
 3. **Big things to the back and to the sides, turned to the middle:** the one that glows where the space beside the creature's arm leaves it free, the tables on the other side,
