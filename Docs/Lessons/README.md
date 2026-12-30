@@ -128,6 +128,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-layers-before-uv](geometry-layers-before-uv.md): missing layers and thickness are cured in the mesh; no UV and no normal map brings them back.
 - [geometry-marks-from-the-guide-are-measured-again-on-the-generated-mesh](geometry-marks-from-the-guide-are-measured-again-on-the-generated-mesh.md): marks for a cut read off the guide were 1 to 2 cm off on the generated mesh; measure them again after placing.
 - [geometry-mirror-the-good-half](geometry-mirror-the-good-half.md): a symmetric new piece is its good half mirrored, not the lopsided one of the generator.
+- [geometry-a-generated-skin-may-be-two-layers](geometry-a-generated-skin-may-be-two-layers.md): speckles after simplifying, folds that stop a join: the skin is a double shell; four crossings of a line instead of two; keep the outer layer.
 - [geometry-openings-per-layer](geometry-openings-per-layer.md): find out to which layer an opening belongs in the reference before closing it.
 - [geometry-parametric-shell-construction](geometry-parametric-shell-construction.md): zip the borders of a cap by length, run bands on a field, and rest the rim on the whole support.
 - [geometry-snapshot-semantic-lineage](geometry-snapshot-semantic-lineage.md): before freezing a border, trace where its points came from; the frozen part may be the fault.

@@ -32,7 +32,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-29"
@@ -62,3 +62,4 @@ LESSON_JSON_END -->
 **State.** The cause is seen; the route is the practice of the trade as the owner of the project told it, and it is being used for the first time on the same creature. Not proven here yet.
 
 **Check.** The question about the clips before the pictures of the head; a look into the mouth on the bare high; the lips along the whole line when the jaw bone closes it.
+- It holds for the clay high too. A quiet animal was shown standing with its new head wide open, only laid against the neck, and was refused at once. The first picture of the new head is with the jaw turned shut, beside the approved face; that also answers, before the inside is made, whether the opening can close at all.
