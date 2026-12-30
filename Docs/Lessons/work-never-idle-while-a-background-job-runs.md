@@ -37,6 +37,11 @@ notice; (2) keeps the next INDEPENDENT step moving (another agent, another
 kind of resource: pictures need no GPU); (3) ends every reply with what is
 running and what comes next. A block is named at once with its cause (GPU
 busy, a guard, a service) and the way around it.
+Repeated the same day: the session still looked dead between replies. The
+enforcement is stronger: when the next step depends on an agent's result, WAIT
+ON THAT AGENT IN THE FOREGROUND (or block on its task) and report as it lands
+— the session that talks with the owner never goes idle while the critical
+work runs. Background is only for work nothing waits on.
 
 Check: at any moment the owner asks, the session can say what is running,
 what it already produced on disk, and what is moving beside it.
