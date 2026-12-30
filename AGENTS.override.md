@@ -14,6 +14,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
   - **The runner and the gates are for making a new model.** They are not needed to export, copy, convert, open or show one that exists.
   - **Time and cost first:** if the order needs long jobs, several agents or credits, say so with the time or the price before starting.
   - **Report:** what is ready, where it is, what is missing, in a few short lines. Say plainly what was not checked.
+- **An order has an end.** The brief of every maker holds the line "End of this order": what was ordered, complete, no fault that is seen at game framing. Reached: the piece is shown as finished and delivered in the same hour. What could still be better is one line in the report, not a round; two rounds after the first good state are the most; praise from the owner closes the piece at once. `Pipeline/production/end_hook.py` asks for the line, and from the fourth agent of one piece on for the fault that is still seen.
 - **One package at a time, finished before the next one starts.** A package is one creature, or one group of a map. Finished means every step of every piece in it. Parallel work only inside the open package: its pieces,
   its steps, its agents. Three packages in parallel means that none gets done. Only a real stop from outside (the owner's yes, a tool that is down) opens the next one meanwhile.
 - **A new model is made the lean way:**
@@ -22,7 +23,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
   - **Only two reasons fail a review:** it breaks the next stage, or at game distance it is not the creature of the concept. Everything else is one line in the occurrence register, and the work goes on.
   - **One repair, no second review:** at most three points, 30 minutes, only where they are.
   - **Nothing waits for the review:** the material regions and the low start while the high is being looked at.
-  - **The paint has no limit of time or rounds:** it goes on until it stands beside the approved pieces (section 3). The numbers of the runner are for the other stages.
+  - **The paint goes on until it stands beside the approved pieces** (section 3), and that round is the last one. The numbers of the runner are for the other stages.
   - **The producer decides alone.** A panel of models (`Pipeline/generation/model_panel.py`) is called only when the same step has failed twice.
   - **Paint, rig and animation run at the same time.** When the low and its UV pass, two agents start in the same minute: one bakes and paints, the other builds the rig on the same low. When the rig is ready the
     animations start, also while the paint is still being made. Fur, hand items and the preparation of the engine run beside them.

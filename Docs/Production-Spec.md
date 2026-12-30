@@ -52,7 +52,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
    ([lesson](Lessons/low-one-lod-maker-per-level.md)). Every level keeps every counted part and shows all that LOD0 shows, and is looked at beside LOD0 at the size at which it takes over, and in motion once there are clips.
    A changed low or a new round of hair makes its levels again. The catalogue shows the step between Low and Bake.
 6. **Bake** (15 min). Fixed cage, no misses.
-7. **Paint** (no limit of time or rounds: it ends beside the approved pieces). Skill `pbr-painting`; near-human skin by the [Near-Human-Guide](Near-Human-Guide.md), light first. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
+7. **Paint** (it ends in the round in which it stands beside the approved pieces; no round after that). Skill `pbr-painting`; near-human skin by the [Near-Human-Guide](Near-Human-Guide.md), light first. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
    BaseColor and the lit PBR at game framing. The baked ID must equal the labels of the high; tints never flatten roughness or variation.
    **Steps 7, 8 and the clips of step 9 run at the same time:** the rig starts when the low and its UV pass, the clips start when the rig is ready, both while the paint is being made.
    **Hair, fur or feathers** (skill `hair-and-fur`) are a step beside these, by an agent of its own from the minute the low passes: cards or groom per region, pictures with and without it, cheaper levels, tried on the clips. Decided with the references and

@@ -7,6 +7,8 @@
       ] }
     ],
     "PreToolUse": [
+      { "matcher": "Agent|Task",
+        "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/Pipeline/production/end_hook.py\"", "timeout": 10 } ] },
       { "matcher": "Bash|PowerShell|Write|Edit|NotebookEdit|mcp__blender__execute_blender_code",
         "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/Pipeline/production/guard_hook.py\"", "timeout": 10 } ] }
     ]
