@@ -23,7 +23,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-27"
@@ -40,6 +40,8 @@ LESSON_JSON_END -->
 **Fix.**
 1. The eye lamp is one to two watts, about a hundred times less; the heads are no longer burnt. The point of light that is seen in an eye is the mirror image of a large lamp, so the key stands where the eye can see it, or the eye lamp is made wide enough for its image to cover more than a pixel (image = width of the lamp x a quarter of the eyeball's diameter / distance).
 2. The script that writes the set checks that every coat it uses has every map of the base, and names the folder that does. A delivered folder with a map missing is a fault of the delivery and is reported there.
+
+**Again, with the lamps of the face.** Three small lamps on the head of a dark red creature turned its cheek pale pink and its dark blue strap light blue, and flattened the folds; it was passed twice because composition and place were looked at, not the head at full size. The owner saw it at once. Light on a face comes from something that is in the picture (candles, moon), low and grazing; the face is a little brighter than the flank, not lit by a lamp of its own. The colour of the skin in the unlit base colour is the measure: if the lit cheek has lost that hue, there is too much light.
 
 **Limit.** A wide eye lamp lights the head in proportion to the point of light it gives: a highlight three times as bright as the lit coat needs about a quarter of the light on the head to come from it. How much of that a close-up bears is a choice of the photograph, made at full size.
 

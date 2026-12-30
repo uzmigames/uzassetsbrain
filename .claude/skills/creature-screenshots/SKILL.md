@@ -21,6 +21,7 @@ The standard look is dark fantasy, `DARK` in `Pipeline/screenshots/stage.py`: on
    **Every coat and every worn piece has all its maps in the set,** and after any new paint the set is laid out again; look at the live set too, not only at the still.
 6. **Show it to the owner in UzCatalog, only at the level of the best published set.** Lay the new picture beside the best ones at one size: is it the weakest, go on working. Clay, blockouts and technical tests are never shown as photographs, not even as a step.
    The tab hides a set until `scene.json` carries `"released": {"on", "by", "beside"}`, `beside` being the picture it was compared with.
+   **The face is looked at alone, at full size, in every picture before it is shown:** its skin has the hue of its base colour, folds have shadow, straps their own colour. For a dark creature 90 % of the pixels of the head stay below about 115 of 255 and no skin is above about 160; only eye point, teeth and flames are brighter (it went wrong twice: `Docs/Lessons/render-narrow-eye-light-and-missing-map-of-a-coat.md`).
 7. **Then the 4K pictures** with `photograph.py` in Blender, in the background, through the lock of the card (at most two Blenders open), each looked at in full size; or the live set drawn by
    UzCatalog at 3840x2160, which was accepted once for a set by night and by day. No lamp may stand in the frame.
 8. **Write down** what was new in the guide, commit `scene.json` (pictures and sets are not in git), clean `_tmp/`.
