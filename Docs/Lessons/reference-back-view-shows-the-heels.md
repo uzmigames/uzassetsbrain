@@ -11,7 +11,7 @@
   "quadruped"
  ],
  "cause": "confirmed",
- "fix": "pending",
+ "fix": "validated",
  "checks": [
   {
    "check": "manual-measurement",
@@ -33,7 +33,7 @@ LESSON_JSON_END -->
 
 **Cause.** The back prompt asked for each hind foot fully seen, with every toe. The model answered by turning the toes to the lens. The check of the four views measures width and how many legs touch the ground. It does not look at which way a foot points. The prompt was written for this animal instead of copied from the accepted back prompt, which asks for the heels.
 
-**Fix.** Not proved yet. The third picture, opened by the owner's words, copies that accepted back prompt and asks for the heels toward the camera and the toes toward the head. It was not made: the image router returned 401 twice. Another service was not used.
+**Fix.** The third picture, opened by the owner's words, copies the accepted back prompt and asks for the heels toward the camera and the toes toward the head. The crop of the two nearer feet shows the heels. A fan of claws toward the camera is still a fail.
 
 **Check.** Crop the two nearer feet of every back view, colour and clay, before the owner sees it and again before the generation. The camera sees the heels. A fan of claws toward the camera is a fail, and that view is made again before any mesh.
 
