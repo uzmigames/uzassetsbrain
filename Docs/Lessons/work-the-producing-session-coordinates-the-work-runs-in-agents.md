@@ -16,7 +16,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-30"
@@ -32,6 +32,9 @@ it (2026-12-30): the main session must use agents, as the directives say. The
 standing rule (AGENTS.override.md, section 2) already said it: each order gets
 its own agent at once; the session that talks with the owner coordinates,
 looks at the results and reports.
+
+The same breach happened again the same day, when a back-view correction was
+carried in the talking session after the agent call was blocked.
 
 Fix: when an order lands, open an agent for the work at once (or a routine for
 a clear recipe). The main session does only small things itself: a short
