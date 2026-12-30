@@ -299,6 +299,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-ribs-and-upper-limbs-keep-their-own-bone](rig-ribs-and-upper-limbs-keep-their-own-bone.md): ribs follow the trunk only, and upper arm and thigh own the skin of their column.
 - [rig-shells-that-touch-need-a-yielding-band](rig-shells-that-touch-need-a-yielding-band.md): where two rigid shells touch without cloth between them, blend a band of weights: 2.5 cm in most places, 9 cm between seat and thigh.
 - [rig-solver-measures-what-the-gate-measures](rig-solver-measures-what-the-gate-measures.md): a weight solver has to score with the poses, limits and unit of the gate that judges it.
+- [rig-a-helper-joint-without-a-partner-stops-a-mirrored-clip](rig-a-helper-joint-without-a-partner-stops-a-mirrored-clip.md): a mirrored clip fails when helper joints are numbered through both sides.
 - [rig-bone-segmentation-by-crease](rig-bone-segmentation-by-crease.md): on a fused skeleton, walk from seeds along the surface and make concave creases expensive; the labels then meet at the joints.
 - [rig-control-rig-rigify-offset](rig-control-rig-rigify-offset.md): pose through controls with limits; copy Rigify through offset bones, because it rolls the limbs.
 - [rig-pose-landmark-semantics](rig-pose-landmark-semantics.md): enlarge the reference six times before naming a joint; knuckle rows are easily taken for each other.
