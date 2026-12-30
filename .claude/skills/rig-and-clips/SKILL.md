@@ -24,6 +24,7 @@ Most of this was accepted on a saddled horse and its rider: 128 bones and helper
 - **A soft layer under plates takes the weights of the skin it lies on:** [card](../../../Docs/Lessons/rig-soft-layer-under-plates-takes-the-weights-of-the-skin.md).
 - **Straps are measured against the cloth below them,** not against the animal: [card](../../../Docs/Lessons/rig-straps-are-checked-against-the-cloth-under-them.md).
 - **A hanging cloth is solved as one sheet, against the whole moving animal** (from 1,279 to 99 of 2,316 frames deeper than 2 cm), length and depth together: [card](../../../Docs/Lessons/rig-loose-cloth-needs-length-and-depth-together.md).
+- **What is worn can be taken off.** Saddle and bridle are nodes of their own on the same skeleton, one choice for both; the animal under them is whole (skin, paint, hair) and is looked at bare from all sides, at rest, galloping and lying.
 - **A cord or rein** keeps a distance larger than its own radius: [card](../../../Docs/Lessons/rig-cord-keeps-more-distance-than-its-own-radius.md). Cloth and rein are cut long enough for the gallop, not for the pose at rest.
 - If a new solve measures exactly like the last one, look first whether it was written into the file.
 
