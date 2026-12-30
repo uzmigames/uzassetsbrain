@@ -9,7 +9,7 @@
  "fix": "validated",
  "checks": [
   {"check": "manual-visual", "cost": "cheap", "scope": "every round on one sheet: the approved picture of the place, the new photograph, and the best published ones; the new one is not the weakest of the row"},
-  {"check": "manual-visual", "cost": "cheap", "scope": "before the set is shown: does the floor show who lives there (joints, corners, a worn path, old wax), or is it swept?"}
+  {"check": "manual-visual", "cost": "cheap", "scope": "before the set is shown: does the place show its age at the first glance (plants, water, earth, leaves), or is it swept? After a wish for a change: old and new side by side for two seconds, is the change seen?"}
  ],
  "rule": null,
  "sources": [],
@@ -33,7 +33,9 @@ LESSON_JSON_END -->
 5. The face of the creature lit from low at the side, darker than one thinks: a bright cheek turns to a pale patch.
 6. Five views of one set, among them one from behind and one without the saddle.
 
-**What was still missing.** The floor was swept clean. Dirt that has a reason is part of the set from the first paint on, in a small amount: earth in the joints and corners, a worn path, wax and soot at the lights, a few leaves that the wind brought through the opening.
+**What was still missing.** The floor was swept clean. Dirt that has a reason is part of the set from the first paint on, and it is seen at the first glance: climbing plants that grow out of a crack, puddles that mirror the light, earth along the walls, dark joints, drifts of leaves, water marks on the plaster.
+
+**The wish for dirt was answered too shyly, twice.** The owner had said "a little dirt, so that it is not so clean". The makers changed the joints and the foot of the wall by a few per cent, so that the picture stayed as it was; side by side nobody saw it, and the owner had to say it a third time, now with a list. A friendly, small word names the tone of the wish and not its size. The measure of a correction is that the person who asked for it sees it within two seconds beside the picture before; the first answer goes far enough, taking some back is easy.
 
 **Check.** The sheet of the head, every round. The tab shows a set only after somebody has signed it beside the best published picture.
 
