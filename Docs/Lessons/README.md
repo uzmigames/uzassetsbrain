@@ -278,6 +278,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Render and pictures
 
+- [render-a-photo-set-starts-from-an-approved-picture-of-the-place](render-a-photo-set-starts-from-an-approved-picture-of-the-place.md): the approved picture of the place first, one large light form, one carved piece that is seen at once, few finished things, a little dirt; no grey shapes in the tab.
 - [render-common-conditions](render-common-conditions.md): compare pieces only under one light and one standard, BaseColor and PBR.
 - [render-comparable-framing](render-comparable-framing.md): a smaller picture has fewer pixels, not less detail; compare crops at one scale.
 - [render-orientation-between-engines](render-orientation-between-engines.md): the same HDRI is turned differently in two programs; calibrate with a grey card and a mirror sphere.
