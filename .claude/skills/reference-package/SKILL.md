@@ -77,6 +77,8 @@ The approved front, left, back and right go once more through GPT, each with its
 
 - Output `<Name>-03-Clay-{Front,Left,Back,Right}-v1.png`. The text that works, and the commands of the generation: [Pipeline/generation/local3d/README.md](../../../Pipeline/generation/local3d/README.md), "Make the high of a creature".
 - Lay the clay over the coloured view: the same outline, the same size in the frame, the same fingers, the same depth.
+- **Measure, in colour before the owner sees them and again in clay:** `python Pipeline/generation/local3d/view_check.py --views FRONT BACK LEFT RIGHT`. The back is as wide as the front (0.94 to 1.06), the clay as its colour view (0.95 to 1.05); outside of it the wrong view is made again. Card
+  [views-front-and-back-one-width](../../../Docs/Lessons/views-front-and-back-one-width.md).
 - **Before the generation, the plan of the parts:** the head always apart, then what is ornate, thin or small in the whole. Four views for each part from the approved ones, filling the frame, then clay; the owner sees them in one sheet, colour and clay, with the gain in pixels and the
   minutes. A blown-up crop is too soft. Rule and checks: [Production-Spec](../../../Docs/Production-Spec.md), step 1b. This is not the parts sheet by game slot of the next section.
 - **A mouth that opens in any clip is drawn open** in the head's four views, jaw down about 30 degrees, and its inside gets pictures of its own (card [references-a-mouth-that-opens-is-generated-open](../../../Docs/Lessons/references-a-mouth-that-opens-is-generated-open.md)).
@@ -85,7 +87,7 @@ The approved front, left, back and right go once more through GPT, each with its
   [generation-one-4k-view-beats-four-2k-views](../../../Docs/Lessons/generation-one-4k-view-beats-four-2k-views.md).
 - **The face gets few pixels** in a picture of the whole creature (about 110 across). It is the first place to look at in the high; the eyes become separate spheres anyway.
 
-**Pre-high,** beside the approval and never longer than 15 minutes: the volumes of the creature at true size, simple shapes by script in flat colours of the concept, `Docs/sketch/sketch.glb`, shown in UzCatalog until the high replaces it. Nobody reviews it, nothing waits for it, and the high is never made from it.
+**Pre-high,** beside the approval and never longer than 15 minutes: the volumes of the creature at true size, simple shapes by script in flat colours of the concept, `Docs/sketch/sketch.glb`, shown in UzCatalog until the high replaces it. The high neither waits for it nor is made from it. **One look before the owner sees it:** closed shapes (`python Pipeline/generation/glb_check.py --sketch FILE.glb`: under 1 % open edges, not on its side), then a picture from the side and from the front; what a person would take for a broken model is mended first. Its label calls it a sketch.
 
 **Several small creatures in one paid generation:** only for simple ones up to 2 m, three at most, each filling its own cell with wide background between them, all from the same three-quarter view. They share the detail of one generation, and it shows: an ox had 110,000 triangles among six and 756,000 alone. A big or detailed one goes alone.
 
