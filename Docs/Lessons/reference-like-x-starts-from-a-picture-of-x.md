@@ -20,7 +20,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -36,5 +36,7 @@ The owner had to say it a second time.
 **Fix.** The model was exported and rendered without a window in under three minutes, and the texts rewritten from what the picture shows: large smooth shells, long curved seams, dark fabric in the joints, dark gloves, a blank face shell.
 
 **Check.** When the owner names a model, the first file of the work is a picture of it, and the sheet that is shown has it beside yours.
+
+**Second time (2026-12-31).** The owner sent two shop pages, a dragon knight and a pack of staffs, and asked for a new reading of both. An agent read the TEXT of the pages, which names no design, and fifteen pictures were drawn from it without anybody having seen the originals. They missed what the pages are about: staff heads that are whole sculptures round a glowing core, dragon heads as shoulder plates, lava between the plates. A summary of a page is not a look at it. The pictures are opened in a browser one after the other; when they cannot be opened, that is said to the owner at once and nothing is drawn. Before the first text there is a list: what makes the original strong, what is kept of it (theme, density, kind of forms, places of effects), what becomes our own.
 
 **Limit.** To look is not to take: the lines of the design stay your own, and the picture of the named model does not go to the generator. Not proved yet by an accepted concept.
