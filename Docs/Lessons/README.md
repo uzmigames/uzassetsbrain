@@ -84,6 +84,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [reference-heights-from-a-survey-before-the-fit](reference-heights-from-a-survey-before-the-fit.md): check the heights and girths of a drawn figure against a survey of real people before fitting a mesh to it.
 - [references-piece-that-seems-missing-is-looked-up-in-the-switches-first](references-piece-that-seems-missing-is-looked-up-in-the-switches-first.md): a scalloped collar that seemed not built was the rein with its cloth tongues, built by the script and switched off in that lane.
 - [reference-approved-animal-view-is-measured-against-real-ones](reference-approved-animal-view-is-measured-against-real-ones.md): hock, back and stifle of an approved view were outside of the real range, and generator, rig and paint paid for it; a second generation by region did not help, because the picture was the limit.
+- [reference-a-concept-has-one-hero-and-is-drawn-anew](reference-a-concept-has-one-hero-and-is-drawn-anew.md): one idea and one rich place, the rest calm; after a refusal a new picture from approved inputs, never picture on picture; six cuts of 440 pixels beside approved ones before it is shown.
 - [reference-player-equipment-keeps-the-body-of-the-player](reference-player-equipment-keeps-the-body-of-the-player.md): the pose render of the player's body goes in first; heaviness comes from layered plates, not from a broader figure; name silhouette, value groups and calm places, and describe real metal instead of only forbidding noise.
 
 ### Generation
