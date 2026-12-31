@@ -376,6 +376,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-a-measuring-step-starts-from-a-fixed-point](rig-a-measuring-step-starts-from-a-fixed-point.md): a measure that begins at its own last result drifts with every build; start fixed, build twice, compare.
 - [rig-the-throat-under-a-shut-jaw-gets-its-own-bone](rig-the-throat-under-a-shut-jaw-gets-its-own-bone.md): the skin under the jaw goes up, not round the hinge; a helper bone lifts it while the jaw shuts.
 - [rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand](rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand.md): spread the bend over every joint of the neck and sink the forehand; one joint alone tears the skin.
+- [rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm](rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm.md): clavicle and twist joints need weight; test bends must also roll the arm as far as the clips do.
 
 ### Engine
 
