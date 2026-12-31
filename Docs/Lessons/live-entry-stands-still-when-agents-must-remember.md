@@ -29,7 +29,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 4,
+ "recurrences": 5,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-28"
@@ -69,3 +69,5 @@ LESSON_JSON_END -->
 9. The same step that shows a new form on the page marks every other place where the piece is worn as "old pieces", and the mark goes away with the build that brings the new ones. The report of a correction names each place and says which still has the old state.
 
 **Limit.** A watcher ends with the session that started it: the next one starts it again. Not proved yet over many days. A new colour or variant is only watched once somebody has written its line into the list of trials.
+
+**Again, another cause.** An old model that was taken over had a built live state and the watcher said so, but it stood in no list: the list took only folders with a concept or a record of the runner. The list now takes every creature with a live state. "It is in the catalogue" is said only after a look at the list in the program itself, not after the word of the watcher.
