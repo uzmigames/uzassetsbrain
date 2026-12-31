@@ -18,7 +18,7 @@
    "scope": "before the strokes are laid: the names of the views in all strokes files together; a name that stands twice with another camera is an error"
   },
   {
-   "check": "manual-visual",
+   "check": "visual",
    "cost": "cheap",
    "scope": "after the strokes: the regions of the whole creature, not only of the part that was drawn anew"
   }

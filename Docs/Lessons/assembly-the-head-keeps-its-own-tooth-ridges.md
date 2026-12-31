@@ -13,7 +13,7 @@
  "fix": "validated",
  "checks": [
   {
-   "check": "manual-visual",
+   "check": "visual",
    "cost": "cheap",
    "scope": "after the join: a look into the open mouth from the front, both sides, above and below; one row of teeth on every ridge, no gum outside of the lips"
   },
