@@ -442,6 +442,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-stops-at-a-piece-it-does-not-know](export-stops-at-a-piece-it-does-not-know.md): new saddles, manes and bridles came in after the export was written; it names every piece it knows, stops at any other and at an unpainted one, and never renumbers a choice.
 - [export-a-piece-added-later-brings-bones-the-clips-do-not-have](export-a-piece-added-later-brings-bones-the-clips-do-not-have.md): compare the bones of the build with the delivered skeleton; new ones mean skeleton and all clips again, old bones measured the same.
 - [export-a-set-is-what-the-piece-adds-not-every-bone-of-its-skin](export-a-set-is-what-the-piece-adds-not-every-bone-of-its-skin.md): feet beside the stirrups after a repack; pieces bound to another saddle's bone list took over its irons.
+- [export-a-limit-is-set-after-the-whole-list-was-run](export-a-limit-is-set-after-the-whole-list-was-run.md): two samples gave a limit that a fifth of the files broke; run the whole list into scratch, look at every value, then set it.
 - [export-look-at-every-picture-before-a-package-leaves](export-look-at-every-picture-before-a-package-leaves.md): a check of names and paths let internet photographs and pictures of another game into a package; one contact sheet of all pictures before packing.
 
 ### Review and QA
