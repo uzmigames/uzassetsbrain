@@ -3,7 +3,7 @@
 Read this before you make a set of armour or clothes for a character, or tack for a mount. It is the way for what **comes off**. A figure that never undresses is one closed creature ([Production-Spec.md](Production-Spec.md)); the bodies, heads and hair of players are in the
 [Player-Character-Guide.md](Player-Character-Guide.md); torn and flowing cloth is in the [Cloth-Guide.md](Cloth-Guide.md).
 
-**State, 2026-12-31.** The tack of mounts went the whole way to the engine. The first set for a person, a suit of plate with coat, cape, sword and shield, went from the pictures to low, bake, paint, weights and a rider in the viewer; then plates were refused for their form and went back to their highs. So the way is walked to the viewer once, and that suit is not signed yet. What is a trial is marked *(trial)* and gathered in section 11; what the first set cost and why is in section 13.
+**State, 2026-12-31.** The tack of mounts went the whole way to the engine. The first set for a person, a suit of plate with coat, cape, sword and shield, went from the pictures to low, bake, paint, weights and a rider in the viewer; then plates were refused for their form and went back to their highs. So the way is walked to the viewer once. The owner called the result excellent apart from small details, on the same day; **that suit is the reference a new set starts from and is laid beside.** Its last corrections and the engine are still open. What is a trial is marked *(trial)* and gathered in section 11; what the first set cost and why is in section 13.
 
 **The order, and it is not changed:** concept on the figure - split by slot - pictures of each part - high of each part, looked at in clay - size - put on the figure one piece alone, layer by layer - **the gate: each piece alone beside its picture** - low, levels, UV - bake and paint - weights, bones - every body - engine.
 
@@ -194,6 +194,8 @@ When one of these passes, its line leaves this table and its number goes into th
 | 2 hours | paint of eight slots, bones beside it | the same; steel, wool and leather are there |
 | the rest of the morning | thigh, elbow, shoulder, knee plates and breast refused one by one; chest and trousers back to the high | the gate before the low, an hour at most |
 
-**Three habits that caused most of it:** signing the whole instead of each piece; judging by contact, which a small plate in the wrong place passes; copying the place of a joint plate from a front view.
+**What made it good in the end:** one piece alone over what is already good, cloth to steel; plates by script with real thickness and rolled rims; each material made once for the whole suit and signed on its hardest slot; every sheet beside the concept and an accepted piece; and the owner turning the figure in the viewer, on foot and mounted, while pieces were still being made.
+
+**Three habits that caused most of the lost time:** signing the whole instead of each piece; judging by contact, which a small plate in the wrong place passes; copying the place of a joint plate from a front view.
 
 Cheap checks in [Gates/fit.md](Gates/fit.md), [Gates/assembled_high.md](Gates/assembled_high.md) and [Gates/coverage.md](Gates/coverage.md). How a single part is imported, placed and cut: skill [character-assembly](../.claude/skills/character-assembly/SKILL.md).
