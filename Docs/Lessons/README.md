@@ -453,6 +453,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-shell-heredoc-mangles-backslashes](process-shell-heredoc-mangles-backslashes.md): patch files with a script file or the editor; a heredoc turns `\b` into a byte.
 - [operation-background-paths-and-saving](operation-background-paths-and-saving.md): absolute paths, and a look at the file after every export that runs without a window.
 - [operation-cleanup-asks-every-reader-of-a-cache](operation-cleanup-asks-every-reader-of-a-cache.md): a cleanup that asked one list deleted models that saved photo sets still named; ask everything that names a file.
+- [operation-detached-job-dies-with-its-host](operation-detached-job-dies-with-its-host.md): a job started as detached still died with the editor that hosts the session; ask for the breakaway, stop the queue between two pieces before a restart.
 - [operation-a-hold-on-all-scratch-stops-every-cleanup](operation-a-hold-on-all-scratch-stops-every-cleanup.md): one hold on all cleaning stood for days and the project reached 794 GB; a hold is one folder with a reason, lifted on delivery.
 - [operation-deletion-list-by-folder-hides-originals](operation-deletion-list-by-folder-hides-originals.md): a list by folder names called current projects and highs "old rounds"; sum by file ending first, and delete only what the question described.
 - [operation-recovery-before-cleanup](operation-recovery-before-cleanup.md): make the maps again from what will be kept before deleting the rest.
