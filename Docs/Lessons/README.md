@@ -168,6 +168,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [assembly-the-head-keeps-its-own-tooth-ridges](assembly-the-head-keeps-its-own-tooth-ridges.md): a palate or tongue made apart is trimmed inside the ridges of the head; the head keeps its own teeth, gums and fangs.
 - [assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md): fits that pass alone can cross together; audit the whole assembly with one flat colour per piece.
 - [assembly-owner-correction-must-be-registered](assembly-owner-correction-must-be-registered.md): before assembling, list the corrections ordered since the last one and the registered file that holds each.
+- [assembly-a-piece-is-shown-only-with-the-body-inside-it](assembly-a-piece-is-shown-only-with-the-body-inside-it.md): seat it by the air between its inner wall and the skin, then look from eight sides, above and below; the frame of its picture says nothing of the body.
 - [assembly-placement-review-reference-side-by-side](assembly-placement-review-reference-side-by-side.md): have somebody else judge the placement beside the reference and answer in millimetres and degrees.
 
 ### Low and UV
