@@ -107,6 +107,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [generation-commit-memory-is-not-free-ram](generation-commit-memory-is-not-free-ram.md): the guard counts what Windows can promise, RAM plus page file; when a run ends for memory beside free RAM, enlarge the page file.
 - [generation-torn-small-shells-taken-from-the-sibling](generation-torn-small-shells-taken-from-the-sibling.md): thin fingers may come out with torn shells; take the hands of the sibling and let the own wrist go over into them, never a plane cut at the cuff.
 - [generation-an-open-plate-comes-back-walled](generation-an-open-plate-comes-back-walled.md): a plate open on one side gets a wall over the opening; look at that side before the long cleaning, open it or build the plate by script.
+- [generation-soft-lights-of-a-picture-come-back-as-bulges](generation-soft-lights-of-a-picture-come-back-as-bulges.md): polished metal in a picture is light, not form: look at the clay from the side, and build a plain plate by script.
 - [geometry-whole-body-in-one-generation-is-too-plain](geometry-whole-body-in-one-generation-is-too-plain.md): a large body needs generations by region like its head; judge the bare high beside the piece the owner named as the bar, not only beside its picture.
 - [generation-views-that-disagree-about-a-cleft-give-a-third-claw](generation-views-that-disagree-about-a-cleft-give-a-third-claw.md): compare the clefts of every foot in the front and the side picture; a generator believes both and cuts both.
 - [generation-a-part-sculpted-from-a-crop-is-laid-outline-on-outline](generation-a-part-sculpted-from-a-crop-is-laid-outline-on-outline.md): a generator completes what a crop cuts off, so the box of the sculpture is not the box of the crop; fit outline on outline inside the window of the crop, then in 3D from several turns; look at its front and far side before building on it
@@ -200,6 +201,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [low-edges-where-materials-meet](low-edges-where-materials-meet.md): draw the line between two materials first; the low, the ID and the texture sheets follow it.
 - [low-hands-need-joints-and-nails](low-hands-need-joints-and-nails.md): three rings at every finger joint and nails as plates of their own; look at the closed fist before the UV.
 - [low-two-sides-of-a-thin-cloth-keep-the-same-cuts](low-two-sides-of-a-thin-cloth-keep-the-same-cuts.md): pale specks in a skirt at LOD1 to LOD3 were its lining; give the lining the triangles of the outer side, turned round, and move both sides of a point together.
+- [low-two-sheets-close-together-stay-whole-in-the-levels](low-two-sheets-close-together-stay-whole-in-the-levels.md): plates, linings and capes of two sheets: the reduction may move each by less than half their distance.
 - [low-clearing-a-level-is-measured-after-it](low-clearing-a-level-is-measured-after-it.md): lifting a level off the body cured one place and opened another, and once it had not run at all; the same count before and after, in the build itself.
 
 ### Bake
@@ -218,6 +220,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [bake-low-under-half-the-thickness-meets-the-underside](bake-low-under-half-the-thickness-meets-the-underside.md): the baker takes the nearest skin; a chord of the low that sinks through half a thin cloth meets the underside and misses. Grid along the folds, the face lifted, and only then more points.
 - [bake-sculpted-weave-under-four-texels-reads-as-plaster](bake-sculpted-weave-under-four-texels-reads-as-plaster.md): a herringbone of 3.4 mm sculpted into the high was 3.5 texels a thread and came out as rough plaster; folds and seams carry the form, the weave comes from the material.
 - [bake-swinging-pieces-print-no-shade](bake-swinging-pieces-print-no-shade.md): flaps, stirrups and straps stay out of the occlusion bake of the cloth below; a smaller piece in place of a larger one uncovers its printed shade as a black wedge.
+- [bake-a-ray-that-starts-inside-a-closed-body-prints-black](bake-a-ray-that-starts-inside-a-closed-body-prints-black.md): a rivet or stone that stands 4 to 12 mm over the low swallows the start of a short ray; take its hidden faces out of the copy for the bake.
 
 ### Painting
 
@@ -236,6 +239,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-felt-specular-veil](painting-felt-specular-veil.md): felt under full specular gets a grey veil; give it half.
 - [painting-white-specks-are-fine-gloss](painting-white-specks-are-fine-gloss.md): fine masks on skin carry colour only; gloss belongs in broad patches and deep folds.
 - [painting-wide-thin-sheet-is-rough](painting-wide-thin-sheet-is-rough.md): a membrane that looks like plastic needs about 0.8 roughness, not another colour.
+- [painting-embroidery-is-laid-as-it-is-seen](painting-embroidery-is-laid-as-it-is-seen.md): a drawing on folded cloth is placed by what the eye sees from the front of it, not by the length of the cloth.
+- [painting-steel-is-tuned-to-the-lamp-of-the-room](painting-steel-is-tuned-to-the-lamp-of-the-room.md): one lamp and no sky: smoother steel on an upright plate is blacker; open plate at .48 to .64, only ridges and rims smooth.
 - [painting-cloth-weave-scale-and-value](painting-cloth-weave-scale-and-value.md): set the weave in millimetres on the model, and keep light threads under about 15 %.
 - [painting-hems-guided-per-panel](painting-hems-guided-per-panel.md): a hem follows one smooth line per panel; a tear cuts it and does not lead it.
 - [painting-shell-lines-as-curves-on-the-relief](painting-shell-lines-as-curves-on-the-relief.md): thin joints between hard shells are smoothed curves snapped to the groove of the relief; masks made from the relief by width come out ragged.
@@ -336,6 +341,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-clip-ends-inherit-the-solved-pose](animation-clip-ends-inherit-the-solved-pose.md): clips that meet in a pose must also share the turn the solver chose there.
 - [animation-fault-at-the-peak-is-born-in-the-start-posture](animation-fault-at-the-peak-is-born-in-the-start-posture.md): hands in the saddle at the peak were in it in the start posture already; measure the ends and the plain gaits first.
 - [animation-variety-comes-from-the-blow](animation-variety-comes-from-the-blow.md): several idles and attacks, each with its own reach, height and rhythm; locomotion can stay one clip each.
+- [animation-an-upper-body-over-other-legs-has-a-limit-of-turn](animation-an-upper-body-over-other-legs-has-a-limit-of-turn.md): the difference between trunk and hips is spread over five spine bones, shared with the hips and ends at 48 degrees.
 - [animation-arachnid-with-a-sac](animation-arachnid-with-a-sac.md): with six legs round a sac, measure every leg against head and sac on every frame, and let the sac give way.
 - [rig-feathered-wing-exists-twice](rig-feathered-wing-exists-twice.md): a feathered wing cannot fold as one skin; build the shut wing as a shell of its own and swap.
 - [animation-long-weapon-is-held-from-the-chest](animation-long-weapon-is-held-from-the-chest.md): write the fist of a pole weapon in the frame of the chest, scan for the second hand, count the twist of both shoulders.
@@ -451,6 +457,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [process-start-from-the-approved-piece](process-start-from-the-approved-piece.md): name the approved piece in the brief, keep its structure, make one before many, and lay the result beside it.
 - [process-an-order-has-an-end-written-before-its-start](process-an-order-has-an-end-written-before-its-start.md): the state at which a piece is finished stands in its brief; there it is delivered, what is left over is one line in the report.
 - [process-one-seen-fault-is-no-reason-to-compute-everything-again](process-one-seen-fault-is-no-reason-to-compute-everything-again.md): measure all, compute only what is seen to be wrong, two workers at most; read a limit back from the process it is meant for.
+- [process-a-set-is-looked-at-piece-by-piece-before-the-low](process-a-set-is-looked-at-piece-by-piece-before-the-low.md): a suit signed as a whole lost two painted slots; one sheet for each piece, faults written first, before any low.
 - [process-a-new-model-invents-steps-unless-the-sheet-says-what-is-not-made](process-a-new-model-invents-steps-unless-the-sheet-says-what-is-not-made.md): write the closed list of pictures and steps, name the prompt to copy, and say who may choose; a sheet that only says what to do is filled up.
 - [process-a-document-is-rewritten-from-the-route](process-a-document-is-rewritten-from-the-route.md): write down the route of today first, compare every chapter with it, and rewrite what rests on the old one.
 - [live-entry-stands-still-when-agents-must-remember](live-entry-stands-still-when-agents-must-remember.md): give the putting together of many pieces to one script that watches, not to the memory of every worker.
