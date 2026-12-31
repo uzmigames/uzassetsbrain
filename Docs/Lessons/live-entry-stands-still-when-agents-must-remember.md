@@ -54,6 +54,8 @@ LESSON_JSON_END -->
 8. Two painted outfits stood in the list as "not painted yet" and opened on their steps in place of the model. The model file carried its paint, but the note of the row did not name the folder of the maps,
    and the program took "no maps in the list" for "no paint".
 
+9. A suit of armour stood in two places: on its own page and worn by the figure in the clips. New plates came to the page within a minute; the figure needs low, paint and weights first and kept the old ones, and nothing said so. The owner equipped it and took it for the corrected suit.
+
 **Fix.**
 1. One file per creature names its pieces, where the newest state of each lies and the command that puts them together. A script watches the files and does the rest, and the label says what is new, what is still old and what is a trial.
 2. An export publishes what it has exported.
@@ -64,5 +66,6 @@ LESSON_JSON_END -->
 6. After a change of the script that puts entries together, build every entry once more, and compare what each one offers with the list of pieces.
 7. The swap of a file tries again for a minute before it gives up. Tried: a file held open for 2.5 seconds was replaced after 3.
 8. A row whose paint step is done and that names no maps is listed as a problem. A program decides by the thing itself, not by a note about it: whatever has a mesh opens on the mesh.
+9. The same step that shows a new form on the page marks every other place where the piece is worn as "old pieces", and the mark goes away with the build that brings the new ones. The report of a correction names each place and says which still has the old state.
 
 **Limit.** A watcher ends with the session that started it: the next one starts it again. Not proved yet over many days. A new colour or variant is only watched once somebody has written its line into the list of trials.
