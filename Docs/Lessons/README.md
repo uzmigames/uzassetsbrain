@@ -363,6 +363,9 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-a-fall-touches-the-ground-with-the-shape-that-is-shown](animation-a-fall-touches-the-ground-with-the-shape-that-is-shown.md): after a new head or armour the contact points of a fall are taken anew from every shown stiff piece.
 - [rig-gap-at-the-end-of-the-lid-axis-closes-by-moving](rig-gap-at-the-end-of-the-lid-axis-closes-by-moving.md): a gap at the corner of the shut eye closes by moving the lid; turning it further does nothing there.
 - [rig-left-over-tracks-of-old-bones-pull-the-new-head](rig-left-over-tracks-of-old-bones-pull-the-new-head.md): give the share of bones that the new head does not use to its skull and jaw.
+- [rig-a-measuring-step-starts-from-a-fixed-point](rig-a-measuring-step-starts-from-a-fixed-point.md): a measure that begins at its own last result drifts with every build; start fixed, build twice, compare.
+- [rig-the-throat-under-a-shut-jaw-gets-its-own-bone](rig-the-throat-under-a-shut-jaw-gets-its-own-bone.md): the skin under the jaw goes up, not round the hinge; a helper bone lifts it while the jaw shuts.
+- [rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand](rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand.md): spread the bend over every joint of the neck and sink the forehand; one joint alone tears the skin.
 
 ### Engine
 
