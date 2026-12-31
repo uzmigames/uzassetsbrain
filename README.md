@@ -152,7 +152,7 @@ It renews itself once a day and sends nothing out: [Pipeline/knowledge/](Pipelin
 |---|---|
 | Works, used on finished creatures | the route, the local generators, low, UV, bake and paint, rig and clips, import into Unreal, `Final/` |
 | Works, with less behind it | levels and props |
-| A design, not proven | player characters whose equipment comes off: [the guide](Docs/Player-Character-Guide.md) says so itself |
+| A design, not proven | player characters with their bodies and states: [the guide](Docs/Player-Character-Guide.md) says so itself; of their equipment a part is proven, [listed at the end of its guide](Docs/Equipment-Guide.md#11-not-proven-yet) |
 | In validation | the skill for a pose from a picture: its steps are measured, no pose made with it is accepted yet |
 | On the way out | Blender. The high, the eyes, the poses and the check pictures no longer need it. Rig, weights, clips and the export to the engine neither. Only the big final photograph and a few old scripts still start it, without a window: `setup/install.ps1 -Blender` installs it |
 | Not there | Linux and macOS |

@@ -1,6 +1,6 @@
 # Playbook: humanoid
 
-A body with two arms and two legs: a monster (one closed mesh, its high generated in parts), a dressed character, or a bare skeleton. Players and NPCs that wear player equipment go by `Docs/Player-Character-Guide.md`.
+A body with two arms and two legs: a monster (one closed mesh, its high generated in parts), a dressed character, or a bare skeleton. Players and NPCs that wear player equipment go by the [Player-Character-Guide](../Player-Character-Guide.md), what they wear by the [Equipment-Guide](../Equipment-Guide.md).
 
 1. **References.**
    - An outside picture is redrawn first in the project standard: [reference-outside-image-normalize-first](../Lessons/reference-outside-image-normalize-first.md).

@@ -35,6 +35,8 @@ LESSON_JSON_END -->
 
 **Fix.** seat by numbers. The inner wall is what is seen from the bones inside the piece; one move, one tilt and one scale (8 % at most) bring the air between that wall and the skin into the range of its kind. A plate wants 6 to 15 mm over cloth, trousers 2 to 8. The rims of the openings belong to the wall, so neck and arms come into the middle of their holes by themselves. A helmet gets one more condition, the slit at the height of the eyes. Millimetres that are still lacking are written down for the fitting; the high is not bent.
 
+**Since 2026-12-31, for a part of a set:** its size and height come from the approved picture of the whole figure first, and this seating works only inside those limits ([card](assembly-size-from-the-picture-before-contact-one-part-at-a-time.md)). Where the body is thicker than the drawn one, the air under closed steel is not asked for: the body is hidden there and the rims decide.
+
 **Parts of the mannequin.** flat lids with an even edge, the head without shoulders, the arms as short stubs, a calm grey darker than the piece.
 
 **Check.** eight sides, above and below, before it is shown.

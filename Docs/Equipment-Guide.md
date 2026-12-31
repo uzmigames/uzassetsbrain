@@ -1,0 +1,135 @@
+# Equipment: from the order to the engine
+
+Read this before you make a set of armour or clothes for a character, or tack for a mount. It is the way for what **comes off**. A figure that never undresses is one closed creature ([Production-Spec.md](Production-Spec.md)); the bodies, heads and hair of players are in the
+[Player-Character-Guide.md](Player-Character-Guide.md); torn and flowing cloth is in the [Cloth-Guide.md](Cloth-Guide.md).
+
+**State, 2026-12-31.** The tack of mounts went the whole way to the engine. A set for a person is proven up to its parts as highs; dressing, low and paint of a whole set are still trials. What is a trial is marked *(trial)* and gathered in section 11.
+
+**The order, and it is not changed:** concept on the figure - split by slot - pictures of each part - high of each part, looked at in clay - size - all parts together on the figure - low, levels, UV - bake and paint - weights, bones - every body - engine.
+
+## 1. Split by slot, before any picture
+
+| Do | Number or reason |
+|---|---|
+| One part for each slot: helmet, shoulders or cape, chest, gloves, trousers, boots. A belt goes with the chest or alone | a player mixes sets, so no piece may need a certain neighbour |
+| **A pair is one piece:** boots, gloves, shoulder plates. One mesh and one sheet, placed twice when needed | [pairs in the gate](Lessons/fit-instances-and-derived-cut-in-the-rigid-gate.md) |
+| Inside a part, stiff plates, cloth, straps and buckles stay separate objects | each moves in its own way later |
+| Tack: saddle and bridle are two pieces with nodes of their own on one skeleton; both come off | |
+| Hand items stand alone: origin in the middle of the grip, +Z to the working end, front -Y, metres | [grip](Lessons/export-grip-pivot.md) |
+
+The concept shows the **whole** set, front and back, on the figure that will wear it, and is approved before the split. It is also the ruler of section 4.
+
+## 2. Pictures of the parts
+
+- Four views of each part (front, left, back, right), **each part on a plain mould of the body** in the rest pose, never floating: the mould gives the room for arm, neck and leg. Skill [reference-package](../.claude/skills/reference-package/SKILL.md).
+- The four views must agree with each other before they are used: same number of lames, straps and rivets, same heights. Views that contradict each other cannot be met by any mesh; a shoulder plate was drawn with three lames in front and four behind.
+- **A picture of one part gives its form, not its size.** It is drawn to fill its frame.
+
+## 3. Highs
+
+| Part | Made by | Why |
+|---|---|---|
+| Free form, ornament, leather, folds: cuirass, helmet, glove, seat | the 3D generator, one part at a time | |
+| **Regular plates:** lames, elbow and knee cops, shoulder plates | **script,** from the approved pictures: a sheet with thickness, a rolled rim, each lame under the one above | seconds instead of an hour, and it is open inside |
+| Straps, girths, blankets, reins, flaps | built on the body, each on the calm layer beneath it | a generated strap never lies on what it holds ([layer on layer](Lessons/fit-each-worn-layer-is-built-on-the-layer-below-it.md)) |
+| Skirts, coats, capes | pattern and drape ([Cloth-Guide.md](Cloth-Guide.md)) | |
+
+- **An open plate comes back from the generator with a wall over the opening.** Look at the open side and from below before the long cleaning. Only a wall: cut it out and round the edges. Bands and folds on it too: build it by script, do not generate again ([card](Lessons/generation-an-open-plate-comes-back-walled.md)).
+- **Clay beside its picture, same camera, four sides,** before the part is placed anywhere. Count lames, rivets and straps.
+- **Test the proportion now:** length against width of the high and of the picture. More than 5 % apart is a fault of the high and no scale can mend it. Cut a plain band out of a smooth zone and fair both walls over about 35 mm. A cuirass 10 % too long lost a band of 45 mm and was then right within 1.3 %.
+
+## 4. Size first, contact second
+
+1. **Read the scale from the approved picture of the whole figure** in millimetres per pixel: the sole and the top of the head or helmet, checked at eyes and knees.
+2. **Write a table:** top, bottom and width of every part in metres. The part meets it within **2 % of the height of the figure**.
+3. **Only inside these limits does contact decide.** A solver that knew only the distance to the skin made a chest 20 % too wide and 40 % too long, with nothing through the skin ([card](Lessons/assembly-size-from-the-picture-before-contact-one-part-at-a-time.md)).
+4. **The real body may be thicker than the drawn one.** Then the picture wins. The body under closed steel is hidden; it does not have to fit in. Only the **rims** count: neck, arm holes, waist, wrist. Nothing may come through there.
+5. A stiff part only moves, turns and takes **one** scale, 8 % at most when it is seated. Beyond that the fault is in the high.
+
+## 5. Dressing the figure
+
+**All parts are right as highs, together on the figure, before any low is made.** A fault found after the low costs low, UV, bake and paint again.
+
+- **A machine dresses the figure first.** Placing parts by typed numbers cost two evenings on one set and was refused twice: every part that was moved pushed the next one. A person corrects only what the machine leaves over *(trial: section 11)*.
+- **One part of the body at a time:** torso, hips, legs, arms, neck and back, and in each from the inner layer outwards. The next begins when this one stands beside the picture. Only accepted parts and the one in work are shown.
+- **Stiff parts never bend. Soft parts may be fitted again** to the body and the layers of their set, by the machine, on a copy; the approved high stays.
+- **Cloth under a closed plate is cut 30 mm inside its rim and gathered to the opening** (a sleeve to about .75, a collar to .94 of its width). Cloth pushed onto the skin to make room gave a crushed coat, a skirt wrapped round each thigh and a glove like a paw. A skirt that stands in the way moves back as one piece.
+- **Look at it with the body inside:** eight sides, from above and from below ([card](Lessons/assembly-a-piece-is-shown-only-with-the-body-inside-it.md)), then beside the approved picture. Zero crossings is no sign of a good fit.
+
+### Layers, always in this order
+
+| Zone | From the skin outwards |
+|---|---|
+| Wrist | shirt, sleeve, **glove** |
+| Waist | trousers, **chest piece**, belt |
+| Shin | trousers, **boot** |
+| Neck and shoulder | shirt, chest piece, shoulder part of the cape, cape, helmet or hood |
+| Mount | skin, **coat or wool**, blanket, felt, leather, rivets |
+
+The order is fixed because nobody knows what a player combines. So a part is tested against **the room of its slot, not against another part**. Room from the skin *(trial)*: at the wrist a sleeve up to 8 mm, a glove 9 to 24; at the waist trousers up to 10, a chest piece 11 to 40; at the shin trousers up to 10, a boot 11 to 35;
+at the neck a chest piece up to 14, a cape 15 to 35, a helmet from 36.
+
+**Contact is measured from surface to surface,** not from boxes or centres. Tack stands on the wool or the coat, not on the bare animal: a saddle fitted to the skin sinks in or floats when the hair is there. A rider is judged seat against seat ([card](Lessons/animation-seated-figure-against-the-seat-surface.md)).
+
+## 6. Low, levels, UV
+
+- **One sheet for each part,** 4096: edges of the low run along every border of material; islands as in the skill [professional-uv](../.claude/skills/professional-uv/SKILL.md).
+- **The levels of every part are made at once,** right after the low and before the bake: base, hair, tack, armour, hand item. A part without levels is found on the last day.
+- **What the first level shows is in all of them** (strap, buckle, rivet row), smaller or painted, never missing. Compare them at the size at which they take over, about 400, 200 and 100 pixels.
+- Both sides of thin cloth get the same cuts ([card](Lessons/low-two-sides-of-a-thin-cloth-keep-the-same-cuts.md)); refuse needle triangles, they open as black slits ([card](Lessons/low-level-close-up-slits-and-black-patches.md)). After each repair look again: a repair can make the next fault.
+
+## 7. Bake and paint
+
+- A part that swings, and a plate in front of another, prints no shade on what is behind it ([swing](Lessons/bake-swinging-pieces-print-no-shade.md), [plate](Lessons/bake-loose-plate-in-front-is-a-miss.md)).
+- **One neutral paint for each part, made to be dyed.** Other colours are hues, not further texture sets. At most four areas: cloth, leather, metal, trim, packed with [dye_mask_pack.py](../Pipeline/painting/dye_mask_pack.py). Rust, blood and other strong colours of their own stay outside the mask.
+- Keep the ID picture with its legend, the layer stack and the masks. Without them no part can be dyed later.
+- **Merged maps are planned, not built:** the engine is to pack the worn parts into one sheet, near at 4K and far at 2K. Until then every part keeps its own.
+
+## 8. Weights and bones
+
+- **A stiff part has one bone and one weight** ([card](Lessons/rig-stiff-pieces-get-one-weight-each.md)); a buckle on a strap too, or it bends by up to 15 %. A shoulder plate rides on a helper bone with half the turn of the arm.
+- Cloth under plates takes the weights of the skin ([card](Lessons/rig-soft-layer-under-plates-takes-the-weights-of-the-skin.md)). A strap follows what it lies on; a rivet follows the helper bone of its strap.
+- A cord keeps its radius **and** a margin ([card](Lessons/rig-cord-keeps-more-distance-than-its-own-radius.md)). Blanket and rein are formed for the gallop, not only for rest.
+- **A worn part carries only the bones it uses,** their parents and the sockets, under the names of the base skeleton. UzToolbox `skin.trim`, one list for all levels, after the weights are accepted and before any export. A bridle went from 136 bones to 34 with 0 mm of difference in 117 clips; two saddles left untrimmed were over the limit alone.
+  The engine joins by name. Its limit is 256 bones; keep a dressed figure under 240. The body keeps its whole skeleton.
+- A load has bones of its own and comes off in a fall ([card](Lessons/animation-rigid-load-comes-off-in-a-fall.md)). The rest: skill [rig-and-clips](../.claude/skills/rig-and-clips/SKILL.md).
+
+## 9. One mesh for every body
+
+- **No second mesh for a race or sex.** Every body is written once as a light **fitting body** with the same points; a part is tied to it (`fit.ties`) and gets its shape on each body (`fit.shape`), as files or as morphs, in one or two seconds. UzToolbox, `docs/fitting.md` there.
+- Cloth follows with 6 mm of air; a stiff part moves, turns and takes one scale, refused over 15 %.
+- **Accepted when:** at most 0.2 % of the points in the skin, 1 % of a stiff part; plates bend 0; looked at in rest, walk, run and attack.
+- What is covered is cut on the body, once for each part, never by pairs of parts: [Player-Character-Guide.md](Player-Character-Guide.md), section 4.
+
+## 10. Showing it, and the engine
+
+- **Each step of each part is seen in the viewer before the next one starts:** clay, on the figure, low, levels, bake, paint, weights. Its row comes with the order, says what is new and what is missing, and a refused trial leaves the list.
+- **A small build goes into the engine early:** one part, one clip, with the trimmed bones. Bridles, skins and a held rein that met the engine on the last day brought back faults of the rig.
+- A thing held in two ways (rein in the hand, rein on the neck) has two shapes in one mesh ([card](Lessons/engine-held-thing-in-two-shapes-lives-in-one-clip.md)).
+- Look at the dressed figure in every clip, then at each part taken off alone.
+
+## 11. Not proven yet
+
+| What | State | It is proven when |
+|---|---|---|
+| Automatic dressing of stiff parts | One solver over all parts runs in about three minutes and does not reach its goals: with size first a slim drawn man does not hold a wider body. Being built. *Result: (to be written here)* | plates within 10 mm and 3 degrees of the accepted place, nothing through at game framing, under 5 minutes, **and a second set without one typed value** |
+| Automatic fitting of soft parts to body and layers | being built. *Result: (to be written here)* | the same second set |
+| Shoulder plate built by script from its pictures | cap and three lames stand and agree with three of four views to about .93; the fourth contradicts them. Not on the figure yet. *Result: (to be written here)* | it stands on the dressed figure beside the picture |
+| Reading the sizes of the parts from the picture by machine | by hand until now | the table of section 4 comes out within 2 % |
+| One mesh on every body | shown on a man, a woman, a neutral body and two **stand-ins** for a broad and a short race, with test armour. Open: real bodies of these races; helmets and gloves; room for ears, tusks, horns and hair; strap ends that wander up to 57 mm on wide bodies | a real set on real bodies |
+| Any mix of parts (rooms of section 5, edges tucked under the next part, covered body removed) | a design with working numbers | 100 mixes drawn by lot on four bodies, under 5 % hidden triangles, and a second set that needs no change of the first |
+| Skirts and capes on a moving figure in a mixed set | cloth works alone, not together with the shapes for other bodies | a run and an attack without cloth in the legs |
+| A whole set as low and paint; merged maps; trimmed parts in Unreal | not done | seen in the running engine |
+
+When one of these passes, its line leaves this table and its number goes into the section above, in the same commit.
+
+## 12. Before you say it is finished
+
+1. Every part stands within 2 % of the picture of the whole, and the figure looks like that picture from four sides.
+2. Eight sides, above and below: no body at a rim, no plate in a plate, no crushed cloth.
+3. All parts have all levels; each part taken off alone leaves no hole in the figure.
+4. Bones of each part and of the dressed figure are in the report; plates bend 0.
+5. Every part dyes in its areas and only there.
+6. It was seen in the engine in motion.
+
+Cheap checks in [Gates/fit.md](Gates/fit.md), [Gates/assembled_high.md](Gates/assembled_high.md) and [Gates/coverage.md](Gates/coverage.md). How a single part is imported, placed and cut: skill [character-assembly](../.claude/skills/character-assembly/SKILL.md).

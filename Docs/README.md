@@ -10,7 +10,8 @@
 | make cloth that moves and tears | [Cloth-Guide.md](Cloth-Guide.md) |
 | time an attack, a hit, a death, a gait | [Animation-Guide.md](Animation-Guide.md) |
 | photograph a finished creature | [Screenshots-Guide.md](Screenshots-Guide.md) |
-| make player bodies and equipment (a design, not proven yet) | [Player-Character-Guide.md](Player-Character-Guide.md) |
+| make a set of armour or clothes that comes off, or tack for a mount | [Equipment-Guide.md](Equipment-Guide.md) |
+| make player bodies, heads and their hair (a design, not proven yet) | [Player-Character-Guide.md](Player-Character-Guide.md) |
 | write the text for a concept or a view | [Concept-Prompt-Base.md](Concept-Prompt-Base.md), [References-3D-Normalizer.md](References-3D-Normalizer.md) |
 | not repeat a mistake | [Lessons/](Lessons/README.md), the checks per stage in [Gates/](Gates/), the playbook per kind of creature in [Archetypes/](Archetypes/) |
 | use the MCP servers | [MCP.md](MCP.md) |

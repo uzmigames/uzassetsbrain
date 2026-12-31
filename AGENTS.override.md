@@ -52,9 +52,9 @@ explicit words win over everything here. The route of a model is `Docs/Productio
 - **Real references first:** photographs of the real animal, body, garment or thing, several individuals; the ratios that carry the form go into the prompt, and the approved views and the high are measured against them.
 - **Routes:** a closed creature (never split in the game) is one mesh through the whole chain, but its high is generated in parts. **Before every high its complexity is analysed:** the head always apart, then what is ornate, thin or small in the picture of
   the whole; cuts under hidden seams, joined into one closed mesh before eyes, regions and low (`Docs/Production-Spec.md`, step 1b). Player equipment sits on one common body and is split by game slot
-  (`Docs/Player-Character-Guide.md`).
+  (`Docs/Equipment-Guide.md`).
 - **Never deform a model to fit another.** Placement is translation, rotation and uniform scale; a hidden inner layer loses only its covered faces, on a derived copy with a map back to the source. Poses come only from the
-  rig. The one exception is the shape of a soft garment on another body of the same common mesh, computed and stored beside the original; plates move as rigid groups, never bend.
+  rig. The one exception is a soft garment: its shape on another body, or on the layers of its set, is computed and stored beside the original; plates move as rigid groups, never bend.
 - **The high is generated on this computer: Direct3D-V3 1.1 first, TRELLIS.2 second, a paid service (Meshy) only when both were not enough.** It covers creatures, characters, equipment and hand items:
   - **Direct3D-V3 1.1 from four views:** front, left, back and right of the same rest pose, each side named by the creature's own left and right, approved in colour first, then each turned into unpainted clay with the same
     outline: only the colour taken away, nothing added or deepened. No credits, about 22 minutes a part on an RTX 4090. Commands: `Pipeline/generation/local3d/README.md`.

@@ -38,7 +38,7 @@ LESSON_JSON_END -->
 **Fix.** By how much is good:
 
 - **Only the wall is wrong** (greave): the wall is cut out between the two edges and each edge gets its round rim. This was done and looked right in clay.
-- **Bands, folds or counts are wrong too** (shoulder plate): a form this regular is built by script, every lame a sheet with a thickness and a rolled rim, sliding under the one above; the generated outer face lends at most its curve. This one is still being built, so the card stays pending.
+- **Bands, folds or counts are wrong too** (shoulder plate): a form this regular is built by script, every lame a sheet with a thickness and a rolled rim, sliding under the one above; the generated outer face lends at most its curve. Built from its pictures in 17 seconds of computing: a cap and three lames, open inside, about .93 in common with the pictures from three sides. The fourth picture (.84) shows a lame more than the others and leans less; views that contradict each other are cured in the pictures, not in the mesh. It is not on the figure yet, so the card stays pending.
 
 **Check.** Before the long cleaning, one picture of the raw piece from the open side and from below. An outline that agrees clearly less from one side than from the others points to that side.
 

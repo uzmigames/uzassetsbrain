@@ -9,10 +9,13 @@ Expected: 1 hour, at most 2. One placement and one correction per part; a flaw t
 
 First ask whether an assembly is needed at all: a creature whose equipment never comes off is **one** generation ([Production-Spec](../../../Docs/Production-Spec.md)). This skill is for characters with separate equipment, for hand items, and for teeth and other parts added to a finished body.
 
+**A set that comes off, for a player or a mount,** is made by the [Equipment-Guide](../../../Docs/Equipment-Guide.md); read it first. Its order holds here: a machine dresses the figure before anybody places a part by hand; size from the approved picture before contact; one part of the body at a time. What follows is how a single part is imported, placed, cut and checked.
+
 ## 1. Rules that are not negotiable
 
 - **Rigid moves only.** Fit is position, rotation, uniform scale, and a cut of what is hidden. No shrinkwrap, Surface Deform, cloth simulation on a posed body, shape key or field that bends a piece until it clears another one. Every such pass gained millimetres of clearance and lost the
   garment: humps at the back, collapsed thickness, armholes that opened again. If a piece does not fit, look for the cause at its source: scale, orientation, pose, attachment, or a generation of the wrong thing.
+  One exception, for a set that comes off: a **soft** part may be fitted again to the body and the layers of its set, by the dressing tool, on a copy. Plates never bend.
 - **An approved piece is frozen.** Do not narrow its waist, bend its shoulders, remesh it or stretch its UV and paint to make other equipment fit. A correction is a new candidate, looked at alone and on the body before it goes back.
 - **A body that crosses the inside of a garment is no reason to reject or regenerate the garment.** The covered body is cut (section 5). Four correct shirts were once thrown away for it, and ten hours with them.
 - **Zero collisions is not a good fit.** It says nothing about natural folds, silhouette or anatomy; and a frozen body does not prove that an armhole sits where the arm is.
@@ -24,7 +27,7 @@ First ask whether an assembly is needed at all: a creature whose equipment never
 - **One generation per piece,** the body from a plain anatomical picture in the A-pose, each item from its own isolated views (skill [reference-package](../reference-package/SKILL.md)). The dense originals stay read-only.
 - **Every piece has its own normalised size** (the longest side near a constant, about 1.9 units from some generators). The imported size means nothing. The real scale is a decision of the assembly: the height of the character and the proportions measured on the picture of the equipped character.
 - **"Height" can be the wrong axis.** A book scaled by Z came out 93 cm tall; it needed its size per axis from the picture (24 x 17 x 6 cm), and a uniform scale from there.
-- **Clothes carry the volume of an invisible mannequin.** A tunic can be 71 cm deep on a body of 33 cm. That is a fault of the source: ask for the garment on the real body, from views made over the base, instead of squeezing it afterwards.
+- **Clothes carry the volume of an invisible mannequin.** A tunic can be 71 cm deep on a body of 33 cm. That is a fault of the source: ask for the garment on the real body, from views made over the base, instead of squeezing it afterwards. The other way round, a body a little thicker than the armour drawn for it, is no fault: the picture wins, the covered body is hidden, and only the rims count.
 - **Left and right are not equal,** and the inside of hats, bracers and belt loops is invented by the generator.
 - **Orientation:** the front of the picture is usually -Y (Z up). Items drawn at three quarters arrive turned. For a hand compare the real palm, the back and the thumb with the frame of the body before placing or mirroring it; one hand needed a turn of 180 degrees round its long axis, which keeps left and right.
 - **A shell can have ridges inside** that no real object has, and the bake carries them on. Look into the cavity before reducing it; a hollow is cut with a boolean on a derived high, and rims, crown, plates, rivets and a usable thickness stay. A cutter that is too large opens the crown.
@@ -40,9 +43,11 @@ For each piece:
 5. after a source was exchanged, measure again: metres, `scale_length`, object scale, axes. A hidden alternative can stay at 1.9 m under an identity matrix for weeks.
 
 **Scale from the picture.** Use one ruler on the picture and on the render: the width of the head. Measure widths (belt, chest under the shoulder pads, hem), heights (shoulder pad against chin, belt against ribs) and ratios (waist to chest). A waist twice too wide is a wrong scale, not a lack of fine adjustment.
-Compare the ratio of a piece with its own source as well (height to width of a belt, holes that must stay round): a scale that is not uniform makes an elliptic buckle, and somebody sees it.
+The limit is 2 % of the height of the figure, and contact decides only inside it. Compare the ratio of a piece with its own source as well (height to width of a belt, holes that must stay round): a scale that is not uniform makes an elliptic buckle, and somebody sees it.
 
 ## 4. One part at a time
+
+For a set this is the correction after the machine, in the order torso, hips, legs, arms, neck and back, the inner layer first. A part whose numbers were typed by hand pushes the next one.
 
 1. **Start from an empty scene** with the calibrated picture and the front camera, and a depth picture beside it when the order of the layers is not obvious.
 2. **Body first, in the rest pose of the rig.** Head and hands stay where the base has them, at its scale. Hands are placed by translation to the wrist of the base; they are not turned to follow a sleeve. A sleeve that misses the wrist is a fault of the garment's source.
@@ -114,7 +119,7 @@ version of the assembly one at a time. **Check where each low came from:** a low
 - **A monster is one combined skinned mesh** with the visible anatomy and the fixed equipment, one material where possible, a few when the shader needs them. Combined means joined, not a boolean union or a remesh; loose parts inside the mesh are fine. Joining objects does not reduce the materials: a common sheet is a step of its own, on
   a derived copy, checked again in the export (look, weights, normals, coverage in motion).
 - The editable sources (equipment, eyes, teeth, nails, hair, paint projects) are kept apart.
-- **A player character** keeps its equipment separate, on one common body: [Docs/Player-Character-Guide.md](../../../Docs/Player-Character-Guide.md).
+- **A player character** keeps its equipment separate, on one common body: [the equipment](../../../Docs/Equipment-Guide.md), [the bodies](../../../Docs/Player-Character-Guide.md).
 
 ## 10. Capes
 

@@ -1,6 +1,8 @@
 # Player characters: one body, equipment made once, one final mesh
 
-**This is a design, not a proven method.** Nothing here has been through the whole pipeline yet. Values marked *(target)* are working values. Do the experiment of section 12 before you make a wardrobe with it, and write into this file what it changes.
+**How a set is made, sized, dressed, painted and given its bones is in the [Equipment-Guide.md](Equipment-Guide.md).** This guide holds the bodies, the kit, the cut, hair, states and exports.
+
+**This is a design, not a proven method.** Nothing here has been through the whole pipeline yet, except what section 12 names. Values marked *(target)* are working values. Do the experiment of section 12 before you make a wardrobe with it, and write into this file what it changes.
 
 It is for bodies that change their equipment: players, and NPCs that wear the same pieces. A monster that never undresses is one closed creature ([Production-Spec.md](Production-Spec.md)).
 
@@ -51,31 +53,15 @@ The **kit** is the neutral source: mesh (FBX), shapes, maps (PNG) and one `kit.j
 
 ## 3. Equipment that follows the body
 
-A piece is modelled **once, on one reference body**, and a tool computes its shape for every other body and build.
+A piece is modelled **once, on one reference body**; a tool computes its shape for every other body and build. How, with which numbers, and which bones a piece carries: [Equipment-Guide.md](Equipment-Guide.md), sections 8 and 9.
 
-1. **Soft parts** (cloth, leather, mail) follow the surface under them, smoothly, and keep their distance from the skin.
-2. **Rigid parts** (plates, buckles, gems) are marked as **rigid groups**: each group only moves, turns and scales as a whole. A plate never bends like rubber.
-3. **When the computed shape is not good enough** on one body, a corrected shape is saved for that piece on that body: the same mesh, UV, texture and material, never a second model.
-
-This is the one exception to "never deform a model to fit another" (`AGENTS.override.md` section 2): the shape is computed from the difference between two bodies and stored beside the original, which is never touched.
-
-**Bones:** a piece carries only the bones that move it and their parents, under the names of the body's skeleton (a helmet one, a bracer the forearm and its twists): UzToolbox `skin.trim`, one list for all levels. The engine joins what is worn into one skeleton by name. What moves by itself (cape, skirt, straps) has a chain named after the piece; the system joins it to the character.
-
-**Slots:** head, shoulders, chest, hands, waist, legs, feet, back, shirt, tabard; weapons and shields on sockets.
+- **When the computed shape is not good enough** on one body, a corrected shape is saved for that piece on that body: the same mesh, UV, texture and material, never a second model.
+- What moves by itself (cape, skirt, straps) has a chain named after the piece; the system joins it to the character.
+- **Slots:** head, shoulders, chest, hands, waist, legs, feet, back, shirt, tabard; weapons and shields on sockets.
 
 ## 4. Layers and the cut
 
-Every piece has a **layer number**. A higher layer always wins.
-
-| Layer | What | Distance from the skin *(target)* |
-|---|---|---|
-| 0 | skin | 0 |
-| 1 | tight underlayer: shirt, tights | 2-4 mm |
-| 2 | clothing: tunic, trousers, robe | 4-12 mm |
-| 3 | padding, leather, mail | 12-22 mm |
-| 4 | plates | 22-35 mm |
-| 5 | belts, straps, pouches | on top of what is under them |
-| 6 | tabard, coat, cape, shoulder pieces | on top of everything |
+The order of the layers and the room of each slot are in the [Equipment-Guide.md](Equipment-Guide.md), section 5. A higher layer always wins.
 
 **The cut is written on the body, not between pairs of pieces.** This is what makes hundreds of pieces possible:
 
@@ -154,8 +140,7 @@ Players have no facial shapes: jaw, eyes and eyelids are bones, enough to blink 
 
 ## 11. How a piece is made
 
-Pictures on the reference body, high, low, UV, bake and paint run as in [Production-Spec.md](Production-Spec.md) and [Pipeline-Guide.md](Pipeline-Guide.md); the placement on the body as in the skill [character-assembly](../.claude/skills/character-assembly/SKILL.md). New for equipment, after the low: rigid groups and layer, shapes for every body, coverage
-map, the checks of section 9, the exports.
+[Equipment-Guide.md](Equipment-Guide.md), from the split by slot to the engine. This guide adds the coverage map (section 4), the checks of section 9 and the exports.
 
 ## 12. The experiment that has to come first
 
@@ -169,5 +154,7 @@ map, the checks of section 9, the exports.
 | 4 | Coverage maps, `BodyUV`, the cut | 0 holes in the movement test |
 | 5 | Kit into the engine, graph written by a script | one mesh per character, 2 materials at most |
 | 6 | Measure | time to build, triangles, memory, bones |
+
+**State, 2026-12-31.** Steps 1 to 3 were run with a light body of one set of points and test armour: one mesh on five bodies, in rest and in three clips, no plate bent. The two broad and short bodies were stand-ins. Steps 4 to 6 are open.
 
 After it, one at a time: hair and helmet (three hairs, one beard, three helmets, two heads); states at 0, 50 and 100 %; the exports; and the first real set through the whole pipeline.

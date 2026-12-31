@@ -22,7 +22,7 @@ marks as theirs. If `python` itself is missing, nothing is installed yet: same f
 | Skin, eyes, legs, hands, hair of a near-human figure | [Docs/Near-Human-Guide.md](Docs/Near-Human-Guide.md) | `body-anatomy`, `pbr-painting`, `professional-uv`, `hair-and-fur` |
 | Cloth that moves: a kilt, a skirt, a cape | [Docs/Cloth-Guide.md](Docs/Cloth-Guide.md) | `character-assembly` |
 | Clips: how long, how far, in which order | [Docs/Animation-Guide.md](Docs/Animation-Guide.md) | `rig-and-clips` |
-| Player bodies and equipment | [Docs/Player-Character-Guide.md](Docs/Player-Character-Guide.md) (a design, not proven yet) | `character-assembly` |
+| Player bodies and equipment: a set of armour, clothes, tack for a mount | [Docs/Equipment-Guide.md](Docs/Equipment-Guide.md) for what comes off; [Docs/Player-Character-Guide.md](Docs/Player-Character-Guide.md) for the bodies (a design) | `character-assembly` |
 | Only an export, a conversion, a look at a file | no route: do it | |
 
 3. The [lessons](Docs/Lessons/README.md) of the stage you are about to start, and the [archetype](Docs/Archetypes/) of the creature.

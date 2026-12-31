@@ -11,7 +11,7 @@
   "humanoid"
  ],
  "cause": "confirmed",
- "fix": "proposed",
+ "fix": "pending",
  "checks": [
   {
    "check": "manual-measurement",
@@ -21,7 +21,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -41,8 +41,10 @@ LESSON_JSON_END -->
 2. Hold them as limits, 2 % of the figure's height. Contact decides only inside them.
 3. A piece whose own proportion cannot meet both numbers is a fault of the high: a cut or a new high, not the least bad place.
 4. One part of the body at a time, from the bare mannequin, from the inner layer to the outer one. The next part begins when this one stands beside the picture.
-5. Cloth keeps its volume; what a plate hides is cut, not pressed flat.
+5. Cloth keeps its volume; what a closed plate hides is cut 30 mm inside its rim and gathered to the opening, not pressed onto the skin.
+6. The figure of the picture can be slimmer than the real body. The picture wins, the body under closed steel is hidden, only the rims count.
+7. The first placing is done by a machine. Numbers typed by hand were refused twice after two evenings: each part that was moved pushed the next one. By hand only what the machine leaves over.
 
 **Check.** The table of numbers beside the figure, and the outline of the part laid over the picture, before anybody looks at gaps in millimetres.
 
-**Limit.** The cause is measured; the way by parts was ordered after this failure and is not proven yet.
+**Limit.** The cause is measured. The torso was brought to its numbers this way (within 1.3 %, after a plain band was cut from a cuirass 10 % too long). A whole set is not proven yet, and neither is the machine.

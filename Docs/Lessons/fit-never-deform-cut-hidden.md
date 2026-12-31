@@ -48,4 +48,4 @@ LESSON_JSON_END -->
 
 **Check.** The hash of the original file is not enough. Compare the copy that is in the assembly with the baseline: transforms, shape keys, UV and painting. Cuts may appear only in the derivative. Compare against the accepted state, never against a version that was already wrong.
 
-**Limit.** A coverage cut that exposes a cut surface, makes visible anatomy vanish or breaks the clothing's construction fails the geometry gate. The rule and its one exception (equipment computed for another body) are in `AGENTS.override.md` section 2.
+**Limit.** A coverage cut that exposes a cut surface, makes visible anatomy vanish or breaks the clothing's construction fails the geometry gate. The rule and its one exception (a soft garment computed for another body or for the layers of its set, on a copy; never a plate) are in `AGENTS.override.md` section 2; the way of a whole set is in the [Equipment-Guide](../Equipment-Guide.md).
