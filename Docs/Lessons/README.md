@@ -116,6 +116,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Regions
 
+- [painting-constant-gloss-layers-wash-out-the-sheet](painting-constant-gloss-layers-wash-out-the-sheet.md): wide layers with one roughness keep a sixth of the variation below them; .30 at most, measured in round 1.
 - [painting-glow-is-cast-from-its-source](painting-glow-is-cast-from-its-source.md): a painted glow falls on what sees the fire, not on what is near it; a thin rib gets its ID from its shape.
 - [regions-a-second-strokes-file-needs-its-own-view-names](regions-a-second-strokes-file-needs-its-own-view-names.md): two files of strokes with a view of the same name throw the strokes of one through the camera of the other.
 
