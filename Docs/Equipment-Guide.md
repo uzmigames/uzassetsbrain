@@ -45,6 +45,7 @@ The concept shows the **whole** set, front and back, on the figure that will wea
 
 1. **Read the scale from the approved picture of the whole figure** in millimetres per pixel: the sole and the top of the head or helmet, checked at eyes and knees.
 2. **Write a table:** top, bottom and width of every part in metres. The part meets it within **2 % of the height of the figure**.
+   **Make the table again after the contact step, on the seated pieces, before the join,** with what holds each piece and where both ends of its strap go. A suit went through to the paint with knee plates a quarter too small ([card](Lessons/fit-every-plate-is-measured-on-the-figure-before-the-join.md)).
 3. **Only inside these limits does contact decide.** A solver that knew only the distance to the skin made a chest 20 % too wide and 40 % too long, with nothing through the skin ([card](Lessons/assembly-size-from-the-picture-before-contact-one-part-at-a-time.md)).
 4. **The real body may be thicker than the drawn one.** Then the picture wins. The body under closed steel is hidden; it does not have to fit in. Only the **rims** count: neck, arm holes, waist, wrist. Nothing may come through there.
 5. A stiff part only moves, turns and takes **one** scale, 8 % at most when it is seated. Beyond that the fault is in the high.
