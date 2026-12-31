@@ -9,7 +9,7 @@ Expected: 1 hour, at most 2. One placement and one correction per part; a flaw t
 
 First ask whether an assembly is needed at all: a creature whose equipment never comes off is **one** generation ([Production-Spec](../../../Docs/Production-Spec.md)). This skill is for characters with separate equipment, for hand items, and for teeth and other parts added to a finished body.
 
-**A set that comes off, for a player or a mount,** is made by the [Equipment-Guide](../../../Docs/Equipment-Guide.md); read it first. Its order holds here: a machine dresses the figure before anybody places a part by hand; size from the approved picture before contact; one part of the body at a time. What follows is how a single part is imported, placed, cut and checked.
+**A set that comes off, for a player or a mount,** is made by the [Equipment-Guide](../../../Docs/Equipment-Guide.md); read it first. Its order holds here: a machine dresses the figure before anybody places a part by hand; size from the approved picture before contact; one piece alone, layer by layer from the skin outwards, over what is already good. What follows is how a single part is imported, placed, cut and checked.
 
 ## 1. Rules that are not negotiable
 
@@ -47,7 +47,7 @@ The limit is 2 % of the height of the figure, and contact decides only inside it
 
 ## 4. One part at a time
 
-For a set this is the correction after the machine, in the order torso, hips, legs, arms, neck and back, the inner layer first. A part whose numbers were typed by hand pushes the next one.
+For a set this is the correction after the machine, in the order cloth, leather, steel, last helmet and cape ([Equipment-Guide](../../../Docs/Equipment-Guide.md), section 5); what is worn already does not move. A part whose numbers were typed by hand pushes the next one.
 
 1. **Start from an empty scene** with the calibrated picture and the front camera, and a depth picture beside it when the order of the layers is not obvious.
 2. **Body first, in the rest pose of the rig.** Head and hands stay where the base has them, at its scale. Hands are placed by translation to the wrist of the base; they are not turned to follow a sleeve. A sleeve that misses the wrist is a fault of the garment's source.
