@@ -34,4 +34,6 @@ LESSON_JSON_END -->
 
 **Check.** Two blankets on an animal: 49 s, stretch 0.6 %. Skirt of a coat over trousers on a body that makes one stride: 33 s, stretch 1.2 %, no crossing before or after.
 
+**Second set, trousers, skirt and shoulder mantle over a clothed figure.** Two more causes of a solver that stands still in one frame for minutes and gives no error. (a) The body it falls on was the mesh of a mould, with sliver triangles: an even net laid 2 mm off the skin took its place. (b) A held ring (the hem inside the boot) was off the skin where it started, but not where it was raised to, because the calf widens there: every goal of a held point is measured against the body at the height of its END. Look at the milliseconds of each frame: a frame ten times slower than its neighbours is a goal inside the body, not a slow computer. And the file of the layer below is deleted before its new run, or the layer above starts on the old one.
+
 **State.** Trial, seen as flat sheets. Not yet used on a finished piece. Sleeves, collars and belts over cloth were not tried. It gives the shape at rest, not the movement in the game.
