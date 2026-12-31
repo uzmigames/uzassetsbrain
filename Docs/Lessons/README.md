@@ -391,7 +391,6 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-the-throat-under-a-shut-jaw-gets-its-own-bone](rig-the-throat-under-a-shut-jaw-gets-its-own-bone.md): the skin under the jaw goes up, not round the hinge; a helper bone lifts it while the jaw shuts.
 - [rig-teeth-cross-as-a-pure-hinge-shuts-the-jaw](rig-teeth-cross-as-a-pure-hinge-shuts-the-jaw.md): long teeth go through each other as the jaw turns shut; the jaw slides back over the last degrees and stops early.
 - [rig-shut-lid-black-normals-from-the-fold](rig-shut-lid-black-normals-from-the-fold.md): a shut lid is a black hole though its form is right; its skin kept the normals of the fold, store those of the shut surface.
-- [rig-shut-lid-black-normals-from-the-fold](rig-shut-lid-black-normals-from-the-fold.md): a shut lid is a black hole though its form is right; its skin kept the normals of the fold, store those of the shut surface.
 - [rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand](rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand.md): spread the bend over every joint of the neck and sink the forehand; one joint alone tears the skin.
 - [rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm](rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm.md): clavicle and twist joints need weight; test bends must also roll the arm as far as the clips do.
 
