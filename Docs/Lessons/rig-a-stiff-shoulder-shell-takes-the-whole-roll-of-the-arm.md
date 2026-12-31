@@ -6,7 +6,7 @@
  "stages": ["rig"],
  "archetypes": [],
  "cause": "confirmed",
- "fix": "proposed",
+ "fix": "validated",
  "checks": [
   {"check": "automated-test", "cost": "cheap", "scope": "sum of the weights per joint: clavicle and twist joints of the upper arm must not be 0"},
   {"check": "automated-test", "cost": "cheap", "scope": "largest roll of the upper arm about its own axis over all clips; look at the skin in the clip that has it, not in a list of bends"}
@@ -25,6 +25,8 @@ LESSON_JSON_END -->
 
 **Cause.** The shell was tied stiffly to the upper arm; the clavicle and the twist joints had no weight at all. The test bends raised and swung the arm but did not roll it. The blows rolled it by 91 and 141 degrees about its own axis, against 19 in the middle of all clips.
 
-**Fix (proposed, not yet seen working).** The shell follows the raising of the arm but not its roll; the roll is spread down to the elbow over the twist joints, and the clavicle has its share on top of the shoulder.
+**Fix.** Weights only, the points stay. The shell follows the raising of the arm but not its roll: along the upper arm the weight goes from the twist joint that takes a third of the roll (up to .33 of the length) to the one that takes two thirds (.62) and to the arm itself (.9), so that the roll is spread down to the elbow. The clavicle holds up to .6 at the top of the shoulder. The rim of the shell is not stiff: its weights run into those of the trunk over 4 cm on the side of the arm and 5 cm on the side of the body. On two figures, in frames taken from all clips: the longest stretched edge went from 9.3 to 3.2 cm and from 5.0 to 3.9 cm, and no clip turned more skin than before. A rim of 8 cm at the arm flattened the round cap into a fan seen from behind; 2 cm at the arm with 7 cm at the body made one clip worse. A roll of 141 degrees is still more than a shoulder does (about 90): that part belongs to the clip.
+
+**What to watch when it is installed.** Clothes that took their weights from the body have to be weighted again. A step that packs the body may also write its maps from older sheets: compare the maps before and after when only weights changed.
 
 **How to catch it earlier.** Print the sum of the weights per joint after the skinning: a joint of the shoulder with 0 is a question. Add the largest roll of the real clips to the test bends.
