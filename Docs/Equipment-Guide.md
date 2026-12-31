@@ -13,7 +13,8 @@ Read this before you make a set of armour or clothes for a character, or tack fo
 |---|---|
 | One part for each slot: helmet, shoulders or cape, chest, gloves, trousers, boots. A belt goes with the chest or alone | a player mixes sets, so no piece may need a certain neighbour |
 | **A pair is one piece:** boots, gloves, shoulder plates. One mesh and one sheet, placed twice when needed | [pairs in the gate](Lessons/fit-instances-and-derived-cut-in-the-rigid-gate.md) |
-| Inside a part, stiff plates, cloth, straps and buckles stay separate objects | each moves in its own way later |
+| Inside a part, stiff plates, cloth, straps and buckles keep their own surfaces and a number for each piece | each gets its own weights and paint later |
+| *(trial)* What belongs together is fitted together first and dressed as **one mesh**: boot with its plates, breastplate with shoulders and coat, glove with its metal | each loose piece is one more contact to fit; [14 pieces became 6 groups](Lessons/assembly-size-from-the-picture-before-contact-one-part-at-a-time.md) |
 | Tack: saddle and bridle are two pieces with nodes of their own on one skeleton; both come off | |
 | Hand items stand alone: origin in the middle of the grip, +Z to the working end, front -Y, metres | [grip](Lessons/export-grip-pivot.md) |
 
