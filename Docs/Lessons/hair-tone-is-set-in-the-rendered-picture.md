@@ -24,7 +24,7 @@
   {
    "check": "automated-test",
    "cost": "cheap",
-   "scope": "the lit picture from three sides: hair at most 9 L* lighter than the skin at their common edge, contrast between locks at least .19 of their lightness, at most 6 % white; the viewer keeps the state before when it fails"
+   "scope": "the lit picture from three sides: hair at most 9 L* lighter than the skin at their common edge, contrast between locks at least .19 of their lightness, at most 6 % white; the viewer marks the piece as failed"
   }
  ],
  "rule": null,
@@ -68,4 +68,4 @@ Whether a place has arrived is said by the check in the rendered picture, never 
 - **A body without its paint is refused:** a tone judged on a grey body says nothing about the painted one.
 
 **Third time.** Wool on a tan body came out as one cream, 32 L* lighter than the coat at the rump, 11 % of it white, and its locks differed half as much as on two approved mounts. The rule and this lesson existed; nothing measured it, and each worker judged the hair beside its own strands and not beside the body.
-Two things changed: the root takes the colour of the painted skin under it, and only then come dark depth and light tips; and a check that draws the model once lit and once with hair and skin in signal colours refuses it before it is listed. Contrast is measured between neighbouring locks in the lit part: light and shadow of the whole body gave a high number for a flat fleece.
+Two things changed: the root takes the colour of the painted skin under it, and only then come dark depth and light tips; and a check that draws the model once lit and once with hair and skin in signal colours marks it as failed in the viewer, so that nobody hands it over as good. Contrast is measured between neighbouring locks in the lit part: light and shadow of the whole body gave a high number for a flat fleece.
