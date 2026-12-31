@@ -3,7 +3,7 @@
 Read this before you make a set of armour or clothes for a character, or tack for a mount. It is the way for what **comes off**. A figure that never undresses is one closed creature ([Production-Spec.md](Production-Spec.md)); the bodies, heads and hair of players are in the
 [Player-Character-Guide.md](Player-Character-Guide.md); torn and flowing cloth is in the [Cloth-Guide.md](Cloth-Guide.md).
 
-**State, 2026-12-31.** The tack of mounts went the whole way to the engine. A set for a person is proven up to its cloth and leather on the figure, put on layer by layer; plates by machine, low and paint of a whole set are still trials. What is a trial is marked *(trial)* and gathered in section 11.
+**State, 2026-12-31.** The tack of mounts went the whole way to the engine. A set for a person is proven up to its cloth, leather and one greave on the figure, put on layer by layer; the other plates by machine, low and paint of a whole set are still trials. What is a trial is marked *(trial)* and gathered in section 11.
 
 **The order, and it is not changed:** concept on the figure - split by slot - pictures of each part - high of each part, looked at in clay - size - put on the figure one piece alone, layer by layer - low, levels, UV - bake and paint - weights, bones - every body - engine.
 
@@ -36,6 +36,7 @@ The concept shows the **whole** set, front and back, on the figure that will wea
 | Skirts, coats, capes | pattern and drape ([Cloth-Guide.md](Cloth-Guide.md)) | |
 
 - **A glove needs a high that has the whole leather hand in it.** A high with the metal and the cuff alone has no fingers that could be fitted.
+- **A leather hand made from the hand of the body takes over the faults of its rest pose.** The little finger was turned 9 degrees inward at its first bone and 20 outward at the second, and bent deeper than the ring finger: in the glove it hung alone, like a thumb. Before a hand is shown, compare spread and bend of each finger with its neighbour in numbers and look at it from the back of the hand. The finger takes the bend of the ring finger and a small even spread; its joint at the palm stays.
 - **An open plate comes back from the generator with a wall over the opening.** Look at the open side and from below before the long cleaning. Only a wall: cut it out and round the edges. Bands and folds on it too: build it by script, do not generate again ([card](Lessons/generation-an-open-plate-comes-back-walled.md)).
 - **Clay beside its picture, same camera, four sides,** before the part is placed anywhere. Count lames, rivets and straps.
 - **Test the proportion now:** length against width of the high and of the picture. More than 5 % apart is a fault of the high and no scale can mend it. Cut a plain band out of a smooth zone and fair both walls over about 35 mm. A cuirass 10 % too long lost a band of 45 mm and was then right within 1.3 %.
@@ -54,7 +55,7 @@ The concept shows the **whole** set, front and back, on the figure that will wea
 
 **All parts are right as highs, together on the figure, before any low is made.** A fault found after the low costs low, UV, bake and paint again.
 
-- **One piece alone, layer by layer from the skin outwards.** The piece is put on only over what is already good; what is worn never moves; the next piece begins when this one was looked at beside its picture. All pieces solved together, and several workers on one figure, failed for hours; the same cloth and leather, one by one, were right within one to three runs ([card](Lessons/assembly-size-from-the-picture-before-contact-one-part-at-a-time.md)).
+- **One piece alone, layer by layer from the skin outwards.** The piece is put on only over what is already good; what is worn does not move, with one exception, the leather or cloth right under a plate that is narrower than it (below); the next piece begins when this one was looked at beside its picture. All pieces solved together, and several workers on one figure, failed for hours; the same cloth and leather, one by one, were right within one to three runs ([card](Lessons/assembly-size-from-the-picture-before-contact-one-part-at-a-time.md)).
 
 | Layer | Pieces, in this order |
 |---|---|
@@ -65,7 +66,9 @@ The concept shows the **whole** set, front and back, on the figure that will wea
 
 - **A machine puts it on.** Placing parts by typed numbers cost two evenings on one set and was refused twice. A person corrects only what the machine leaves over.
 - **How a soft piece is put on:** body and worn pieces become one closed volume (distance field, cells of 5 mm, gaps up to 16 mm closed). A net of nodes about 30 mm apart, joined only where the mesh is joined, carries the piece: each node moves as stiffly with its neighbours as it can and is pushed out of the volume by 3 to 4 mm. About 40 s for a piece, and the folds stay whole; it is done on a copy, the approved high stays ([card](Lessons/fit-soft-piece-is-carried-by-a-net-out-of-one-closed-volume.md)).
-- **A stiff part never bends.** It moves and turns until it lies on what is worn; its straps are soft and are drawn round the limb after the plate has its seat *(trial)*.
+- **A stiff part never bends.** It moves and turns until it lies on what is worn; its straps are soft and are drawn round the limb after the plate has its seat.
+- **A plate narrower than the leather under it:** the plate settles 7 mm in, and the leather and cloth under it give way: they are drawn in to its inner wall, running out softly round its rims. Seen working on a greave over a boot.
+- **A gather of cloth that lies where a plate has to sit** is slid along the limb first. Then everything that lies over that cloth is put on again, in order.
 - **The lower piece ends inside the upper one:** cut 40 mm past the opening, the trouser leg in the boot, the sleeve in the glove. With the whole leg inside, the leather cracked over the hem. Skin inside boot and glove is not shown.
 - **Cloth under a closed plate is cut 30 mm inside its rim and gathered to the opening** (a collar to .94 of its width). Cloth pushed onto the skin to make room gave a crushed coat, a skirt wrapped round each thigh and a glove like a paw. A skirt that stands in the way moves back as one piece.
 - **Look at it with the body inside:** eight sides, from above and from below ([card](Lessons/assembly-a-piece-is-shown-only-with-the-body-inside-it.md)), then beside the approved picture. Zero crossings is no sign of a good fit.
@@ -117,7 +120,7 @@ at the neck a chest piece up to 14, a cape 15 to 35, a helmet from 36.
 
 ## 10. Showing it, and the engine
 
-- **Each step of each part is seen in the viewer before the next one starts:** clay, on the figure, low, levels, bake, paint, weights. Its row comes with the order, says what is new and what is missing, and a refused trial leaves the list.
+- **Each step of each part is seen in the viewer before the next one starts:** clay, on the figure, low, levels, bake, paint, weights. Its row comes with the order, says what is new and what is missing, and a refused trial leaves the list. **When a way of working is given up, all files it had put into the row leave in the same step:** a row that still held an old cape was judged as the new work. The row shows only pieces that were found good.
 - **A small build goes into the engine early:** one part, one clip, with the trimmed bones. Bridles, skins and a held rein that met the engine on the last day brought back faults of the rig.
 - A thing held in two ways (rein in the hand, rein on the neck) has two shapes in one mesh ([card](Lessons/engine-held-thing-in-two-shapes-lives-in-one-clip.md)).
 - Look at the dressed figure in every clip, then at each part taken off alone.
@@ -126,7 +129,7 @@ at the neck a chest piece up to 14, a cape 15 to 35, a helmet from 36.
 
 | What | State | It is proven when |
 |---|---|---|
-| Plates put on by machine, over cloth and leather | One plate alone, moved and turned until it lies on what is worn; its straps drawn round the limb after it. In work. *Result: (to be written here)* | plates within 10 mm and 3 degrees of the accepted place, nothing through at game framing, **and a second set without one typed value** |
+| Plates put on by machine, over cloth and leather | One plate alone, moved and turned until it lies on what is worn, the leather giving way under it, its straps drawn round the limb after it: stands on a greave. The other plates are in work. *Result: (to be written here)* | plates within 10 mm and 3 degrees of the accepted place, nothing through at game framing, **and a second set without one typed value** |
 | Cloth and leather put on by machine | Trousers, coat, boot and glove of one set stand beside their pictures, each alone over the one below, about 40 s a piece. The cut and the places of gather and cuff were still given by hand | the same second set |
 | What belongs together joined into one mesh after the fitting | not begun | boot with its plates, breastplate with shoulders and coat, glove with its metal: seen moving, nothing opens at the joins |
 | Shoulder plate built by script from its pictures | cap and three lames stand and agree with three of four views to about .93; the fourth contradicts them. Not on the figure yet. *Result: (to be written here)* | it stands on the dressed figure beside the picture |
