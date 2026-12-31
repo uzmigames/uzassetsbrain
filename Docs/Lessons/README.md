@@ -519,3 +519,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-mirrored-axes-turn-the-tangent-sign](export-mirrored-axes-turn-the-tangent-sign.md): a mirrored axis turns the bitangent; measure its direction in the written file with a reader that is not the writer.
 - [hair-a-surface-baked-from-a-groom-is-set-against-the-strands-by-number](hair-a-surface-baked-from-a-groom-is-set-against-the-strands-by-number.md): weaken the slits until brightness and contrast at lock size meet the strands.
 - [engine-a-compiled-merge-object-is-proved-only-by-an-update](engine-a-compiled-merge-object-is-proved-only-by-an-update.md): update and bake one instance after each compile and compare levels, maps and bones with the kit.
+- [low-clean-the-border-of-a-cut-before-reduction](low-clean-the-border-of-a-cut-before-reduction.md): take away spikes and points where the border meets itself, or the reduction makes false loops.
