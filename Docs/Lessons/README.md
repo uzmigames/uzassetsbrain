@@ -329,6 +329,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-contact-measure-on-open-skin](rig-contact-measure-on-open-skin.md): counting ray hits fails on a creature with open wings; use the winding number of trunk and limbs.
 - [rig-lay-the-wing-fold-out-as-angles-first](rig-lay-the-wing-fold-out-as-angles-first.md): write the folded wing as angles and keep its rods in order before the first weight.
 - [geometry-wing-is-one-sheet-per-gap](geometry-wing-is-one-sheet-per-gap.md): a wing that folds is one open sheet per gap, holes in an opacity map, with bones for its pleats.
+- [geometry-cloth-falls-in-a-contact-solver-when-net-and-start-are-clean](geometry-cloth-falls-in-a-contact-solver-when-net-and-start-are-clean.md): real folds in half a minute; even net, contact distance, a start that touches nothing
 - [animation-paws-step-never-slide](animation-paws-step-never-slide.md): a paw stays where it stands until it steps, and the step is blended in the joints.
 - [animation-falls-are-baked-physics](animation-falls-are-baked-physics.md): author the blow, simulate the fall and bake it into the clip; a keyed dead body stays stiff.
 - [animation-limp-chain-is-a-rope](animation-limp-chain-is-a-rope.md): a limp chain is a rope with low friction lying on the skin, not a row of pendulums.
