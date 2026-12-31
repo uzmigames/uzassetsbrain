@@ -298,6 +298,8 @@ was accepted: roughness .43/.65/.76 together with a coloured share (metal) of .6
 
 Values and layer tables: [REFERENCE.md](REFERENCE.md).
 
+**Steel plates:** the room has one lamp, and an upright plate made smoother turns black. Open plate at roughness .48 to .64, only rims and ridges down to .27, metal 1, bare tone ([card](../../../Docs/Lessons/painting-steel-is-tuned-to-the-lamp-of-the-room.md)). One material for the whole suit.
+
 - **Cloth.** Colour and roughness apart from relief: a textile layer of its own for the Height. A directional weave follows the grain of the UV panels, checked with stripes; triplanar is for felt and other grain without a direction. The cloth mask
   minus the stitching mask, so that fibres do not invade the seams. A tint uses the mask of the cloth only.
 - **Felt and nap:** short, dense, separate fibres at true scale, in two or three populations (light, dark, pale), short curves on the tangent plane, plus fine nap and dark gaps. Long lines of noise turn into marble veins. Try it on a flat swatch at

@@ -47,7 +47,7 @@ The limit is 2 % of the height of the figure, and contact decides only inside it
 
 ## 4. One part at a time
 
-For a set this is the correction after the machine, in the order cloth, leather, steel, last helmet and cape ([Equipment-Guide](../../../Docs/Equipment-Guide.md), section 5); what is worn already does not move, it only gives way under a plate narrower than it. A part whose numbers were typed by hand pushes the next one.
+For a set this is the correction after the machine, in the order cloth, leather, steel, last helmet and cape ([Equipment-Guide](../../../Docs/Equipment-Guide.md), section 5); what is worn already does not move, it only gives way under a plate narrower than it. A part whose numbers were typed by hand pushes the next one. **Before the low stands a gate:** every piece measured, seen alone beside its picture and bent ([guide](../../../Docs/Equipment-Guide.md), "The gate before the low").
 
 1. **Start from an empty scene** with the calibrated picture and the front camera, and a depth picture beside it when the order of the layers is not obvious.
 2. **Body first, in the rest pose of the rig.** Head and hands stay where the base has them, at its scale. Hands are placed by translation to the wrist of the base; they are not turned to follow a sleeve. A sleeve that misses the wrist is a fault of the garment's source.
