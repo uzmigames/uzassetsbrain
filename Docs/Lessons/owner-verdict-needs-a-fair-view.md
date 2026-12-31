@@ -24,7 +24,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 3,
+ "recurrences": 4,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -45,3 +45,6 @@ LESSON_JSON_END -->
 2. Put the camera on the piece. Name what is a stand-in, in the same line.
 3. A piece in work has two entries, the checked one and the newest usable one, both with their time in the name.
 4. When a new program is accepted, say in the same report what it brings and ask for the restart.
+
+**Again, 2026-12-31.** A helper that pulls the mannequin in under its clothes, made for one covered piece at a time, was run on the whole figure and crushed the bare hands to lumps. It had been seen in the check picture and only told to the next maker, not cured before the owner opened it.
+5. The figure under a piece is part of the picture: hands, face and feet are looked at too. What is wrong and is not the piece is cured before the entry is built, or hidden. A helper for the show changes only what is covered.
