@@ -292,6 +292,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-a-mass-carries-its-crown-only-under-a-broad-roof](hair-a-mass-carries-its-crown-only-under-a-broad-roof.md): lines leave a clay mass by its nearest face, so a mass that is a tent from the front sheds them as a flat curtain; give it a broad roof, comb backward, and bound every curve by the length of its hair
 - [hair-lines-grown-through-a-sculpted-mass-keep-their-lane](hair-lines-grown-through-a-sculpted-mass-keep-their-lane.md): lines drawn toward the mean of their lock meet in one point from the front; no line nearer to the middle than its root, a lock fans out toward its tips; a line is free only after it was under the mass, an end that rises is cut; lanes do not cure a narrow mass
 - [hair-wool-is-read-by-its-fibres](hair-wool-is-read-by-its-fibres.md): one lock beside a photograph of fleece before the animal; geometry in locks of 3 to 12 cm reads as a toy, a generated sculpture is at most hidden volume; the high is a groom of strands.
+- [hair-game-wool-is-thin-wisps-of-the-groom-with-colour-as-an-input](hair-game-wool-is-thin-wisps-of-the-groom-with-colour-as-an-input.md): the game build of a fleece is wisps of 3 to 5 mm cut from the middle hair of every small lock over a sunk dark hull, lit as one fleece; the colour is a step of its own that reads the body paint and a tone file by region, so a variant never builds geometry again.
 
 ### Render and pictures
 
@@ -389,6 +390,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-a-measuring-step-starts-from-a-fixed-point](rig-a-measuring-step-starts-from-a-fixed-point.md): a measure that begins at its own last result drifts with every build; start fixed, build twice, compare.
 - [rig-the-throat-under-a-shut-jaw-gets-its-own-bone](rig-the-throat-under-a-shut-jaw-gets-its-own-bone.md): the skin under the jaw goes up, not round the hinge; a helper bone lifts it while the jaw shuts.
 - [rig-teeth-cross-as-a-pure-hinge-shuts-the-jaw](rig-teeth-cross-as-a-pure-hinge-shuts-the-jaw.md): long teeth go through each other as the jaw turns shut; the jaw slides back over the last degrees and stops early.
+- [rig-shut-lid-black-normals-from-the-fold](rig-shut-lid-black-normals-from-the-fold.md): a shut lid is a black hole though its form is right; its skin kept the normals of the fold, store those of the shut surface.
 - [rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand](rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand.md): spread the bend over every joint of the neck and sink the forehand; one joint alone tears the skin.
 - [rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm](rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm.md): clavicle and twist joints need weight; test bends must also roll the arm as far as the clips do.
 
@@ -423,6 +425,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Export
 
+- [export-paint-upside-down-is-found-by-the-symmetry-of-the-body](export-paint-upside-down-is-found-by-the-symmetry-of-the-body.md): panels torn over the wrong limbs in the engine: v is upside down; compare the colour left and right.
 - [export-coherent-round](export-coherent-round.md): paint project, maps and models of one delivery come from one round; name what is still old.
 - [export-maps-native-precision](export-maps-native-precision.md): compare delivered maps with a fresh export at their own size and bit depth; a saved project proves nothing.
 - [export-physical-scale-of-source](export-physical-scale-of-source.md): generators deliver every piece at the same size; measure and scale after every import.
