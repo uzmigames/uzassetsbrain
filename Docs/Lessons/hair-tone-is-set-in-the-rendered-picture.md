@@ -3,20 +3,36 @@
  "schema": 2,
  "id": "hair-tone-is-set-in-the-rendered-picture",
  "title": "Hair dyed to the number of the limb stood lighter than it: the tone of cards is set in the rendered picture, light by light",
- "stages": ["painting", "render"],
+ "stages": [
+  "painting",
+  "render"
+ ],
  "archetypes": [],
  "cause": "confirmed",
  "fix": "validated",
  "checks": [
-  {"check": "manual-measurement", "cost": "cheap", "scope": "median brightness of the hair and of the skin beside it, in the rendered picture, in every light the piece is shown in"},
-  {"check": "visual", "cost": "cheap", "scope": "hair and limb side by side from behind and close, in the light with a key lamp and in the even light"}
+  {
+   "check": "manual-measurement",
+   "cost": "cheap",
+   "scope": "median brightness of the hair and of the skin beside it, in the rendered picture, in every light the piece is shown in"
+  },
+  {
+   "check": "visual",
+   "cost": "cheap",
+   "scope": "hair and limb side by side from behind and close, in the light with a key lamp and in the even light"
+  },
+  {
+   "check": "automated-test",
+   "cost": "cheap",
+   "scope": "the lit picture from three sides: hair at most 9 L* lighter than the skin at their common edge, contrast between locks at least .19 of their lightness, at most 6 % white; the viewer keeps the state before when it fails"
+  }
  ],
  "rule": null,
  "sources": [],
- "recurrences": 3,
+ "recurrences": 4,
  "status": "active",
  "author": "UzAssetsBrain",
- "date": "2026-12-26"
+ "date": "2026-12-31"
 }
 LESSON_JSON_END -->
 # Hair dyed to the number of the limb stood lighter than it: the tone of cards is set in the rendered picture, light by light
@@ -50,3 +66,6 @@ Whether a place has arrived is said by the check in the rendered picture, never 
 - **Ranges set by feel** (.2 to 3) let a pale hair through and failed an accepted black mane. Ranges are taken from the accepted piece's own picture, or from the ratios of the approved concept, with a band round them.
 - **The median does not see streaks:** the share of hair pixels more than twice as light as the paint is a second number for each place.
 - **A body without its paint is refused:** a tone judged on a grey body says nothing about the painted one.
+
+**Third time.** Wool on a tan body came out as one cream, 32 L* lighter than the coat at the rump, 11 % of it white, and its locks differed half as much as on two approved mounts. The rule and this lesson existed; nothing measured it, and each worker judged the hair beside its own strands and not beside the body.
+Two things changed: the root takes the colour of the painted skin under it, and only then come dark depth and light tips; and a check that draws the model once lit and once with hair and skin in signal colours refuses it before it is listed. Contrast is measured between neighbouring locks in the lit part: light and shadow of the whole body gave a high number for a flat fleece.
