@@ -77,7 +77,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
      is one performance written for its shots, never game clips glued together.
    - **The package in Unreal, by one command:** `Pipeline/engine/ue_creature_live.py` imports, makes sockets, the physics asset, the Control Rig and the Animation Blueprint, and tries them live; `ue_gait_live.py` measures the changes
      of gait.
-   - **Weapons, saddle, hair and cloth go up with the creature,** each on its socket with its levels, maps and material. Read the list from `Final/` before and after the upload. Unreal always holds the newest `Final/`, under the same asset names.
+   - **Weapons, saddle, hair and cloth go up with the creature,** each on its socket with its levels, maps and material. What is worn on the skeleton is trimmed to the bones it uses first (`skin.trim`). Read the list from `Final/` before and after the upload. Unreal always holds the newest `Final/`, under the same asset names.
    - **Gate G2:** the automatic checks and the producer's look at the frames from the engine at game framing.
 10. **`Final/`.** FBX low and high, hair, PBR textures, sounds, the paint project, the Blender assembly of a model with several parts, the UzEngine set when it is wanted: `engine_export_stage.py` into the creature's `Temp/`, then
     `final_delivery_stage.py --deliver <that>/deliver --creature <creature> --final`. It is made as soon as low, paint, rig and clips are ready and does not wait for the engine. Then `python Pipeline/panel/portal.py --build` and a look:

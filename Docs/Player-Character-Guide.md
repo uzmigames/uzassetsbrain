@@ -59,7 +59,7 @@ A piece is modelled **once, on one reference body**, and a tool computes its sha
 
 This is the one exception to "never deform a model to fit another" (`AGENTS.override.md` section 2): the shape is computed from the difference between two bodies and stored beside the original, which is never touched.
 
-**Bones:** a piece carries only the bones of its slot (a helmet one, a bracer the forearm and its twists). What moves by itself (cape, skirt, straps) has a chain named after the piece; the system joins it to the character.
+**Bones:** a piece carries only the bones that move it and their parents, under the names of the body's skeleton (a helmet one, a bracer the forearm and its twists): UzToolbox `skin.trim`, one list for all levels. The engine joins what is worn into one skeleton by name. What moves by itself (cape, skirt, straps) has a chain named after the piece; the system joins it to the character.
 
 **Slots:** head, shoulders, chest, hands, waist, legs, feet, back, shirt, tabard; weapons and shields on sockets.
 
