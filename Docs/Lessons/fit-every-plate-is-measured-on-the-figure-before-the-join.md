@@ -43,4 +43,6 @@ LESSON_JSON_END -->
 
 **Check.** The table is in the state file of the fitting, with no row left open, and the clay is seen from three quarter on both sides beside the picture of the part, not only from the front.
 
+**Second case: a seam under an edge.** The gathers of a cape came out through the braid of the collar over them, and the coat through the rim of an arm hole: both edges looked chewed after the paint, and the edge itself was whole. What ends under an edge is led under it (7 mm under steel, 18 mm under a braided hem) before the bake; on a finished low the same points move with sheet and maps kept. Look along every such edge up close, on the low, before the bake.
+
 **Limit.** The front view shortens what turns away to the side; pieces on the arm are measured along the arm. The corrected suit has not been accepted yet.
