@@ -152,6 +152,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-clearance-penetration-scope](fit-clearance-penetration-scope.md): a smallest distance does not say whether two pieces touch, cross or cover on purpose; write down its scope.
 - [fit-clothing-stack-cut-at-surface](fit-clothing-stack-cut-at-surface.md): move the clothes as one stack until the body sits inside, then cut the body just under the cloth.
 - [fit-each-worn-layer-is-built-on-the-layer-below-it](fit-each-worn-layer-is-built-on-the-layer-below-it.md): felt laid on a plated body broke at its edge; it takes its form from the calm blanket.
+- [fit-soft-piece-is-carried-by-a-net-out-of-one-closed-volume](fit-soft-piece-is-carried-by-a-net-out-of-one-closed-volume.md): cloth pushed point by point tore twice; body and worn pieces as one volume, the garment carried by nodes 30 mm apart, its end cut 40 mm inside the next piece.
 - [fit-side-of-the-nearest-face-lies-on-thin-sheets](fit-side-of-the-nearest-face-lies-on-thin-sheets.md): distances between thin worn layers came out as false depths of 20 to 30 mm; ask with the winding number, and test the test.
 - [coverage-multipose-widened-tunic](coverage-multipose-widened-tunic.md): look at the coverage cut in several poses, and check the stack before blaming the cloth.
 - [fit-eyeball-deep-under-the-brow](fit-eyeball-deep-under-the-brow.md): an eyeball sits deep, its centre above the visible iris, so that the brow covers its top.
@@ -170,7 +171,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md): fits that pass alone can cross together; audit the whole assembly with one flat colour per piece.
 - [assembly-owner-correction-must-be-registered](assembly-owner-correction-must-be-registered.md): before assembling, list the corrections ordered since the last one and the registered file that holds each.
 - [assembly-a-piece-is-shown-only-with-the-body-inside-it](assembly-a-piece-is-shown-only-with-the-body-inside-it.md): seat it by the air between its inner wall and the skin, then look from eight sides, above and below; the frame of its picture says nothing of the body.
-- [assembly-size-from-the-picture-before-contact-one-part-at-a-time](assembly-size-from-the-picture-before-contact-one-part-at-a-time.md): a suit fitted by contact alone grew a barrel chest; read size and height from the picture of the whole figure first, then one part of the body at a time.
+- [assembly-size-from-the-picture-before-contact-one-part-at-a-time](assembly-size-from-the-picture-before-contact-one-part-at-a-time.md): a suit fitted by contact alone, all pieces at once, grew a barrel chest; size from the picture of the whole figure first, then one piece alone, layer by layer from the skin outwards.
 - [assembly-placement-review-reference-side-by-side](assembly-placement-review-reference-side-by-side.md): have somebody else judge the placement beside the reference and answer in millimetres and degrees.
 
 ### Low and UV
@@ -490,3 +491,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [tooling-two-smooth-steps-with-another-order-of-arguments](tooling-two-smooth-steps-with-another-order-of-arguments.md): a mask for one part that covers the whole piece comes from a helper whose arguments are counted the other way round.
 - [tooling-hair-tools-import-order-and-order-of-answers](tooling-hair-tools-import-order-and-order-of-answers.md): import the settling module before NumPy, give the look lines or cards, read the answers of the clearing in their order; count the points inside the body by place along the line
 - [tooling-two-outlines-crossed-double-what-stands-in-pairs](tooling-two-outlines-crossed-double-what-stands-in-pairs.md): a form cut out of two views has four ears or a bird four legs.
+- [tooling-read-only-flag-kills-the-agent](tooling-read-only-flag-kills-the-agent.md): the read-only flag on a started agent kills it before the first file when the model comes up in auto; start it without the flag and put the rule in the task.
