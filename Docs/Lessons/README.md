@@ -338,6 +338,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-paws-step-never-slide](animation-paws-step-never-slide.md): a paw stays where it stands until it steps, and the step is blended in the joints.
 - [animation-falls-are-baked-physics](animation-falls-are-baked-physics.md): author the blow, simulate the fall and bake it into the clip; a keyed dead body stays stiff.
 - [animation-limp-chain-is-a-rope](animation-limp-chain-is-a-rope.md): a limp chain is a rope with low friction lying on the skin, not a row of pendulums.
+- [animation-thick-tentacles-fall-in-joint-angles](animation-thick-tentacles-fall-in-joint-angles.md): dead tentacles whip or hang in the air as points with distances; chains of joint angles with soft contacts fall well.
 - [animation-solved-extra-chain-follows-its-new-track](animation-solved-extra-chain-follows-its-new-track.md): when a track is laid anew for another use, every extra chain that was solved from it is solved again; the lining of a cloth is not its outside.
 - [animation-rigid-load-comes-off-in-a-fall](animation-rigid-load-comes-off-in-a-fall.md): a stiff load on a falling animal has a bone of its own and tears off; on the saddle it goes into the ground.
 - [animation-passages-are-clips-not-blends](animation-passages-are-clips-not-blends.md): starts, stops and changes of gait are clips of their own; blends carry on the inertia elsewhere.
@@ -387,6 +388,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-left-over-tracks-of-old-bones-pull-the-new-head](rig-left-over-tracks-of-old-bones-pull-the-new-head.md): give the share of bones that the new head does not use to its skull and jaw.
 - [rig-a-measuring-step-starts-from-a-fixed-point](rig-a-measuring-step-starts-from-a-fixed-point.md): a measure that begins at its own last result drifts with every build; start fixed, build twice, compare.
 - [rig-the-throat-under-a-shut-jaw-gets-its-own-bone](rig-the-throat-under-a-shut-jaw-gets-its-own-bone.md): the skin under the jaw goes up, not round the hinge; a helper bone lifts it while the jaw shuts.
+- [rig-teeth-cross-as-a-pure-hinge-shuts-the-jaw](rig-teeth-cross-as-a-pure-hinge-shuts-the-jaw.md): long teeth go through each other as the jaw turns shut; the jaw slides back over the last degrees and stops early.
 - [rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand](rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand.md): spread the bend over every joint of the neck and sink the forehand; one joint alone tears the skin.
 - [rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm](rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm.md): clavicle and twist joints need weight; test bends must also roll the arm as far as the clips do.
 
