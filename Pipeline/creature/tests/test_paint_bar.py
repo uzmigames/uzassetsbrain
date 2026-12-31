@@ -50,5 +50,28 @@ class Strips(unittest.TestCase):
         self.assertLess(c[0], 3)
 
 
+class Wet(unittest.TestCase):
+    """The same amount of dark, light and shine, laid in the folds or beside them."""
+
+    def paint(self, rough_in_folds, dark=20, pale=150):
+        fold = (np.arange(B.SIZE)[None, :] // 128 % 2 == 0) * np.ones((B.SIZE, 1))
+        colour = np.where(fold > 0, dark, pale)
+        ao, rough = np.where(fold > 0, 90, 250), np.where(fold > 0, rough_in_folds, 290 - rough_in_folds)
+        (ROOT / '_tmp').mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT / '_tmp') as d:
+            Image.fromarray(np.dstack([colour] * 3).astype(np.uint8)).save(Path(d) / 'T_BaseColor.png')
+            Image.fromarray(np.dstack([ao, rough, 0 * ao]).astype(np.uint8)).save(Path(d) / 'T_ORM.png')
+            return B.where(d)
+
+    def test_shine_hidden_in_the_folds_is_found(self):
+        d, p, g = self.paint(40)
+        self.assertLess(d, B.WET[0]); self.assertGreater(p, B.WET[1]); self.assertGreater(g, B.WET[2])
+        self.assertLess(self.paint(250)[2], 0)
+
+    def test_an_even_sheet_has_neither_dark_nor_light(self):
+        d, p, _ = self.paint(40, 70, 80)
+        self.assertGreater(d, B.WET[0]); self.assertLess(p, B.WET[1])
+
+
 if __name__ == '__main__':
     unittest.main()

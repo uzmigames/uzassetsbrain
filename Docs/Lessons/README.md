@@ -266,6 +266,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [painting-one-relief-one-strength](painting-one-relief-one-strength.md): all materials write one height map in millimetres with one strength; two that do not agree draw a step at their border.
 - [painting-the-approved-picture-is-measured-with-the-rule-of-the-bar](painting-the-approved-picture-is-measured-with-the-rule-of-the-bar.md): before a number is chased, picture and paint are measured with the same rule in the same zones; it tells which band is really missing.
 - [painting-bark-on-large-leaves-two-to-one](painting-bark-on-large-leaves-two-to-one.md): a photograph at its own size puts small shingles on a large leaf; two to one along the fibre holds, three to one shreds, one tone per leaf.
+- [painting-wet-flesh-is-told-by-where-the-shine-lies](painting-wet-flesh-is-told-by-where-the-shine-lies.md): a paint can pass the bar of flat paint and still look dry; `paint_bar.py --wet` asks where the dark and the shine lie, blood has a source, a path and an end.
 - [painting-light-rim-lies-on-the-crest-of-the-lip](painting-light-rim-lies-on-the-crest-of-the-lip.md): a line at the border of the region hides under a blunt lip; measure the bend by distance and paint the crest.
 
 ### Hair, fur, feathers
