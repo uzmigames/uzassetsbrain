@@ -84,6 +84,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [reference-heights-from-a-survey-before-the-fit](reference-heights-from-a-survey-before-the-fit.md): check the heights and girths of a drawn figure against a survey of real people before fitting a mesh to it.
 - [references-piece-that-seems-missing-is-looked-up-in-the-switches-first](references-piece-that-seems-missing-is-looked-up-in-the-switches-first.md): a scalloped collar that seemed not built was the rein with its cloth tongues, built by the script and switched off in that lane.
 - [reference-approved-animal-view-is-measured-against-real-ones](reference-approved-animal-view-is-measured-against-real-ones.md): hock, back and stifle of an approved view were outside of the real range, and generator, rig and paint paid for it; a second generation by region did not help, because the picture was the limit.
+- [reference-player-equipment-keeps-the-body-of-the-player](reference-player-equipment-keeps-the-body-of-the-player.md): the pose render of the player's body goes in first; heaviness comes from layered plates, not from a broader figure; name silhouette, value groups and calm places, and describe real metal instead of only forbidding noise.
 
 ### Generation
 
@@ -287,6 +288,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-card-keeps-the-shape-of-its-cell](hair-card-keeps-the-shape-of-its-cell.md): widen a hair card towards the shape of its strand cell and lay fewer of them; a cell drawn 1 to 8 on a card of 1 to 26 is a closed ribbon.
 - [hair-a-mass-carries-its-crown-only-under-a-broad-roof](hair-a-mass-carries-its-crown-only-under-a-broad-roof.md): lines leave a clay mass by its nearest face, so a mass that is a tent from the front sheds them as a flat curtain; give it a broad roof, comb backward, and bound every curve by the length of its hair
 - [hair-lines-grown-through-a-sculpted-mass-keep-their-lane](hair-lines-grown-through-a-sculpted-mass-keep-their-lane.md): lines drawn toward the mean of their lock meet in one point from the front; no line nearer to the middle than its root, a lock fans out toward its tips; a line is free only after it was under the mass, an end that rises is cut; lanes do not cure a narrow mass
+- [hair-wool-is-read-by-its-fibres](hair-wool-is-read-by-its-fibres.md): one lock beside a photograph of fleece before the animal; geometry in locks of 3 to 12 cm reads as a toy, a generated sculpture is at most hidden volume; the high is a groom of strands.
 
 ### Render and pictures
 
