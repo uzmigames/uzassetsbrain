@@ -1,0 +1,48 @@
+<!-- LESSON_JSON_BEGIN
+{
+ "schema": 2,
+ "id": "assembly-size-from-the-picture-before-contact-one-part-at-a-time",
+ "title": "A suit of loose pieces: size and height from the approved picture first, contact second, one part of the body at a time",
+ "stages": [
+  "fit",
+  "assembled_high"
+ ],
+ "archetypes": [
+  "humanoid"
+ ],
+ "cause": "confirmed",
+ "fix": "proposed",
+ "checks": [
+  {
+   "check": "manual-measurement",
+   "cost": "cheap",
+   "scope": "top, bottom and width of every piece on the figure against the same numbers read from the approved picture, within 2 % of the height of the figure"
+  }
+ ],
+ "rule": null,
+ "sources": [],
+ "recurrences": 1,
+ "status": "active",
+ "author": "UzAssetsBrain",
+ "date": "2026-12-31"
+}
+LESSON_JSON_END -->
+# A suit of loose pieces: size and height from the approved picture first, contact second, one part of the body at a time
+
+**Symptom.** A dozen pieces of a suit of armour, each good beside its own picture, were brought together on the mannequin in one go. Nothing went through the skin any more, and the figure was still wrong at first sight: a barrel for a chest, short legs, flat sleeves, knee plates gone under the coat. The owner refused it.
+
+**Cause.**
+- The solver knew only the distance to the skin. To get its air it let the breastplate grow and slide down: 0.48 m wide and 0.69 m tall with its tip at 0.93 m, where the approved picture has 0.375 m, 0.45 m and 1.11 m. Every piece below was then pushed down and out.
+- Each piece had its own picture, drawn to fill its frame. Those pictures give the form, not the size on the figure.
+- All pieces moved at once, so no fault could be seen as the fault of one piece.
+
+**Fix.**
+1. Read top, bottom and width of every piece from the approved picture of the whole figure, in metres, with the scale checked at eyes, knees and soles.
+2. Hold them as limits, 2 % of the figure's height. Contact decides only inside them.
+3. A piece whose own proportion cannot meet both numbers is a fault of the high: a cut or a new high, not the least bad place.
+4. One part of the body at a time, from the bare mannequin, from the inner layer to the outer one. The next part begins when this one stands beside the picture.
+5. Cloth keeps its volume; what a plate hides is cut, not pressed flat.
+
+**Check.** The table of numbers beside the figure, and the outline of the part laid over the picture, before anybody looks at gaps in millimetres.
+
+**Limit.** The cause is measured; the way by parts was ordered after this failure and is not proven yet.

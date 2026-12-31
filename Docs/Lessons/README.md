@@ -169,6 +169,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [assembly-flat-colour-overlap-audit](assembly-flat-colour-overlap-audit.md): fits that pass alone can cross together; audit the whole assembly with one flat colour per piece.
 - [assembly-owner-correction-must-be-registered](assembly-owner-correction-must-be-registered.md): before assembling, list the corrections ordered since the last one and the registered file that holds each.
 - [assembly-a-piece-is-shown-only-with-the-body-inside-it](assembly-a-piece-is-shown-only-with-the-body-inside-it.md): seat it by the air between its inner wall and the skin, then look from eight sides, above and below; the frame of its picture says nothing of the body.
+- [assembly-size-from-the-picture-before-contact-one-part-at-a-time](assembly-size-from-the-picture-before-contact-one-part-at-a-time.md): a suit fitted by contact alone grew a barrel chest; read size and height from the picture of the whole figure first, then one part of the body at a time.
 - [assembly-placement-review-reference-side-by-side](assembly-placement-review-reference-side-by-side.md): have somebody else judge the placement beside the reference and answer in millimetres and degrees.
 
 ### Low and UV
