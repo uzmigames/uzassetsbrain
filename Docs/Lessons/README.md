@@ -404,6 +404,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-what-hangs-out-of-the-box-keeps-an-old-shadow](engine-what-hangs-out-of-the-box-keeps-an-old-shadow.md): a tail tip lit in one block with a straight edge is stale virtual shadow outside the component's box; scale the box of that piece by what the clips measure, and photograph poses in sequence.
 - [engine-python-has-no-numpy](engine-python-has-no-numpy.md): record inside Unreal as JSON and compute outside it.
 - [low-one-lod-maker-per-level](low-one-lod-maker-per-level.md): name one LOD maker per level instead of loosening the limit.
+- [low-the-ornament-everybody-looks-at-needs-its-own-texture-set](low-the-ornament-everybody-looks-at-needs-its-own-texture-set.md): a badge with the density of the plate under it had 280 pixels; focal places get a high and a texture set of their own
 - [level-written-room-measured-for-the-party](level-written-room-measured-for-the-party.md): write the sizes a party needs first, build the rooms from a table and let a script walk them.
 - [level-light-is-measured-islands](level-light-is-measured-islands.md): measure the brightness of the reference pictures; weak fill, separate fires, one light on the hero.
 - [level-hide-what-covers-the-hero](level-hide-what-covers-the-hero.md): what is built over a road vanishes whole; what stands in front of the hero opens as a hole.

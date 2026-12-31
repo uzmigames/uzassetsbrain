@@ -108,6 +108,7 @@ Nothing gets a low before all of this is written down ([card](Lessons/process-a-
 3. **A sheet for each piece alone:** four sides and three quarter beside its picture. The one who signs names what is wrong first.
 4. **Bent:** elbow and knee at 90 degrees, arm raised, seat of a rider. No gap in the armpit, no plate in a plate.
 5. **It is in the viewer in clay,** so that the owner can turn it while a change costs minutes. A piece made again replaces the old one there by itself, also when the old one was already painted.
+6. **The one or two places that draw the eye** (badge, clasp, pommel): named and looked at alone, filling the picture. Under 1000 pixels across at the density of the slot: a high and a texture set of their own ([card](Lessons/low-the-ornament-everybody-looks-at-needs-its-own-texture-set.md)).
 
 ## 6. Low, levels, UV
 
