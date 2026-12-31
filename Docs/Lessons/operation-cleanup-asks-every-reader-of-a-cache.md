@@ -18,7 +18,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-28"
@@ -35,5 +35,7 @@ LESSON_JSON_END -->
 - The broken sets are laid out again from their scene file; the pictures that were already taken stay as they are: `Pipeline/screenshots/compose.py "<creature>" <picture ...> --sets`.
 
 **Check.** After a cleanup, go through all saved sets and test that every model and texture they name exists. That takes seconds and also finds the sets nobody has opened. Then open one set in the viewer.
+
+**Second time, 2026-12-31.** A hand made list of trials to delete was checked against every JSON of the project, and still took the small pictures of the saddles: their paths stand only in the extras of the nodes inside the GLB files. The note that protects the folder from cleanups stood on the list too. So, before anything is deleted, also read the head of every GLB that stays and look for paths in it, never delete a protecting note with the rest, and afterwards open the creature in the viewer and look at its panels, not only at the body.
 
 **Limit.** This holds for files that are named by their key. A new kind of saved scene has to be added to the readers the cleanup asks.
