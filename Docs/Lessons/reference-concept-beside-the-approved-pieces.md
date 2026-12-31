@@ -18,7 +18,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -31,5 +31,7 @@ LESSON_JSON_END -->
 **Cause.** The text said "realistic" and "AAA" and described only the animal. Nobody laid the result beside the approved creatures; the picture model filled the gap with the usual fantasy illustration.
 
 **Fix.** The text names the style as things that can be seen: heavy bones and broad joints, folds of hide, chipped and irregular plates, coarse hair that hangs by its weight, muted colours with one accent. It also names what is wrong: drawn outlines, flame hair, silky shine, regular pattern. The next picture was accepted by the owner at once. It started from the refused one as input: "keep the identity, it is wrong in style", then the list. The tack made after it on the accepted picture, with the same words for wear and weight, matched it at the first try.
+
+**Second time (2026-12-31).** After a look at an outside shop page the maker took over its presentation with its theme: dark background, dramatic light, light edges round every plate, flames. The owner refused it at once as outside of the style. An outside reference changes theme and forms, never the style: the approved concepts go along as input pictures ("the new picture belongs to the same series: same studio, same light, same day"), and a program refuses a concept text that asks for another background or light before it is sent.
 
 **Check.** The first concept beside two approved previews, before anybody sees it.
