@@ -472,6 +472,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [operation-run-without-a-name-redraws-what-is-finished](operation-run-without-a-name-redraws-what-is-finished.md): without a name a script refuses to write over finished results and names the option that allows it.
 - [operation-message-to-workflow-agent-duplicates](operation-message-to-workflow-agent-duplicates.md): a message to an agent inside a running workflow starts a second copy that writes the same files.
 - [operation-substance-painter-by-script](operation-substance-painter-by-script.md): only for a project that still uses it: check job, project, resources and channels of the open session, never the state kept from the last one.
+- [operation-a-session-opened-by-a-system-reminder-is-titled-with-it](operation-a-session-opened-by-a-system-reminder-is-titled-with-it.md): the tab title is pushed live by the CLI and cannot be renamed from the state file; the person renames it with /title.
 
 ### Tooling
 
