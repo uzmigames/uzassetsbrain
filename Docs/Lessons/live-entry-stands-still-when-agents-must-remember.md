@@ -29,10 +29,10 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 5,
+ "recurrences": 6,
  "status": "active",
  "author": "UzAssetsBrain",
- "date": "2026-12-28"
+ "date": "2026-12-31"
 }
 LESSON_JSON_END -->
 # A step that every worker has to remember is done by nobody: a watcher puts the live view together
@@ -71,3 +71,6 @@ LESSON_JSON_END -->
 **Limit.** A watcher ends with the session that started it: the next one starts it again. Not proved yet over many days. A new colour or variant is only watched once somebody has written its line into the list of trials.
 
 **Again, another cause.** An old model that was taken over had a built live state and the watcher said so, but it stood in no list: the list took only folders with a concept or a record of the runner. The list now takes every creature with a live state. "It is in the catalogue" is said only after a look at the list in the program itself, not after the word of the watcher.
+
+**Again, with a new kind of work.** A set of clothes was in work for five hours and in no list: the watcher knew creatures, the set had never said how its model is made, and the model of the row took minutes, so every worker left it for the end.
+Three things together ended it: a quick model of seconds, the command that makes it written down beside the set so that the watcher runs it, and an alarm that names every set with forms and no model. The alarm counts from the first form, not from the newest file: while work goes on the newest file is always fresh.
