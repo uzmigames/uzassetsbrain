@@ -51,7 +51,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
    garments, items in the hand. LOD1 to LOD3 are made from the frozen low: same UV, same materials, bones and weights when the rig is there. No maker wins on every level: name one per level
    ([lesson](Lessons/low-one-lod-maker-per-level.md)). Every level keeps every counted part and shows all that LOD0 shows, and is looked at beside LOD0 at the size at which it takes over, and in motion once there are clips.
    A changed low or a new round of hair makes its levels again. The catalogue shows the step between Low and Bake.
-6. **Bake** (15 min). Fixed cage, no misses.
+6. **Bake** (15 min). Fixed cage, no misses. **Beside it the map of the dye areas** (up to four a material, from the regions of the bake: cloth, leather, metal, trim; coat, skin, horn), so that every piece can change its colours. After the paint it is made again without blood, rust and dirt and packed into the alpha of the ORM: two bits name the area, six its strength; never averaged, never in the normal map.
 7. **Paint** (it ends in the round in which it stands beside the approved pieces; no round after that). Skill `pbr-painting`; near-human skin by the [Near-Human-Guide](Near-Human-Guide.md), light first. UzPainter by command line, one material per region, masks from the baked ID, starting from `SmartMaterials/`; reference and concept give colour values only. Check the unlit
    BaseColor and the lit PBR at game framing. The baked ID must equal the labels of the high; tints never flatten roughness or variation.
    **Steps 7, 8 and the clips of step 9 run at the same time:** the rig starts when the low and its UV pass, the clips start when the rig is ready, both while the paint is being made.
