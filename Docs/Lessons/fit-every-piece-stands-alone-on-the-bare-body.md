@@ -27,7 +27,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -42,5 +42,7 @@ LESSON_JSON_END -->
 **Fix.** Each piece is made for the bare body by itself: a soft one is carried out of the body by the fitting net and then lifted off the skin point by point, by its own thickness; its ends are real ends (a cuff, a hem, a band). Nothing is cut out of a piece because of another piece. What a combination hides is kept beside the piece as a mask of hidden points and is applied only where the whole is drawn or joined; cuts inside one slot (the coat's top under its own belt) may stay. The body is never hidden as a cure.
 
 **Check.** A script draws every piece alone on the uncut body from four sides and fails the build on skin over cloth or on an open edge that is not a named opening; the single entries are looked at with the skin darker than the clay.
+
+**Seen again: a piece taken over from another set.** Trousers accepted under a set of plate were taken for a cloth set on the same body. Where the plate had covered them they lay up to 33 mm under the skin: alone, the front showed skin over cloth on 26.6 % of its outline, while the whole looked sound because a skirt hung in front. Both faces of the cloth are lifted out together, each point by the largest lift that a point within 6 mm of it needs, evened, so that the faces do not cross: 0.01 % after. A piece that was good under a cover is checked alone again before it is used without that cover.
 
 **Where it stops.** Real openings (the neck in a collar, the legs in the open front of a skirt) are named for the check, with their place. A hard, ornate piece is not pushed out point by point: it is moved, turned or scaled as one, or made anew for the body.

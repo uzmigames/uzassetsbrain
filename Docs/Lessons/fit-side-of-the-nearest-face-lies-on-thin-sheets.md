@@ -21,7 +21,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 0,
+ "recurrences": 1,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-29"
@@ -38,3 +38,5 @@ LESSON_JSON_END -->
 **Check.** A control before the measure is believed: 1 mm under the faces of each piece counted as inside for 99 to 100 % of the points, 1 mm above them for 0 to 1 %.
 
 **Limit.** Only for closed pieces. An open sheet has no inside.
+
+**Seen again, on an open cloth.** Things that hang from a belt in front of a skirt with an outer and an inner face were called "outside everywhere" by the side of the nearest face while they lay in the cloth: the nearest face was often the inner one. A skirt is open, so the winding number does not help. There the depth of every point of the thing is measured against the outermost cloth, and the build fails when a thing lies deeper than 1.5 mm; the number per thing is printed.
