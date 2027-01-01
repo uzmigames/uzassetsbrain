@@ -167,7 +167,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-placed-blend-outside-scene-reads-identity](fit-placed-blend-outside-scene-reads-identity.md): link an object to a scene before saving or reading its place, or its matrix reads as identity and the gate passes for nothing.
 - [fit-lids-clear-the-eyeball-in-every-look](fit-lids-clear-the-eyeball-in-every-look.md): build the lids new and clear of the ball in every look the clips use, before the UV.
 - [fit-surface-chart-from-an-older-body-folds-on-the-new-one](fit-surface-chart-from-an-older-body-folds-on-the-new-one.md): a chart of the head made on an older body folded over itself on the new one: the piece drawn through it was cut to rags and lay over the eye.
-- [fit-part-copied-without-its-carrier-floats](fit-part-copied-without-its-carrier-floats.md): ornaments copied from a bridle with a brow band hung 6.5 mm in the air on a halter without one; the count of pieces that hang together catches it.
+- [fit-part-copied-without-its-carrier-floats](fit-part-copied-without-its-carrier-floats.md): ornaments copied from a bridle with a brow band hung 6.5 mm in the air on a halter without one; the count of pieces that hang together catches it. Second case: things hung from a belt were set at the outermost depth of a flaring skirt and stood in the air; hang them by rigid moves from a loop on the belt, contact printed per thing.
 
 ### Assembled high
 
@@ -407,6 +407,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-a-follower-skips-bones-without-a-rest](engine-a-follower-skips-bones-without-a-rest.md): twist bones without a rest in the shared skeleton tear a body that follows them: log the distance, let them go with the arm; an old map is refilled, not deleted.
 - [engine-pose-test-must-not-play-compressed-data](engine-pose-test-must-not-play-compressed-data.md): test poses with every key stored; the codec's error can be larger than the limit.
 - [engine-a-shared-state-lasts-as-long-as-the-longer-clip](engine-a-shared-state-lasts-as-long-as-the-longer-clip.md): mount and rider share one state; its length is the longer of the two clips, or the other is cut.
+- [engine-a-figure-is-judged-by-playing-it](engine-a-figure-is-judged-by-playing-it.md): stills hide sliding feet, starts and stops; play it from a file of keys, measure the standing foot and look at strips.
 - [engine-a-clip-is-judged-in-the-running-map](engine-a-clip-is-judged-in-the-running-map.md): off screen the editor's own world shows the rest while the clip is sound; play it in the running map and compare the bones.
 - [engine-bone-tracks-by-script-mirror-one-axis](engine-bone-tracks-by-script-mirror-one-axis.md): bones through an FBX reach the engine as (x, -y, z) from their parent; a pose test measures against the clip that runs.
 - [engine-blurred-coat-is-streaming-switched-off](engine-blurred-coat-is-streaming-switched-off.md): a blurred texture in a picture is streaming; load the mips before the shot.
