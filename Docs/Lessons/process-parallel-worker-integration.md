@@ -36,3 +36,5 @@ LESSON_JSON_END -->
 **Several sessions in one folder.** A commit built with an index of its own had read its tree before another session's commit came in, and undid that commit in the history. Commit with `git commit -m "..." -- <paths>` and look at `git show --stat HEAD` afterwards.
 
 **Check.** The full suite on the main branch after each merge.
+
+**Another case.** Two agents in one checkout: one had 16 files staged, the other ran `git add` on its own files and then a plain `git commit`. The commit took all of them, under a message that named only its own work. Cure: the paths stand in the commit itself, `git commit -m "..." -- <paths>`. Check: `git diff --cached --name-only` before, `git show --stat` after; the count is yours.

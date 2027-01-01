@@ -159,7 +159,7 @@ explicit words win over everything here. The route of a model is `Docs/Productio
   Weapons, saddle, hair and cloth go up with the creature, on their sockets; the list is read from `Final/`, before and after. What changes in `Final/` changes in Unreal in the same work block, under the same asset names. Every level of detail is looked at:
   what the first one shows, the item in the hand first, is in all of them.
 - **Sounds** are made from `<creature>/Audios/plan.json` (`Pipeline/audio/`), then go into `Final/Audios/` and into Unreal on the animations in the same work block.
-- **Commit finished work in the same work block:** one commit per finished unit, only its own files, by path; never `git add -A` when several sessions share the folder; push when the owner asks. Models and textures are not in git
+- **Commit finished work in the same work block:** one commit per finished unit, only its own files, by path, in the commit too (`git commit -- <paths>`; a plain `git commit` takes along what somebody else has staged); never `git add -A` when several sessions share the folder; push when the owner asks. Models and textures are not in git
   (`.gitignore`); keep a copy of them elsewhere.
 - **Never without the owner's explicit word:** `reset --hard`, `checkout -- .`, `clean -f`, `push --force`, `stash`, `rebase` of shared branches, deleting files that are not your own scratch.
 - **Scratch lives in `_tmp/` or the creature's `Temp/`,** inside the repository, and goes away with the block that made it (`python Pipeline/production/temp_cleanup.py --apply`). Paused work holds itself: a file `HOLD.md` in its `Temp/`, first line why and since when. What must last is moved to `Docs/` first.
