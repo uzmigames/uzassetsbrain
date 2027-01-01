@@ -12,6 +12,8 @@
 2. Such a struct stands outside the class.
 3. The spelling check runs here in seconds (`codespell` in the folder of the repository) before a push.
 
-Seen here: the spelling check passes, the program compiles with MSVC and takes its share. The hosted run with GCC and the four shares was still going when this was written.
+Seen: the shares took 3 to 4 minutes instead of 25, the GCC build and its tests passed, and two hidden faults of the tests came out (below).
+
+What the shares brought to light: a test that opens a file which another test writes fails as soon as the other one runs elsewhere (write shared files before the first test, and try a test alone); and two writes of one file within 16 ms bear the same time on some machines, so a program that looks for "newer" sees nothing (let the clock move between the two).
 
 **Check.** After a push, read the result of the service to its end, and compare the time of the longest suite with its limit: over two thirds, split it then.
