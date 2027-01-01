@@ -32,6 +32,8 @@ LESSON_JSON_END -->
 
 **Fix.** The script that writes the preview counts the edges with more than two triangles before and after the fast reduction. A piece on which the reduction adds even one goes through the slow reduction (edge collapse), which keeps the skins apart: on two pieces it left 7 and 1 such edges where the fast one had made 1,216 and 2,261. The fast way stays for the pieces where it adds none. Showing only the outer skin is the other cure, for a piece that is never seen from inside.
 
+**The slow reduction needs the topology kept.** Quadric edge collapse with its defaults may join points of the two skins where they lie close: fewer such edges than by cells, but dark crumbs up close all the same. Measured on the hood, reduced to 200,000 triangles: 1,151 edges with more than two triangles without the option, 14 with it (the model's own 14), 86 against 94 seconds. On the coat 2,388 without it against 1 in the model. In pymeshlab the option is `preservetopology=True` of `meshing_decimation_quadric_edge_collapse`.
+
 **Check.** The count above, per piece, printed by the export itself. Then the piece near, from four sides, in the viewer.
 
 **Where it stops being true.** The share of triangles whose corner normals look away from the triangle is no measure for this by itself: a generated high can carry some before anything is done to it (5 % on the chest and back of the coat here, in tight quilting). Compare with the model the preview was made from, never with nought.
