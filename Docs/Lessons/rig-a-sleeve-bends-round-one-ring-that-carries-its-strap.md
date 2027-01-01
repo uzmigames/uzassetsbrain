@@ -8,9 +8,9 @@
  "cause": "confirmed",
  "fix": "validated",
  "checks": [
-  {"check": "automated-test", "cost": "cheap", "scope": "depth of the elbow plate through the cloth beside it at the strongest bend of the real clips, beyond what the bound pose has; more than 1 cm is looked at"},
-  {"check": "automated-test", "cost": "cheap", "scope": "girth of the sleeve round the elbow, against the bound pose: .85 at 90 degrees, .75 at 120; it does not see a strap that goes askew"},
-  {"check": "manual-view", "cost": "cheap", "scope": "the elbow close up from two sides, with everything worn, in the frame that bends most: strap a straight band, folds in the crook, taut at the point"}
+  {"check": "manual-measurement", "cost": "cheap", "scope": "depth of the elbow plate through the cloth beside it at the strongest bend of the real clips, beyond what the bound pose has; more than 1 cm is looked at"},
+  {"check": "manual-measurement", "cost": "cheap", "scope": "girth of the sleeve round the elbow, against the bound pose: .85 at 90 degrees, .75 at 120; it does not see a strap that goes askew"},
+  {"check": "visual", "cost": "cheap", "scope": "the elbow close up from two sides, with everything worn, in the frame that bends most: strap a straight band, folds in the crook, taut at the point"}
  ],
  "rule": null,
  "sources": [],
