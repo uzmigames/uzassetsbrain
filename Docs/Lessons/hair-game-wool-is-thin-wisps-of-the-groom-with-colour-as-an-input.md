@@ -32,7 +32,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -51,8 +51,9 @@ LESSON_JSON_END -->
 4. *Colour is its own step.* The build writes the geometry with each wisp's place in its cell; a second step reads the paint of the body under every root and a small file of tones by region (middle and tip per region, depth of the root, dirt by height, share of brown staples), sorts the wisps into 128 ramps of root, middle and tip, and writes only the sheet and the corners in it. At the edge of the wool the three tones go to the paint itself. A colour variant replaces the paint and the tone file and runs that step alone.
 5. *Tone is set against the picture.* Wisps of the same number as the skin stand lighter in the lit picture; one gain for all wisps in the tone file takes that out, and the gate is run on the picture of the whole animal.
 
-**Two limits of the tone file, found afterwards.**
+**Three limits of the tone file, found afterwards.**
 - *Contrast between the wisps does not come from their tones.* At game distance a wisp is one and a half to two pixels wide, so lighter and darker staples average out and the contrast of the gate hardly moves however far they are set apart. It comes from dark depth between light hairs: that is a matter of the geometry and of the undercoat, not another round of colours.
+- *Chance by lock is lost, streaks are not.* Several locks lie over every place, so a random tone for each averages out. A tone that runs in streaks down the fall, some centimetres wide, is shared by the locks that cover each other and survives. It is a help, not the cure: on a pale fleece, in one round together with other changes, the gate went from .14 to .15 of the .19 it asks for. Streaks toward the dark make depth, streaks toward the light look bleached. Run the tone gate on one trial at the first level before the other levels and colours are built.
 - *Black wool under the belly is light, not colour.* Three causes multiply: the main lamp does not reach there, the viewer gives hair about a third of the light from all around that it gives skin, and the depth of the fleece is counted twice, once in the light map of the hull and once in its shade. The hull then stands at about a thirtieth of the skin beside it. Count the depth once and leave the hull out where it looks down; the full cure is in the viewer, hair on a body gets the same light from all around as the skin.
 
 **Check.** The patch beside the strands before the whole animal; the tone gate on the lit picture; the colour step run alone.
