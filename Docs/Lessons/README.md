@@ -152,6 +152,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-a-joint-that-is-only-seam-is-a-tube-fitted-to-both-limbs](geometry-a-joint-that-is-only-seam-is-a-tube-fitted-to-both-limbs.md): the elbow of a generated armoured body was seams and knobs all round; lay an even grid round the axis of the limb (upper limb, joint, lower limb), fit it only to the sound surface of both limbs, leave the whole bad half of the joint out, not only a ball round each knob, and draw the seams anew on the result.
 - [geometry-seams-that-meet-end-to-end-are-one-line-that-runs-through](geometry-seams-that-meet-end-to-end-are-one-line-that-runs-through.md): small ticks and torn triangles stood at places where three seams of a panelled body meet; join the two that carry each other on into one smooth line before the mesh is built, and let the third end exactly on it.
 - [geometry-bare-cloth-between-plates-hangs-in-least-bend](geometry-bare-cloth-between-plates-hangs-in-least-bend.md): an armpit pinched into folds; even the body where no plate holds it, then solve the cloth for the least bend with the foot of the edge free; look from below.
+- [geometry-round-plated-form-is-one-low-wave-surface](geometry-round-plated-form-is-one-low-wave-surface.md): a plated skull came out broader than its high; one smooth form of few waves through all plates, seams cut in afterwards; breadth every 5 mm from the top shows it.
 
 ### Fit and coverage
 
