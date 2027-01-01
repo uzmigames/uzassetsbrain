@@ -187,6 +187,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [low-distance-only-over-points-a-face-uses](low-distance-only-over-points-a-face-uses.md): measure the low against the high only over points that a face uses, and by part before the low is changed; loose points of left-out parts made a p95 of 65 mm.
 - [low-shared-lines-per-panel](low-shared-lines-per-panel.md): the rows of a panel are chosen for all its columns together, or the edges zigzag.
 - [low-seam-strips-share-one-edge-field](low-seam-strips-share-one-edge-field.md): plates and seams from one distance to the edge of the strips; round corners, fine seams end on the rim of the wide ones, every junction looked at under two lamps.
+- [low-hand-by-script-fingers-first-then-palm](low-hand-by-script-fingers-first-then-palm.md): a hand from its bones; fingers joined before the palm, gaps of 5 mm, weight shared widely only at the bottom of the web, four poses on the real bones.
 - [low-millimetres-outside-the-high-are-read-in-sections](low-millimetres-outside-the-high-are-read-in-sections.md): the nearest point counts a filled crease like a bulge; lay sections of high and low over each other before curing the number.
 - [low-belt-parametric-construction](low-belt-parametric-construction.md): a belt low is built from measures, with its holes and its buckle, not reduced from the high.
 - [low-tails-and-fringes-voxel](low-tails-and-fringes-voxel.md): thin tails are built as clean cloth and fringe as cards; the voxel low does not get there.
