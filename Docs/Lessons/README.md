@@ -154,6 +154,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-bare-cloth-between-plates-hangs-in-least-bend](geometry-bare-cloth-between-plates-hangs-in-least-bend.md): an armpit pinched into folds; even the body where no plate holds it, then solve the cloth for the least bend with the foot of the edge free; look from below.
 - [geometry-round-plated-form-is-one-low-wave-surface](geometry-round-plated-form-is-one-low-wave-surface.md): a plated skull came out broader than its high; one smooth form of few waves through all plates, seams cut in afterwards; breadth every 5 mm from the top shows it.
 - [geometry-grooves-of-a-branching-form-are-bridged-by-a-field](geometry-grooves-of-a-branching-form-are-bridged-by-a-field.md): a foot eased over its own folded triangles kept a crease at every groove; a smooth field through the good points alone has none, the wall of the sole given to it too.
+- [geometry-a-good-build-is-kept-before-the-next-cure](geometry-a-good-build-is-kept-before-the-next-cure.md): a build that passes is committed and kept under its own name before the next cure; new is sewn to passed on a closed loop of its own edges, and a seam changes over at one shared station.
 
 ### Fit and coverage
 
