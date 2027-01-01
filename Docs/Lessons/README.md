@@ -430,6 +430,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Export
 
+- [export-fast-preview-by-cells-melts-two-skins](export-fast-preview-by-cells-melts-two-skins.md): black patches and crumbs on a garment in the viewer: the fast preview gathered both skins into one sheet; count the edges with more than two triangles against the model.
 - [export-paint-upside-down-is-found-by-the-symmetry-of-the-body](export-paint-upside-down-is-found-by-the-symmetry-of-the-body.md): panels torn over the wrong limbs in the engine: v is upside down; compare the colour left and right.
 - [export-coherent-round](export-coherent-round.md): paint project, maps and models of one delivery come from one round; name what is still old.
 - [export-maps-native-precision](export-maps-native-precision.md): compare delivered maps with a fresh export at their own size and bit depth; a saved project proves nothing.
