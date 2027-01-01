@@ -365,6 +365,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-snap-at-the-seam-is-a-landing](animation-snap-at-the-seam-is-a-landing.md): measure a loop as a ring; the leg that lands at phase 0 snaps there, and a lower body cures it, not a higher step.
 - [animation-file-holds-fewer-bones-than-the-solver](animation-file-holds-fewer-bones-than-the-solver.md): read the written file back and compare it with the solved clip; ease the hardest pose where four bones are not enough.
 - [animation-knee-looks-where-the-foot-looks](animation-knee-looks-where-the-foot-looks.md): take the direction of the knee from the heading of the foot, not from joints that lie nearly on one line.
+- [animation-guard-blend-over-moving-keys-is-a-jump](animation-guard-blend-over-moving-keys-is-a-jump.md): the blend lasts as long as the body needs to leave the guard, the first key comes after it; test the speed of both hands at both ends.
 - [animation-measured-clips-are-looked-at-before-the-table](animation-measured-clips-are-looked-at-before-the-table.md): clips that hold only a difference halve the numbers; draw a dozen before a table is believed.
 - [animation-measure-every-pair-of-parts](animation-measure-every-pair-of-parts.md): middle lines of limbs prove nothing about wings, hair and cloth; measure all pairs and name the ones left out.
 - [rig-grip-is-measured-per-item](rig-grip-is-measured-per-item.md): close each finger on the handle until it touches, once per item; a variant with another weapon needs new hands.
