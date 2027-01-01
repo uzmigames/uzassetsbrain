@@ -33,6 +33,7 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | measure | distance high to low p95, together with a count of ears, fingers and horns on both | [low-quadriflow-melts-stylized-features](../Lessons/low-quadriflow-melts-stylized-features.md) |
 | cheap | measure | in the bake report and the RAW: texels with Z < 0 per part, mapped to the face (inner or outer), before painting | [low-shared-lines-per-panel](../Lessons/low-shared-lines-per-panel.md) |
 | cheap | measure | Euler number and open edges of the cut piece before the reduction, and of the low after it | [low-clean-the-border-of-a-cut-before-reduction](../Lessons/low-clean-the-border-of-a-cut-before-reduction.md) |
+| cheap | measure | open edges and loose small pieces of the cleaned high, before its reduction | [low-close-slits-and-drop-crumbs-of-a-cleaned-high](../Lessons/low-close-slits-and-drop-crumbs-of-a-cleaned-high.md) |
 | cheap | measure | non-manifold edges and components of the simplified mesh against the source (geometry.simplify report) | [low-simplify-thin-layer-glue](../Lessons/low-simplify-thin-layer-glue.md) |
 | cheap | measure | reduce each part alone as far as it goes, before the real low; a part that stops far above its budget has strands or tunnels | [low-tiny-tunnels-stop-the-reduction](../Lessons/low-tiny-tunnels-stop-the-reduction.md) |
 | cheap | by eye | where the hard reduction leaves crowds of tiny triangles | [low-tiny-tunnels-stop-the-reduction](../Lessons/low-tiny-tunnels-stop-the-reduction.md) |
