@@ -8,7 +8,8 @@
   "geometry"
  ],
  "archetypes": [
-  "plate-armour"
+  "plate-armour",
+  "garment"
  ],
  "cause": "hypothesis",
  "fix": "pending",
@@ -21,7 +22,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 2,
+ "recurrences": 3,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -43,3 +44,9 @@ LESSON_JSON_END -->
 **Check.** Before the long cleaning, one picture of the raw piece from the open side and from below. An outline that agrees clearly less from one side than from the others points to that side.
 
 **Limit.** Seen on thin plates of two kinds with one generator. Pieces with a real hole all round, such as a breastplate with neck and arm openings, came out open.
+
+**Seen again, on a long skirt with four slits.** The slits in front and behind came out open, the two at the sides came back closed, with a raised fold at the hem where each should have been, and torn shreds of a lining inside. The front and back slits had been drawn straight on in their own views; the side slits were only hinted at the outline of the other views. So an opening belongs into the view that looks straight at it, as a real dark gap, and in the other views it is left out. Whether that alone cures the generation was not tried here.
+What was done and looked right in clay: the outer skin was unrolled round the axis of the skirt into a map of radius by angle and height; folds that only the closed slit had made were filled from their neighbours, more freely down the fall than across it, or the cloth pulls in at the hem; the map was cut along straight lines into four panels with a raised border; the lining was made anew, a few millimetres inside. All shreds were thrown away instead of mended.
+A pleated layer under it is made fine first, then set between two smooth limits by direction and height: the lining outside, the legs inside. The pleats keep their depth and get shallower where there is less room. Moved point by point, or pushed out of the legs, single points left their pleat and the cloth tore into spikes where the lining steps inwards; the skirt over it hid that in every picture.
+
+**Check.** Count the openings on the raw piece from every side against the pictures before cleaning it, and look at the skirt with its under layer and the legs in three loud colours from six sides: whatever shows in the wrong place is seen at once. Then look at the under layer alone, with the skirt off.
