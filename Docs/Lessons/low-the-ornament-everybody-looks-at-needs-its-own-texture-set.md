@@ -35,4 +35,4 @@ LESSON_JSON_END -->
 
 **Check.** Before the low write down the one or two focal places of the model, and look at each alone, filling the picture, beside the same cut of the concept. Under 1000 pixels across: a set of its own.
 
-**State.** Cause measured on the finished piece. The new badge is being made; neither its look nor the cost in the engine is seen yet.
+**State.** Done this way and accepted by the owner at sight (2027-01-01): high of its own, own low and texture set, stiff on the bone of the plate, the old badge and its trace taken out of the plate under it. The cost in the engine is not measured yet.
