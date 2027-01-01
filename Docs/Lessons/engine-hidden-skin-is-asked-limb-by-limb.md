@@ -20,7 +20,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -37,3 +37,5 @@ LESSON_JSON_END -->
 **Two smaller ones of the same kind.** The engine reads the picture at the corners of a face, which lie on the border of a UV island: let the hidden part run some pixels into empty space. Teeth and eyes are loose small pieces that share the UV place of the scalp: a rule that hides small islands must take only those that hang on hidden skin, or it cuts holes in the head.
 
 **Check.** The one above, as a unit test: it fails on the old way and passes on the new one.
+
+**Came back in the preview program** (2027-01-01). It took the open skin from the cut of the fitting, which had kept both knees and the soles for the same reason: 4584 of 4621 triangles at the knee had cloth over them, and in a low stance the body came through the trousers and the toe of the boot as pale patches. The set now names the heights at which its clothes are closed all round, and the body is left out there. Check: look at the bent knee and the toe of the back foot in the lowest stance, and at the soles in a run for holes.

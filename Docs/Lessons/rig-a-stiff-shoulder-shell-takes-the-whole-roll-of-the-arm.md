@@ -9,11 +9,12 @@
  "fix": "validated",
  "checks": [
   {"check": "automated-test", "cost": "cheap", "scope": "sum of the weights per joint: clavicle and twist joints of the upper arm must not be 0"},
+  {"check": "automated-test", "cost": "cheap", "scope": "worn sleeve: turn about the arm between rings of cloth 3 cm apart, and girth against rest, every cm from shoulder to hand, over the real clips"},
   {"check": "automated-test", "cost": "cheap", "scope": "largest roll of the upper arm about its own axis over all clips; look at the skin in the clip that has it, not in a list of bends"}
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -30,3 +31,9 @@ LESSON_JSON_END -->
 **What to watch when it is installed.** Clothes that took their weights from the body have to be weighted again. A step that packs the body may also write its maps from older sheets: compare the maps before and after when only weights changed.
 
 **How to catch it earlier.** Print the sum of the weights per joint after the skinning: a joint of the shoulder with 0 is a question. Add the largest roll of the real clips to the test bends.
+
+**Came back in clothes.** A sleeve under plates that swing without rolling was held by those plates as far as they reach, and by the upper arm after them: the whole roll (up to 84 degrees) fell into a few centimetres below the plates. It was wrung there by 55 degrees in 3 cm and had 0.64 of its girth, a spiral with a ball of cloth at the elbow. The twist joints were in the skeleton and the program moved them already; no weight of the sleeve used them.
+
+**Fix for clothes.** The cloth turns under the plates and is not held by them round the arm: a joint that swings without rolling, the two twist joints, the upper arm, one blending into the next from 2 cm after the shoulder to 10 cm before the elbow. All of the roll has to be there where the bend of the elbow begins; ended at 5.5 cm, roll and bend added up and 28 degrees in 3 cm were left. After it the upper arm had at most 16 degrees in seven clips and the thinnest place 0.83.
+
+**What to watch then.** Look which joints the program already moves before adding one. A step that gives a joint a collider by the vertices that follow it can gain or lose one when weights move: compare its output before and after. A sleeve is judged by roll and girth along the whole arm; girth at the elbow alone does not point at the place.
