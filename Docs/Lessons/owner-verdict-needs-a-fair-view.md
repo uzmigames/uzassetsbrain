@@ -24,7 +24,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 4,
+ "recurrences": 5,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-26"
@@ -48,3 +48,7 @@ LESSON_JSON_END -->
 
 **Again, 2026-12-31.** A helper that pulls the mannequin in under its clothes, made for one covered piece at a time, was run on the whole figure and crushed the bare hands to lumps. It had been seen in the check picture and only told to the next maker, not cured before the owner opened it.
 5. The figure under a piece is part of the picture: hands, face and feet are looked at too. What is wrong and is not the piece is cured before the entry is built, or hidden. A helper for the show changes only what is covered.
+
+**Again, 2026-12-31, the hand that holds the weapon.** Every sword and staff was shown in a fist of simple tubes, made in an hour as a stand-in. The owner opened a finished staff and judged the hand.
+6. A stand-in that is seen in every picture is judged like a piece: it is made once, well, from the best body at hand, before the second item is shown with it.
+7. A good closed hand: the pose is solved on the bones against the measured handle (pads on it, knuckles within what a hand can do, thumb over the index finger), then the flesh is pressed as a soft solid. Bone weights alone fold the palm and thin the knuckles. One hand for each thickness of handle, not one for all.
