@@ -395,6 +395,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [rig-shut-lid-black-normals-from-the-fold](rig-shut-lid-black-normals-from-the-fold.md): a shut lid is a black hole though its form is right; its skin kept the normals of the fold, store those of the shut surface.
 - [rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand](rig-an-upright-neck-grazes-with-every-joint-and-a-lower-forehand.md): spread the bend over every joint of the neck and sink the forehand; one joint alone tears the skin.
 - [rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm](rig-a-stiff-shoulder-shell-takes-the-whole-roll-of-the-arm.md): clavicle and twist joints need weight; test bends must also roll the arm as far as the clips do.
+- [rig-a-sleeve-bends-round-one-ring-that-carries-its-strap](rig-a-sleeve-bends-round-one-ring-that-carries-its-strap.md): a bone with half the bend carries the ring of cloth, strap and plate together; long bend in the crook, turn of the hand over the forearm.
 
 ### Engine
 
