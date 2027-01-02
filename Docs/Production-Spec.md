@@ -59,7 +59,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
    written in the creature's `Docs/hair.json`.
 8. **Rig** (20 min). Skill `rig-and-clips`. By archetype (humanoid on the Unreal skeleton; quadruped, serpent, winged, tailed, six-legged by their own scripts in [Pipeline/rig/](../Pipeline/rig/README.md)). Tails and wings straight in the rest pose.
    Poses of the range of motion are rendered and looked at.
-9. **Clips and engine** (clips beside the paint; engine 20 min). Skill `rig-and-clips`.
+9. **Clips, and the engine when it is ordered** (clips beside the paint; engine 20 min). Skill `rig-and-clips`. A model is finished without a commercial engine: the import, the Control Rig, the Blueprint and gate G2 are done only when the owner orders them for that model, and then as written here. Without the order the clips are looked at in UzCatalog.
    - **A small build into the engine early:** the body, one worn piece, idle and walk, as soon as those two are accepted. Faults of scale, bones, hair and materials show there and cost little; after the whole set they cost every clip.
    - **The set, all in place, with speeds and turn rates declared:** idle, walk, walk_backward, walk_turn_left/right, run, run_turn_left/right, turn_left/right, jump_start/loop/land, swim_idle, swim_forward, swim_turn_left/right,
      sleep_enter/loop/exit, attacks, flinches, hit_reaction, knockdowns, death.
@@ -78,7 +78,7 @@ them. One recipe, `Pipeline/production/recipes/creature.json`, serves every buil
    - **The package in Unreal, by one command:** `Pipeline/engine/ue_creature_live.py` imports, makes sockets, the physics asset, the Control Rig and the Animation Blueprint, and tries them live; `ue_gait_live.py` measures the changes
      of gait.
    - **Weapons, saddle, hair and cloth go up with the creature,** each on its socket with its levels, maps and material. What is worn on the skeleton is trimmed to the bones it uses first (`skin.trim`). Read the list from `Final/` before and after the upload. Unreal always holds the newest `Final/`, under the same asset names.
-   - **Gate G2:** the automatic checks and the producer's look at the frames from the engine at game framing.
+   - **Gate G2 (only with the order):** the automatic checks and the producer's look at the frames from the engine at game framing.
 10. **`Final/`.** FBX low and high, hair, PBR textures, sounds, the paint project, the Blender assembly of a model with several parts, the UzEngine set when it is wanted: `engine_export_stage.py` into the creature's `Temp/`, then
     `final_delivery_stage.py --deliver <that>/deliver --creature <creature> --final`. It is made as soon as low, paint, rig and clips are ready and does not wait for the engine. Then `python Pipeline/panel/portal.py --build` and a look:
     UzCatalog must show `finished`; look at every level of detail there, the item in the hand first. `preview.png`, the render of the painted model, goes to the root of its folder.
