@@ -449,6 +449,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [engine-prove-a-stain-by-switching-one-light](engine-prove-a-stain-by-switching-one-light.md): a strange colour goes when one light goes: find which before repainting.
 - [low-level-close-up-slits-and-black-patches](low-level-close-up-slits-and-black-patches.md): a level with a bright slit has a steep sliver, one with black patches has undersides that came through; look at it from near.
 - [low-level-matched-by-place-not-by-uv](low-level-matched-by-place-not-by-uv.md): lay a level on the finished model by place alone; hair and fringes may have got other UVs than their low.
+- [hair-feathers-move-by-bones-and-tremble-in-the-shader](hair-feathers-move-by-bones-and-tremble-in-the-shader.md): bones for beat, fold and fan, the shader for each feather; four numbers per vertex are written while the plates are made, on every level. Not yet seen in motion.
 - [low-levels-of-a-braid-are-built-from-its-lines](low-levels-of-a-braid-are-built-from-its-lines.md): the thinning of loose strips does not fit a braid; build each level from the lines.
 - [engine-what-hangs-out-of-the-box-keeps-an-old-shadow](engine-what-hangs-out-of-the-box-keeps-an-old-shadow.md): a tail tip lit in one block with a straight edge is stale virtual shadow outside the component's box; scale the box of that piece by what the clips measure, and photograph poses in sequence.
 - [engine-python-has-no-numpy](engine-python-has-no-numpy.md): record inside Unreal as JSON and compute outside it.

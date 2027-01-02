@@ -68,6 +68,7 @@ from an accepted picture (`--accept`) or the approved concept (`--concept --acce
 - **Hair is no smoother than the skin under it** (roughness .63 to .70): [card](../../../Docs/Lessons/hair-cards-no-smoother-than-the-skin-under-them.md).
 - **Face:** about 2,300 strands. Short on the bridge, longer under the jaw and in the ear; whiskers longer and paler; lashes with a pale tip; colour from the painted skin under each root.
 - Fur is made region by region and the count of bare skin goes only as far as the hair is meant to reach: [card](../../../Docs/Lessons/hair-measure-only-as-far-as-the-hair-reaches.md). The picture decides, not the count.
+- **Feathers that move** (decided, not yet seen in motion): bones for beat, fold and fan, the shader for the trembling of each feather; its four numbers per vertex are written while the plates are made: [card](../../../Docs/Lessons/hair-feathers-move-by-bones-and-tremble-in-the-shader.md).
 
 ## 7. Levels
 
