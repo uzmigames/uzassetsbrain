@@ -45,4 +45,5 @@ two-sided card on its back.
 - Raised cards stand where the outline runs (back, rump, back of the thigh, belly, tail); on the flat sides they lie almost flat.
 - One-sided material; a raised card gets a second face turned round, with the same normals.
 
-**Seen so far.** The cells, the palette and the second face: seen near. The calm flat sides and the smaller difference of tone: built, not yet looked at.
+**Seen so far.** The cells, the palette and the second face hold near and at the outline. Calmer flat sides and a smaller difference of tone did not take the grain away from the whole animal: on flat sides the cards still break up the long
+painted hairs. Next to try: no cards there at all, the painted coat carries them.
