@@ -156,6 +156,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [geometry-round-plated-form-is-one-low-wave-surface](geometry-round-plated-form-is-one-low-wave-surface.md): a plated skull came out broader than its high; one smooth form of few waves through all plates, seams cut in afterwards; breadth every 5 mm from the top shows it.
 - [geometry-grooves-of-a-branching-form-are-bridged-by-a-field](geometry-grooves-of-a-branching-form-are-bridged-by-a-field.md): a foot eased over its own folded triangles kept a crease at every groove; a smooth field through the good points alone has none, the wall of the sole given to it too.
 - [geometry-a-good-build-is-kept-before-the-next-cure](geometry-a-good-build-is-kept-before-the-next-cure.md): a build that passes is committed and kept under its own name before the next cure; new is sewn to passed on a closed loop of its own edges, and a seam changes over at one shared station.
+- [high-an-outline-that-fits-says-nothing-of-the-form-between](high-an-outline-that-fits-says-nothing-of-the-form-between.md): a body 1.4 mm from the outline of the concept still had its muscles drawn on; judge a fit by something it was not fitted to.
 
 ### Fit and coverage
 
@@ -176,6 +177,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-lids-clear-the-eyeball-in-every-look](fit-lids-clear-the-eyeball-in-every-look.md): build the lids new and clear of the ball in every look the clips use, before the UV.
 - [fit-surface-chart-from-an-older-body-folds-on-the-new-one](fit-surface-chart-from-an-older-body-folds-on-the-new-one.md): a chart of the head made on an older body folded over itself on the new one: the piece drawn through it was cut to rags and lay over the eye.
 - [fit-part-copied-without-its-carrier-floats](fit-part-copied-without-its-carrier-floats.md): ornaments copied from a bridle with a brow band hung 6.5 mm in the air on a halter without one; the count of pieces that hang together catches it. Second case: things hung from a belt were set at the outermost depth of a flaring skirt and stood in the air; hang them by rigid moves from a loop on the belt, contact printed per thing.
+- [fit-a-strap-on-feathers-presses-them-in-its-own-coordinates](fit-a-strap-on-feathers-presses-them-in-its-own-coordinates.md): moving points by the nearest skin crumples feathers; press only the height, along and across the strap, and let it fade far.
 
 ### Assembled high
 
@@ -187,6 +189,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [assembly-a-piece-is-shown-only-with-the-body-inside-it](assembly-a-piece-is-shown-only-with-the-body-inside-it.md): seat it by the air between its inner wall and the skin, then look from eight sides, above and below; the frame of its picture says nothing of the body.
 - [assembly-size-from-the-picture-before-contact-one-part-at-a-time](assembly-size-from-the-picture-before-contact-one-part-at-a-time.md): a suit fitted by contact alone, all pieces at once, grew a barrel chest; size from the picture of the whole figure first, then one piece alone, layer by layer from the skin outwards.
 - [assembly-placement-review-reference-side-by-side](assembly-placement-review-reference-side-by-side.md): have somebody else judge the placement beside the reference and answer in millimetres and degrees.
+- [assembly-parts-of-several-makers-share-one-file-of-places](assembly-parts-of-several-makers-share-one-file-of-places.md): surfaces and places in one imported file, crossings counted for every pair before detail; a level strap on sloping leather was found late.
 
 ### Low and UV
 
@@ -220,6 +223,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [low-two-sides-of-a-thin-cloth-keep-the-same-cuts](low-two-sides-of-a-thin-cloth-keep-the-same-cuts.md): pale specks in a skirt at LOD1 to LOD3 were its lining; give the lining the triangles of the outer side, turned round, and move both sides of a point together.
 - [low-two-sheets-close-together-stay-whole-in-the-levels](low-two-sheets-close-together-stay-whole-in-the-levels.md): plates, linings and capes of two sheets: the reduction may move each by less than half their distance.
 - [low-clearing-a-level-is-measured-after-it](low-clearing-a-level-is-measured-after-it.md): lifting a level off the body cured one place and opened another, and once it had not run at all; the same count before and after, in the build itself.
+- [low-one-closed-wrap-is-nearer-in-millimetres-and-worse-to-the-eye](low-one-closed-wrap-is-nearer-in-millimetres-and-worse-to-the-eye.md): teeth, claws and fins stay bodies of their own, repeated relief goes into the normal map; distance refuses a low, it never accepts one.
 
 ### Bake
 
@@ -309,6 +313,8 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [hair-wool-is-read-by-its-fibres](hair-wool-is-read-by-its-fibres.md): one lock beside a photograph of fleece before the animal; geometry in locks of 3 to 12 cm reads as a toy, a generated sculpture is at most hidden volume; the high is a groom of strands.
 - [hair-game-wool-is-thin-wisps-of-the-groom-with-colour-as-an-input](hair-game-wool-is-thin-wisps-of-the-groom-with-colour-as-an-input.md): the game build of a fleece is wisps of 3 to 5 mm cut from the middle hair of every small lock over a sunk dark hull, lit as one fleece; the colour is a step of its own that reads the body paint and a tone file by region, so a variant never builds geometry again. A random tone for each lock averages out where locks overlap; streaks along the fall survive, and the tone gate runs on one trial first.
 - [hair-where-it-grows-is-chosen-by-place-not-by-the-name-of-the-part](hair-where-it-grows-is-chosen-by-place-not-by-the-name-of-the-part.md): a list of part names left the upper throat bare, because it was called "chin"; the area of hair is a field over the skin, checked by a map of root density and a view from below.
+- [high-feathers-in-layers-are-solved-together-and-counted-at-full-fineness](high-feathers-in-layers-are-solved-together-and-counted-at-full-fineness.md): one smooth ground, neighbours in parallel planes, all sheets solved at once with a limited rise; a coarse trial hides the crossings.
+- [high-fur-as-closed-locks-sinks-its-edges-into-the-skin](high-fur-as-closed-locks-sinks-its-edges-into-the-skin.md): dark flecks are the gap under a free edge; lower lift, more overlap, little lean, and a tuft of a thousand thin bodies.
 
 ### Render and pictures
 

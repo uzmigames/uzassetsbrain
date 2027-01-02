@@ -29,7 +29,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 6,
+ "recurrences": 7,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -55,6 +55,8 @@ LESSON_JSON_END -->
    and the program took "no maps in the list" for "no paint".
 
 9. A suit of armour stood in two places: on its own page and worn by the figure in the clips. New plates came to the page within a minute; the figure needs low, paint and weights first and kept the old ones, and nothing said so. The owner equipped it and took it for the corrected suit.
+
+10. Two sculptures were promised live in the catalogue, and nothing moved. For one the watcher read a folder with another name than the one the sculptor wrote to; for the other no watcher existed yet, and the owner saw it first. Cure, seen working: on the first day a coarse whole goes through the entire way, then a second version goes in by itself, and only then the owner is told that it is live. An addition (a saddle on its animal) is connected in the same step in which it is begun.
 
 **Fix.**
 1. One file per creature names its pieces, where the newest state of each lies and the command that puts them together. A script watches the files and does the rest, and the label says what is new, what is still old and what is a trial.
