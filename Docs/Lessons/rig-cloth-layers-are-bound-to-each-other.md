@@ -45,4 +45,6 @@ LESSON_JSON_END -->
 
 **What it does not cure.** At a run the calf goes through the back of the skirt with the solver switched off too: the leg has to lift the cloth in the clip itself.
 
+**Where it stops being true.** It is the way for short panels and a solver without contact between layers. A long skirt gets a net for each layer and a solver that holds the layers apart in its own steps: [rig-a-long-skirt-is-a-sheet-with-the-seen-mesh-bound-to-it](rig-a-long-skirt-is-a-sheet-with-the-seen-mesh-bound-to-it.md).
+
 **Not the cause, tried one at a time:** gravity, the capsules of the body, bending, more steps of the solver.
