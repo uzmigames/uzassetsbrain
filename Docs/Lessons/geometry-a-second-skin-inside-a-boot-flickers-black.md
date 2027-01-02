@@ -45,6 +45,6 @@ LESSON_JSON_END -->
 3. Points that stay keep their UV, so the paint stays. Faces lit from behind get corners and a normal of their own.
 4. Do it where the model is put together, before the game piece is reduced from it, and count again after the reduction: it makes new faces against their normals.
 
-**Check.** The two checks above on the shown model and on the game piece. Draw every material of the piece: a copper buckle left out of the picture looks like a hole in the leather.
+**Check.** The two checks above on the shown model and on the game piece. Draw every material of the piece: a copper buckle left out of the picture looks like a hole in the leather. Taking the lining out leaves pinholes in the creases (here 35 in a boot, up to 6 mm): count the open loops afterwards and close every one below the rim.
 
 **Limit.** Thin leaves and straps are two skins by design and are counted high. A garment whose inside is seen (open coat, hood) needs its lining at a true distance instead.
