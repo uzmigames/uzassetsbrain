@@ -18,7 +18,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2026-12-31"
@@ -37,5 +37,7 @@ LESSON_JSON_END -->
 **Check.** The count above, per piece, printed by the export itself. Then the piece near, from four sides, in the viewer.
 
 **Thin plates suffer the same.** A high of some twenty million triangles whose scales are closed plates a few millimetres thick was cut to 900,000 for the viewer: the plates tore and the body looked chewed, while the model was whole. Such a high is shown uncut; a viewer of today carries twenty to forty million triangles. The triangle count that the viewer states is compared with the export before anybody judges the surface.
+
+**Seen again with feathers (2027-01-02).** Thinning a sculpted flying mount to 900,000 triangles for the catalogue tore thin shells and feathers into holes. Show every triangle of such a high, and compare the count in the viewer with the export.
 
 **Where it stops being true.** The share of triangles whose corner normals look away from the triangle is no measure for this by itself: a generated high can carry some before anything is done to it (5 % on the chest and back of the coat here, in tight quilting). Compare with the model the preview was made from, never with nought.

@@ -2,7 +2,7 @@
 {
  "schema": 2,
  "id": "fit-a-strap-on-feathers-presses-them-in-its-own-coordinates",
- "title": "A strap or saddle on a soft coat presses the feathers in the coordinates of the strap, over a long way",
+ "title": "A saddle on a soft coat is two things, its parts and the coat twice; straps press the coat in their own coordinates, over a long way",
  "stages": ["fit"],
  "archetypes": ["quadruped", "leather-strap-belt"],
  "cause": "confirmed",
@@ -12,13 +12,13 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2027-01-02"
 }
 LESSON_JSON_END -->
-# A strap or saddle on a soft coat presses the feathers in the coordinates of the strap, over a long way
+# A saddle on a soft coat is two things, its parts and the coat twice; straps press the coat in their own coordinates, over a long way
 
 **Symptom.** A breast strap was laid on the feathered breast of a mount. It lay in a trough, the feathers above it stopped too short, and the pressed ones were crumpled.
 
@@ -33,3 +33,5 @@ LESSON_JSON_END -->
 **Check.** Count the points of the coat above the leather, then look near, where feathers are longest and where two straps meet.
 
 **Limit.** Not finished: feathers 110 to 200 mm high still bend steeply above a ring and beside the pommel, and a few that hung free are folded flat. Cloth under a belt is another case: [fit-a-garment-pressed-under-another-is-pressed-as-one-cloth](fit-a-garment-pressed-under-another-is-pressed-as-one-cloth.md).
+
+**A saddle is delivered as two things.** Its parts (seat, flaps, pad, tree, girth, straps, irons, thread: 14 nodes, 10.7 million triangles) and the coat twice: pressed as it lies with the saddle on (5 nodes, 14.2 million), and full, as it is without it. The pressed part stands in the place of the part of the same name only while the saddle is on. Feathers are bent, not cut; those covered over 90 % are left out. Each pose of the animal wants its own pressed coat: after the wings were spread, the coat of the standing pose no longer fitted. Scripts: `saddle.py` (writes both files), `saddle_coat.py` (pressed coat of another pose), `saddle_gap.py [mm]` (what stands near the saddle). Check: both files listed in the handover, and one picture with and one without the saddle.

@@ -54,4 +54,6 @@ LESSON_JSON_END -->
 
 **Refused by the owner of the project (2027-01-01).** Two rounds by this way gave a clean mesh and a hand that reads as a rubber glove: sausage fingers, no knuckles or tendons, a flat back, a thumb like a peg. The steps above cure the mesh, they do not give form. Likely way out, not proven yet: a sculpted high of the hand alone, from approved views. A field round the bones serves as a stand-in or for a hand hidden in a glove.
 
+For the sculpted high: [high-a-hand-reads-by-its-masses-and-its-plates-are-built-as-rings](high-a-hand-reads-by-its-masses-and-its-plates-are-built-as-rings.md).
+
 **Limit.** Sizes are those of a man's hand with a middle finger of 96 mm. A finger that goes into the grip with the old hand too is a fault of the pose, and no mesh cures it.

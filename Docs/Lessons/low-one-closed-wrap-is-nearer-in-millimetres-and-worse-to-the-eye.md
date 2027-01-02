@@ -12,7 +12,7 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 1,
+ "recurrences": 2,
  "status": "active",
  "author": "UzAssetsBrain",
  "date": "2027-01-02"
@@ -27,7 +27,7 @@ LESSON_JSON_END -->
 2. A wrap joins what stands close together: a tooth and its gum become one surface.
 3. The distance rewards half-kept scales. In the better low they were left to the normal map on purpose, and that raises the distance.
 
-**Fix.** Not one way for everything, but one for each kind of part. Proposed, not built yet:
+**Fix.** Not one way for everything, but one for each kind of part. The skin is built (command below); the way by kind of part is proposed, not tried as a whole:
 
 | Part | Way |
 |---|---|
@@ -40,3 +40,9 @@ LESSON_JSON_END -->
 **Check.** Distance and outline are measured, but they only refuse, they never accept. A low is accepted beside the best one so far, at the same count and from the same places.
 
 **Limit.** Seen on one creature. No UV and no bake were made from the wrapped low.
+
+**What the skin command is good for** (`skin.wrap --cell 5 --mirror x`, then `mesh.reduce`): one closed mesh of even triangles round many parts that lie in and over each other. What is hidden leaves nothing, a slit under a cell closes, a thin sheet stays whole, both halves are exact images. On 25 parts of 21.1 million triangles: one body of 2.4 million, no open edge, 13 s, 1.9 GB.
+
+**What tears with it:** teeth of one or two cells at the root, small cones and claws, lids, rims of small scales. They stay bodies of their own beside the skin, or want a smaller cell. In a crease the skin lies up to about two cells off (9.6 mm at most). No regions or edge loops come with it.
+
+**Its check:** the command fails (exit 2) when the skin lies on the back of an old surface over more than one cell, or a mirrored half has surface without a partner. The tool's page: `docs/wrap.md` of the sculpting project.

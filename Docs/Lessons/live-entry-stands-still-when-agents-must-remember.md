@@ -29,10 +29,10 @@
  ],
  "rule": null,
  "sources": [],
- "recurrences": 7,
+ "recurrences": 8,
  "status": "active",
  "author": "UzAssetsBrain",
- "date": "2026-12-31"
+ "date": "2027-01-02"
 }
 LESSON_JSON_END -->
 # A step that every worker has to remember is done by nobody: a watcher puts the live view together
@@ -76,3 +76,5 @@ LESSON_JSON_END -->
 
 **Again, with a new kind of work.** A set of clothes was in work for five hours and in no list: the watcher knew creatures, the set had never said how its model is made, and the model of the row took minutes, so every worker left it for the end.
 Three things together ended it: a quick model of seconds, the command that makes it written down beside the set so that the watcher runs it, and an alarm that names every set with forms and no model. The alarm counts from the first form, not from the newest file: while work goes on the newest file is always fresh.
+
+**Again: the entry was there and showed the wrong model (2027-01-02).** A mount with spread wings was handed over as finished, but its entry still showed the folded stand-in of the rig, and the owner had to ask "why do I not see it in the catalogue?". A finished model is not reported as shown until a photograph of the catalogue itself proves that this model, in this pose, is the one on the screen.
