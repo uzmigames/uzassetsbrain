@@ -238,6 +238,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [bake-sculpted-weave-under-four-texels-reads-as-plaster](bake-sculpted-weave-under-four-texels-reads-as-plaster.md): a herringbone of 3.4 mm sculpted into the high was 3.5 texels a thread and came out as rough plaster; folds and seams carry the form, the weave comes from the material.
 - [bake-swinging-pieces-print-no-shade](bake-swinging-pieces-print-no-shade.md): flaps, stirrups and straps stay out of the occlusion bake of the cloth below; a smaller piece in place of a larger one uncovers its printed shade as a black wedge.
 - [bake-a-ray-that-starts-inside-a-closed-body-prints-black](bake-a-ray-that-starts-inside-a-closed-body-prints-black.md): a rivet or stone that stands 4 to 12 mm over the low swallows the start of a short ray; take its hidden faces out of the copy for the bake.
+- [bake-relief-only-sinks-from-the-mesh](bake-relief-only-sinks-from-the-mesh.md): a height map takes the surface down, never out: small outward limit, 0 for thin parts, one range for all sheets, slopes at most 1 cm a cm, depth in cm beside the map.
 
 ### Painting
 
@@ -326,6 +327,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [render-narrow-eye-light-and-missing-map-of-a-coat](render-narrow-eye-light-and-missing-map-of-a-coat.md): a narrow eye lamp gathers its watts on the head and burns it, one to two watts are enough; a coat with a map missing gets none and draws dark with glitter: check both before the paint is blamed.
 - [render-camera-square-to-a-hanging-cloth-hides-its-folds](render-camera-square-to-a-hanging-cloth-hides-its-folds.md): square to the cloth, soft folds vanish and a board looks folded by its shading: count and measure the folds, and add one low grazing view along the hem.
 - [render-worn-hair-is-judged-in-the-viewer-with-the-choice-worn](render-worn-hair-is-judged-in-the-viewer-with-the-choice-worn.md): picture it in the viewer with the choice worn and with nothing worn.
+- [render-a-heavy-high-costs-in-its-shadow-maps](render-a-heavy-high-costs-in-its-shadow-maps.md): the whole mesh was drawn again for every lamp; a coarse mesh casts the shadows while the model turns, and the picture itself keeps every detail.
 
 ### Rig, pose and animation
 
@@ -470,6 +472,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [export-a-set-is-what-the-piece-adds-not-every-bone-of-its-skin](export-a-set-is-what-the-piece-adds-not-every-bone-of-its-skin.md): feet beside the stirrups after a repack; pieces bound to another saddle's bone list took over its irons.
 - [export-a-limit-is-set-after-the-whole-list-was-run](export-a-limit-is-set-after-the-whole-list-was-run.md): two samples gave a limit that a fifth of the files broke; run the whole list into scratch, look at every value, then set it.
 - [export-look-at-every-picture-before-a-package-leaves](export-look-at-every-picture-before-a-package-leaves.md): a check of names and paths let internet photographs and pictures of another game into a package; one contact sheet of all pictures before packing.
+- [export-with-an-old-build-of-the-tool-drops-the-new-map](export-with-an-old-build-of-the-tool-drops-the-new-map.md): the script took the "newest candidate" of the tool, which was a week old: a new build right after each new feature, and the export names and demands it.
 
 ### Review and QA
 
@@ -506,6 +509,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [live-entry-stands-still-when-agents-must-remember](live-entry-stands-still-when-agents-must-remember.md): give the putting together of many pieces to one script that watches, not to the memory of every worker.
 - [owner-directed-stage-continuation](owner-directed-stage-continuation.md): the newest word of the owner on scope wins; record it as their decision, never as a passed review.
 - [process-agent-pinned-to-a-refused-model-never-runs-again](process-agent-pinned-to-a-refused-model-never-runs-again.md): an agent keeps the model of the conversation it started in; after a change of model it is refused forever, and a new agent takes over from the disk.
+- [process-an-accepted-state-is-frozen-as-a-copy-with-its-sums](process-an-accepted-state-is-frozen-as-a-copy-with-its-sums.md): the delivery is made from the frozen copy and compared with it, so a later trial in the work folder cannot slip in.
 
 ### Operation
 
@@ -589,3 +593,4 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [fit-a-garment-pressed-under-another-is-pressed-as-one-cloth](fit-a-garment-pressed-under-another-is-pressed-as-one-cloth.md): a sleeve pressed under a mantle point by point got a comb of spikes at the collar and a torn dent on the upper arm; the depth fades with the distance along the cover, with the height over it, and the move is evened over the cloth; the count of edges grown by more than 3 mm per step finds the step that tears.
 - [fit-a-lining-comes-through-its-cloth-when-a-net-carries-both](fit-a-lining-comes-through-its-cloth-when-a-net-carries-both.md): a robe generated with cloth and lining 3 mm apart showed its lining through the cloth after the fit; only the cloth goes through the net, its move is evened in space, the lining stays as a strip at the openings; the share of backs seen, beside the generated model, names the step.
 - [fit-a-cut-by-a-plane-takes-the-crest-of-a-fold-beside-it](fit-a-cut-by-a-plane-takes-the-crest-of-a-fold-beside-it.md): the cut that takes a sleeve end off also took the crests of a fold at the elbow and left two tears; of what a cut marks only the large connected patch is taken, and the open loops are counted against the model.
+- [tooling-a-header-saved-while-a-build-runs-breaks-the-program](tooling-a-header-saved-while-a-build-runs-breaks-the-program.md): half of the files were compiled with the old shape of a class and half with the new one; nobody edits while a build runs, and the cure is to touch the header and build again.

@@ -64,6 +64,19 @@ A character made with the runner is painted only inside its open paint attempt (
 - **The generator `Ambient Occlusion` is white where the surface is OPEN.** A shadow asked with it darkens the whole piece: use `Occlusion Strong`, or set `global_invert` to 1.
 - **Parallel work:** a region takes 10 to 30 s and less than 1 GB, so several pieces are painted at once; an export takes minutes and up to about 13 GB, so exports run side by side only while the free memory holds one more. Paint and
   correct all the materials of a round in one call, with one export at its end.
+- **Since version 0.2.0** there are commands beside the paint; each prints its use when it is called without arguments, and the guides lie beside the source of UzPainter:
+
+  | Command or key | What it is for | The trap |
+  |---|---|---|
+  | `"maps": [.., "Height"]` and `"height"` in the bake plan; `"height"` in the paint plan | the way from the low to the high as a map, for the relief of the engine (section 5) | it only sinks, and its depth in cm has to travel with it |
+  | `"own_first": true` in the bake plan | where the short ray meets another region (a bent plate over the core), the first longer ray that meets an allowed one goes first | it needs the parts file and `kin`; without an allowed hit the first one stays |
+  | `id-map MESH --id ID.png --out DIR` | lists the small patches of the ID, mostly wrong labels; with `--fill`, `--smooth` or `--boxes` it writes a repaired copy | on a large model the 2 cm2 of `--smallest` are too little |
+  | `"marks"` in the plan of `UzPainter.exe paint` | one scar, mole, bruise or stroke of war paint at a point, from a library of 24 | the point lies within 10 mm of the mesh; parts that share their UV share the mark; an empty list takes the marks away, a missing key leaves the old layer |
+  | `detail --plan PLAN --out DIR` | fine grain of shared tiles (skin, horn, crust, vessels, muscle) over a finished set, so that small maps hold close up | every ID colour over 1 % needs a region; four tiles at most |
+  | `eye SETTINGS --out DIR` | the maps of an eye from numbers | the blue of its ORM is height, not metal: a common material shows it as metal |
+  | `merge PLAN --out DIR` | several materials of a merged mesh into one sheet, near and far | the finest cloth loses first: read the texels a centimetre in its report |
+
+  Tried on finished pieces: Height, `own_first`, `merge`. Only read or drawn in trials so far: `marks`, `detail`, `eye`.
 - **An old project keeps its old masks.** A project remembers the version of each smart mask it was painted with, also when a newer UzPainter exports it. `UzPainter.exe update OLD.uzp --out NEW.uzp --maps DIR --against OLD_MAPS`
   writes a copy with every mask at its current version and says per region what changed.
 - **Read the export receipt:** `uncertified` lists the layers painted by UzPainter's own rules.
@@ -140,14 +153,17 @@ for bands and trims, and for any UV with many islands. UzPainter then receives p
 
 ## 5. Bake
 
-Normal, World Space Normal, AO, Curvature, Position and Thickness are baked from the high by `Pipeline/creature/bake_stage.py`, a single pair of high and low too.
-UzPainter bakes the ID. OpenGL normals, BaseColor in sRGB, everything else raw.
+All maps come from the high in one run of UzPainter, a single pair of high and low too: `Pipeline/creature/bake_stage.py` starts it and bakes Normal, World Space Normal, AO, Curvature, Position, Thickness and ID, and Height when `maps` names it (`UzPainter.exe bake` by hand).
+OpenGL normals, BaseColor in sRGB, everything else raw.
 
 - **Distances fit the piece.** Test cage and ray on a small bake first. On thin clothing check for hits on the opposite face and for AO between shell and lining.
 - **A ray that misses is counted, not hidden.** AO = 0 or a flat normal on used surface is not a shadow, it is a miss. A miss on used surface has a cause (overlapping part, ray distance, cage, normals): cure the cause, never fill it with
   the average of its neighbours. Only the padding is repaired. How the helper reports it: [REFERENCE](REFERENCE.md#normal-and-ao-of-one-pair).
 - **Before baking, assert healthy corner data:** finite, non-zero normals, tangents and bitangents, consistent handedness, no two opposite faces in the same place. One such pair gave thousands of black texels in the exported normal. Card:
   [bake-per-corner-normals-tbn](../../../Docs/Lessons/bake-per-corner-normals-tbn.md).
+- **Height, when the engine has surface relief:** `"height": {"limit_cm": [OUT, IN], "regions": {"Teeth": 0}}`. White is the outermost surface, and the relief only sinks from the mesh: keep OUT small and let the low lie outside. Thin things (fins,
+  teeth, eyes, whiskers) get 0. All sheets of a model get the same limits, or they do not meet at their border. The depth in cm stands in the report and goes with the map into the material; with the paint's own relief it is the sum of both. No wall
+  steeper than 1 cm down for 1 cm aside. Card: [bake-relief-only-sinks-from-the-mesh](../../../Docs/Lessons/bake-relief-only-sinks-from-the-mesh.md).
 - **Then compare:** the low with that normal and the high, both in neutral material without paint or procedural weave, from front, back, sides and the open parts. Silhouette, layers, openings, folds, projection faults. Without that picture
   the paint does not start. Repeat it after any change of geometry, UV, triangulation or bake.
 
