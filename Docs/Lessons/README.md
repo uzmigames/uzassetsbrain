@@ -424,6 +424,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Engine
 
+- [engine-root-motion-set-after-the-compile-leaves-the-capsule-behind](engine-root-motion-set-after-the-compile-leaves-the-capsule-behind.md): compile again after the mode is set; measure the way of the capsule.
 - [engine-single-project-preview](engine-single-project-preview.md): one Unreal project, the Basic level as preview, real units and imported normals in the FBX.
 - [engine-unreal-59-package-refusals](engine-unreal-59-package-refusals.md): five things Unreal 5.9 refuses from Python when a creature is packed, with the way round each.
 - [engine-a-dome-with-collision-keeps-a-ragdoll-moving](engine-a-dome-with-collision-keeps-a-ragdoll-moving.md): a backdrop dome with collision round a ragdoll keeps it creeping, one leg swinging, or throws it apart; ask by an overlap query what touches the body before the push, and switch the dome off by its collision profile.
