@@ -11,3 +11,4 @@ What went wrong here before, and how to see it in time. The cheap checks come fi
 | cheap | by eye | clay close-ups of the new part from the front and from both sides: no gap between the shells and the surface that was raised round them | [geometry-late-part-carries-labels-by-parent-face](../Lessons/geometry-late-part-carries-labels-by-parent-face.md) |
 | cheap | by eye | the Emissive map on the model alone, from outside: no light on skin that does not see the source | [painting-glow-is-cast-from-its-source](../Lessons/painting-glow-is-cast-from-its-source.md) |
 | cheap | measure | texels of each region on the left against the right half | [painting-glow-is-cast-from-its-source](../Lessons/painting-glow-is-cast-from-its-source.md) |
+| cheap | by eye | a high that came in named parts: the region colours from outside, no colour of the mouth or of a lining on the skin | [regions-a-part-name-is-not-a-material](../Lessons/regions-a-part-name-is-not-a-material.md) |

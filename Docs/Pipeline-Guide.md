@@ -69,6 +69,19 @@ At the upper limit stop, say what is measured and what another way would cost. A
 face, collar over drape, hands and book nearest). Check that every border between layers can be read, put it beside the front picture in the scene of the assembly, and compare per part what lies in front of what. It catches a wrong order early; it is no measure. An estimator of depth from one picture was tried first: good order on
 crops, no metres, and it takes dark cloth behind pale skin for far away.
 
+### A high sculpted in parts
+
+A high can also come from a sculpting tool instead of a generator: closed parts with names, standing where they belong, several tens of millions of triangles. It needs no clay views and no plan of parts for a generator; the approved concept, the regions, the low, the UV, the bake and the paint stay as they are.
+
+- **The whole before the detail.** The body stands in coarse cells until its outline lies over the concept from every side; then it is frozen in one written line, and only then detail begins. Detail on a wrong outline is lost work.
+- **Parts that touch are made together,** by one script that writes both and measures the fit. A root goes about a centimetre into its ground and runs into it; a fin that stands on the trunk like a cone is sent back.
+- **A mouth that opens is measured open** before the head is frozen: turned about its joint in small steps, with the angle at which the teeth come free.
+- **Pairs are made once and mirrored.** The low is then made as one half and mirrored too, and both halves may share their place in the UV.
+- **The hand-over names what the next stages need:** the parts as nodes, axes and unit, root and tip of every limb, the axis of the jaw, the centres of the eyes, what moves with what, what was left to the paint (marks under half a millimetre, light), and after each new version the list of parts that changed.
+- **A part name is not a material:** [regions-a-part-name-is-not-a-material](Lessons/regions-a-part-name-is-not-a-material.md).
+- **It is looked at uncut.** A thinned preview tears thin plates: [export-fast-preview-by-cells-melts-two-skins](Lessons/export-fast-preview-by-cells-melts-two-skins.md).
+- **Thin things are lost first in the low:** thorns, claws, the edge of a fin, a feather. They get their weight, or a bent plate with alpha, before the first reduction.
+
 ## 4. Choosing the low
 
 | Way | When | What was seen |
