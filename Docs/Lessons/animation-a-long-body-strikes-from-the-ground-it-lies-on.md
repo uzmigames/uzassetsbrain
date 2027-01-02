@@ -40,6 +40,8 @@ back as fast as it had struck, tail lobes folded almost into a ring, and a leap 
 - The return is clearly slower than the blow, about a third of its speed or less.
 - Drag on thin ends has a limit in degrees.
 - In a leap the rear stays on the ground for as long as the body gains upward speed; after that it is free flight, and the tail trails flat so that it does not go under the ground.
+- In the death the neck is carried until the chest lies on the ground; the head lands last. Let go at once, the head strikes before the chest and the fall looks light.
+- Where she lands or lifts off, the shape changes in the water or the air and only then touches the ground straight from above; changed while it touched, the body went 1 m into the ground and dragged 2.6 m.
 
 **Check.** The numbers above for every attack, then strips from the side and from above. A wind-up as fast as the blow is good only when a hold stands between the two.
 

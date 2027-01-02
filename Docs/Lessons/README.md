@@ -189,6 +189,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 
 ### Low and UV
 
+- [low-a-level-edited-in-one-of-two-arrays-comes-out-whole](low-a-level-edited-in-one-of-two-arrays-comes-out-whole.md): count the triangles of every level in the finished file.
 - [low-bilateral-distance-regressions](low-bilateral-distance-regressions.md): measure high to low and low to high, and read p99 and the maximum; a better p95 can hide a worse tail.
 - [low-count-parts-not-planes-on-a-lying-body](low-count-parts-not-planes-on-a-lying-body.md): count a lying body by its parts, grooves, teeth and tips; horizontal cuts say nothing there.
 - [low-distance-only-over-points-a-face-uses](low-distance-only-over-points-a-face-uses.md): measure the low against the high only over points that a face uses, and by part before the low is changed; loose points of left-out parts made a p95 of 65 mm.
@@ -332,6 +333,7 @@ Each card stands once, under the stage where the mistake is made. The pages in `
 - [animation-straight-leg-of-the-actor-bends-backward](animation-straight-leg-of-the-actor-bends-backward.md): the bend of the knee needs a side of its own where the leg of the actor is straight; measure also the stretches that no list shows.
 - [animation-strike-goes-where-the-clip-looks](animation-strike-goes-where-the-clip-looks.md): a fighter stands aslant; an attack clip looks along the striking hand, not along the hips of the first frame.
 - [animation-a-long-body-strikes-from-the-ground-it-lies-on](animation-a-long-body-strikes-from-the-ground-it-lies-on.md): a serpent's blow is measured at the place of the player; the lying part stays, the return is slow, a leap pushes off while it touches the ground.
+- [animation-a-chain-that-follows-late-needs-its-delay-at-the-end](animation-a-chain-that-follows-late-needs-its-delay-at-the-end.md): the clip goes on past its last key for the longest delay; measure the join in m/s.
 - [animation-a-cut-is-carried-by-the-chest-and-leads-with-the-edge](animation-a-cut-is-carried-by-the-chest-and-leads-with-the-edge.md): chest first, blade turning from the first move of the hand, a long arc and run-out; measure the whole way, not only the contact.
 - [rig-frozen-mesh-keeps-its-own-bind-pose](rig-frozen-mesh-keeps-its-own-bind-pose.md): keep two poses in the rig, the one of the frozen mesh for binding and the standard one for resting, and never move the points to the second.
 - [rig-ribs-and-upper-limbs-keep-their-own-bone](rig-ribs-and-upper-limbs-keep-their-own-bone.md): ribs follow the trunk only, and upper arm and thigh own the skin of their column.
